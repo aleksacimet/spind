@@ -192,15 +192,16 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
     -webkit-backdrop-filter: none;
   }
 
-  .header-inner { height: 100%; display: flex; align-items: center; gap: 8px; /* 8px between the language box and Book a call */ padding-inline: var(--inset); box-shadow: inset var(--hair) 0 0 var(--line), inset calc(var(--hair) * -1) 0 0 var(--line); }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: var(--nav-gap); /* same gap from the language selector to Book a call as between the menu items */ padding-inline: var(--inset); box-shadow: inset var(--hair) 0 0 var(--line), inset calc(var(--hair) * -1) 0 0 var(--line); }
   /* Transparent over the hero: the page rails already show through, so the header draws no rail lines of its own (no double line). */
   .is-overlay:not(.is-scrolled):not(.dd-open) .header-inner { box-shadow: none; }
   .brand { display: inline-flex; color: inherit; flex: none; }
   .brand :global(.logo) { height: calc(var(--u) * 1.5); width: auto; }
 
   .nav { margin-left: auto; align-self: stretch; }
-  .nav-list { display: flex; gap: var(--spacing-gap-text-sm); height: 100%; }
-  @media (min-width: 1280px) { .nav-list { gap: var(--spacing-gap-general-object-md); } }
+  /* One gap between every menu item, the language selector and Book a call; the items carry no side padding of their own. */
+  .site-header { --nav-gap: var(--scale-5xl); }
+  .nav-list { display: flex; gap: var(--nav-gap); height: 100%; }
   /* Links fill the header height so the indicator sits on the header's bottom line, not under the text. */
   .nav-link {
     position: relative;
@@ -230,7 +231,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .nav-link.is-active::after { transform: scaleX(1); }
   .nav-link:hover { color: var(--text-action-default); }
   .is-overlay:not(.is-scrolled) .nav-link:hover { color: var(--text-action-ondark); }
-  .nav-trigger { gap: var(--spacing-gap-text-md); border: 0; background: none; cursor: pointer; padding: 0 16px; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .nav-trigger { gap: var(--spacing-gap-text-md); border: 0; background: none; cursor: pointer; padding: 0; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
   /* Open menu item: boxed between two hairlines, like a pulled-out drawer front. */
   /* Open menu item: light fill only. No side lines, since they can't line up with the menu columns below. */
   .nav-trigger[aria-expanded='true'] { color: var(--text-action-default); } /* text colour only: a fill box would add edges that don't sit on the grid lines */
@@ -354,7 +355,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   /* Plain like the menu links: no box, no fill. Hover and open change the text colour only. */
   .lang-trigger {
     display: flex; align-items: center; gap: var(--spacing-gap-text-md);
-    height: 44px; padding: 0 8px; list-style: none; cursor: pointer;
+    height: 44px; padding: 0; list-style: none; cursor: pointer;
     color: inherit; background: none;
     transition: color var(--dur-fast) var(--ease);
   }
