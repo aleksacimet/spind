@@ -67,7 +67,7 @@ input, textarea, [contenteditable] { caret-color: var(--surface-cta-default); }
 ::-moz-selection { background: var(--surface-cta-default); color: var(--text-cta-default); }
 strong { font-weight: 600; }
 /* Overline (Geist Mono caps, same type as the drawer label strips): role tags, step owners, small kickers. */
-.overline { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
+.overline { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
 .accent-text { color: var(--text-action-default); }
 .tabular { font-variant-numeric: tabular-nums; }
 
@@ -444,7 +444,7 @@ body::before {
   margin-inline: calc(var(--inset) * -1);
   padding: 0 var(--inset);
   position: relative;
-  font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--text-neutral-headings);
 }
 /* Every horizontal grid line spans the whole screen. */

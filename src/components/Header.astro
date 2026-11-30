@@ -272,7 +272,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .dd-title {
     display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 var(--inset); line-height: 16px;
     border-bottom: var(--hair) solid var(--line);
-    font-family: var(--font-mono); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings);
+    font-family: var(--font-overline); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings);
   }
   .dd-title .sq { width: 6px; height: 6px; background: var(--surface-action-default); flex: none; }
   .dd-list { display: grid; padding: 8px; gap: 4px; } /* 8 + 16 = icons on the 24px line of the label square */
@@ -338,7 +338,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
     transition: color var(--dur-fast) var(--ease);
   }
   .lang-trigger::-webkit-details-marker { display: none; }
-  .lang-code { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .lang-code { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
   .lang-trigger:hover, .lang[open] .lang-trigger { color: var(--text-action-default); }
   .is-overlay:not(.is-scrolled):not(.dd-open) .lang-trigger:hover, .is-overlay:not(.is-scrolled):not(.dd-open) .lang[open] .lang-trigger { color: var(--text-action-ondark); }
   .lang[open] .chev { transform: translateY(1px) rotate(-135deg); }
@@ -361,7 +361,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .lang-menu a[aria-current='true'] { color: var(--text-action-default); }
   .lang-menu a[aria-current='true'] .sq { opacity: 1; }
   .m-lang { padding: var(--spacing-padding-container-sm) 0; }
-  .m-lang-title { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-text-lg); }
+  .m-lang-title { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-text-lg); }
   .m-lang-row { display: grid; grid-template-columns: 1fr 1fr; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
   .mobile-list .m-lang-row a { display: flex; align-items: center; gap: var(--spacing-gap-text-md); height: 48px; padding: 0 16px; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: 0; }
   .mobile-list .m-lang-row a + a { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }

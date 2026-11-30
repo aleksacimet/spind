@@ -83,7 +83,7 @@ const cols = W.actions.length + 1;
   /* Rail to rail, standing on the section's bottom line, like the other card grids. */
   .mx { margin-inline: calc(var(--inset) * -1); background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
   .mx-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); }
-  .mx-who { font-family: var(--font-mono); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
+  .mx-who { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
   .mx-text { font-family: var(--font-body); font-weight: 400; font-size: 15px; line-height: 22px; color: var(--text-neutral-subtle); }
   .mx-check { fill: none; stroke: var(--icon-action-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; }
   .mx-check path { vector-effect: non-scaling-stroke; }
@@ -107,7 +107,7 @@ const cols = W.actions.length + 1;
     .mx-cell { display: none; }
     .mx-cell.on { display: inline-flex; }
     .mx-check, .mx-dash { display: none; }
-    .mx-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-family: var(--font-mono); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-action-default); background: var(--surface-action-washed); }
+    .mx-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-action-default); background: var(--surface-action-washed); }
   }
 
   /* 960px and up: the table. Label column 4 of 12 columns, each action 8/5 of a column. */

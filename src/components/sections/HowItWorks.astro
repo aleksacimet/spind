@@ -55,9 +55,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .story-tab[aria-selected='true'] .tab-num, .story-tab[aria-selected='true'] .tab-title { color: var(--text-neutral-headings); }
   .story-tab[aria-selected='true'] .tab-num { color: var(--text-neutral-body); }
 
-  /* Progress bar of the open tab, in the yellow highlight: fills in --step-time, then main.ts opens the next step. */
-  .tab-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--hl) 30%, transparent); opacity: 0; overflow: hidden; }
-  .tab-progress::after { content: ''; position: absolute; inset: 0; background: var(--hl); transform-origin: left; }
+  /* Progress bar of the open tab, in primary blue: fills in --step-time, then main.ts opens the next step. */
+  .tab-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--surface-action-default) 20%, transparent); opacity: 0; overflow: hidden; }
+  .tab-progress::after { content: ''; position: absolute; inset: 0; background: var(--surface-action-default); transform-origin: left; }
   .story-tab[aria-selected='true'] .tab-progress { opacity: 1; }
   :global(.story.is-playing) .story-tab[aria-selected='true'] .tab-progress::after { animation: tab-fill var(--step-time) linear both; }
   :global(.story.is-paused) .story-tab[aria-selected='true'] .tab-progress::after { animation-play-state: paused; }
