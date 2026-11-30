@@ -7,7 +7,7 @@ const fmt = (n: number) => n.toLocaleString('de-DE');
 <Section id="clients" title={t.clients.title}>
   <ul class="tiles clients" role="list" data-fit>
     {t.clients.items.map((c, i) => (
-      <li class="tile tile--hover client" data-reveal="drawer" style={`--d:${i * 90}ms`}>
+      <li class="tile client" data-reveal="drawer" style={`--d:${i * 90}ms`}>
         <h3>{c.name}</h3>
         <p><span class="num tabular" data-count={c.count} data-locale="de-DE">{fmt(c.count)}</span><span>{c.suffix}</span></p>
       </li>

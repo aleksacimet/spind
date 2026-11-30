@@ -304,29 +304,6 @@ document.querySelectorAll<HTMLElement>('[data-modules]').forEach((figure) => {
   });
 });
 
-/* ---------- Device fit (Modules): hovering a device card highlights the one drawer it goes into ---------- */
-document.querySelectorAll<HTMLElement>('[data-modules]').forEach((figure) => {
-  const locker = figure.querySelector<SVGSVGElement>('[data-locker]');
-  const section = figure.closest('section');
-  if (!locker || !section) return;
-  // A small drawer in Lotte for the phone, a wide one in Bruno for the laptop.
-  const targets: Record<string, SVGGElement | undefined> = {
-    small: locker.querySelectorAll<SVGGElement>('.mod[data-module="s24"] .dr')[4],
-    wide: locker.querySelectorAll<SVGGElement>('.mod[data-module="n8"] .dr')[2],
-  };
-  section.querySelectorAll<HTMLElement>('[data-fit-drawer]').forEach((card) => {
-    const dr = targets[card.dataset.fitDrawer ?? ''];
-    if (!dr) return;
-    const on = () => dr.classList.add('is-open');
-    const off = () => dr.classList.remove('is-open');
-    card.tabIndex = 0;
-    card.addEventListener('pointerenter', on);
-    card.addEventListener('pointerleave', off);
-    card.addEventListener('focus', on);
-    card.addEventListener('blur', off);
-  });
-});
-
 /* ---------- Drawer size example (Modules): hovering a drawer on the locker draws a device in a drawer of that size ---------- */
 document.querySelectorAll<HTMLElement>('[data-modules]').forEach((figure) => {
   const fit = figure.closest('section')?.querySelector<HTMLElement>('.fit');

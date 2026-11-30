@@ -172,6 +172,7 @@ const en = {
 
   /** Drawer label strips (mono caps above each section), by section id. */
   sectionLabels: {
+    partners: 'Partner programme',
     problem: 'The problem',
     'how-it-works': 'How it works',
     modules: 'Modules and sizes',
@@ -449,16 +450,20 @@ const en = {
         note: '',
       },
     ],
-    statusLabel: 'Every request is',
-    statuses: ['Pending', 'Done', 'Cancelled', 'Expired'],
     actionsTitle: 'Five actions cover every use case',
     actionsHead: 'Use case',
+    actionHead: 'Action',
+    whoHead: 'Who does it',
+    textHead: 'What it does',
+    casesHead: 'Used in',
+    /** Rows under "Who does it"; each action lists its roles in `by`. */
+    actionRoles: [{ key: 'employee', label: 'Employee' }, { key: 'it', label: 'IT' }, { key: 'partner', label: 'Partner' }],
     actions: [
-      { key: 'pickup', title: 'Pick up', who: 'Employee', text: 'Takes the device waiting in the drawer.' },
-      { key: 'return', title: 'Return', who: 'Employee', text: 'Puts a device back into an empty drawer.' },
-      { key: 'swap', title: 'Swap', who: 'Employee', text: 'Takes the new device and leaves the old one.' },
-      { key: 'fill', title: 'Fill', who: 'IT or partner', text: 'Loads devices into drawers for open requests.' },
-      { key: 'empty', title: 'Empty', who: 'IT or partner', text: 'Collects returned and faulty devices.' },
+      { key: 'pickup', by: ['employee'], title: 'Pick up', who: 'Employee', text: 'Takes the device waiting in the drawer.' },
+      { key: 'return', by: ['employee'], title: 'Return', who: 'Employee', text: 'Puts a device back into an empty drawer.' },
+      { key: 'swap', by: ['employee'], title: 'Swap', who: 'Employee', text: 'Takes the new device and leaves the old one.' },
+      { key: 'fill', by: ['it', 'partner'], title: 'Fill', who: 'IT or partner', text: 'Loads devices into drawers for open requests.' },
+      { key: 'empty', by: ['it', 'partner'], title: 'Empty', who: 'IT or partner', text: 'Collects returned and faulty devices.' },
     ],
     /** Which actions each use case uses (keys from actions, slugs from solutions.items), from the use case steps. */
     matrix: {
@@ -475,7 +480,6 @@ const en = {
     faqTitle: 'Questions about workflows',
     faq: [
       { q: 'Who can start a request?', a: 'Employees in the app, in Teams or with their badge at the locker, IT in our application, and in a later stage your HR system for joiners and leavers.' },
-      { q: 'Do employees need the app?', a: 'No, they can simply walk up to the locker and tap their badge, and Spind opens the right drawer.' },
       { q: 'How long does a pickup code stay valid?', a: 'As long as IT sets for each request, and a code that runs out shows as expired in our application.' },
       { q: 'Can someone else pick up or return a device?', a: 'Yes, IT can send the code to a manager or colleague, and the log shows who opened which drawer.' },
       { q: 'What happens when a locker runs low?', a: 'Our application shows how many devices each locker has left, so it is filled before it runs empty.' },
@@ -576,6 +580,21 @@ const en = {
       { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.', note: 'Nothing to install', chips: [] as string[], status: 'available' as IntegrationStatus },
       { key: 'api', label: 'Level 3', title: 'System to system', text: 'If the partner runs its own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.', note: 'For partners with their own software', chips: ['REST API', 'Webhooks'], status: 'request' as IntegrationStatus },
     ],
+    partnerTitle: 'We are looking for partners worldwide',
+    partnerIntro: 'Our clients run sites in many countries, and they want one way to hand over devices at all of them. With partners who work with us, we can offer device as a service worldwide.',
+    partnerTypes: [
+      { title: 'Field service partner', text: 'Fills, empties and maintains the lockers on site.' },
+      { title: 'Reseller', text: 'Offers Spind to its own clients and supports them locally.' },
+      { title: 'Service partner', text: 'Handles IT services for our clients\u2019 devices on site.' },
+      { title: 'Staging partner', text: 'Prepares devices so they arrive ready to use.' },
+      { title: 'Erase partner', text: 'Wipes returned devices with certified data erasure.' },
+      { title: 'Logistics partner', text: 'Moves devices between suppliers, sites and lockers.' },
+    ],
+    partnerAskTitle: 'Tell us in a few lines',
+    partnerAsk: ['Who you are and in which countries you work', 'Which of these services you offer', 'Whether your system can connect to ours by API'],
+    partnerCta: 'Apply as a partner',
+    partnerSubject: 'Partner application',
+    partnerBody: 'Company:\nCountries we work in:\nServices we offer (field service, reseller, service, staging, erase, logistics):\nCan our system connect by API (yes / no / not sure):\nContact person:\n',
     faqTitle: 'Integration questions',
     faq: [
       { q: 'Is Spind ready for our security review?', a: 'Yes, our information security management is ISO 27001 certified by TÜV Austria, data stays in the EU, and we answer your questionnaire and join the call with your security team.' },

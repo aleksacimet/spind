@@ -15,7 +15,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
     <ul class="quotes" role="list">
       {stories.map((s, i) => (
         <li class="q-cell" data-reveal="drawer" style={`--d:${i * 100}ms`}>
-          <a class:list={['q-card', { 'q-card--accent': i === 0 }]} href={lp(locale, `/customers/${s.slug}`)}>
+          <a class:list={'q-card'} href={lp(locale, `/customers/${s.slug}`)}>
           <div class="q-body">
             <div class="q-top">
               <IndustryMark industryKey={s.industryKey} label={s.company} />

@@ -1,6 +1,6 @@
 ---
 /**
- * Today vs with Spind: one row per pair. Hover (or focus) a row: today is crossed out, the Spind side lights up.
+ * Today vs with Spind: one row per pair. Information only, so no hover: today stays crossed out.
  * Its own section (label strip "Today vs Spind"). Used on the Workflows page.
  */
 import Section from '../Section.astro';
@@ -17,7 +17,7 @@ const w = t.workflows;
     </div>
     <ol class="cmp-rows" role="list">
       {w.compare.map(([today, spind], i) => (
-        <li class="cmp-row" tabindex="0" style={`--k:${i}`}>
+        <li class="cmp-row" style={`--k:${i}`}>
           <span class="c c--today">
             <svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 1.5C6.15 1.5 1.5 6.15 1.5 12S6.15 22.5 12 22.5 22.5 17.85 22.5 12 17.85 1.5 12 1.5Zm4.05 15.75L12 13.2l-4.05 4.05-1.2-1.2L10.8 12 6.75 7.95l1.2-1.2L12 10.8l4.05-4.05 1.2 1.2L13.2 12l4.05 4.05-1.2 1.2Z" fill="currentColor" /></svg>
             <span class="txt"><span class="sr-only">{w.today}: </span><span class="strike">{today}</span></span>
@@ -42,14 +42,13 @@ const w = t.workflows;
   .cmp-h--spind { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); color: var(--text-neutral-onsurface); background: var(--surface-neutral-darkest); }
   .cmp-h--spind :global(.cmp-logo) { display: block; height: 36px; width: auto; color: var(--text-neutral-onsurface); }
   .cmp-rows { display: grid; }
-  .cmp-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; outline: none; cursor: default; }
+  .cmp-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
   .c { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); min-height: 88px; padding: var(--spacing-padding-container-sm) var(--inset); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
   .c .ic { flex: none; width: 20px; height: 20px; transition: color var(--dur) var(--ease); }
   .c--today { background: var(--surface-neutral-default); color: var(--text-neutral-body); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default), inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
   .c--today .ic { color: var(--icon-status-error); }
   .c--today .txt { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); }
-  /* The strike draws from left to right on hover. */
-  .strike { background: linear-gradient(currentColor, currentColor) 0 55% / 0% var(--hair) no-repeat; transition: background-size 200ms var(--ease-out); }
+  .strike { text-decoration: line-through; text-decoration-thickness: var(--hair); text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
   .c--spind { position: relative; background: var(--surface-neutral-darkest); color: var(--text-neutral-onsurface); padding-left: calc(var(--inset) + var(--spacing-padding-container-sm)); box-shadow: inset 0 calc(var(--hair) * -1) 0 color-mix(in srgb, var(--border-neutral-white, #fff) 14%, transparent); }
   /* The last row stands on the section's bottom grid line, so it drops its own bottom line. */
   @media (min-width: 768px) {
@@ -64,13 +63,6 @@ const w = t.workflows;
     transform: translate(-50%, -50%);
     background: var(--surface-cta-default); color: var(--icon-cta-default);
   }
-  /* Hover / keyboard focus */
-  .cmp-row:hover .c--today, .cmp-row:focus-visible .c--today { background: var(--surface-neutral-page-shade); color: var(--text-neutral-subtle); }
-  .cmp-row:hover .strike, .cmp-row:focus-visible .strike { background-size: 100% var(--hair); }
-  .cmp-row:hover .c--spind, .cmp-row:focus-visible .c--spind { background: var(--surface-neutral-dark); }
-  .cmp-row:hover .c--spind::before, .cmp-row:focus-visible .c--spind::before { opacity: 1; }
-  .cmp-row:hover .c--spind .ic, .cmp-row:focus-visible .c--spind .ic { color: var(--surface-cta-default); }
-  .cmp-row:focus-visible { box-shadow: inset 0 0 0 var(--border-width-focus) var(--border-focus); z-index: 3; }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .cmp .cmp-row { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease), transform 600ms var(--ease-out); transition-delay: calc(300ms + var(--k) * 90ms); }
     :global(.js) .cmp.is-visible .cmp-row { opacity: 1; transform: none; }

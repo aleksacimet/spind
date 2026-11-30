@@ -44,7 +44,7 @@ const keys = ['master', 's24', 'n8', 'm124'] as const;
       </div>
     </li>
     {m.fit.map((r, i) => (
-      <li class="tile tile--hover fit-item" data-reveal="drawer" data-fit-drawer={r.drawer} style={`--d:${80 + i * 80}ms`}>
+      <li class="tile fit-item" data-reveal="drawer" data-fit-drawer={r.drawer} style={`--d:${80 + i * 80}ms`}>
         <h3 class="dev">{r.device}</h3>
         <dl class="dims">
           <div><dt class="label">{m.fitHead.size}</dt><dd class="tabular">{r.size}</dd></div>
@@ -106,14 +106,14 @@ const keys = ['master', 's24', 'n8', 'm124'] as const;
   .d-t--dev { fill: var(--surface-cta-default); }
   @media (min-width: 640px) { .fit-draw { display: block; } }
 
-  /* Shown by hovering a device card, or a drawer on the locker (main.ts sets data-show on .fit). */
-  .fit:is(:has([data-fit-drawer='small']:is(:hover, :focus-visible)), [data-show='small']) .draw--small,
-  .fit:is(:has([data-fit-drawer='wide']:is(:hover, :focus-visible)), [data-show='wide']) .draw--wide { opacity: 1; }
-  .fit:is(:has([data-fit-drawer]:is(:hover, :focus-visible)), [data-show]) .fit-hint { opacity: 0; }
-  .fit:is(:has([data-fit-drawer='small']:is(:hover, :focus-visible)), [data-show='small']) .draw--small :is(.d-open, .d-dim),
-  .fit:is(:has([data-fit-drawer='wide']:is(:hover, :focus-visible)), [data-show='wide']) .draw--wide :is(.d-open, .d-dim) { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease-out); }
-  .fit:is(:has([data-fit-drawer='small']:is(:hover, :focus-visible)), [data-show='small']) .draw--small :is(.d-dev, .d-t),
-  .fit:is(:has([data-fit-drawer='wide']:is(:hover, :focus-visible)), [data-show='wide']) .draw--wide :is(.d-dev, .d-t) { opacity: 1; transition-delay: 350ms; }
+  /* Shown by hovering a drawer on the locker (main.ts sets data-show on .fit). */
+  .fit:is([data-show='small']) .draw--small,
+  .fit:is([data-show='wide']) .draw--wide { opacity: 1; }
+  .fit:is([data-show]) .fit-hint { opacity: 0; }
+  .fit:is([data-show='small']) .draw--small :is(.d-open, .d-dim),
+  .fit:is([data-show='wide']) .draw--wide :is(.d-open, .d-dim) { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease-out); }
+  .fit:is([data-show='small']) .draw--small :is(.d-dev, .d-t),
+  .fit:is([data-show='wide']) .draw--wide :is(.d-dev, .d-t) { opacity: 1; transition-delay: 350ms; }
   /* The hovered card's twin: the device card for the hovered drawer gets the same washed fill. */
   .fit[data-show='small'] [data-fit-drawer='small'], .fit[data-show='wide'] [data-fit-drawer='wide'] { background: var(--surface-action-washed); }
   .mod-locker :global(.dr) { cursor: pointer; }

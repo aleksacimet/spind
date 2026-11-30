@@ -6,6 +6,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import Faq from '../components/sections/Faq.astro';
 import IntgMap from '../components/sections/IntgMap.astro';
 import IntgStages from '../components/sections/IntgStages.astro';
+import PartnerCall from '../components/sections/PartnerCall.astro';
 import ProductMore from '../components/sections/ProductMore.astro';
 import IntegrationTile from '../components/IntegrationTile.astro';
 import LabelTiles from '../components/LabelTiles.astro';
@@ -37,8 +38,10 @@ const P = t.integrationsPage;
 
   <!-- How a partner connects: badge or code (no software), a login to our application, or system to system (REST API, webhooks). -->
   <Section id="levels" title={P.levelsTitle}>
-    <LabelTiles items={P.levels} />
+    <LabelTiles items={P.levels.map(({ key, ...l }) => l)} />
   </Section>
+
+  <PartnerCall />
 
   <Faq locale={locale} id="integration-faq" title={P.faqTitle} items={P.faq} />
 

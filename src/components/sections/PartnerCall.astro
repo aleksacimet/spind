@@ -1,0 +1,63 @@
+---
+/**
+ * Integrations "We are looking for partners worldwide" (Pera, 2026-11-27): Spind builds a partner ecosystem so clients
+ * can get device as a service at every site, worldwide. Left: why, what to tell us, and the apply button (opens an
+ * email with the questions filled in, until a form endpoint exists). Right: the six partner types as a ruled list.
+ * Only the button is clickable, so only the button has a hover.
+ */
+import Section from '../Section.astro';
+import { getContent, contact } from '../../content/site';
+const P = getContent(Astro.currentLocale).integrationsPage;
+// TODO: swap for a partner application form once PUBLIC_FORM_ENDPOINT is decided.
+const href = `mailto:${contact.email}?subject=${encodeURIComponent(P.partnerSubject)}&body=${encodeURIComponent(P.partnerBody)}`;
+---
+<Section id="partners" title={P.partnerTitle}>
+  <div class="pc" data-reveal="drawer">
+    <div class="pc-main">
+      <p class="pc-intro">{P.partnerIntro}</p>
+      <div class="pc-ask">
+        <p class="overline">{P.partnerAskTitle}</p>
+        <ol class="pc-ask-list" role="list">
+          {P.partnerAsk.map((a, i) => <li><span class="pc-n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{a}</li>)}
+        </ol>
+      </div>
+      <a class="btn btn--cta pc-btn" href={href}>{P.partnerCta}<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ul class="pc-types" role="list">
+      {P.partnerTypes.map((p) => (
+        <li class="pc-type">
+          <span class="pc-sq" aria-hidden="true"></span>
+          <span class="pc-txt"><span class="pc-name">{p.title}</span><span class="pc-text">{p.text}</span></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .pc { margin-inline: calc(var(--inset) * -1); display: grid; background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
+  .pc-main { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
+  .pc-intro { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-body); max-width: 52ch; }
+  .pc-ask { display: grid; gap: var(--spacing-gap-text-lg); }
+  .pc-ask .overline { color: var(--text-neutral-subtle); }
+  .pc-ask-list { display: grid; gap: var(--spacing-gap-text-md); }
+  .pc-ask-list li { display: flex; gap: var(--spacing-gap-text-lg); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+  .pc-n { font-family: var(--font-mono); font-size: 12px; line-height: 24px; color: var(--text-action-default); }
+  .pc-btn { align-self: flex-start; margin-top: auto; }
+  .pc-types { display: grid; box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .pc-type { display: flex; gap: var(--spacing-gap-text-lg); padding: var(--spacing-padding-container-sm) var(--card-inset); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .pc-type:last-child { box-shadow: none; }
+  .pc-sq { flex: none; width: 8px; height: 8px; margin-top: 8px; background: var(--surface-action-default); }
+  .pc-txt { display: grid; gap: 2px; }
+  .pc-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); }
+  .pc-text { color: var(--text-neutral-subtle); }
+  @media (min-width: 960px) {
+    .pc { grid-template-columns: 5fr 7fr; }
+    .pc-main { padding-block: var(--spacing-padding-container-md); }
+    .pc-types { grid-template-columns: 1fr 1fr; box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+    .pc-type { padding-block: var(--spacing-padding-container-md); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+    .pc-type:nth-child(even) { box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default), inset var(--hair) 0 0 var(--border-neutral-default); }
+    .pc-type:nth-last-child(-n + 2) { box-shadow: none; }
+    .pc-type:nth-last-child(1):nth-child(even) { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+  }
+</style>

@@ -17,7 +17,7 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
       <div class="tl-track" aria-hidden="true"><span class="tl-run"></span><span class="tl-end"></span></div>
       <ol class="tl-phases" role="list">
         {g.phases.map((ph, i) => (
-          <li class="tl-phase" tabindex="0" style={`--from:${ph.from}; --len:${ph.to - ph.from + 1}; --k:${i}`}>
+          <li class="tl-phase" style={`--from:${ph.from}; --len:${ph.to - ph.from + 1}; --k:${i}`}>
             <span class="tl-seg" aria-hidden="true"></span>
             <span class="tl-pt" aria-hidden="true"></span>
             <p class="label tl-label">{ph.label}</p>
@@ -43,10 +43,9 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
   .tl-end { position: absolute; width: var(--pt); height: var(--pt); background: var(--signal); }
 
   .tl-phases { position: relative; display: grid; gap: var(--spacing-gap-general-group-md); }
-  .tl-phase { position: relative; display: grid; row-gap: var(--spacing-gap-text-sm); align-content: start; outline: none; cursor: default; }
+  .tl-phase { position: relative; display: grid; row-gap: var(--spacing-gap-text-sm); align-content: start; }
   /* Point where the phase starts: an open square that fills when the run reaches it. */
   .tl-pt { position: absolute; z-index: 1; width: var(--pt); height: var(--pt); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--line) var(--neutral-300); transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
-  /* The phase's own stretch of track, shown on hover. */
   .tl-seg { position: absolute; background: var(--surface-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .tl-label { color: var(--text-neutral-subtle); transition: color var(--dur-fast) var(--ease); }
   .tl-phase h3 { transition: color var(--dur-fast) var(--ease); }
@@ -60,17 +59,6 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
   .tl-phase { padding-left: calc(var(--pt) + var(--spacing-gap-general-object-md)); }
   .tl-pt { left: 0; top: var(--spacing-gap-text-sm); }
   .tl-seg { left: calc(var(--pt) / 2 - var(--line) / 2); top: var(--spacing-gap-text-sm); bottom: 0; width: var(--line); }
-
-  /* Hover / focus: fill only. Its stretch of track turns blue, the point fills, the text shows. */
-  .tl-phase:is(:hover, :focus-visible) .tl-seg { opacity: 1; }
-  .tl-phase:is(:hover, :focus-visible) .tl-pt { background: var(--surface-action-default); box-shadow: inset 0 0 0 var(--line) var(--border-action-default), 0 0 0 6px var(--surface-action-washed); }
-  .tl-phase:is(:hover, :focus-visible) :is(.tl-label, h3) { color: var(--text-action-default); }
-
-  /* Titles only until a phase is hovered (pointer devices). The text keeps its space, so nothing moves. */
-  @media (hover: hover) and (pointer: fine) {
-    .tl-text { opacity: 0; clip-path: inset(0 0 100% 0); transition: opacity var(--dur) var(--ease), clip-path var(--dur) var(--ease-out); }
-    .tl-phase:is(:hover, :focus-visible) .tl-text { opacity: 1; clip-path: inset(0 0 0 0); }
-  }
 
   @media (min-width: 960px) {
     /* Desktop: one column per week; each phase starts on its week. */
@@ -105,5 +93,4 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
     :global(.js) .tl:not(.is-visible) .tl-pt { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--line) var(--neutral-300); }
     :global(.js) .tl:not(.is-visible) .tl-ruler li { color: var(--text-neutral-decorative); }
   }
-  .tl .tl-phase:is(:hover, :focus-visible) .tl-pt { background: var(--surface-action-default); box-shadow: inset 0 0 0 var(--line) var(--border-action-default), 0 0 0 6px var(--surface-action-washed); transition-delay: 0ms; }
 </style>

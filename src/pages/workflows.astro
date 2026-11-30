@@ -1,14 +1,13 @@
 ---
 /**
- * Workflows: the mechanics behind every use case. How a handover runs (the four steps with every option), the five
- * actions and which use case uses which, today compared with Spind, questions, next step, more of the product.
- * How it works, Go live and the general FAQ stay on the home page, so nothing here repeats it.
+ * Workflows: answers one question, how a handover runs. The four steps with every option, the five actions (who does
+ * them, what they do, which use case uses which), workflow questions, next step, more of the product.
+ * The short How it works, Today vs Spind, Go live and the general FAQ belong to the home page, so nothing here repeats them.
  */
 import Base from '../layouts/Base.astro';
 import TemplateHero from '../components/TemplateHero.astro';
 import HandoverSteps from '../components/sections/HandoverSteps.astro';
 import ActionMatrix from '../components/sections/ActionMatrix.astro';
-import Compare from '../components/sections/Compare.astro';
 import Faq from '../components/sections/Faq.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import ProductMore from '../components/sections/ProductMore.astro';
@@ -21,7 +20,6 @@ const W = t.workflowsPage;
   <TemplateHero id="workflows-page" label={W.label} title={W.title} intro={W.intro} primary={W.primary} secondary={W.secondary} device="workflows" visualLabel={W.title} />
   <HandoverSteps />
   <ActionMatrix />
-  <Compare />
   <Faq locale={locale} id="workflow-faq" title={W.faqTitle} items={W.faq} />
   <CtaBand id="wf-cta" title={W.ctaTitle} text={W.ctaText} cta={W.cta} />
   <ProductMore current="workflows" />

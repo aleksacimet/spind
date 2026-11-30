@@ -48,7 +48,7 @@ const n = t.integrations;
           </a>
         </li>
       ) : (
-        <li class="tile intg-item" data-reveal="drawer" data-spot style={`--d:${120 + i * 90}ms`}>
+        <li class="tile intg-item" data-reveal="drawer" style={`--d:${120 + i * 90}ms`}>
           <div class="intg-top">
             <span class="intg-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={integrationIcons[it.key]} pathLength="1" /></svg></span>
             <StatusPill status={it.status} class="avail" />
@@ -89,11 +89,6 @@ const n = t.integrations;
   .intg-icon svg { stroke: var(--icon-action-strong); transition: stroke var(--dur-fast) var(--ease); }
   /* Top row (same as IntegrationTile): icon on the left, status pill on the right, centred on the icon. */
   .intg-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-text-lg); }
-  .intg-item:hover { background: var(--surface-action-washed); }
-  .intg-item:hover h3 { color: var(--text-action-default); }
-  .intg-item:hover .intg-icon { background: var(--surface-action-default); }
-  .intg-item:hover .intg-icon svg { stroke: var(--icon-neutral-onsurface); }
-  .intg-item:hover .intg-icon path { animation: icon-draw 300ms var(--ease-out); }
 
   @media (prefers-reduced-motion: no-preference) {
     .ring--1 { animation: ring 3s var(--ease) infinite; }

@@ -1,7 +1,7 @@
 ---
 /**
  * Labelled tiles: a row of tiles, each with a small label (Stage 1, Level 2 ...), an optional icon, title, text,
- * optional small chips, a note and a status pill. The first tile can be the blue accent.
+ * optional small chips, a note and a status pill. No tile is blue: a blue tile reads as selected.
  * Used on the Integrations page for "Partner access" (levels) and on the Locker page for "What your site needs".
  * span: desktop columns per tile (4 = three in a row, 3 = four in a row).
  */
@@ -10,7 +10,7 @@ import { integrationIcons } from '../content/icons';
 import type { IntegrationStatus } from '../content/site';
 interface Item { label: string; title: string; text: string; key?: string; note?: string; chips?: string[]; status?: IntegrationStatus }
 interface Props { items: Item[]; accentFirst?: boolean; span?: number }
-const { items, accentFirst = true, span = 4 } = Astro.props;
+const { items, accentFirst = false, span = 4 } = Astro.props;
 ---
 <ol class="tiles lt" role="list" style={`--lt-span:${span}`}>
   {items.map((it, i) => (
