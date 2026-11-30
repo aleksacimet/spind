@@ -625,3 +625,4 @@ Everything below was built. Website-only details:
   - **Next step**: title "Map your partner systems with us" (DE: Skizzieren Sie Ihre Partnersysteme mit uns).
   - Microsoft Teams: every place that shows the Teams icon switches to the official logo once public/images/logos/microsoft-teams.svg exists (line icon until then).
   - Figma still to update.
+- 2026-11-30 · Built in code: official Microsoft Teams logo (Microsoft's Fluent brand icon, teams_48x1.svg from res.cdn.office.net) at public/images/logos/microsoft-teams.svg, shown wherever Teams appears: home integrations, Integrations diagram and stages, Workflows, Temporary device and Lost device use cases (EN and DE). Figma still to update.
