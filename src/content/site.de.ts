@@ -115,6 +115,22 @@ export const de: SiteContent = {
   },
 
   /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
+  resources: {
+    title: 'Planen Sie Ihren Spind-Rollout',
+    learnMore: 'Mehr erfahren',
+    prev: 'Zurück',
+    next: 'Weiter',
+    imagePlaceholder: 'Bild folgt',
+    items: [
+      { key: 'checklist', type: 'Checkliste', title: 'Alles, was Ihr Standort vor dem ersten Locker braucht', href: '/resources/rollout-checklist' },
+      { key: 'calculator', type: 'Rechner', title: 'So viel IT-Zeit spart Spind an Ihren Standorten', href: '/business-case' },
+      { key: 'stories', type: 'Fallstudien', title: 'Wie IT-Teams Übergaben mit Spind abwickeln', href: '/customers' },
+      { key: 'integrations', type: 'Leitfaden', title: 'Wie Spind sich mit Ihren Systemen und Partnern verbindet', href: '/integrations' },
+      { key: 'video', type: 'Video', title: 'Eine echte Abholung, von der Anfrage bis zum offenen Fach', href: '#video' },
+      { key: 'partners', type: 'Partnerprogramm', title: 'Werden Sie Spind-Partner in Ihrer Region', href: '/partners' },
+    ],
+  },
+
   useCasesHome: {
     title: 'Ein Locker für jede Geräteübergabe',
   },
@@ -138,6 +154,7 @@ export const de: SiteContent = {
 
   sectionLabels: {
     'use-cases': 'Anwendungsfälle',
+    resources: 'Ressourcen',
     partners: 'Partnerprogramm',
     problem: 'Das Problem',
     'how-it-works': 'So funktioniert es',
@@ -240,6 +257,14 @@ export const de: SiteContent = {
       { key: 'maps', title: 'Karten', text: 'Jeden Locker nach Filiale, Ort oder Seriennummer finden' },
     ],
     mockLabel: 'Unsere Anwendung: Locker-Übersicht und letzte Anfragen',
+    snaps: {
+      status: { title: 'Foyer, Gebäude A', legend: ['Frei', 'Belegt', 'Reserviert'] },
+      capacity: { title: 'Kapazität', rows: [['Otto', 7, 10], ['Lotte', 19, 24], ['Bruno', 3, 8]] as [string, number, number][], note: '29 von 42 Fächern belegt' },
+      requests: { title: 'Anfragen', rows: [['Tausch, Laptop', 'Offen'], ['Abholung, Smartphone', 'Erledigt'], ['Leihe, Laptop', 'Erledigt'], ['Rückgabe, Headset', 'Abgelaufen'], ['Abholung, Tablet', 'Storniert']] as [string, string][] },
+      expiry: { title: 'Abholcode', code: '4821', validFor: 'Gültig für', options: ['24 h', '48 h', '7 Tage'], picked: 1, until: 'Läuft ab Do 18:00' },
+      log: { title: 'Protokoll', rows: [['Mo 08:12', 'Laptop abgeholt', 'Fach 04'], ['Mo 08:13', 'Altgerät zurückgegeben', 'Fach 04'], ['Mo 11:40', 'Fächer befüllt', 'Servicepartner'], ['Di 07:05', 'Smartphone getauscht', 'Fach 09']] as [string, string, string][] },
+      maps: { search: 'Filiale oder Seriennummer suchen', pins: ['Zentrale', 'Filiale Graz', 'Lager Linz'] },
+    },
   },
 
   status: { available: 'Verfügbar', request: 'Auf Anfrage', pilot: 'Pilot' } as Record<IntegrationStatus, string>,
@@ -310,11 +335,12 @@ export const de: SiteContent = {
     secondary: 'Business Case berechnen',
     visualLabel: 'Spind Locker mit dem Bildschirmmodul Otto und dem Fachmodul Lotte',
     hardwareTitle: 'Was jeder Spind an Bord hat',
+    photoPlaceholder: 'Foto folgt',
     hardware: [
-      { key: 'screen', title: 'Touchscreen', examples: 'Am Modul Otto', text: 'Führt Schritt für Schritt durch jede Abholung, Rückgabe und jeden Tausch und nimmt die PIN entgegen, wenn kein Ausweis dabei ist.' },
-      { key: 'badge', title: 'Ausweisleser', examples: 'RFID', text: 'Liest den Firmenausweis, den Ihre Mitarbeitenden ohnehin dabeihaben, mehr braucht es meist nicht.' },
-      { key: 'qr', title: 'QR-Scanner', examples: 'Aus der App oder einer Nachricht', text: 'Scannt den Code, den Mitarbeitende oder neue Kolleginnen und Kollegen mit der Anfrage erhalten.' },
-      { key: 'light', title: 'Fachbeleuchtung', examples: 'An jedem Fach', text: 'Ein Licht zeigt, welches Fach zu öffnen ist, damit das richtige Gerät den Besitzer wechselt.' },
+      { key: 'screen', title: 'Touchscreen', examples: 'Am Modul Otto', text: 'Führt Schritt für Schritt durch jede Abholung, Rückgabe und jeden Tausch und nimmt die PIN entgegen, wenn kein Ausweis dabei ist.', photo: 'Nahaufnahme des Touchscreens an Otto während einer Abholung' },
+      { key: 'badge', title: 'Ausweisleser', examples: 'RFID', text: 'Liest den Firmenausweis, den Ihre Mitarbeitenden ohnehin dabeihaben, mehr braucht es meist nicht.', photo: 'Eine Mitarbeiterin hält ihren Firmenausweis an den Leser' },
+      { key: 'qr', title: 'QR-Scanner', examples: 'Aus der App oder einer Nachricht', text: 'Scannt den Code, den Mitarbeitende oder neue Kolleginnen und Kollegen mit der Anfrage erhalten.', photo: 'Ein Smartphone mit QR-Code vor dem Scanner' },
+      { key: 'light', title: 'Fachbeleuchtung', examples: 'An jedem Fach', text: 'Ein Licht zeigt, welches Fach zu öffnen ist, damit das richtige Gerät den Besitzer wechselt.', photo: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
     ],
     siteTitle: 'Was Ihr Standort braucht',
     siteLink: 'Checkliste zur Einführung',
@@ -592,6 +618,14 @@ export const de: SiteContent = {
     proofLink: 'Geschichte lesen',
     faqTitle: 'Fragen zu diesem Anwendungsfall',
     moreTitle: 'Weitere Anwendungsfälle',
+    expert: {
+      label: 'Mit einem Experten sprechen',
+      title: 'Planen Sie diesen Anwendungsfall mit Pera',
+      text: 'In einem kurzen Gespräch skizzieren wir Ihre Standorte, Geräte und Partner und zeigen, wie es an Ihren Lockern läuft.',
+    },
+    proofPrev: 'Vorherige Geschichte',
+    proofNext: 'Nächste Geschichte',
+    proofPhoto: 'Foto folgt',
     visualLabel: 'mit einem Spind Locker',
     items: [
       {

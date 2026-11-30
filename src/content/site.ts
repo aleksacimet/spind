@@ -159,6 +159,23 @@ const en = {
     },
   },
 
+  /** Home "Resources": a carousel of guides and tools (sections/Resources.astro). Images are placeholders until supplied. */
+  resources: {
+    title: 'Plan your Spind rollout',
+    learnMore: 'Learn more',
+    prev: 'Previous',
+    next: 'Next',
+    imagePlaceholder: 'Image to come',
+    items: [
+      { key: 'checklist', type: 'Checklist', title: 'Everything your site needs before the first locker arrives', href: '/resources/rollout-checklist' },
+      { key: 'calculator', type: 'Calculator', title: 'See how much IT time Spind saves at your sites', href: '/business-case' },
+      { key: 'stories', type: 'Case studies', title: 'How IT teams run handovers with Spind', href: '/customers' },
+      { key: 'integrations', type: 'Guide', title: 'How Spind connects to your systems and partners', href: '/integrations' },
+      { key: 'video', type: 'Video', title: 'A real pickup, from the request to the open drawer', href: '#video' },
+      { key: 'partners', type: 'Partner programme', title: 'Become a Spind partner in your region', href: '/partners' },
+    ],
+  },
+
   /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
   useCasesHome: {
     title: 'One locker for every device handover',
@@ -188,6 +205,7 @@ const en = {
   /** Drawer label strips (mono caps above each section), by section id. */
   sectionLabels: {
     'use-cases': 'Use cases',
+    resources: 'Resources',
     partners: 'Partner programme',
     problem: 'The problem',
     'how-it-works': 'How it works',
@@ -295,6 +313,18 @@ const en = {
       { key: 'maps', title: 'Maps', text: 'Find any locker by branch, location or serial' },
     ],
     mockLabel: 'Our application: locker overview and recent requests',
+    /**
+     * Platform "What IT sees": each feature opens a small view of our application (sections/Features.astro).
+     * Sample data only. Times in the body text style.
+     */
+    snaps: {
+      status: { title: 'Lobby, building A', legend: ['Free', 'In use', 'Reserved'] },
+      capacity: { title: 'Capacity', rows: [['Otto', 7, 10], ['Lotte', 19, 24], ['Bruno', 3, 8]] as [string, number, number][], note: '29 of 42 drawers in use' },
+      requests: { title: 'Requests', rows: [['Swap, laptop', 'Pending'], ['Pickup, phone', 'Done'], ['Loan, laptop', 'Done'], ['Return, headset', 'Expired'], ['Pickup, tablet', 'Cancelled']] as [string, string][] },
+      expiry: { title: 'Pickup code', code: '4821', validFor: 'Valid for', options: ['24 h', '48 h', '7 days'], picked: 1, until: 'Expires Thu 18:00' },
+      log: { title: 'Activity log', rows: [['Mon 08:12', 'Laptop picked up', 'Drawer 04'], ['Mon 08:13', 'Old laptop returned', 'Drawer 04'], ['Mon 11:40', 'Drawers filled', 'Field partner'], ['Tue 07:05', 'Phone swapped', 'Drawer 09']] as [string, string, string][] },
+      maps: { search: 'Search branch or serial', pins: ['Headquarters', 'Branch Graz', 'Warehouse Linz'] },
+    },
   },
 
   /** Status pills on integration cards. */
@@ -380,11 +410,13 @@ const en = {
     secondary: 'Calculate your business case',
     visualLabel: 'Spind locker with the Otto screen module and Lotte drawer module',
     hardwareTitle: 'What every Spind has on board',
+    /** Shown in place of a photo until public/images/locker/<key>.jpg exists. */
+    photoPlaceholder: 'Photo to come',
     hardware: [
-      { key: 'screen', title: 'Touch screen', examples: 'On Otto', text: 'Guides every pickup, return and swap step by step, and takes the PIN when there is no badge.' },
-      { key: 'badge', title: 'Badge reader', examples: 'RFID', text: 'Reads the company badge your employees already carry, so most handovers need nothing else.' },
-      { key: 'qr', title: 'QR scanner', examples: 'From the app or a message', text: 'Scans the code an employee or a new hire receives with the request.' },
-      { key: 'light', title: 'Drawer lights', examples: 'On every drawer', text: 'A light shows which drawer to open, so the right device changes hands.' },
+      { key: 'screen', title: 'Touch screen', examples: 'On Otto', text: 'Guides every pickup, return and swap step by step, and takes the PIN when there is no badge.', photo: 'Close-up of Otto’s touch screen guiding a pickup' },
+      { key: 'badge', title: 'Badge reader', examples: 'RFID', text: 'Reads the company badge your employees already carry, so most handovers need nothing else.', photo: 'An employee tapping a company badge on the reader' },
+      { key: 'qr', title: 'QR scanner', examples: 'From the app or a message', text: 'Scans the code an employee or a new hire receives with the request.', photo: 'A phone with a QR code held up to the scanner' },
+      { key: 'light', title: 'Drawer lights', examples: 'On every drawer', text: 'A light shows which drawer to open, so the right device changes hands.', photo: 'An open drawer lit blue, a laptop inside' },
     ],
     siteTitle: 'What your site needs',
     siteLink: 'Rollout checklist',
@@ -705,6 +737,16 @@ const en = {
     proofLink: 'Read the story',
     faqTitle: 'Questions about this use case',
     moreTitle: 'More use cases',
+    /** Inline banner after "How it works" (ExpertBanner.astro): Pera's photo, a short pitch and the call CTA. */
+    expert: {
+      label: 'Talk to an expert',
+      title: 'Plan this use case with Pera',
+      text: 'In a short call we map your sites, devices and partners, and show how it runs at your lockers.',
+    },
+    /** Customer story card (UcProof): photo slot, arrows when more than one story uses this use case. */
+    proofPrev: 'Previous story',
+    proofNext: 'Next story',
+    proofPhoto: 'Photo to come',
     visualLabel: 'with a Spind locker',
     items: [
       {

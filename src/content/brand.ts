@@ -21,3 +21,8 @@ export function partnerPhoto(key: string): string | undefined {
   const f = `/images/partners/${key}.jpg`;
   return existsSync(join(process.cwd(), 'public', f)) ? f : undefined;
 }
+
+/** Any photo slot: the public path (e.g. /images/locker/screen.jpg) when that file exists, else undefined (placeholder). */
+export function photoIf(path: string): string | undefined {
+  return existsSync(join(process.cwd(), 'public', path)) ? path : undefined;
+}

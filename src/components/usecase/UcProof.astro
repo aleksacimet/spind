@@ -1,56 +1,125 @@
 ---
 /**
- * Use case "Customers": one anonymized story that uses this use case, as a quote tile (quote, role, Example
- * badge) next to the story's three figures, with a link to the full story. Shown only while example proof is on and a
- * story lists this use case. One component for every use case page.
+ * Use case "How IT teams use it" (after Rippling's testimonial card): one card per anonymized story that uses this
+ * use case. Left: the customer type, the quote, who said it (with the Example badge), two of the story's figures side
+ * by side and "Read the story". Right: a photo of the story (public/images/customers/<story slug>.jpg; a placeholder
+ * describing the shot until it exists). With more than one story: dots and arrows under the card; the cards fade
+ * into each other, nothing slides. Shown only while example proof is on and a story lists this use case.
  */
 import Section from '../Section.astro';
 import IndustryMark from '../IndustryMark.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import { getContent, flags, showStories } from '../../content/site';
 import { lp } from '../../i18n';
 interface Props { slug: string }
 const { slug } = Astro.props;
 const t = getContent(Astro.currentLocale);
 const S = t.solutions;
-const stories = t.proof.stories;
-// Prefer a story where this use case comes first, else any story that lists it.
-const s = stories.find((x) => x.solutions[0] === slug) ?? stories.find((x) => x.solutions.includes(slug));
-const show = flags.exampleProof && showStories && !!s;
+// Stories where this use case comes first, then any other story that lists it.
+const all = t.proof.stories.filter((x) => x.solutions.includes(slug));
+const list = [...all.filter((x) => x.solutions[0] === slug), ...all.filter((x) => x.solutions[0] !== slug)];
+const show = flags.exampleProof && showStories && list.length > 0;
+const many = list.length > 1;
 ---
-{show && s && (
-  <Section id="proof" title={S.proofTitle} link={{ label: S.proofLink, href: lp(Astro.currentLocale, `/customers/${s.slug}`) }}>
-    <div class="tiles proof">
-      <figure class="tile proof-quote" data-reveal="drawer">
-        <IndustryMark industryKey={s.industryKey} label={s.company} class="proof-mark" />
-        <blockquote><p>“{s.quote.text}”</p></blockquote>
-        <figcaption>
-          <strong>{s.quote.role}</strong>
-          <span class="proof-badge">{t.customers.exampleBadge}</span>
-        </figcaption>
-      </figure>
-      <dl class="proof-metrics">
-        {s.metrics.map((m, i) => (
-          <div class="tile proof-metric" data-reveal="drawer" style={`--d:${120 + i * 90}ms`}><dt>{m.label}</dt><dd class="tabular">{m.value}</dd></div>
+{show && (
+  <Section id="proof" title={S.proofTitle}>
+    <div class="tiles pq" data-carousel>
+      <div class="tile pq-stage" aria-roledescription={many ? 'carousel' : undefined} aria-label={S.proofTitle}>
+        {list.map((s, i) => (
+          <article class:list={['pq-card', { 'is-on': i === 0 }]} data-slide aria-roledescription={many ? 'slide' : undefined} aria-label={many ? `${i + 1} / ${list.length}` : undefined}>
+            <div class="pq-body">
+              <IndustryMark industryKey={s.industryKey} label={s.company} />
+              <blockquote><p>“{s.quote.text}”</p></blockquote>
+              <p class="pq-who">
+                <span class="pq-avatar" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d="M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-3.5 2.6-6 6-6s6 2.5 6 6" /></svg></span>
+                <span class="pq-role">{s.quote.role}</span>
+                <span class="pq-badge">{t.customers.exampleBadge}</span>
+              </p>
+              <dl class="pq-figs">
+                {s.metrics.slice(0, 2).map((m) => (
+                  <div class="pq-fig"><dd class="tabular">{m.value}</dd><dt>{m.label}</dt></div>
+                ))}
+              </dl>
+              <a class="pq-link" href={lp(Astro.currentLocale, `/customers/${s.slug}`)}>{S.proofLink}</a>
+            </div>
+            <PhotoSlot class="pq-photo" src={`/images/customers/${s.slug}.jpg`} alt={s.headline} label={S.proofPhoto} />
+          </article>
         ))}
-      </dl>
+      </div>
+      {many && (
+        <div class="pq-ctrl">
+          <div class="pq-dots">
+            {list.map((s, i) => <button type="button" class="pq-dot" data-dot aria-label={`${i + 1} / ${list.length}: ${s.company}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+          </div>
+          <div class="pq-arrows">
+            <button type="button" class="pq-arrow" data-prev aria-label={S.proofPrev}>←</button>
+            <button type="button" class="pq-arrow" data-next aria-label={S.proofNext}>→</button>
+          </div>
+        </div>
+      )}
     </div>
   </Section>
 )}
 
+<script>
+  // Story cards: arrows and dots show one card at a time (fade, nothing slides).
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
+    const slides = [...c.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...c.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    if (slides.length < 2) return;
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-on', k === i);
+        s.inert = k !== i;
+      });
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    };
+    c.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+    c.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    show(0);
+  });
+</script>
+
 <style>
-  .proof { grid-auto-rows: auto; }
-  .proof-metrics { display: contents; }
-  .proof-quote { grid-column: 1 / -1; grid-row: auto; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--spacing-gap-general-group-lg); min-height: 0; }
-  .proof-quote blockquote p { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-headings); max-width: 36ch; }
-  .proof-quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-gap-text-lg); color: var(--text-neutral-body); }
-  .proof-quote figcaption strong { font-family: var(--font-display); font-weight: 600; }
-  .proof-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--surface-action-washed); color: var(--text-action-default); }
-  .proof-metric { grid-column: 1 / -1; grid-row: auto; min-height: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--spacing-gap-text-md); }
-  .proof-metric dd { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-stat); line-height: 48px; letter-spacing: -0.03em; color: var(--text-neutral-headings); }
-  .proof-metric dt { color: var(--text-neutral-body); }
-  @media (min-width: 640px) { .proof-metric { grid-column: span 4; } .proof-metric:last-child { grid-column: 1 / -1; } }
+  .pq { grid-auto-rows: auto; }
+  .pq-stage { grid-column: 1 / -1; grid-row: auto; min-height: 0; padding: 0; display: grid; }
+  /* Cards stack in one cell (the tallest sets the height) and fade. */
+  .pq-card { grid-area: 1 / 1; display: grid; grid-template-rows: auto 240px; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s linear 400ms; }
+  .pq-card.is-on { opacity: 1; visibility: visible; transition: opacity 400ms var(--ease), visibility 0s; }
+  .pq-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
+  .pq-body blockquote p { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-headings); max-width: 32ch; }
+  .pq-who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-gap-text-lg); color: var(--text-neutral-body); }
+  .pq-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-action-washed); }
+  .pq-avatar svg { fill: none; stroke: var(--icon-action-strong); stroke-width: 1.5; stroke-linecap: round; }
+  .pq-role { font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+  .pq-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--surface-action-washed); color: var(--text-action-default); }
+  /* Two figures side by side, a hairline between them. */
+  .pq-figs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 520px; margin-top: auto; }
+  .pq-fig { display: grid; align-content: start; gap: 4px; padding-right: var(--spacing-gap-general-object-lg); }
+  .pq-fig + .pq-fig { padding-left: var(--spacing-gap-general-object-lg); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+  .pq-fig dd { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 44px; letter-spacing: -0.03em; color: var(--text-action-default); }
+  .pq-fig dt { color: var(--text-neutral-body); }
+  .pq-link { font-family: var(--font-button); font-weight: 600; color: var(--text-neutral-headings); text-decoration: underline; text-decoration-color: var(--signal, var(--surface-action-default)); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color var(--dur-fast) var(--ease); }
+  .pq-link:hover, .pq-link:focus-visible { color: var(--text-action-default); }
+  .pq-card :global(.pq-photo) { min-height: 240px; }
+
+  /* Controls: dots on the left, square arrows on the right. */
+  .pq-ctrl { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-object-lg); padding: var(--spacing-padding-container-sm) var(--inset); border-top: var(--hair) solid var(--border-neutral-default); }
+  .pq-dots { display: flex; gap: 8px; }
+  .pq-dot { width: 24px; height: 4px; padding: 0; border: 0; background: var(--neutral-200); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+  .pq-dot[aria-current='true'] { background: var(--surface-action-default); }
+  .pq-dot:hover { background: var(--neutral-300); }
+  .pq-dot[aria-current='true']:hover { background: var(--surface-action-default); }
+  .pq-arrows { display: flex; gap: 8px; }
+  .pq-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--neutral-white); background: var(--surface-action-default); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+  .pq-arrow:hover { background: var(--surface-action-hover, var(--primary-600)); }
+
   @media (min-width: 960px) {
-    .proof-quote { grid-column: 1 / span 8; grid-row: 1 / span 3; min-height: 420px; }
-    .proof-metric, .proof-metric:last-child { grid-column: 9 / span 4; }
+    .pq-card { grid-template-columns: 7fr 5fr; grid-template-rows: 1fr; min-height: 440px; }
+    .pq-body { padding: var(--pad-block) var(--inset); }
+    .pq-card :global(.pq-photo) { min-height: 100%; }
   }
 </style>

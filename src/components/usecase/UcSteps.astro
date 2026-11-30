@@ -2,9 +2,10 @@
 /**
  * Use case "How it works": four numbered step tiles, each tagged with who does the step (Employee, IT, Spind,
  * Partner), so the reader sees where the IT team is no longer needed. The third step (the moment at the locker) is
- * the blue accent tile. One component for every use case page.
+ * the blue accent tile. Under the steps: the inline expert banner (ExpertBanner). One component for every use case page.
  */
 import Section from '../Section.astro';
+import ExpertBanner from '../ExpertBanner.astro';
 import { getContent } from '../../content/site';
 interface Props { title: string; steps: { role: string; title: string; text: string }[] }
 const { title, steps } = Astro.props;
@@ -25,6 +26,7 @@ const S = getContent(Astro.currentLocale).solutions;
       </li>
     ))}
   </ol>
+  <ExpertBanner />
 </Section>
 
 <style>

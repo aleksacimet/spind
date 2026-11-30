@@ -1,0 +1,45 @@
+---
+/**
+ * Inline expert banner (after Rippling's "Get expert help when it matters"): a low, wide card between the content of a
+ * section, lighter than the dark closing band. Pera's photo, a small label, title and one line, the call CTA on the
+ * right. Used under the use case steps (UcSteps). Only the button is clickable, so only the button has a hover.
+ */
+import { getContent, contact } from '../content/site';
+import { lp } from '../i18n';
+const S = getContent(Astro.currentLocale).solutions;
+---
+<div class="tiles xb-wrap">
+  <aside class="tile xb" aria-label={S.expert.label} data-reveal="drawer" style="--d:360ms">
+    <img class="xb-photo" src={contact.photo} alt={contact.name} width="80" height="80" loading="lazy" />
+    <div class="xb-body">
+      <p class="overline">{S.expert.label}</p>
+      <div class="title-body">
+        <h3>{S.expert.title}</h3>
+        <p>{S.expert.text}</p>
+      </div>
+    </div>
+    <a class="btn btn--cta xb-btn" href={lp(Astro.currentLocale, '/contact')}>{S.primary}<span class="arrow" aria-hidden="true">→</span></a>
+  </aside>
+</div>
+
+<style>
+  .xb-wrap { grid-auto-rows: auto; }
+  .xb {
+    grid-column: 1 / -1; grid-row: auto; min-height: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+    gap: var(--spacing-gap-general-object-lg);
+    background: var(--surface-neutral-page-shade);
+  }
+  .xb-photo { width: 64px; height: 64px; object-fit: cover; align-self: start; background: var(--neutral-100); }
+  .xb-body { display: grid; gap: var(--spacing-gap-text-md); }
+  .xb-body .overline { color: var(--text-action-default); }
+  .xb-body h3 { margin: 0; }
+  .xb-body p:not(.overline) { color: var(--text-neutral-body); max-width: 60ch; }
+  .xb-btn { justify-self: start; }
+  @media (min-width: 640px) { .xb { grid-template-columns: 80px minmax(0, 1fr); } .xb-photo { width: 80px; height: 80px; } .xb-btn { grid-column: 1 / -1; } }
+  @media (min-width: 960px) {
+    .xb { grid-template-columns: 80px minmax(0, 1fr) auto; gap: var(--spacing-gap-general-group-md); }
+    .xb-photo { align-self: center; }
+    .xb-btn { grid-column: auto; justify-self: end; }
+  }
+</style>

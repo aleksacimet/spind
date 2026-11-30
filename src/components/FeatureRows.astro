@@ -1,0 +1,48 @@
+---
+/**
+ * Feature rows (after Rippling's "Hire in days / Stay compliant / More control before payday"): one row per feature,
+ * a small blue label, the title and one line on one side, a framed photo on the grey stage on the other; the sides
+ * swap row by row from 960px (phones: photo on top). Photos come from `photo(key)`; until a file exists the photo
+ * slot shows a placeholder that describes the shot. Information only, no hover. Used on the Locker page.
+ */
+import PhotoSlot from './PhotoSlot.astro';
+interface Item { key: string; label: string; title: string; text: string; photo: string }
+interface Props { items: Item[]; dir: string; placeholder: string }
+const { items, dir, placeholder } = Astro.props;
+---
+<ul class="tiles fr" role="list">
+  {items.map((f, i) => (
+    <li class:list={['tile fr-row', { 'fr-row--flip': i % 2 === 1 }]} data-reveal="drawer">
+      <div class="fr-text">
+        <p class="overline">{f.label}</p>
+        <div class="title-body">
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </div>
+      </div>
+      <div class="fr-stage">
+        <PhotoSlot class="fr-photo" src={`${dir}/${f.key}.jpg`} alt={f.photo} label={placeholder} />
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .fr { grid-auto-rows: auto; }
+  .fr-row { grid-column: 1 / -1; grid-row: auto; min-height: 0; padding: 0; display: grid; }
+  .fr-text { display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-gap-text-lg); padding: var(--card-pad-block) var(--card-inset); }
+  .fr-text .overline { color: var(--text-action-default); }
+  .fr-text h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; }
+  .fr-text p:not(.overline) { color: var(--text-neutral-body); max-width: 44ch; }
+  /* The photo sits framed on a grey stage, like the app snippets on Rippling's rows. */
+  .fr-stage { order: -1; display: grid; padding: var(--spacing-padding-container-lg); background: var(--neutral-100); }
+  .fr-stage :global(.fr-photo) { aspect-ratio: 4 / 3; box-shadow: 0 12px 32px rgb(16 24 40 / 0.08); }
+  @media (min-width: 960px) {
+    .fr-row { grid-template-columns: 5fr 7fr; min-height: 440px; }
+    .fr-text { padding: var(--pad-block) var(--inset); }
+    .fr-stage { order: 0; padding: var(--pad-block) var(--inset); place-items: center; }
+    .fr-stage :global(.fr-photo) { width: 100%; max-width: 560px; }
+    .fr-row--flip { grid-template-columns: 7fr 5fr; }
+    .fr-row--flip .fr-stage { order: -1; }
+  }
+</style>
