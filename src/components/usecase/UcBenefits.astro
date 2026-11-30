@@ -48,12 +48,10 @@ const sides = [
   .ben-row + .ben-row { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
   .ben-item { display: flex; gap: var(--spacing-gap-general-object-md); align-items: flex-start; padding: var(--spacing-padding-container-sm) var(--card-inset); }
   .ben-item--today { padding-bottom: 0; }
-  /* The marks: a cross in a light red square, a check in a light green one, centred on the title's first line. */
+  /* The marks: a red cross and a green check, icon only (no fill behind), centred on the title's first line. */
   .ben-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: calc((var(--lh-subtitle) - 28px) / 2); }
   .ben-mark svg { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ben-mark--today { background: var(--error-50); }
   .ben-mark--today svg { stroke: var(--icon-status-error); }
-  .ben-mark--spind { background: var(--success-50); }
   .ben-mark--spind svg { stroke: var(--icon-status-success); }
   .ben-t { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-headings) !important; }
 
