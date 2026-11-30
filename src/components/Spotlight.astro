@@ -1,0 +1,121 @@
+---
+/**
+ * Spotlight carousel (after Rippling's customer quote card): one card at a time. Left: a small label, a big
+ * statement, a line with a round icon and a short text, two values side by side with a hairline between them, an
+ * underlined link. Right: a photo (PhotoSlot: a placeholder describing the shot until the file exists).
+ * With more than one card: dots and two square arrows under it; cards fade into each other, nothing slides.
+ * Used on Platform for "Everyone sees only their own work" (one card per role: what it sees, what it opens).
+ * Only the link, dots and arrows are clickable.
+ */
+import PhotoSlot from './PhotoSlot.astro';
+import { lp } from '../i18n';
+export interface SpotlightSlide {
+  label: string;
+  statement: string;
+  line?: { icon: string; text: string };
+  pair: { label: string; value: string }[];
+  link?: { label: string; href: string };
+  photo: { src: string; alt: string };
+}
+interface Props { name: string; slides: SpotlightSlide[]; prev: string; next: string; placeholder: string }
+const { name, slides, prev, next, placeholder } = Astro.props;
+const many = slides.length > 1;
+---
+<div class="tiles sp" data-carousel>
+  <div class="tile sp-stage" aria-roledescription={many ? 'carousel' : undefined} aria-label={name}>
+    {slides.map((s, i) => (
+      <article class:list={['sp-card', { 'is-on': i === 0 }]} data-slide aria-roledescription={many ? 'slide' : undefined} aria-label={many ? `${i + 1} / ${slides.length}: ${s.label}` : undefined}>
+        <div class="sp-body">
+          <p class="sp-label">{s.label}</p>
+          <p class="sp-statement">{s.statement}</p>
+          {s.line && (
+            <p class="sp-line">
+              <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d={s.line.icon} /></svg></span>
+              <span>{s.line.text}</span>
+            </p>
+          )}
+          <dl class="sp-pair">
+            {s.pair.map((p) => (
+              <div class="sp-cell"><dt>{p.label}</dt><dd>{p.value}</dd></div>
+            ))}
+          </dl>
+          {s.link && <a class="sp-link" href={lp(Astro.currentLocale, s.link.href)}>{s.link.label}</a>}
+        </div>
+        <PhotoSlot class="sp-photo" src={s.photo.src} alt={s.photo.alt} label={placeholder} />
+      </article>
+    ))}
+  </div>
+  {many && (
+    <div class="sp-ctrl">
+      <div class="sp-dots">
+        {slides.map((s, i) => <button type="button" class="sp-dot" data-dot aria-label={`${i + 1} / ${slides.length}: ${s.label}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+      </div>
+      <div class="sp-arrows">
+        <button type="button" class="sp-arrow" data-prev aria-label={prev}>←</button>
+        <button type="button" class="sp-arrow" data-next aria-label={next}>→</button>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  // Arrows and dots show one card at a time (fade, nothing slides).
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
+    const slides = [...c.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...c.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    if (slides.length < 2) return;
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-on', k === i);
+        s.inert = k !== i;
+      });
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    };
+    c.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+    c.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    show(0);
+  });
+</script>
+
+<style>
+  .sp { grid-auto-rows: auto; }
+  .sp-stage { grid-column: 1 / -1; grid-row: auto; min-height: 0; padding: 0; display: grid; }
+  /* Cards stack in one cell (the tallest sets the height) and fade. */
+  .sp-card { grid-area: 1 / 1; display: grid; grid-template-rows: auto 240px; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s linear 400ms; }
+  .sp-card.is-on { opacity: 1; visibility: visible; transition: opacity 400ms var(--ease), visibility 0s; }
+  .sp-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
+  .sp-label { font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-neutral-body) !important; }
+  .sp-statement { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-headings) !important; max-width: 32ch; }
+  .sp-line { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings) !important; }
+  .sp-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-action-washed); }
+  .sp-icon svg { fill: none; stroke: var(--icon-action-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  /* Two values side by side, a hairline between them. */
+  .sp-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 560px; margin-top: auto; }
+  .sp-cell { display: grid; align-content: start; gap: 4px; padding-right: var(--spacing-gap-general-object-lg); }
+  .sp-cell + .sp-cell { padding-left: var(--spacing-gap-general-object-lg); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+  .sp-cell dt { font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+  .sp-cell dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px; color: var(--text-action-default); }
+  .sp-link { font-family: var(--font-button); font-weight: 600; color: var(--text-neutral-headings); text-decoration: underline; text-decoration-color: var(--signal, var(--surface-action-default)); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color var(--dur-fast) var(--ease); }
+  .sp-link:hover, .sp-link:focus-visible { color: var(--text-action-default); }
+  .sp-card :global(.sp-photo) { min-height: 240px; }
+
+  /* Controls: dots on the left, square arrows on the right. */
+  .sp-ctrl { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-object-lg); padding: var(--spacing-padding-container-sm) var(--inset); border-top: var(--hair) solid var(--border-neutral-default); }
+  .sp-dots { display: flex; gap: 8px; }
+  .sp-dot { width: 24px; height: 4px; padding: 0; border: 0; background: var(--neutral-200); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+  .sp-dot[aria-current='true'] { background: var(--surface-action-default); }
+  .sp-dot:hover { background: var(--neutral-300); }
+  .sp-dot[aria-current='true']:hover { background: var(--surface-action-default); }
+  .sp-arrows { display: flex; gap: 8px; }
+  .sp-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--neutral-white); background: var(--surface-action-default); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+  .sp-arrow:hover { background: var(--surface-action-hover, var(--primary-600)); }
+
+  @media (min-width: 960px) {
+    .sp-card { grid-template-columns: 7fr 5fr; grid-template-rows: 1fr; min-height: 440px; }
+    .sp-body { padding: var(--pad-block) var(--inset); }
+    .sp-card :global(.sp-photo) { min-height: 100%; }
+  }
+</style>

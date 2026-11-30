@@ -13,7 +13,8 @@ import SecurityBand from '../components/sections/SecurityBand.astro';
 import Faq from '../components/sections/Faq.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import ProductMore from '../components/sections/ProductMore.astro';
-import IntegrationTile from '../components/IntegrationTile.astro';
+import Spotlight from '../components/Spotlight.astro';
+import { anyIcon } from '../content/icons';
 import { getContent } from '../content/site';
 const locale = Astro.currentLocale ?? 'en';
 const t = getContent(locale ?? Astro.currentLocale);
@@ -24,13 +25,22 @@ const P = t.platformPage;
   <Platform locale={locale} />
   <Features locale={locale} />
 
-  <!-- Who sees what: one icon tile per role (same tile as the integrations), the blue line says what they work with. -->
+  <!-- Who sees what: one spotlight card per role (what it does, how it gets in, what it sees, what it opens), with a photo. -->
   <Section id="roles" title={P.rolesTitle}>
-    <ul class="tiles roles" role="list">
-      {P.roles.map((r, i) => (
-        <IntegrationTile icon={r.key} title={r.title} examples={r.examples} text={r.text} delay={i * 80} />
-      ))}
-    </ul>
+    <Spotlight
+      name={P.rolesTitle}
+      prev={P.rolesPrev}
+      next={P.rolesNext}
+      placeholder={P.photoPlaceholder}
+      slides={P.roles.map((r) => ({
+        label: r.title,
+        statement: r.text,
+        line: { icon: anyIcon(r.key), text: r.examples },
+        pair: [{ label: P.rolesSees, value: r.sees }, { label: P.rolesOpens, value: r.opens }],
+        link: r.link,
+        photo: { src: r.img, alt: r.photo },
+      }))}
+    />
   </Section>
 
   <SecurityBand title={P.securityTitle} items={P.security} />
@@ -39,6 +49,3 @@ const P = t.platformPage;
   <ProductMore current="platform" />
 </Base>
 
-<style>
-  .roles { grid-auto-rows: auto; }
-</style>

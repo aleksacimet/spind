@@ -371,12 +371,18 @@ const en = {
     featuresTitle: 'What IT sees in our application',
     /** Who sees what. "examples" is the small blue line: what each role works with. */
     rolesTitle: 'Everyone sees only their own work',
+    /** Roles spotlight (Spotlight.astro): one card per role, what it sees and what it opens. */
+    rolesSees: 'Sees',
+    rolesOpens: 'Opens',
+    rolesPrev: 'Previous role',
+    rolesNext: 'Next role',
+    photoPlaceholder: 'Photo to come',
     roles: [
-      { key: 'roles', title: 'Employees', examples: 'Badge, QR code or PIN', text: 'Request a device in the app, in Teams or at the locker, and open only the drawer meant for them.' },
-      { key: 'lissa', title: 'IT team', examples: 'Our application', text: 'Creates requests, sets how long codes stay valid and follows every locker, site and handover.' },
-      { key: 'partner', title: 'Service partners', examples: 'Badge, code or login', text: 'See only their own sites, requests and history, and open only the drawers of their requests.' },
+      { key: 'roles', title: 'Employees', examples: 'Badge, QR code or PIN', text: 'Request a device in the app, in Teams or at the locker, and open only the drawer meant for them.', sees: 'Their own requests', opens: 'Only the drawer meant for them', link: { label: 'How a pickup works', href: '/#how-it-works' }, photo: 'An employee picking up a laptop from an open, blue-lit drawer', img: '/images/roles/employee.jpg' },
+      { key: 'lissa', title: 'IT team', examples: 'Our application', text: 'Creates requests, sets how long codes stay valid and follows every locker, site and handover.', sees: 'Every locker, site and handover', opens: 'Any drawer, through a request', link: { label: 'What IT sees', href: '#features' }, photo: 'An IT colleague with a tablet checking the locker', img: '/images/partners/filling.jpg' },
+      { key: 'partner', title: 'Service partners', examples: 'Badge, code or login', text: 'See only their own sites, requests and history, and open only the drawers of their requests.', sees: 'Their own sites, requests and history', opens: 'Only the drawers of their requests', link: { label: 'How partners get access', href: '/integrations#levels' }, photo: 'A service partner opening a drawer with a badge', img: '/images/partners/partner.jpg' },
       // TODO (Pera): tenant separation is the core of the campus case; confirm it explicitly before launch.
-      { key: 'tenant', title: 'Companies on a shared site', examples: 'Tenant separation', text: 'Each company sees only its own drawers, permissions and devices, even in one shared lobby.' },
+      { key: 'tenant', title: 'Companies on a shared site', examples: 'Tenant separation', text: 'Each company sees only its own drawers, permissions and devices, even in one shared lobby.', sees: 'Only their company’s drawers and devices', opens: 'Only their own drawers, in a shared lobby', link: { label: 'Security and tenant separation', href: '#security' }, photo: 'Employees of two companies using one locker in a shared lobby', img: '/images/roles/tenant.jpg' },
     ],
     securityTitle: 'Built for enterprise security reviews',
     security: [
@@ -733,8 +739,6 @@ const en = {
     benefitsSpind: 'With Spind',
     connectsTitle: 'What it connects to',
     connectsLink: 'See all integrations',
-    proofTitle: 'How IT teams use it',
-    proofLink: 'Read the story',
     faqTitle: 'Questions about this use case',
     moreTitle: 'More use cases',
     /** Inline banner after "How it works" (ExpertBanner.astro): Pera's photo, a short pitch and the call CTA. */
@@ -743,10 +747,6 @@ const en = {
       title: 'Plan this use case with Pera',
       text: 'In a short call we map your sites, devices and partners, and show how it runs at your lockers.',
     },
-    /** Customer story card (UcProof): photo slot, arrows when more than one story uses this use case. */
-    proofPrev: 'Previous story',
-    proofNext: 'Next story',
-    proofPhoto: 'Photo to come',
     visualLabel: 'with a Spind locker',
     items: [
       {

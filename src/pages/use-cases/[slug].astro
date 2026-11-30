@@ -3,7 +3,7 @@
  * Use case page. Every use case tells the same story in the same order, each section is one shared component:
  * hero (the promise) → at a glance (does it fit me) → the problem (a typical day today, who pays for it) →
  * how it works (four steps, who does what) → activity log (what IT sees) → what changes (for IT, for employees) →
- * what it connects to (systems and service partners) → customer story → questions → next step → more use cases.
+ * what it connects to (systems and service partners) → questions → next step → more use cases.
  * Structure follows what competitors do well (Cora: situation, how it works, advantages per side; NetLocker: starting
  * situation and an audit-proof record of every handover).
  */
@@ -17,7 +17,6 @@ import UcSteps from '../../components/usecase/UcSteps.astro';
 import UcLog from '../../components/usecase/UcLog.astro';
 import UcBenefits from '../../components/usecase/UcBenefits.astro';
 import UcConnects from '../../components/usecase/UcConnects.astro';
-import UcProof from '../../components/usecase/UcProof.astro';
 import Faq from '../../components/sections/Faq.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import { getContent } from '../../content/site';
@@ -42,7 +41,6 @@ const facts = (['who', 'devices', 'start', 'where'] as const).map((k) => ({ labe
   <UcLog title={s.log.title} text={s.log.text} locker={s.log.locker} entries={s.log.entries} />
   <UcBenefits title={S.benefitsTitle} items={s.benefits} />
   <UcConnects items={s.connects} />
-  <UcProof slug={s.slug} />
   <Faq locale={locale} id="uc-faq" title={S.faqTitle} items={s.faq} />
   <CtaBand id="uc-cta" title={s.cta.title} text={s.cta.text} cta={S.primary} />
 

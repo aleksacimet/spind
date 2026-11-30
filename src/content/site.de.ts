@@ -299,11 +299,16 @@ export const de: SiteContent = {
     secondary: 'Business Case berechnen',
     featuresTitle: 'Was die IT in unserer Anwendung sieht',
     rolesTitle: 'Jeder sieht nur die eigene Arbeit',
+    rolesSees: 'Sieht',
+    rolesOpens: 'Öffnet',
+    rolesPrev: 'Vorherige Rolle',
+    rolesNext: 'Nächste Rolle',
+    photoPlaceholder: 'Foto folgt',
     roles: [
-      { key: 'roles', title: 'Mitarbeitende', examples: 'Ausweis, QR-Code oder PIN', text: 'Fragen ein Gerät in der App, in Teams oder am Locker an und öffnen nur das Fach, das für sie bestimmt ist.' },
-      { key: 'lissa', title: 'IT-Team', examples: 'Unsere Anwendung', text: 'Legt Anfragen an, bestimmt, wie lange Codes gelten, und verfolgt jeden Locker, Standort und jede Übergabe.' },
-      { key: 'partner', title: 'Servicepartner', examples: 'Ausweis, Code oder Login', text: 'Sehen nur ihre eigenen Standorte, Anfragen und Historie und öffnen nur die Fächer ihrer Anfragen.' },
-      { key: 'tenant', title: 'Unternehmen an einem gemeinsamen Standort', examples: 'Mandantentrennung', text: 'Jedes Unternehmen sieht nur seine eigenen Fächer, Rechte und Geräte, auch in einer gemeinsamen Lobby.' },
+      { key: 'roles', title: 'Mitarbeitende', examples: 'Ausweis, QR-Code oder PIN', text: 'Fragen ein Gerät in der App, in Teams oder am Locker an und öffnen nur das Fach, das für sie bestimmt ist.', sees: 'Ihre eigenen Anfragen', opens: 'Nur das Fach, das für sie bestimmt ist', link: { label: 'So läuft eine Abholung', href: '/#how-it-works' }, photo: 'Eine Mitarbeiterin holt einen Laptop aus einem offenen, blau beleuchteten Fach', img: '/images/roles/employee.jpg' },
+      { key: 'lissa', title: 'IT-Team', examples: 'Unsere Anwendung', text: 'Legt Anfragen an, bestimmt, wie lange Codes gelten, und verfolgt jeden Locker, Standort und jede Übergabe.', sees: 'Jeden Locker, Standort und jede Übergabe', opens: 'Jedes Fach, über eine Anfrage', link: { label: 'Was die IT sieht', href: '#features' }, photo: 'Eine IT-Kollegin prüft den Locker mit dem Tablet', img: '/images/partners/filling.jpg' },
+      { key: 'partner', title: 'Servicepartner', examples: 'Ausweis, Code oder Login', text: 'Sehen nur ihre eigenen Standorte, Anfragen und Historie und öffnen nur die Fächer ihrer Anfragen.', sees: 'Ihre eigenen Standorte, Anfragen und Historie', opens: 'Nur die Fächer ihrer Anfragen', link: { label: 'So erhalten Partner Zugang', href: '/integrations#levels' }, photo: 'Eine Servicepartnerin öffnet ein Fach mit ihrem Ausweis', img: '/images/partners/partner.jpg' },
+      { key: 'tenant', title: 'Unternehmen an einem gemeinsamen Standort', examples: 'Mandantentrennung', text: 'Jedes Unternehmen sieht nur seine eigenen Fächer, Rechte und Geräte, auch in einer gemeinsamen Lobby.', sees: 'Nur die Fächer und Geräte des eigenen Unternehmens', opens: 'Nur die eigenen Fächer, in einer gemeinsamen Lobby', link: { label: 'Sicherheit und Mandantentrennung', href: '#security' }, photo: 'Mitarbeitende zweier Unternehmen nutzen einen Locker in einer gemeinsamen Lobby', img: '/images/roles/tenant.jpg' },
     ],
     securityTitle: 'Gebaut für Sicherheitsprüfungen im Unternehmen',
     security: [
@@ -614,8 +619,6 @@ export const de: SiteContent = {
     benefitsSpind: 'Mit Spind',
     connectsTitle: 'Womit es verbunden ist',
     connectsLink: 'Alle Integrationen',
-    proofTitle: 'So nutzen IT-Teams es',
-    proofLink: 'Geschichte lesen',
     faqTitle: 'Fragen zu diesem Anwendungsfall',
     moreTitle: 'Weitere Anwendungsfälle',
     expert: {
@@ -623,9 +626,6 @@ export const de: SiteContent = {
       title: 'Planen Sie diesen Anwendungsfall mit Pera',
       text: 'In einem kurzen Gespräch skizzieren wir Ihre Standorte, Geräte und Partner und zeigen, wie es an Ihren Lockern läuft.',
     },
-    proofPrev: 'Vorherige Geschichte',
-    proofNext: 'Nächste Geschichte',
-    proofPhoto: 'Foto folgt',
     visualLabel: 'mit einem Spind Locker',
     items: [
       {
