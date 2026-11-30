@@ -493,3 +493,6 @@ main > .section.glow-band--page:last-child { margin-bottom: 0; border-bottom: 0;
 /* Placeholder text in every form field: a light hint, clearly weaker than a typed value (one value site-wide). */
 :root { --placeholder-opacity: 0.5; }
 ::placeholder { opacity: var(--placeholder-opacity); }
+
+/* Real product logos (src/content/brand.ts) in place of a line icon: same box as the icon, never recoloured. */
+.brand-logo { display: block; flex: none; object-fit: contain; }

@@ -1,0 +1,129 @@
+---
+/**
+ * Integrations "Every partner can work with Spind, with or without software": three cards, one per way of working.
+ * Each card opens with its own small illustration on a grey stage, then the level label, title and text.
+ * No notes, chips or status pills at the bottom. Information only, nothing clickable.
+ *  access: badge, QR code and PIN open one drawer.
+ *  lissa:  the partner's view in our application, only its own requests.
+ *  api:    the partner's system and our application, linked by REST API and webhooks.
+ */
+import LissaMark from '../LissaMark.astro';
+import { getContent } from '../../content/site';
+const P = getContent(Astro.currentLocale).integrationsPage;
+const de = Astro.currentLocale === 'de';
+const req = de
+  ? [{ t: 'Befüllen', d: 'Fach 04', s: 'Offen' }, { t: 'Abholen', d: 'Fach 08', s: 'Offen' }, { t: 'Befüllen', d: 'Fach 02', s: 'Erledigt' }]
+  : [{ t: 'Fill', d: 'Drawer 04', s: 'Open' }, { t: 'Pick up', d: 'Drawer 08', s: 'Open' }, { t: 'Fill', d: 'Drawer 02', s: 'Done' }];
+const L = de
+  ? { partner: 'Partnersystem', app: 'Unsere Anwendung', site: 'Standort München', badge: 'Ausweis', open: 'Fach 04 offen' }
+  : { partner: 'Partner system', app: 'Our application', site: 'Munich site', badge: 'Badge', open: 'Drawer 04 open' };
+---
+<ol class="lv" role="list">
+  {P.levels.map((l, i) => (
+    <li class="lv-card" data-reveal="drawer" style={`--d:${i * 90}ms`}>
+      <div class:list={['lv-vis', `lv-vis--${l.key}`]} aria-hidden="true">
+        {l.key === 'access' && (
+          <div class="v-access">
+            <div class="v-keys">
+              <span class="v-key v-badge"><span class="v-chip"></span><span class="v-waves"></span><span class="v-cap">{L.badge}</span></span>
+              <span class="v-key v-qr"><svg viewBox="0 0 7 7" width="40" height="40"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg><span class="v-cap">QR</span></span>
+              <span class="v-key v-pin"><span class="v-dots"><i></i><i></i><i></i><i></i></span><span class="v-cap">PIN</span></span>
+            </div>
+            <span class="v-arrow"></span>
+            <div class="v-drawers">
+              {[0, 1, 2, 3, 4, 5].map((d) => <span class:list={['v-dr', { 'is-open': d === 3 }]}></span>)}
+              <span class="v-open">{L.open}</span>
+            </div>
+          </div>
+        )}
+        {l.key === 'lissa' && (
+          <div class="v-app">
+            <div class="v-bar"><LissaMark /><span class="v-site">{L.site}</span></div>
+            <ul class="v-rows" role="list">
+              {req.map((r) => (
+                <li class="v-row"><span class="v-rt">{r.t}</span><span class="v-rd">{r.d}</span><span class:list={['v-st', { 'is-done': r.s === 'Done' || r.s === 'Erledigt' }]}>{r.s}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {l.key === 'api' && (
+          <div class="v-api">
+            <span class="v-sys">{L.partner}</span>
+            <div class="v-links">
+              <span class="v-link"><span class="v-lab">REST API</span><span class="v-line v-line--r"></span></span>
+              <span class="v-link"><span class="v-line v-line--l"></span><span class="v-lab">Webhooks</span></span>
+            </div>
+            <span class="v-sys v-sys--app"><LissaMark />{L.app}</span>
+          </div>
+        )}
+      </div>
+      <div class="lv-body">
+        <p class="overline">{l.label}</p>
+        <div class="title-body"><h3>{l.title}</h3><p>{l.text}</p></div>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .lv { display: grid; gap: var(--spacing-gap-general-object-lg); }
+  .lv-card { display: flex; flex-direction: column; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .lv-body { display: grid; gap: var(--spacing-gap-text-lg); padding: var(--card-pad-block) var(--card-inset); }
+  .lv-body .overline { color: var(--text-action-default); }
+  .lv-body h3 { margin: 0; }
+  .lv-body p:not(.overline) { color: var(--text-neutral-subtle); }
+
+  /* Illustration stage: grey, same height in every card. */
+  .lv-vis { display: grid; place-items: center; height: 200px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
+  .v-cap { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+
+  /* 1. Badge, QR or PIN → one drawer opens. */
+  .v-access { display: flex; align-items: center; gap: 16px; }
+  .v-keys { display: grid; gap: 8px; }
+  .v-key { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .v-badge .v-chip { width: 22px; height: 16px; border-radius: 2px; background: var(--surface-action-default); }
+  .v-waves { width: 10px; height: 14px; border: 2px solid var(--border-action-default); border-left: 0; border-radius: 0 10px 10px 0; }
+  .v-qr svg { width: 20px; height: 20px; fill: var(--text-neutral-headings); }
+  .v-dots { display: flex; gap: 4px; }
+  .v-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-neutral-headings); }
+  .v-arrow { width: 28px; height: 2px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 6px, transparent 6px 10px); position: relative; }
+  .v-arrow::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--border-action-default); border-right: 0; }
+  .v-drawers { position: relative; display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; padding: 8px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); }
+  .v-dr { height: 22px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); background: var(--surface-neutral-page); }
+  .v-dr.is-open { background: var(--surface-action-default); box-shadow: none; }
+  .v-open { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
+
+  /* 2. The partner's view: only its own requests. */
+  .v-app { width: min(260px, 80%); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 8px 24px rgb(16 24 40 / 0.06); }
+  .v-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .v-bar :global(.lissa-mark) { width: 24px; height: 24px; }
+  .v-bar :global(.lissa-mark svg) { width: 12px; height: 16px; }
+  .v-site { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 16px; color: var(--text-neutral-headings); }
+  .v-rows { display: grid; }
+  .v-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; height: 34px; padding: 0 10px; font-size: 12px; line-height: 16px; box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .v-row:last-child { box-shadow: none; }
+  .v-rt { font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+  .v-rd { color: var(--text-neutral-subtle); }
+  .v-st { padding: 2px 6px; font-family: var(--font-overline); font-weight: 600; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-action-default); background: var(--surface-action-washed); }
+  .v-st.is-done { color: var(--text-neutral-subtle); background: var(--surface-neutral-page); }
+
+  /* 3. System to system: REST API one way, webhooks back. */
+  .v-api { display: flex; align-items: center; gap: 8px; }
+  .v-sys { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 92px; height: 92px; padding: 8px; text-align: center; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-neutral-headings); }
+  .v-sys--app :global(.lissa-mark) { width: 28px; height: 28px; }
+  .v-sys--app :global(.lissa-mark svg) { width: 14px; height: 19px; }
+  .v-links { display: grid; gap: 14px; width: 92px; }
+  .v-link { display: grid; gap: 4px; justify-items: center; }
+  .v-lab { font-family: var(--font-overline); font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings); }
+  .v-line { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 6px, transparent 6px 10px); background-size: 10px 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .v-line--r { animation: v-flow 1s linear infinite; }
+    .v-line--l { animation: v-flow 1s linear infinite reverse; }
+  }
+  @keyframes v-flow { to { background-position: 10px 0; } }
+
+  @media (min-width: 960px) {
+    .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lv-vis { height: 220px; }
+  }
+</style>

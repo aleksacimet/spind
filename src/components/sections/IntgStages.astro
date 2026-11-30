@@ -1,76 +1,56 @@
 ---
 /**
- * Integrations "Systems we connect, in three stages": a roadmap, not a grid of cards. A track runs across the three
- * stages (a point per stage, the stretch up to stage 1 drawn in blue, later stretches dashed). Under each point: the
- * stage label, title and text, then that stage's systems as a ruled list (icon, name, examples, status pill).
- * A full-width line at the bottom for systems that are not listed. Below 960px the track runs down the left side.
- * Information only; the only clickable thing is the "not listed" button.
+ * Integrations "Systems we connect, in three stages": three separate cards side by side (stacked below 960px).
+ * Each card: the stage title and one line, then that stage's systems as a ruled list (icon or logo, then name,
+ * examples and status pill stacked). No track line and no "Stage 1/2/3" labels; the order of the cards is the order of the stages.
+ * "Your system is not listed?" is its own dark band after this section (CtaBand on the page). Information only.
  */
 import Section from '../Section.astro';
 import StatusPill from '../StatusPill.astro';
 import { getContent } from '../../content/site';
 import { anyIcon } from '../../content/icons';
-import { lp } from '../../i18n';
+import { brandLogo } from '../../content/brand';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filter((s) => s.stage === i + 1) }));
 ---
 <Section id="systems" title={P.systemsTitle}>
-  <div class="rm" data-reveal>
-    <ol class="rm-stages" role="list">
-      {rows.map((row, r) => (
-        <li class:list={['rm-stage', `rm-stage--${row.n}`]} style={`--k:${r}`}>
-          <div class="rm-track" aria-hidden="true"><span class="rm-pt"></span><span class="rm-run"></span></div>
-          <div class="rm-head">
-            <p class="overline">{row.label}</p>
-            <h3>{row.title}</h3>
-            <p class="rm-text">{row.text}</p>
-          </div>
-          <ul class="rm-list" role="list">
-            {row.systems.map((s) => (
-              <li class="rm-sys">
-                {'logo' in s && s.logo
-                  ? <img class="rm-logo" src="/images/lissa-asset-logo-dark.svg" alt="" width="60" height="24" loading="lazy" />
-                  : <span class="rm-ic" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d={anyIcon(s.key)} /></svg></span>}
-                <span class="rm-txt">
-                  <span class="rm-name">{s.title}</span>
-                  <span class="rm-ex">{s.examples}</span>
-                </span>
+  <ol class="rm" role="list">
+    {rows.map((row, r) => (
+      <li class="rm-card" data-reveal="drawer" style={`--d:${r * 90}ms`}>
+        <div class="rm-head">
+          <h3>{row.title}</h3>
+          <p class="rm-text">{row.text}</p>
+        </div>
+        <ul class="rm-list" role="list">
+          {row.systems.map((s) => (
+            <li class="rm-sys">
+              {'logo' in s && s.logo
+                ? <img class="rm-logo" src="/images/lissa-asset-logo-dark.svg" alt="" width="60" height="24" loading="lazy" />
+                : <span class="rm-ic" aria-hidden="true">{brandLogo(s.key) ? <img class="brand-logo" src={brandLogo(s.key)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox="0 0 22 22" width="20" height="20"><path d={anyIcon(s.key)} /></svg>}</span>}
+              <span class="rm-txt">
+                <span class="rm-name">{s.title}</span>
+                <span class="rm-ex">{s.examples}</span>
                 <StatusPill status={s.status} class="rm-pill" />
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
-    <div class="rm-more">
-      <div class="title-body"><h3>{P.notListed.title}</h3><p>{P.notListed.text}</p></div>
-      <a class="btn btn--secondary btn--sm" href={lp(Astro.currentLocale, '/contact')}>{P.notListed.cta}<span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </div>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
 </Section>
 
 <style>
-  /* One white panel rail to rail; the stages are columns inside it, split by hairlines, not separate cards. */
-  .rm { --pt: 14px; margin-inline: calc(var(--inset) * -1); background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
-  .rm-stages { display: grid; }
-  .rm-stage { position: relative; display: grid; grid-template-columns: var(--pt) minmax(0, 1fr); column-gap: var(--spacing-gap-general-object-md); padding: var(--card-pad-block) var(--card-inset); }
-
-  /* Track (phones): runs down the left; the point marks the stage. */
-  .rm-track { grid-row: 1 / span 2; position: relative; }
-  .rm-pt { position: absolute; top: 4px; left: 0; z-index: 1; width: var(--pt); height: var(--pt); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 2px var(--border-action-default); }
-  .rm-stage--1 .rm-pt { background: var(--surface-action-default); }
-  .rm-run { position: absolute; left: calc(var(--pt) / 2 - 1px); top: 4px; bottom: calc(var(--card-pad-block) * -1 - 4px); width: 2px; background: repeating-linear-gradient(180deg, var(--border-action-default) 0 6px, transparent 6px 12px); }
-  .rm-stage--1 .rm-run { background: var(--border-action-default); }
-  .rm-stage:last-child .rm-run { display: none; }
-
-  .rm-head { display: grid; gap: var(--spacing-gap-text-sm); margin-bottom: var(--spacing-gap-general-object-md); }
-  .rm-head .overline { color: var(--text-action-default); margin-bottom: var(--spacing-gap-text-sm); }
+  /* Three separate white cards with their own hairline frame, a gap between them. */
+  .rm { display: grid; gap: var(--spacing-gap-general-object-lg); }
+  .rm-card { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .rm-head { display: grid; gap: var(--spacing-gap-text-sm); }
   .rm-head h3 { margin: 0; }
   .rm-text { color: var(--text-neutral-subtle); }
 
   /* Systems: a ruled list, one line each. */
-  .rm-list { grid-column: 2; display: grid; }
-  .rm-sys { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; column-gap: var(--spacing-gap-text-lg); padding: var(--spacing-gap-text-lg) 0; box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .rm-list { display: grid; }
+  .rm-sys { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; column-gap: var(--spacing-gap-text-lg); padding: var(--spacing-gap-text-lg) 0; box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
   .rm-ic { display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
   .rm-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
   .rm-ic svg path { vector-effect: non-scaling-stroke; }
@@ -78,23 +58,10 @@ const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filt
   .rm-txt { display: grid; gap: 2px; min-width: 0; }
   .rm-name { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
   .rm-ex { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); }
-  .rm-sys :global(.rm-pill) { height: 24px; padding: 0 10px; font-size: 11px; }
+  .rm-sys :global(.rm-pill) { justify-self: start; margin-top: var(--spacing-gap-text-sm); height: 24px; padding: 0 10px; font-size: 11px; }
   .rm-sys :global(.rm-pill .pill-dot) { width: 6px; height: 6px; }
 
-  .rm-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-object-md); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-page-shade); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
-  .rm-more h3 { margin: 0; }
-  .rm-more p { color: var(--text-neutral-subtle); max-width: 60ch; }
-
-  /* 960px and up: three columns, the track runs across the top from point to point. */
   @media (min-width: 960px) {
-    .rm-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .rm-stage { display: flex; flex-direction: column; padding-top: calc(var(--card-pad-block) + var(--pt) + var(--spacing-gap-general-object-lg)); }
-    .rm-stage + .rm-stage { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
-    .rm-track { position: absolute; left: var(--card-inset); right: 0; top: var(--card-pad-block); height: var(--pt); }
-    .rm-pt { top: 0; }
-    .rm-run { left: var(--pt); right: 0; top: calc(var(--pt) / 2 - 1px); bottom: auto; width: auto; height: 2px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 6px, transparent 6px 12px); }
-    .rm-stage--1 .rm-run { background: var(--border-action-default); }
-    .rm-stage:last-child .rm-run { display: block; right: var(--card-inset); background: linear-gradient(90deg, var(--border-action-default), transparent); opacity: 0.4; }
-    .rm-head { margin-bottom: var(--spacing-gap-general-object-lg); }
+    .rm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

@@ -1,0 +1,133 @@
+---
+/**
+ * Integrations "Partners who work at your lockers": one partner at a time, beside a photo of what they do.
+ * Left: the partners as a list of tabs (name and examples, no icons). Right: the photo of the selected partner with
+ * a caption (name and what they do). Switches by itself every --rot-time (4 s) while on screen, with a blue
+ * progress line under the selected partner; pauses while the pointer is over it or it has keyboard focus.
+ * Clicking a partner selects it. Below 960px the photo sits on top and the list underneath.
+ * Photos: public/images/partners/<key>.jpg; until a file exists, a placeholder describes the shot it needs.
+ */
+import Section from '../Section.astro';
+import { getContent } from '../../content/site';
+import { partnerPhoto } from '../../content/brand';
+const P = getContent(Astro.currentLocale).integrationsPage;
+const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
+---
+<Section id="services" title={P.servicesTitle}>
+  <div class="pr" data-rotator data-reveal>
+    <div class="pr-stage" role="tabpanel" id="pr-panel" aria-labelledby="pr-tab-0">
+      {items.map((s, i) => (
+        <figure class:list={['pr-shot', { 'is-on': i === 0 }]} data-slide>
+          {s.src
+            ? <img src={s.src} alt={s.photo} loading="lazy" />
+            : (
+              <div class="pr-ph" role="img" aria-label={s.photo}>
+                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+                <span class="overline">{P.photoPlaceholder}</span>
+                <span class="pr-ph-text">{s.photo}</span>
+              </div>
+            )}
+          <figcaption class="pr-cap">
+            <span class="pr-cap-title">{s.title}</span>
+            <span class="pr-cap-text">{s.text}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="pr-list" role="tablist" aria-orientation="vertical" aria-label={P.servicesTitle}>
+      {items.map((s, i) => (
+        <button type="button" class="pr-tab" role="tab" id={`pr-tab-${i}`} aria-controls="pr-panel" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <span class="pr-name">{s.title}</span>
+          <span class="pr-ex">{s.examples}</span>
+          <span class="pr-progress" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const panel = root.querySelector('[role="tabpanel"]');
+    const set = (i: number) => {
+      tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      panel?.setAttribute('aria-labelledby', tabs[i].id);
+      // restart the progress line from 0
+      root.classList.remove('is-playing'); void root.offsetWidth; if (auto) root.classList.add('is-playing');
+    };
+    const current = () => tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    const auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (auto) {
+      root.classList.add('is-playing', 'is-paused');
+      root.addEventListener('animationend', (e) => {
+        if ((e.target as Element).classList?.contains('pr-progress')) set((current() + 1) % tabs.length);
+      });
+      let onScreen = false, hover = false, keyFocus = false;
+      const sync = () => root.classList.toggle('is-paused', !onScreen || hover || keyFocus);
+      new IntersectionObserver((en) => { onScreen = en.some((x) => x.isIntersecting); sync(); }, { threshold: 0.35 }).observe(root);
+      root.addEventListener('pointerenter', () => { hover = true; sync(); });
+      root.addEventListener('pointerleave', () => { hover = false; sync(); });
+      root.addEventListener('focusin', (e) => { keyFocus = (e.target as Element).matches(':focus-visible'); sync(); });
+      root.addEventListener('focusout', () => { keyFocus = false; sync(); });
+    }
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => set(k));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = (k + d + tabs.length) % tabs.length;
+        set(n); tabs[n].focus();
+      });
+    });
+  });
+</script>
+
+<style>
+  /* One white panel rail to rail: photo and list side by side from 960px. */
+  .pr { --rot-time: 4s; margin-inline: calc(var(--inset) * -1); display: grid; background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
+
+  /* Photo: the slides sit on top of each other and cross-fade. */
+  .pr-stage { position: relative; display: grid; min-width: 0; overflow: hidden; background: var(--neutral-200); }
+  /* Phones: photo on top (240px), caption underneath. From 960px the caption floats on the photo. */
+  .pr-shot { grid-area: 1 / 1; position: relative; margin: 0; display: grid; grid-template-rows: 240px auto; opacity: 0; transition: opacity 500ms var(--ease); }
+  .pr-shot.is-on { opacity: 1; }
+  .pr-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .pr-ph { display: grid; place-content: center; justify-items: center; gap: var(--spacing-gap-text-md); padding: var(--inset); text-align: center; background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--neutral-white) 45%, transparent) 14px 15px); }
+  .pr-ph svg { fill: none; stroke: var(--icon-neutral-default); stroke-width: 1.5; stroke-linejoin: round; }
+  .pr-ph .overline { color: var(--text-neutral-subtle); }
+  .pr-ph-text { max-width: 34ch; font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+  .pr-cap { display: grid; align-content: start; gap: var(--spacing-gap-text-sm); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); }
+  .pr-cap-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-headings); }
+  .pr-cap-text { color: var(--text-neutral-body); max-width: 56ch; }
+
+  /* List: name and examples; the selected one in the heading colour with the blue progress line. */
+  .pr-list { display: grid; align-content: stretch; }
+  .pr-tab { position: relative; display: grid; align-content: center; gap: 2px; min-height: 72px; padding: var(--spacing-padding-container-sm) var(--card-inset); border: 0; background: transparent; box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); text-align: left; font: inherit; cursor: pointer; transition: background-color var(--dur) var(--ease); }
+  .pr-tab:hover { background: var(--surface-action-washed); }
+  .pr-tab:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--border-width-focus) var(--border-focus); }
+  .pr-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-subtle); transition: color var(--dur) var(--ease); }
+  .pr-ex { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); transition: color var(--dur) var(--ease); }
+  .pr-tab[aria-selected='true'] .pr-name { color: var(--text-neutral-headings); }
+  .pr-tab[aria-selected='true'] .pr-ex { color: var(--text-neutral-subtle); }
+  .pr-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--surface-action-default) 20%, transparent); opacity: 0; overflow: hidden; }
+  .pr-progress::after { content: ''; position: absolute; inset: 0; background: var(--surface-action-default); transform-origin: left; }
+  .pr-tab[aria-selected='true'] .pr-progress { opacity: 1; }
+  .pr.is-playing .pr-tab[aria-selected='true'] .pr-progress::after { animation: pr-fill var(--rot-time) linear both; }
+  .pr.is-paused .pr-tab[aria-selected='true'] .pr-progress::after { animation-play-state: paused; }
+  @keyframes pr-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (min-width: 960px) {
+    .pr { grid-template-columns: 7fr 5fr; }
+    .pr-stage { min-height: 520px; }
+    .pr-shot { grid-template-rows: 1fr; }
+    .pr-shot img, .pr-ph { grid-area: 1 / 1; }
+    .pr-ph { padding-bottom: 160px; }
+    .pr-list { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+    .pr-tab:first-child { box-shadow: none; }
+    .pr-cap { position: absolute; left: var(--inset); bottom: var(--pad-block); max-width: 480px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  }
+</style>

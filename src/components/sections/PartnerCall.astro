@@ -1,7 +1,7 @@
 ---
 /**
  * Integrations "We are looking for partners worldwide" (Pera, 2026-11-27): Spind builds a partner ecosystem so clients
- * can get device as a service at every site, worldwide. Left: why, what to tell us, and the apply button (to the
+ * can get device as a service at every site, worldwide. Left: what to tell us and the apply button (to the
  * application form on /partners). Right: the six partner types as a ruled list.
  * Only the button is clickable, so only the button has a hover.
  */
@@ -14,7 +14,6 @@ const href = lp(Astro.currentLocale, '/partners');
 <Section id="partners" title={P.partnerTitle}>
   <div class="pc" data-reveal="drawer">
     <div class="pc-main">
-      <p class="pc-intro">{P.partnerIntro}</p>
       <div class="pc-ask">
         <p class="overline">{P.partnerAskTitle}</p>
         <ol class="pc-ask-list" role="list">
@@ -37,7 +36,6 @@ const href = lp(Astro.currentLocale, '/partners');
 <style>
   .pc { margin-inline: calc(var(--inset) * -1); display: grid; background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
   .pc-main { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
-  .pc-intro { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-body); max-width: 52ch; }
   .pc-ask { display: grid; gap: var(--spacing-gap-text-lg); }
   .pc-ask .overline { color: var(--text-neutral-subtle); }
   .pc-ask-list { display: grid; gap: var(--spacing-gap-text-md); }

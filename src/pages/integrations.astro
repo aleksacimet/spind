@@ -7,9 +7,9 @@ import Faq from '../components/sections/Faq.astro';
 import IntgMap from '../components/sections/IntgMap.astro';
 import IntgStages from '../components/sections/IntgStages.astro';
 import PartnerCall from '../components/sections/PartnerCall.astro';
+import IntgPartners from '../components/sections/IntgPartners.astro';
+import IntgLevels from '../components/sections/IntgLevels.astro';
 import ProductMore from '../components/sections/ProductMore.astro';
-import IntegrationTile from '../components/IntegrationTile.astro';
-import LabelTiles from '../components/LabelTiles.astro';
 import { getContent } from '../content/site';
 
 const locale = Astro.currentLocale ?? 'en';
@@ -18,7 +18,7 @@ const P = t.integrationsPage;
 ---
 <!-- Integrations page. Two kinds of integration, kept apart: systems (software that exchanges data) and services
      (people and companies at the locker, who need no software). Order: one diagram of both kinds, systems by rollout
-     stage, service partners, how a partner connects (badge or code, login, system to system), FAQ, next step, more of
+     stage (three cards), a small dark band for systems not listed, service partners beside a photo, how a partner connects (badge or code, login, system to system), FAQ, next step, more of
      the product. Security lives on the Platform page (/platform#security). -->
 <Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
   <TemplateHero id="ip" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} device="integrations" visualLabel={P.title} />
@@ -27,18 +27,15 @@ const P = t.integrationsPage;
 
   <IntgStages />
 
-  <!-- Services: people and companies who handle devices at the locker. No status pills: every partner can start at level 1. -->
-  <Section id="services" title={P.servicesTitle}>
-    <ul class="tiles svc" role="list">
-      {P.services.map((s, i) => (
-        <IntegrationTile icon={s.key} title={s.title} examples={s.examples} text={s.text} delay={(i % 3) * 90} class="svc-tile" />
-      ))}
-    </ul>
-  </Section>
+  <!-- Small dark band: systems that are not on the list. -->
+  <CtaBand id="ip-more" label={P.notListed.label} title={P.notListed.title} text={P.notListed.text} cta={P.notListed.cta} />
+
+  <!-- Services: people and companies who handle devices at the locker, one at a time beside a photo. -->
+  <IntgPartners />
 
   <!-- How a partner connects: badge or code (no software), a login to our application, or system to system (REST API, webhooks). -->
   <Section id="levels" title={P.levelsTitle}>
-    <LabelTiles items={P.levels.map(({ key, ...l }) => l)} />
+    <IntgLevels />
   </Section>
 
   <PartnerCall />
@@ -50,7 +47,3 @@ const P = t.integrationsPage;
   <ProductMore current="integrations" />
 </Base>
 
-<style>
-  .tiles { grid-auto-rows: auto; }
-  @media (min-width: 960px) { .svc :global(.svc-tile) { --span: 4; } }
-</style>

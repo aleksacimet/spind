@@ -5,6 +5,7 @@ import Section from '../Section.astro';
 import LissaMark from '../LissaMark.astro';
 import { getContent } from '../../content/site';
 import { integrationIcons } from '../../content/icons';
+import { brandLogo } from '../../content/brand';
 const t = getContent(Astro.currentLocale);
 const n = t.integrations;
 ---
@@ -50,7 +51,7 @@ const n = t.integrations;
       ) : (
         <li class="tile intg-item" data-reveal="drawer" style={`--d:${120 + i * 90}ms`}>
           <div class="intg-top">
-            <span class="intg-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={integrationIcons[it.key]} pathLength="1" /></svg></span>
+            <span class="intg-icon" aria-hidden="true">{brandLogo(it.key) ? <img class="brand-logo" src={brandLogo(it.key)} alt="" width="24" height="24" loading="lazy" /> : <svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={integrationIcons[it.key]} pathLength="1" /></svg>}</span>
             <StatusPill status={it.status} class="avail" />
           </div>
           <div class="title-body">

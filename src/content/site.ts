@@ -520,7 +520,6 @@ const en = {
         kind: 'Software',
         title: 'Your systems',
         text: 'Exchange data with our application, so nobody types a request twice.',
-        needs: 'An interface on both sides, set up with your IT team',
         chips: ['endpoint', 'servicedesk', 'sso', 'hr', 'teams'],
       },
       {
@@ -529,11 +528,9 @@ const en = {
         kind: 'People',
         title: 'Your partners',
         text: 'Fill, empty and collect at the locker, each with a role that shows only their own work.',
-        needs: 'A badge, a code or a login, and no software of their own',
         chips: ['service', 'partner', 'logistics', 'supplier'],
       },
     ],
-    needsLabel: 'What it needs',
     /** Labels on the three connections of the diagram. */
     mapData: 'Exchange data',
     mapAccess: 'Work at the locker',
@@ -542,7 +539,7 @@ const en = {
     mapHubText: 'Asset records, requests, roles and the full audit trail',
     mapRight: 'Spind lockers',
     mapRightText: 'Employees open drawers with a badge, QR code or PIN.',
-    sites: ['Headquarters', 'Branch offices', 'Plants and warehouses'],
+    sites: ['Headquarters', 'Branch offices', 'Warehouses'],
     /** Systems are shown by rollout stage (stages below): what works from day one, then what follows. */
     systemsTitle: 'Systems we connect, in three stages',
     /** Software only. "short" is the name on the diagram chips. "stage" is the rollout stage it belongs to. */
@@ -562,26 +559,29 @@ const en = {
       { label: 'Stage 2', title: 'Run from your own systems', text: 'Identity, HR and your service desk set permissions and requests automatically.' },
       { label: 'Stage 3', title: 'Where employees already work', text: 'Teams and AI assistants start requests by chat or voice.' },
     ],
-    /** Last tile of the stage grid. */
-    notListed: { title: 'Your system is not listed?', text: 'Most likely we can still connect it through our REST API or webhooks, and we check it in the first workshop.', cta: 'Ask our integration team' },
+    /** Small dark band after the stages. */
+    notListed: { label: 'Other systems', title: 'Your system is not listed?', text: 'Most likely we can still connect it through our REST API or webhooks, and we check it in the first workshop.', cta: 'Ask our integration team' },
     servicesTitle: 'Partners who work at your lockers',
-    /** People and companies at the locker. No status pill: every one of them can work at level 1 (badge or code). */
+    photoPlaceholder: 'Photo to come',
+    /**
+     * People and companies at the locker, shown one at a time beside a photo (auto-switching every few seconds).
+     * "photo" describes the shot for the placeholder; drop the real photo in public/images/partners/<key>.jpg.
+     */
     services: [
-      { key: 'service', title: 'Spind field service', short: 'Our field service', examples: 'Our partner network', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.' },
-      { key: 'partner', title: 'Your service partner', short: 'Your service partner', examples: 'e.g. your IT field service company', text: 'Keeps working for you, now at the locker with its own role, so your contracts stay as they are.' },
-      { key: 'logistics', title: 'Logistics and couriers', short: 'Couriers', examples: 'e.g. your parcel or courier service', text: 'Deliver devices straight into a drawer and pick up returns, without a stop at reception.' },
-      { key: 'supplier', title: 'Suppliers and staging', short: 'Suppliers', examples: 'e.g. your device supplier or leasing partner', text: 'Load staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.' },
-      { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling partner', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.' },
-      { key: 'filling', title: 'Your own IT and site staff', short: 'Your IT', examples: 'Filling model', text: 'Fill and empty the lockers yourselves for a lower price, with the same requests and log.' },
+      { key: 'service', title: 'Spind field service', short: 'Our field service', examples: 'Our partner network', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.', photo: 'Our technician loading new laptops into Spind drawers' },
+      { key: 'partner', title: 'Your service partner', short: 'Your service partner', examples: 'e.g. your IT field service company', text: 'Keeps working for you, now at the locker with its own role, so your contracts stay as they are.', photo: 'A service partner technician opening a drawer with a badge' },
+      { key: 'logistics', title: 'Logistics and couriers', short: 'Couriers', examples: 'e.g. your parcel or courier service', text: 'Deliver devices straight into a drawer and pick up returns, without a stop at reception.', photo: 'A courier placing a parcel into an open drawer' },
+      { key: 'supplier', title: 'Suppliers and staging', short: 'Suppliers', examples: 'e.g. your device supplier or leasing partner', text: 'Load staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.', photo: 'Boxed, staged devices on a trolley in front of the locker' },
+      { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling partner', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.', photo: 'A technician taking faulty devices out of a drawer' },
+      { key: 'filling', title: 'Your own IT and site staff', short: 'Your IT', examples: 'Filling model', text: 'Fill and empty the lockers yourselves for a lower price, with the same requests and log.', photo: 'An IT colleague filling the locker with a tablet in hand' },
     ],
     levelsTitle: 'Every partner can work with Spind, with or without software',
     levels: [
-      { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, the partner opens exactly those drawers with a badge, QR code or PIN, and every step is logged.', note: 'No software needed', chips: [] as string[], status: 'available' as IntegrationStatus },
-      { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.', note: 'Nothing to install', chips: [] as string[], status: 'available' as IntegrationStatus },
-      { key: 'api', label: 'Level 3', title: 'System to system', text: 'If the partner runs its own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.', note: 'For partners with their own software', chips: ['REST API', 'Webhooks'], status: 'request' as IntegrationStatus },
+      { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, the partner opens exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
+      { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.',  },
+      { key: 'api', label: 'Level 3', title: 'System to system', text: 'If the partner runs its own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.',  },
     ],
     partnerTitle: 'We are looking for partners worldwide',
-    partnerIntro: 'Our clients run sites in many countries, and they want one way to hand over devices at all of them. With partners who work with us, we can offer device as a service worldwide.',
     partnerTypes: [
       { title: 'Field service partner', text: 'Fills, empties and maintains the lockers on site.' },
       { title: 'Reseller', text: 'Offers Spind to its own clients and supports them locally.' },
@@ -603,7 +603,7 @@ const en = {
       { q: 'Our system is not on the list. Can you still connect it?', a: 'Most likely yes, through the REST API or webhooks. We check it in the first workshop.' },
       { q: 'Can one integration serve all our sites?', a: 'Yes, the connection runs through our application, so every new locker and site uses it from day one.' },
     ],
-    ctaTitle: 'Map your systems and partners with us',
+    ctaTitle: 'Map your partner systems with us',
     ctaText: 'Bring your system list and the partners who handle your devices to a short call. We show you where Spind plugs in and what the first site needs.',
     cta: 'Book a call',
   },
