@@ -1,8 +1,8 @@
 ---
 /**
  * Integrations "Partners who work at your lockers": one partner at a time, beside a photo of what they do.
- * Left: the partners as a list of tabs (name and examples, no icons). Right: the photo of the selected partner with
- * a caption (name and what they do). Switches by itself every --rot-time (4 s) while on screen, with a blue
+ * Left: the photo of the selected partner, with nothing on top of it. Right: the partners as a list of tabs (name and
+ * examples, no icons). Switches by itself every --rot-time (4 s) while on screen, with a blue
  * progress line under the selected partner; pauses while the pointer is over it or it has keyboard focus.
  * Clicking a partner selects it. Below 960px the photo sits on top and the list underneath.
  * Photos: public/images/partners/<key>.jpg; until a file exists, a placeholder describes the shot it needs.
@@ -27,10 +27,6 @@ const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
                 <span class="pr-ph-text">{s.photo}</span>
               </div>
             )}
-          <figcaption class="pr-cap">
-            <span class="pr-cap-title">{s.title}</span>
-            <span class="pr-cap-text">{s.text}</span>
-          </figcaption>
         </figure>
       ))}
     </div>
@@ -92,17 +88,14 @@ const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
 
   /* Photo: the slides sit on top of each other and cross-fade. */
   .pr-stage { position: relative; display: grid; min-width: 0; overflow: hidden; background: var(--neutral-200); }
-  /* Phones: photo on top (240px), caption underneath. From 960px the caption floats on the photo. */
-  .pr-shot { grid-area: 1 / 1; position: relative; margin: 0; display: grid; grid-template-rows: 240px auto; opacity: 0; transition: opacity 500ms var(--ease); }
+  /* Phones: photo 240px tall; from 960px it fills the stage. */
+  .pr-shot { grid-area: 1 / 1; position: relative; margin: 0; display: grid; grid-template-rows: 240px; opacity: 0; transition: opacity 500ms var(--ease); }
   .pr-shot.is-on { opacity: 1; }
   .pr-shot img { width: 100%; height: 100%; object-fit: cover; }
   .pr-ph { display: grid; place-content: center; justify-items: center; gap: var(--spacing-gap-text-md); padding: var(--inset); text-align: center; background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--neutral-white) 45%, transparent) 14px 15px); }
   .pr-ph svg { fill: none; stroke: var(--icon-neutral-default); stroke-width: 1.5; stroke-linejoin: round; }
   .pr-ph .overline { color: var(--text-neutral-subtle); }
   .pr-ph-text { max-width: 34ch; font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
-  .pr-cap { display: grid; align-content: start; gap: var(--spacing-gap-text-sm); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); }
-  .pr-cap-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-headings); }
-  .pr-cap-text { color: var(--text-neutral-body); max-width: 56ch; }
 
   /* List: name and examples; the selected one in the heading colour with the blue progress line. */
   .pr-list { display: grid; align-content: stretch; }
@@ -125,9 +118,7 @@ const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
     .pr-stage { min-height: 520px; }
     .pr-shot { grid-template-rows: 1fr; }
     .pr-shot img, .pr-ph { grid-area: 1 / 1; }
-    .pr-ph { padding-bottom: 160px; }
     .pr-list { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
     .pr-tab:first-child { box-shadow: none; }
-    .pr-cap { position: absolute; left: var(--inset); bottom: var(--pad-block); max-width: 480px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
-  }
+    }
 </style>
