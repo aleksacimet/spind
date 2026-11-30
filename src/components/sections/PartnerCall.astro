@@ -1,15 +1,15 @@
 ---
 /**
  * Integrations "We are looking for partners worldwide" (Pera, 2026-11-27): Spind builds a partner ecosystem so clients
- * can get device as a service at every site, worldwide. Left: why, what to tell us, and the apply button (opens an
- * email with the questions filled in, until a form endpoint exists). Right: the six partner types as a ruled list.
+ * can get device as a service at every site, worldwide. Left: why, what to tell us, and the apply button (to the
+ * application form on /partners). Right: the six partner types as a ruled list.
  * Only the button is clickable, so only the button has a hover.
  */
 import Section from '../Section.astro';
-import { getContent, contact } from '../../content/site';
+import { getContent } from '../../content/site';
+import { lp } from '../../i18n';
 const P = getContent(Astro.currentLocale).integrationsPage;
-// TODO: swap for a partner application form once PUBLIC_FORM_ENDPOINT is decided.
-const href = `mailto:${contact.email}?subject=${encodeURIComponent(P.partnerSubject)}&body=${encodeURIComponent(P.partnerBody)}`;
+const href = lp(Astro.currentLocale, '/partners');
 ---
 <Section id="partners" title={P.partnerTitle}>
   <div class="pc" data-reveal="drawer">

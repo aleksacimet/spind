@@ -1,0 +1,141 @@
+---
+/**
+ * Partner application form (/partners). Same dark field style as the contact form. Fields: company, website, contact
+ * person, work email, countries, what you offer (the six partner types as toggle chips, at least one), API yes/no/not
+ * sure, and a free text. Posts to PUBLIC_FORM_ENDPOINT like the contact form; without it, the visitor's email app opens
+ * with the application filled in (src/scripts/partner-form.ts).
+ */
+import { getContent, contact } from '../content/site';
+const t = getContent(Astro.currentLocale);
+const f = t.partnerPage.form;
+const types = t.integrationsPage.partnerTypes.map((p) => p.title);
+// TODO: form endpoint not decided (Formspree or a Cloudflare Pages Function). Set PUBLIC_FORM_ENDPOINT in .env.
+const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT ?? '').trim();
+const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}`;
+---
+<form
+  class="pf"
+  action={endpoint || mailto}
+  method="post"
+  novalidate
+  data-partner-form
+  data-endpoint={endpoint}
+  data-mailto={mailto}
+  data-msg-required={f.errors.required}
+  data-msg-email={f.errors.email}
+  data-msg-types={f.errors.types}
+  data-msg-summary={f.errors.summary}
+  data-msg-sending={f.sending}
+  data-msg-success={f.success}
+  data-msg-failure={f.failure}
+  data-msg-mailto={f.mailtoNote}
+>
+  <input type="hidden" name="_subject" value={f.subject} />
+  <div class="row two">
+    <div class="field">
+      <label for="pf-company">{f.company}</label>
+      <input id="pf-company" name="company" type="text" autocomplete="organization" placeholder={f.placeholders.company} required />
+      <p class="err" id="pf-company-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="pf-website">{f.website} <span class="opt">({f.optional})</span></label>
+      <input id="pf-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder={f.placeholders.website} />
+      <p class="err" id="pf-website-err" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="row two">
+    <div class="field">
+      <label for="pf-name">{f.name}</label>
+      <input id="pf-name" name="name" type="text" autocomplete="name" placeholder={f.placeholders.name} required />
+      <p class="err" id="pf-name-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="pf-email">{f.email}</label>
+      <input id="pf-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder={f.placeholders.email} required />
+      <p class="err" id="pf-email-err" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="pf-countries">{f.countries}</label>
+    <input id="pf-countries" name="countries" type="text" placeholder={f.placeholders.countries} required />
+    <p class="err" id="pf-countries-err" aria-live="polite"></p>
+  </div>
+
+  <fieldset class="group" id="pf-types" aria-describedby="pf-types-err">
+    <legend>{f.types} <span class="opt">({f.typesHint})</span></legend>
+    <div class="chips">
+      {types.map((ty) => (
+        <label class="chip"><input type="checkbox" name="types" value={ty} /><span>{ty}</span></label>
+      ))}
+    </div>
+    <p class="err" id="pf-types-err" aria-live="polite"></p>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>{f.api}</legend>
+    <div class="chips">
+      {f.apiOptions.map((o, i) => (
+        <label class="chip"><input type="radio" name="api" value={o} checked={i === f.apiOptions.length - 1} /><span>{o}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="field field--area">
+    <label for="pf-message">{f.message} <span class="opt">({f.optional})</span></label>
+    <textarea id="pf-message" name="message" rows="4" placeholder={f.placeholders.message}></textarea>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="pf-gotcha">Leave empty</label>
+    <input id="pf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="actions">
+    <button class="btn btn--cta" type="submit">{f.submit}<span class="arrow" aria-hidden="true">→</span></button>
+    <p class="status" role="status" aria-live="polite" data-form-status></p>
+  </div>
+</form>
+
+<style>
+  .pf { display: grid; gap: var(--spacing-gap-general-object-lg); padding: var(--spacing-padding-container-lg); color: var(--text-neutral-ondark); background: color-mix(in srgb, var(--surface-neutral-dark) 88%, transparent); outline: var(--hair) solid var(--border-neutral-ondark); outline-offset: calc(var(--hair) * -1); backdrop-filter: blur(6px); }
+  .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-general-object-lg); }
+  .field { display: grid; gap: var(--spacing-gap-text-sm); align-content: start; }
+  label, legend { font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 24px; color: var(--text-neutral-onsurface); }
+  .opt { color: var(--text-neutral-placeholder-ondark); font-weight: 400; }
+  input[type='text'], input[type='email'], textarea {
+    width: 100%; height: 56px; padding: 0 var(--spacing-padding-container-sm);
+    border: var(--hair) solid var(--border-neutral-ondark); border-radius: 0;
+    background: var(--surface-neutral-input-ondark); color: var(--text-neutral-ondark);
+    font-family: var(--font-body); font-weight: 500; font-size: 16px;
+    transition: border-color var(--dur-fast) var(--ease); -webkit-appearance: none; appearance: none;
+  }
+  textarea { height: 112px; padding: var(--spacing-padding-container-sm); line-height: 24px; resize: none; }
+  input::placeholder, textarea::placeholder { color: var(--text-neutral-placeholder-ondark); opacity: var(--placeholder-opacity); }
+  input:hover, textarea:hover { border-color: var(--border-neutral-strong); }
+  input:focus-visible, textarea:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: -2px; border-color: var(--border-focus); }
+  [aria-invalid='true'] { border-color: var(--border-status-error) !important; }
+  .err { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--border-status-error); }
+  .err:empty { display: none; }
+
+  /* Toggle chips (partner types: several; API: one). Fill only on hover; checked = signal yellow on dark. */
+  .group { border: 0; padding: 0; margin: 0; display: grid; gap: var(--spacing-gap-text-md); min-width: 0; }
+  .group legend { padding: 0; margin-bottom: var(--spacing-gap-text-md); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-md); }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--spacing-padding-container-sm); font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--text-neutral-ondark); background: color-mix(in srgb, var(--neutral-white, #fff) 8%, transparent); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-ondark); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .chip:hover span { background: color-mix(in srgb, var(--neutral-white, #fff) 16%, transparent); }
+  .chip input:checked + span { background: var(--surface-cta-default); color: var(--icon-cta-default); box-shadow: none; }
+  .chip input:focus-visible + span { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 2px; }
+  .group[aria-invalid='true'] .chip span { box-shadow: inset 0 0 0 var(--hair) var(--border-status-error); }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-gap-text-lg) var(--spacing-gap-general-object-lg); }
+  .status { font-weight: 500; font-size: 15px; line-height: 24px; }
+  .status.is-error { color: var(--border-status-error); }
+  .status.is-ok { color: var(--text-action-ondark); }
+  @media (min-width: 1280px) { .pf { padding: var(--spacing-padding-container-xl); } }
+  @media (max-width: 640px) {
+    .row.two { grid-template-columns: 1fr; }
+    .actions .btn { width: 100%; justify-content: center; }
+  }
+</style>

@@ -8,6 +8,7 @@
  * - modules highlight, counters, LISSA mock tabs
  */
 import { initContactForm } from './form';
+import { initPartnerForm } from './partner-form';
 import { initCalc } from './calc';
 
 declare global { interface Window { __gridFit?: () => void } }
@@ -388,6 +389,7 @@ document.querySelectorAll<HTMLElement>('[data-mock]').forEach((mock) => {
 
 /* ---------- Contact form ---------- */
 initContactForm();
+initPartnerForm();
 initCalc();
 
 /* ---------- Motion layer: card spotlight (fine pointers only) ---------- */
