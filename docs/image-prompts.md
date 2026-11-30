@@ -1,19 +1,19 @@
 # Image prompts for the Spind website
 
-Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, Firefly…) to fill the 14 photo slots that show "Photo to come" on the site today. Every prompt is **self‑contained**: copy one block, paste it, generate. The model needs no other context.
+Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, Firefly…) to fill the 12 photo slots that show "Photo to come" on the site today. Every prompt is **self‑contained**: copy one block, paste it, generate. The model needs no other context.
 
 **After generating:** save as JPG at the path given (or hand the files over in any size, PNG or JPG, and they get converted and placed). The site picks a file up automatically at that path on the next deploy; until then the placeholder stays.
 
 **Tips**
 - Generate 3–4 variants per prompt and pick the one where the locker looks most like the description (white, no handles, screen on the first module, blue light only on the open drawer).
 - Check hands, fingers, badges and phones closely; regenerate if anything is distorted.
-- Use the same model and, if it supports it, the same style reference or seed for a whole group (locker, customers, resources), so each group looks like one shoot.
+- Use the same model and, if it supports it, the same style reference or seed for a whole group (locker, roles, resources), so each group looks like one shoot.
 - Crop out or regenerate anything that shows readable text, a logo or a watermark (including the small sparkle some models add in a corner).
 
 | Group | Files | Size to generate | How the site shows it |
 |---|---|---|---|
 | Locker | `public/images/locker/{screen,badge,qr,light}.jpg` | 4:3, 2000 × 1500 | Whole image, framed on a grey stage, up to 560 × 420 px (Locker page, "What every Spind has on board") |
-| Customers | `public/images/customers/{logistics-network,hospital-network,office-head-office,office-campus}.jpg` | 4:3, 2400 × 1800 | Cropped to fill: about 1.15 : 1 on desktop, 1.4 : 1 on phones. Keep the subject in the middle 60 % of the width and 70 % of the height (use case pages, "How IT teams use it") |
+| Roles | `public/images/roles/{employee,tenant}.jpg` | 4:3, 2400 × 1800 | Cropped to fill: about 1.15 : 1 on desktop, 1.4 : 1 on phones. Keep the subject in the middle 60 % of the width and 70 % of the height (Platform page, "Everyone sees only their own work") |
 | Resources | `public/images/resources/{checklist,calculator,stories,integrations,video,partners}.jpg` | 16:10, 1600 × 1000 | Top of each resource card, about 430 × 270 px, slight crop. Keep objects in the middle 70 % (home page, "Plan your Spind rollout") |
 
 ---
@@ -86,80 +86,42 @@ Do not include: any readable text, letters, numbers or logos (a small, barely vi
 
 ---
 
-## Use case pages — "How IT teams use it" (customer story photos)
+## Platform page — "Everyone sees only their own work" (role photos)
 
-These are anonymized example stories; the photos must not show real company names, logos or recognisable brands.
+One card per role. The IT team and Service partners cards already use the supplied partner photos (`public/images/partners/filling.jpg`, `partner.jpg`); these two complete the set, so match their look: bright white office, the white locker, a person in the middle of a natural action.
 
-### 5. Logistics company → `public/images/customers/logistics-network.jpg`
-Must match: *Defective scanner at 10 p.m.: the driver swaps it themselves*
-
-```
-Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
-
-Scene: late evening (about 10 p.m.) in the loading area of a logistics depot. Against a wall next to a dock door stands a smart device locker: a waist-high row of three cabinets (about 90 cm), matte white / very light grey, softly rounded edges, no handles; the first cabinet has a black glass touch screen in its upper part with a round badge reader left of it, below it a grid of small drawers; the other cabinets are grids of drawers with fine soft grey gaps. One small drawer is open and glows soft blue from inside.
-
-A delivery driver in a dark work jacket with subtle reflective strips takes a rugged handheld barcode scanner out of the open drawer with one hand, holding the faulty scanner in the other, about to put it back in. Calm, competent, routine moment. Background: pallets, shelving and a roller door, softly blurred; through the dock door it is dark outside.
-
-Light: cool, even LED warehouse light, the blue drawer glow as the accent; no orange sodium light.
-
-Composition: person and locker in the middle of the frame, all important elements within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, 35 mm.
-
-Look: modern European workplace, cool neutral palette (white, grey, dark navy) with blue accents (#2E8EFF), natural pose, person not looking at the camera.
-
-Do not include: readable text, logos or company names (also not on jackets, boxes or vehicles); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; dramatic or cinematic grading.
-```
-
-### 6. Hospital network → `public/images/customers/hospital-network.jpg`
-Must match: *Night shift at three in the morning: a replacement device in minutes*
+### 5. Employees → `public/images/roles/employee.jpg`
+Must match: *An employee picking up a laptop from an open, blue-lit drawer*
 
 ```
 Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
 
-Scene: a quiet hospital ward corridor at about 3 a.m., dimmed night lighting, clean and calm. Against the corridor wall stands a smart device locker: a waist-high row of two cabinets (about 90 cm), matte white / very light grey, softly rounded edges, no handles; the first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left, below it small drawers with fine soft grey gaps. One small drawer is open and glows soft blue from inside, a plain tablet lying in it.
+Scene: a bright modern office in daylight, large windows, light floor, a few desks and plants far behind and softly blurred. Against a wall stands a smart device locker for company IT: a row of three cabinets with a matte white / very light grey finish, softly rounded edges and no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left of the screen and a small round camera lens to the right; below it a grid of small drawers and one wide drawer. The other cabinets are grids of drawers, separated by fine soft grey gaps. One wide drawer is pulled out and glows soft blue from inside (#2E8EFF).
 
-A nurse in light blue scrubs, with a staff ID badge on a lanyard, holds the badge to the reader with one hand and reaches for the tablet with the other. Focused, unhurried. Background: handrail, closed doors, a nurses' station softly lit and blurred; nobody else.
+An employee in smart casual clothes (around 30, relaxed, company badge on a lanyard) lifts a closed, plain silver-white laptop out of the open blue-lit drawer with both hands, glancing down at it. Quick, everyday moment, no IT person around.
 
-Light: soft, low night lighting with the screen and the blue drawer glow lighting the nurse's hands and face gently; cool tones.
+Composition: person and open drawer in the middle of the frame, all important elements within the central 60 % of the width and 70 % of the height (the site crops the edges to about 1.15 : 1 on desktop and 1.4 : 1 on phones); camera at chest height, three-quarter view, 35 to 50 mm.
 
-Composition: nurse and locker in the middle, all important elements within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, slight three-quarter angle.
+Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour; natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
 
-Look: modern European hospital, cool neutral palette (white, pale blue, grey) with blue accents (#2E8EFF), natural pose, person not looking at the camera.
-
-Do not include: patients, blood, medical procedures; readable text, signage, logos or names; watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; horror or dramatic grading.
+Do not include: readable text, logos or company names (also not on the badge or laptop); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; a sci-fi or cartoon look.
 ```
 
-### 7. Corporate office → `public/images/customers/office-head-office.jpg`
-Must match: *Replacement hardware in the office, without a trip to IT*
+### 6. Companies on a shared site → `public/images/roles/tenant.jpg`
+Must match: *Employees of two companies using one locker in a shared lobby*
 
 ```
 Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
 
-Scene: the bright lobby of a modern corporate head office in daylight: large windows, light stone floor, a few plants, a reception desk far behind and blurred. Against a wall stands a smart device locker: a waist-high row of three cabinets (about 90 cm), matte white / very light grey, softly rounded edges, no handles; the first cabinet has a black glass touch screen in its upper part with a round badge reader left of it and a small camera lens right of it, below it small drawers; the other cabinets are grids of drawers with fine soft grey gaps. One wide drawer is open and glows soft blue from inside.
+Scene: the large shared lobby of a modern office building that houses several companies, in daylight: glass facade, light stone floor, exposed concrete, a seating area and people passing far behind (blurred). Along one wall stands a long smart device locker for company IT: a row of four cabinets with a matte white / very light grey finish, softly rounded edges and no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left of it; the others are grids of small and wide drawers separated by fine soft grey gaps. Two drawers at opposite ends of the row are open and glow soft blue from inside (#2E8EFF).
 
-An employee in business casual clothes (around 40, relaxed) puts a closed, plain laptop into the open blue-lit drawer: the faulty one going back, a replacement laptop already tucked under the other arm. Quick, effortless moment on the way to a meeting.
+Two employees from different companies use the locker at the same time, a comfortable distance apart, each at their own drawer: one woman in a dark blazer with a navy lanyard takes a phone out of a small drawer on the left, one man in a light knit sweater with a grey lanyard places a laptop into a wide drawer on the right. They do not interact; it reads as one shared locker, used independently.
 
-Composition: person and locker in the middle, all important elements within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view.
+Composition: the locker row runs slightly diagonally through the middle of the frame, both people within the central 60 % of the width and 70 % of the height (the site crops the edges to about 1.15 : 1 on desktop and 1.4 : 1 on phones); camera at eye level, 35 mm.
 
-Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with blue accents (#2E8EFF), natural pose, person not looking at the camera. No warm orange cast.
+Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, concrete, pale ice blue) with blue accents; natural poses, nobody looking at the camera. No harsh shadows, no warm orange cast.
 
-Do not include: readable text, logos or company names; brand names on laptops; watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands.
-```
-
-### 8. Campus with ten companies → `public/images/customers/office-campus.jpg`
-Must match: *Ten companies, one system, one lobby*
-
-```
-Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
-
-Scene: the large shared lobby of a modern multi-company office campus in daylight: glass facade, exposed concrete, a seating area, people passing in the far background (blurred). Along one wall stands a long smart device locker: a waist-high row of five cabinets (about 90 cm), matte white / very light grey, softly rounded edges, no handles; the first cabinet has a black glass touch screen in its upper part with a round badge reader to its left, the others are grids of small and wide drawers with fine soft grey gaps. Two drawers at different ends are open and glow soft blue from inside.
-
-Two employees from different companies (different lanyard colours, different clothing styles) use the locker at the same time, a comfortable distance apart: one taps a badge at the screen, the other takes a phone out of an open drawer. It reads as one shared system, used independently.
-
-Composition: wide shot, the locker row running diagonally from the left into the middle, both people within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at eye level.
-
-Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, concrete, pale ice blue) with blue accents (#2E8EFF), natural poses, nobody looking at the camera.
-
-Do not include: readable text, signage, logos or company names; watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands.
+Do not include: readable text, signage, logos or company names (also not on lanyards); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; a sci-fi or cartoon look.
 ```
 
 ---
@@ -170,7 +132,7 @@ These are 3D renders, not photos, in the same look as the rest of the site's ill
 
 > **Style (part of every prompt below):** 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF) such as light lines, dots and rings on the floor, on a deep navy‑black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, no text, generous empty space around the objects.
 
-### 9. Checklist → `public/images/resources/checklist.jpg`
+### 7. Checklist → `public/images/resources/checklist.jpg`
 Card: *Everything your site needs before the first locker arrives*
 
 ```
@@ -183,7 +145,7 @@ Style: 3D render in a modern clay style: matte white and very light grey objects
 Do not include: any text, letters, numbers or logos; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
 ```
 
-### 10. Calculator → `public/images/resources/calculator.jpg`
+### 8. Calculator → `public/images/resources/calculator.jpg`
 Card: *See how much IT time Spind saves at your sites*
 
 ```
@@ -196,7 +158,7 @@ Style: 3D render in a modern clay style: matte white and very light grey objects
 Do not include: any text, letters, numbers, currency signs or logos; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
 ```
 
-### 11. Case studies → `public/images/resources/stories.jpg`
+### 9. Case studies → `public/images/resources/stories.jpg`
 Card: *How IT teams run handovers with Spind*
 
 ```
@@ -209,7 +171,7 @@ Style: 3D render in a modern clay style: matte white and very light grey objects
 Do not include: any text, letters, numbers or logos; red crosses (the hospital cross is white clay); bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
 ```
 
-### 12. Integrations guide → `public/images/resources/integrations.jpg`
+### 10. Integrations guide → `public/images/resources/integrations.jpg`
 Card: *How Spind connects to your systems and partners*
 
 ```
@@ -222,7 +184,7 @@ Style: 3D render in a modern clay style: matte white and very light grey objects
 Do not include: any text, letters, numbers or logos (the symbols are simple line icons only); bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
 ```
 
-### 13. Video → `public/images/resources/video.jpg`
+### 11. Video → `public/images/resources/video.jpg`
 Card: *A real pickup, from the request to the open drawer*
 
 ```
@@ -235,7 +197,7 @@ Style: 3D render in a modern clay style: matte white and very light grey objects
 Do not include: any text, letters, numbers, timecodes or logos; a film camera or clapperboard; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
 ```
 
-### 14. Partner programme → `public/images/resources/partners.jpg`
+### 12. Partner programme → `public/images/resources/partners.jpg`
 Card: *Become a Spind partner in your region*
 
 ```
