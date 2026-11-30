@@ -5,7 +5,8 @@ import { lp } from '../i18n';
  * it exists, the clay render of the use case until then), title + body on the right, no icon. Used in "More use cases".
  * stack: the picture on top (4:3, edge to edge) and title + body under it. Used in the home "Use cases" grid.
  * Product page (href + icon): line icon in a 48px washed square, title + body; used in "More of the product".
- * Arrow bottom right on hover.
+ * Hover (and keyboard focus): the card keeps its white fill; only the title turns blue and the arrow appears bottom
+ * right (product cards: the icon redraws in place). No fill change, no spotlight.
  */
 import UseCaseVisual from './UseCaseVisual.astro';
 interface Props {
@@ -22,7 +23,7 @@ const href = lp(Astro.currentLocale, Astro.props.href ?? `/use-cases/${slug}`);
 const icon = Astro.props.icon;
 const media = !icon && !!slug;
 ---
-<li class:list={['tile uc', { 'uc--media': media, 'uc--stack': media && stack }]} data-reveal="drawer" data-spot style={`--d:${delay}ms`}>
+<li class:list={['tile uc', { 'uc--media': media, 'uc--stack': media && stack }]} data-reveal="drawer" style={`--d:${delay}ms`}>
   {media
     ? <UseCaseVisual slug={slug} class="uc-media" sizes={sizes} />
     : <span class="uc-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={icon} pathLength="1" /></svg></span>}
@@ -35,8 +36,7 @@ const media = !icon && !!slug;
 
 <style>
   .uc { grid-column: 1 / -1; --rows: 2; }
-  /* Use case card: nav icon (same set as the mega menu) in a washed square, title + body, arrow bottom right.
-     Hover: fill only (washed card, blue icon box, icon redraws in place). Nothing moves. */
+  /* Link card: picture or icon, title + body, arrow bottom right. Hover: text colour and arrow only. Nothing moves. */
   .uc { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; gap: var(--spacing-gap-general-object-lg); align-items: start; transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), clip-path 750ms var(--ease-out) var(--d, 0ms); }
   .uc .title-body { min-width: 0; }
   .uc h3 { margin: 0; transition: color var(--dur-fast) var(--ease); }
@@ -45,10 +45,7 @@ const media = !icon && !!slug;
   .uc-link { text-decoration: none; }
   .uc-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
   .uc .arrow { position: absolute; right: var(--card-inset); bottom: var(--card-pad-block); font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-action-default); opacity: 0; transition: opacity var(--dur) var(--ease); }
-  .uc:hover, .uc:focus-within { background: var(--surface-action-washed); }
   .uc:hover h3, .uc:focus-within h3 { color: var(--text-action-default); }
-  .uc:hover .uc-icon, .uc:focus-within .uc-icon { background: var(--surface-action-default); }
-  .uc:hover .uc-icon svg, .uc:focus-within .uc-icon svg { stroke: var(--icon-neutral-onsurface); }
   .uc:hover .uc-icon path, .uc:focus-within .uc-icon path { animation: icon-draw 300ms var(--ease-out); }
   .uc:hover .arrow, .uc:focus-within .arrow { opacity: 1; }
   /* Use case: picture edge to edge on the left, full card height; text keeps the card padding. */
