@@ -583,9 +583,9 @@ export const de: SiteContent = {
     logHead: 'Aktivitätsprotokoll',
     logFieldsLabel: 'Jedes Mal erfasst',
     logFields: ['Person', 'Gerät und Seriennummer', 'Locker und Fach', 'Datum und Uhrzeit'],
-    benefitsTitle: 'Was sich für IT und Mitarbeitende ändert',
-    forIt: 'Für Ihr IT-Team',
-    forPeople: 'Für Mitarbeitende',
+    benefitsTitle: 'Was sich mit Spind ändert',
+    benefitsToday: 'Heute',
+    benefitsSpind: 'Mit Spind',
     connectsTitle: 'Womit es verbunden ist',
     connectsLink: 'Alle Integrationen',
     proofTitle: 'So nutzen IT-Teams es',
@@ -632,18 +632,14 @@ export const de: SiteContent = {
             { time: '14:20', event: 'Abgeholt und nachgefüllt', detail: 'Field-Service-Partner' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Keine Übergabetermine', text: 'Der Tausch läuft ohne Termin, Weg oder Anruf.' },
-            { title: 'Daten, die sich selbst pflegen', text: 'Welches Gerät bei wem ist, steht im Protokoll, sobald das Fach schließt.' },
-            { title: 'Defekte Geräte kommen zurück', text: 'Das alte Gerät wird im selben Besuch abgegeben, bereit für die Reparatur.' },
-          ],
-          people: [
-            { title: 'Am selben Tag wieder arbeitsfähig', text: 'Das Ersatzgerät wartet einsatzbereit im Locker.' },
-            { title: 'Zu jeder Uhrzeit', text: 'Frühschicht, Spätschicht oder Wochenende, der Locker ist offen.' },
-            { title: 'Kein Ticket, dem man nachläuft', text: 'Eine Anfrage oder ein Ausweis genügt, und das Fach öffnet sich.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Ein Termin für jeden Tausch', text: 'Die IT bucht für jedes Gerät einen Termin, läuft hin oder ruft an.' }, spind: { title: 'Keine Übergabetermine', text: 'Der Tausch läuft ohne Termin, Weg oder Anruf.' } },
+          { today: { title: 'Tagelang ohne funktionierendes Gerät', text: 'Der Ersatz muss erst bestellt, verschickt und eingerichtet werden.' }, spind: { title: 'Am selben Tag wieder arbeitsfähig', text: 'Das Ersatzgerät wartet einsatzbereit im Locker.' } },
+          { today: { title: 'Daten von Hand gepflegt', text: 'Jemand muss notieren, welches Gerät bei wem ist, und vergisst es oft.' }, spind: { title: 'Daten, die sich selbst pflegen', text: 'Welches Gerät bei wem ist, steht im Protokoll, sobald das Fach schließt.' } },
+          { today: { title: 'Nur zu Bürozeiten', text: 'Ein Gerät, das in der Frühschicht ausfällt, wartet, bis der Schalter öffnet.' }, spind: { title: 'Zu jeder Uhrzeit', text: 'Frühschicht, Spätschicht oder Wochenende, der Locker ist offen.' } },
+          { today: { title: 'Defekte Geräte verschwinden', text: 'Kaputte Geräte liegen in Schubladen und kommen nie zur Reparatur.' }, spind: { title: 'Defekte Geräte kommen zurück', text: 'Das alte Gerät wird im selben Besuch abgegeben, bereit für die Reparatur.' } },
+          { today: { title: 'Einem Ticket nachlaufen', text: 'Mitarbeitende fragen per Mail und Telefon nach, bis jemand antwortet.' }, spind: { title: 'Kein Ticket, dem man nachläuft', text: 'Eine Anfrage oder ein Ausweis genügt, und das Fach öffnet sich.' } },
+        ],
         connects: [
           { key: 'access', text: 'Mitarbeitende öffnen das Fach mit dem Ausweis, den sie ohnehin dabeihaben.' },
           { key: 'endpoint', text: 'Das Ersatzgerät ist registriert und abgesichert, bevor es ins Fach kommt.' },
@@ -697,18 +693,14 @@ export const de: SiteContent = {
             { time: 'Mo 08:31', event: 'Laptops zurückgegeben', detail: '5 von 5 · Leihe geschlossen' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Ein Pool statt einer Tabelle', text: 'Leihgeräte liegen im Locker, ihr Status steht in unserer Anwendung.' },
-            { title: 'Rückgaben ohne Nachlaufen', text: 'Die Erinnerung geht vor dem Ende der Leihe von selbst raus.' },
-            { title: 'Weniger Geräte kaufen', text: 'Ein gemeinsamer Pool deckt kurze Bedarfe, die sonst Neukäufe wären.' },
-          ],
-          people: [
-            { title: 'Ein Gerät zum Projektstart', text: 'Am selben Tag abholen, auch vor oder nach der Bürozeit.' },
-            { title: 'Ein klares Enddatum', text: 'Alle wissen, wann das Gerät zurück sein muss.' },
-            { title: 'Rückgabe im Vorbeigehen', text: 'Auf dem Weg nach draußen ins Fach legen, ganz ohne Termin.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Eine Tabelle voller Leihen', text: 'Wer welches Leihgerät hat, steht in einer Datei, die nie aktuell ist.' }, spind: { title: 'Ein Pool statt einer Tabelle', text: 'Leihgeräte liegen im Locker, ihr Status steht in unserer Anwendung.' } },
+          { today: { title: 'Warten auf ein Leihgerät', text: 'Das Projekt startet, das Gerät kommt aber erst Tage später.' }, spind: { title: 'Ein Gerät zum Projektstart', text: 'Am selben Tag abholen, auch vor oder nach der Bürozeit.' } },
+          { today: { title: 'Jeder Rückgabe nachlaufen', text: 'Die IT schreibt Erinnerungen von Hand, wenn eine Leihe überzieht.' }, spind: { title: 'Rückgaben ohne Nachlaufen', text: 'Die Erinnerung geht vor dem Ende der Leihe von selbst raus.' } },
+          { today: { title: 'Kein klares Enddatum', text: 'Niemand weiß genau, wann das Gerät zurückgehen soll.' }, spind: { title: 'Ein klares Enddatum', text: 'Alle wissen, wann das Gerät zurück sein muss.' } },
+          { today: { title: 'Neugeräte für kurze Bedarfe', text: 'Ohne Pool bedeutet ein Projekt von zwei Wochen einen Neukauf.' }, spind: { title: 'Weniger Geräte kaufen', text: 'Ein gemeinsamer Pool deckt kurze Bedarfe, die sonst Neukäufe wären.' } },
+          { today: { title: 'Ein Termin für die Rückgabe', text: 'Für die Rückgabe muss erst ein Termin mit der IT gefunden werden.' }, spind: { title: 'Rückgabe im Vorbeigehen', text: 'Auf dem Weg nach draußen ins Fach legen, ganz ohne Termin.' } },
+        ],
         connects: [
           { key: 'access', text: 'Ausleihende öffnen das Fach mit ihrem eigenen Ausweis.' },
           { key: 'endpoint', text: 'Leihgeräte werden zwischen zwei Leihen über Ihr MDM zurückgesetzt.' },
@@ -762,18 +754,14 @@ export const de: SiteContent = {
             { time: 'Fr 07:31', event: 'Ersatzgerät entnommen', detail: 'Smartphone SN …7741 · zugewiesen' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Erst sichern, dann ersetzen', text: 'Sperren und Ersatz ausgeben sind ein Ablauf.' },
-            { title: 'Ein Nachweis für jedes Audit', text: 'Jeder Verlust ist mit Person, Gerät und Zeit dokumentiert.' },
-            { title: 'Kein Kurier für ein Smartphone', text: 'Der Ersatz ist schon vor Ort, nicht in einem Paket.' },
-          ],
-          people: [
-            { title: 'In Stunden wieder erreichbar', text: 'Der Ersatz wartet am eigenen Standort.' },
-            { title: 'Eine Meldung statt drei Anrufen', text: 'Einmal melden, den Rest übernimmt die IT.' },
-            { title: 'Auch in der Nachtschicht', text: 'Der Locker gibt Ersatz zu jeder Uhrzeit aus.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Sperren und Ersetzen getrennt', text: 'Das verlorene Gerät wird in einem Tool gesperrt, das neue in einem anderen bestellt.' }, spind: { title: 'Erst sichern, dann ersetzen', text: 'Sperren und Ersatz ausgeben sind ein Ablauf.' } },
+          { today: { title: 'Tagelang ohne Smartphone', text: 'Der Ersatz kommt per Kurier, oft erst zwei Tage später.' }, spind: { title: 'In Stunden wieder erreichbar', text: 'Der Ersatz wartet am eigenen Standort.' } },
+          { today: { title: 'Lücken im Nachweis', text: 'Wer wann was verloren hat, ist beim nächsten Audit schwer zu belegen.' }, spind: { title: 'Ein Nachweis für jedes Audit', text: 'Jeder Verlust ist mit Person, Gerät und Zeit dokumentiert.' } },
+          { today: { title: 'Drei Anrufe für eine Meldung', text: 'Servicedesk, Führungskraft und IT wollen es jeweils einzeln wissen.' }, spind: { title: 'Eine Meldung statt drei Anrufen', text: 'Einmal melden, den Rest übernimmt die IT.' } },
+          { today: { title: 'Ein Kurier für jedes Smartphone', text: 'Jeder Ersatz wird verpackt, verschickt und bis zum Standort verfolgt.' }, spind: { title: 'Kein Kurier für ein Smartphone', text: 'Der Ersatz ist schon vor Ort, nicht in einem Paket.' } },
+          { today: { title: 'Nachts geht nichts', text: 'Ein Smartphone, das in der Nachtschicht verloren geht, wartet bis zum Morgen.' }, spind: { title: 'Auch in der Nachtschicht', text: 'Der Locker gibt Ersatz zu jeder Uhrzeit aus.' } },
+        ],
         connects: [
           { key: 'endpoint', text: 'Sperrt das verlorene Gerät und registriert den Ersatz.' },
           { key: 'teams', text: 'Mitarbeitende melden den Verlust im Chat.' },
@@ -828,18 +816,14 @@ export const de: SiteContent = {
             { time: 'Fr 17:00', event: 'Stand Welle 3', detail: '96 erledigt · 18 offen · 6 abgelaufen' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Keine Terminplanung', text: 'Mitarbeitende tauschen in einem Zeitfenster, nicht zu einem gebuchten Termin.' },
-            { title: 'Altgeräte kommen zurück', text: 'Rückgabe und Abholung passieren im selben Besuch am Locker.' },
-            { title: 'Der Rollout live im Blick', text: 'Offene, erledigte und abgelaufene Tausche pro Standort an einem Ort.' },
-          ],
-          people: [
-            { title: 'Tauschen, wann es passt', text: 'Vor der Arbeit, nach dem Mittag oder auf dem Heimweg.' },
-            { title: 'Ein einsatzbereites Gerät', text: 'Vorbereitet und registriert, bevor es ins Fach kommt.' },
-            { title: 'Ein Weg, zwei Erledigungen', text: 'Altgerät abgeben und neues Gerät mitnehmen im selben Besuch.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Ein Termin pro Person', text: 'Die IT plant Hunderte Termine und verschiebt die verpassten.' }, spind: { title: 'Keine Terminplanung', text: 'Mitarbeitende tauschen in einem Zeitfenster, nicht zu einem gebuchten Termin.' } },
+          { today: { title: 'Tausch zur festen Uhrzeit', text: 'Mitarbeitende unterbrechen die Arbeit für einen Termin, den jemand anderes gewählt hat.' }, spind: { title: 'Tauschen, wann es passt', text: 'Vor der Arbeit, nach dem Mittag oder auf dem Heimweg.' } },
+          { today: { title: 'Altgeräte bleiben draußen', text: 'Ausgemusterte Laptops liegen noch lange nach dem Tausch in Schreibtischen.' }, spind: { title: 'Altgeräte kommen zurück', text: 'Rückgabe und Abholung passieren im selben Besuch am Locker.' } },
+          { today: { title: 'Einrichten am ersten Morgen', text: 'Das neue Gerät braucht noch Registrierung und Updates, bevor es läuft.' }, spind: { title: 'Ein einsatzbereites Gerät', text: 'Vorbereitet und registriert, bevor es ins Fach kommt.' } },
+          { today: { title: 'Der Fortschritt in einer Tabelle', text: 'Wer schon getauscht hat, wird pro Standort von Hand gesammelt.' }, spind: { title: 'Der Rollout live im Blick', text: 'Offene, erledigte und abgelaufene Tausche pro Standort an einem Ort.' } },
+          { today: { title: 'Zwei Wege für einen Tausch', text: 'Altgerät abgeben und Neugerät abholen sind zwei getrennte Termine.' }, spind: { title: 'Ein Weg, zwei Erledigungen', text: 'Altgerät abgeben und neues Gerät mitnehmen im selben Besuch.' } },
+        ],
         connects: [
           { key: 'endpoint', text: 'Neue Geräte sind registriert, bevor sie ins Fach kommen.' },
           { key: 'lissa', text: 'Alte und neue Geräte wechseln im Asset-Datensatz den Besitzer.' },
@@ -893,18 +877,14 @@ export const de: SiteContent = {
             { time: 'Mo 07:52', event: 'Paket abgeholt', detail: 'Laptop, Smartphone, Headset · zugewiesen' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Einmal zentral vorbereiten', text: 'Pakete werden an einem Ort zugewiesen und erreichen jeden Standort gleich.' },
-            { title: 'Keine Übergabe am ersten Tag', text: 'Niemand muss um 8:00 Uhr in der Filiale sein.' },
-            { title: 'Klare Zuständigkeit', text: 'Jedes Gerät ist ab der ersten Abholung der neuen Person zugeordnet.' },
-          ],
-          people: [
-            { title: 'Arbeiten ab der ersten Minute', text: 'Das Paket wartet am eigenen Standort.' },
-            { title: 'Willkommen statt Warten', text: 'Der Code kommt vor dem ersten Tag, ganz ohne Ticket.' },
-            { title: 'Gleich an jedem Standort', text: 'Filialen ohne IT onboarden genauso wie die Zentrale.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Pakete pro Standort gepackt', text: 'Jede Filiale packt und übergibt ihre Pakete selbst, jede ein wenig anders.' }, spind: { title: 'Einmal zentral vorbereiten', text: 'Pakete werden an einem Ort zugewiesen und erreichen jeden Standort gleich.' } },
+          { today: { title: 'Der erste Tag ohne Laptop', text: 'Neue Mitarbeitende verbringen die ersten Stunden mit Warten auf ihre Ausstattung.' }, spind: { title: 'Arbeiten ab der ersten Minute', text: 'Das Paket wartet am eigenen Standort.' } },
+          { today: { title: 'Jemand um 8:00 Uhr vor Ort', text: 'Die Übergabe am ersten Tag braucht die IT in der Filiale, bevor die Arbeit beginnt.' }, spind: { title: 'Keine Übergabe am ersten Tag', text: 'Niemand muss um 8:00 Uhr in der Filiale sein.' } },
+          { today: { title: 'Ein Ticket am ersten Tag', text: 'Die erste Aufgabe ist die Frage, wo der Laptop ist.' }, spind: { title: 'Willkommen statt Warten', text: 'Der Code kommt vor dem ersten Tag, ganz ohne Ticket.' } },
+          { today: { title: 'Unklare Zuordnung', text: 'Eilig übergebene Geräte werden später zugeordnet oder gar nicht.' }, spind: { title: 'Klare Zuständigkeit', text: 'Jedes Gerät ist ab der ersten Abholung der neuen Person zugeordnet.' } },
+          { today: { title: 'Filialen kommen zuletzt', text: 'Standorte ohne IT warten länger als die Zentrale.' }, spind: { title: 'Gleich an jedem Standort', text: 'Filialen ohne IT onboarden genauso wie die Zentrale.' } },
+        ],
         connects: [
           { key: 'hr', text: 'Eine neue Person im HR-System bereitet die Paketanfrage vor.' },
           { key: 'sso', text: 'Die neue Person meldet sich mit der Unternehmensidentität an.' },
@@ -958,18 +938,14 @@ export const de: SiteContent = {
             { time: 'Mo 09:30', event: 'Zum Löschen abgeholt', detail: 'Field-Partner' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Kein Nachlaufen mehr', text: 'Rückgabeanfrage und Status liegen an einem Ort.' },
-            { title: 'Ein Protokoll pro Person', text: 'Jedes Gerät wird mit Person und Zeit ein- und ausgebucht.' },
-            { title: 'Zurück in den Pool', text: 'Zurückgegebene Geräte werden gelöscht und für die nächste Person aufbereitet.' },
-          ],
-          people: [
-            { title: 'Letzter Tag, jede Uhrzeit', text: 'Die Rückgabe richtet sich nach der Person, nicht nach dem IT-Schalter.' },
-            { title: 'Keine Übergabe nötig', text: 'Alles kommt in ein Fach, und der Abschied kann weitergehen.' },
-            { title: 'Ein sauberer Abschluss', text: 'Die Rückgabe ist dokumentiert, also fragt später niemand mehr nach.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Jeder Person nachlaufen', text: 'Die IT erinnert so lange, bis die Geräte endlich zurückkommen.' }, spind: { title: 'Kein Nachlaufen mehr', text: 'Rückgabeanfrage und Status liegen an einem Ort.' } },
+          { today: { title: 'Rückgabe zu Schalterzeiten', text: 'Wer geht, muss die Rückgabe um die Zeiten des IT-Schalters herum planen.' }, spind: { title: 'Letzter Tag, jede Uhrzeit', text: 'Die Rückgabe richtet sich nach der Person, nicht nach dem IT-Schalter.' } },
+          { today: { title: 'Kein Nachweis der Rückgabe', text: 'Ob die Ausstattung zurückkam, ist Monate später schwer zu belegen.' }, spind: { title: 'Ein Protokoll pro Person', text: 'Jedes Gerät wird mit Person und Zeit ein- und ausgebucht.' } },
+          { today: { title: 'Eine Übergabe organisieren', text: 'Jemand aus der IT muss da sein, um die Geräte anzunehmen.' }, spind: { title: 'Keine Übergabe nötig', text: 'Alles kommt in ein Fach, und der Abschied kann weitergehen.' } },
+          { today: { title: 'Geräte verstauben im Schrank', text: 'Zurückgegebene Geräte stapeln sich, bevor jemand sie für die Wiederverwendung löscht.' }, spind: { title: 'Zurück in den Pool', text: 'Zurückgegebene Geräte werden gelöscht und für die nächste Person aufbereitet.' } },
+          { today: { title: 'Nachfragen nach dem Austritt', text: 'Ehemalige werden Wochen nach dem letzten Tag noch nach Geräten gefragt.' }, spind: { title: 'Ein sauberer Abschluss', text: 'Die Rückgabe ist dokumentiert, also fragt später niemand mehr nach.' } },
+        ],
         connects: [
           { key: 'hr', text: 'Ein Austrittsdatum im HR-System bereitet die Rückgabe vor.' },
           { key: 'access', text: 'Ausscheidende öffnen ein leeres Fach mit Ausweis oder QR-Code.' },
@@ -1023,18 +999,14 @@ export const de: SiteContent = {
             { time: '15:05', event: 'Depot Nord · Fächer befüllt', detail: 'Field-Partner' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Ein Prozess überall', text: 'Jeder Standort folgt denselben Schritten in derselben Anwendung.' },
-            { title: 'Weniger Fahrten', text: 'Die IT fährt keine Geräte mehr zwischen Standorten hin und her.' },
-            { title: 'Ein Partnernetz', text: 'Wir steuern die Partner, die Ihre Locker vor Ort betreuen.' },
-          ],
-          people: [
-            { title: 'Der Service der Zentrale', text: 'Auch in der Filiale gibt es Ersatz genauso schnell.' },
-            { title: 'Offen in jeder Schicht', text: 'Werke und Lager laufen rund um die Uhr, der Locker auch.' },
-            { title: 'Kein Warten auf die IT', text: 'Das Gerät ist schon vor Ort.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Ein Prozess pro Standort', text: 'Jede Filiale handhabt Geräte auf ihre eigene Art.' }, spind: { title: 'Ein Prozess überall', text: 'Jeder Standort folgt denselben Schritten in derselben Anwendung.' } },
+          { today: { title: 'Langsamerer Service in Filialen', text: 'Die Zentrale bekommt Ersatz zuerst, die Filialen warten.' }, spind: { title: 'Der Service der Zentrale', text: 'Auch in der Filiale gibt es Ersatz genauso schnell.' } },
+          { today: { title: 'Geräte durch die Gegend fahren', text: 'Die IT verbringt Stunden auf der Straße zwischen den Standorten.' }, spind: { title: 'Weniger Fahrten', text: 'Die IT fährt keine Geräte mehr zwischen Standorten hin und her.' } },
+          { today: { title: 'Zu, wenn die Schicht läuft', text: 'Werke und Lager arbeiten rund um die Uhr, der IT-Schalter nicht.' }, spind: { title: 'Offen in jeder Schicht', text: 'Werke und Lager laufen rund um die Uhr, der Locker auch.' } },
+          { today: { title: 'Lokale Partner steuern', text: 'Jeder Standort hat eigene Ansprechpartner, Verträge und Anrufe.' }, spind: { title: 'Ein Partnernetz', text: 'Wir steuern die Partner, die Ihre Locker vor Ort betreuen.' } },
+          { today: { title: 'Warten auf den IT-Besuch', text: 'Die Lösung kommt, wenn die IT das nächste Mal vor Ort ist.' }, spind: { title: 'Kein Warten auf die IT', text: 'Das Gerät ist schon vor Ort.' } },
+        ],
         connects: [
           { key: 'lissa', text: 'Jeder Locker, jedes Fach und Gerät aller Standorte in einem Datensatz.' },
           { key: 'sso', text: 'Eine Unternehmensidentität öffnet Locker an jedem Standort.' },

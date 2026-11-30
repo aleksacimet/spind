@@ -48,7 +48,8 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
   /* Point where the phase starts: an open square that fills when the run reaches it. */
   .tl-pt { position: absolute; z-index: 1; width: var(--pt); height: var(--pt); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--line) var(--neutral-300); transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
   .tl-seg { position: absolute; background: var(--surface-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
-  .tl-label { color: var(--text-neutral-subtle); transition: color var(--dur-fast) var(--ease); }
+  /* Phones: each phase's weeks in the body text style (overrides the uppercase .label), like every time and date on the site. */
+  .tl-label { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0; text-transform: none; color: var(--text-neutral-body); transition: color var(--dur-fast) var(--ease); }
   .tl-phase h3 { transition: color var(--dur-fast) var(--ease); }
   .tl-text { color: var(--text-neutral-body); }
 
@@ -65,7 +66,8 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
     /* Desktop: one column per week; each phase starts on its week. */
     .tl-ruler, .tl-phases { display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); }
     .tl-ruler { list-style: none; padding: 0; margin-bottom: var(--spacing-gap-text-lg); }
-    .tl-ruler li { font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--text-neutral-decorative); transition: color var(--dur-fast) var(--ease); }
+    /* Week labels in the body text style, like every time and date on the site. */
+    .tl-ruler li { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); white-space: nowrap; color: var(--text-neutral-decorative); transition: color var(--dur-fast) var(--ease); }
 
     .tl-track { left: 0; right: 0; top: calc(var(--pt) / 2 - var(--line) / 2); bottom: auto; width: auto; height: var(--line); }
     .tl-run { transform-origin: left; }
@@ -90,7 +92,7 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
   }
   /* Reached (always on without motion): points filled light blue, week numbers in ink. */
   .tl-pt { background: var(--primary-300); box-shadow: inset 0 0 0 var(--line) var(--primary-300); }
-  .tl-ruler li { color: var(--text-neutral-subtle); }
+  .tl-ruler li { color: var(--text-neutral-body); }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .tl:not(.is-visible) .tl-pt { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--line) var(--neutral-300); }
     :global(.js) .tl:not(.is-visible) .tl-ruler li { color: var(--text-neutral-decorative); }

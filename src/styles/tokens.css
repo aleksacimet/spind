@@ -18,6 +18,7 @@
   --ice-white: #FFFFFF; --ice-black: #000000; --ice-white-20: rgba(255, 255, 255, 0.2);
 
   --red-50: #FDECEA; --red-500: #E05B43; --red-700: #A83A27;
+  --green-50: #DDF3E8; --green-500: #2F9E6B; --green-700: #17663F;
 
   /* CTA yellow and the indigo of the primary button (LISSA action colour) */
   --yellow-500: #FFDA1F; --yellow-600: #F2C800; --yellow-700: #D9B300;
@@ -46,6 +47,7 @@
   --neutral-white: var(--ice-white); --neutral-black: var(--ice-black); --neutral-white-20: var(--ice-white-20);
 
   --error-50: var(--red-50); --error-500: var(--red-500); --error-700: var(--red-700);
+  --success-50: var(--green-50); --success-500: var(--green-500); --success-700: var(--green-700);
   --highlight-500: var(--yellow-500); --highlight-600: var(--yellow-600); --highlight-700: var(--yellow-700);
   --accent-500: var(--indigo-500); --accent-600: var(--indigo-600); --accent-700: var(--indigo-700);
   --neutral-grid: var(--ice-1000-5);
@@ -90,6 +92,7 @@
   --icon-action-default: var(--primary-500);
   --icon-action-strong: var(--primary-600);
   --icon-status-error: var(--error-500);
+  --icon-status-success: var(--success-500);
   /* Border */
   --border-neutral-default: var(--line); /* one hairline colour for every grid line, card edge and divider */
   --border-neutral-strong: var(--neutral-500);

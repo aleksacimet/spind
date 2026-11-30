@@ -695,9 +695,10 @@ const en = {
     logHead: 'Activity log',
     logFieldsLabel: 'Recorded every time',
     logFields: ['Person', 'Device and serial number', 'Locker and drawer', 'Date and time'],
-    benefitsTitle: 'What changes for IT and for employees',
-    forIt: 'For your IT team',
-    forPeople: 'For employees',
+    benefitsTitle: 'What changes with Spind',
+    /** "What changes": the two sides of every row, today (red cross) and with Spind (green check). */
+    benefitsToday: 'Today',
+    benefitsSpind: 'With Spind',
     connectsTitle: 'What it connects to',
     connectsLink: 'See all integrations',
     proofTitle: 'How IT teams use it',
@@ -744,18 +745,14 @@ const en = {
             { time: '14:20', event: 'Collected and refilled', detail: 'Field service partner' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'No handover appointments', text: 'Swaps run without a slot, a walk or a phone call.' },
-            { title: 'Records that update themselves', text: 'Which device went to whom is in the log the moment the drawer closes.' },
-            { title: 'Faulty devices come back', text: 'The old device is returned in the same visit, ready for repair.' },
-          ],
-          people: [
-            { title: 'Working again the same day', text: 'The replacement is waiting in the locker, ready to use.' },
-            { title: 'At any hour', text: 'Early shift, late shift or weekend, the locker is open.' },
-            { title: 'No ticket to chase', text: 'One request or one badge tap, and the drawer opens.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'An appointment for every swap', text: 'IT books a slot, walks over or calls for each device.' }, spind: { title: 'No handover appointments', text: 'Swaps run without a slot, a walk or a phone call.' } },
+          { today: { title: 'Days without a working device', text: 'The replacement has to be ordered, shipped and set up first.' }, spind: { title: 'Working again the same day', text: 'The replacement is waiting in the locker, ready to use.' } },
+          { today: { title: 'Records kept by hand', text: 'Someone has to note which device went to whom, and often forgets.' }, spind: { title: 'Records that update themselves', text: 'Which device went to whom is in the log the moment the drawer closes.' } },
+          { today: { title: 'Only during office hours', text: 'A device that breaks on the early shift waits until the desk opens.' }, spind: { title: 'At any hour', text: 'Early shift, late shift or weekend, the locker is open.' } },
+          { today: { title: 'Faulty devices go missing', text: 'Broken devices sit in drawers and never make it to repair.' }, spind: { title: 'Faulty devices come back', text: 'The old device is returned in the same visit, ready for repair.' } },
+          { today: { title: 'A ticket to chase', text: 'Employees follow up by mail and phone until someone answers.' }, spind: { title: 'No ticket to chase', text: 'One request or one badge tap, and the drawer opens.' } },
+        ],
         connects: [
           { key: 'access', text: 'Employees open the drawer with the badge they already carry.' },
           { key: 'endpoint', text: 'The replacement is enrolled and secured before it goes in.' },
@@ -809,18 +806,14 @@ const en = {
             { time: 'Mon 08:31', event: 'Laptops returned', detail: '5 of 5 · loan closed' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'A pool instead of a spreadsheet', text: 'Loan devices live in the locker, with their status in our application.' },
-            { title: 'Returns without chasing', text: 'The reminder goes out by itself before the loan ends.' },
-            { title: 'Fewer devices to buy', text: 'A shared pool covers short needs that would otherwise mean new purchases.' },
-          ],
-          people: [
-            { title: 'A device when the project starts', text: 'Pick it up the same day, also before or after office hours.' },
-            { title: 'A clear end date', text: 'Everyone knows when the device is due back.' },
-            { title: 'Return in passing', text: 'Drop it in a drawer on the way out, no appointment needed.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'A spreadsheet of loans', text: 'Who has which loan device lives in a file that is never up to date.' }, spind: { title: 'A pool instead of a spreadsheet', text: 'Loan devices live in the locker, with their status in our application.' } },
+          { today: { title: 'Waiting for a loan device', text: 'The project starts, but the device arrives days later.' }, spind: { title: 'A device when the project starts', text: 'Pick it up the same day, also before or after office hours.' } },
+          { today: { title: 'Chasing every return', text: 'IT writes reminders by hand when a loan runs over.' }, spind: { title: 'Returns without chasing', text: 'The reminder goes out by itself before the loan ends.' } },
+          { today: { title: 'No clear end date', text: 'Nobody is sure when the device should go back.' }, spind: { title: 'A clear end date', text: 'Everyone knows when the device is due back.' } },
+          { today: { title: 'New devices for short needs', text: 'Without a pool, a two-week project means a new purchase.' }, spind: { title: 'Fewer devices to buy', text: 'A shared pool covers short needs that would otherwise mean new purchases.' } },
+          { today: { title: 'A return appointment', text: 'Handing the device back means finding a time with IT.' }, spind: { title: 'Return in passing', text: 'Drop it in a drawer on the way out, no appointment needed.' } },
+        ],
         connects: [
           { key: 'access', text: 'Borrowers open the drawer with their own badge.' },
           { key: 'endpoint', text: 'Loan devices are reset through your MDM between two loans.' },
@@ -874,18 +867,14 @@ const en = {
             { time: 'Fri 07:31', event: 'Replacement taken', detail: 'Phone SN …7741 · assigned' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Secure first, then replace', text: 'Blocking the lost device and handing out a new one are one flow.' },
-            { title: 'A record for every audit', text: 'Each loss is documented with person, device and time.' },
-            { title: 'No courier for a phone', text: 'The replacement is already on site, not in a parcel.' },
-          ],
-          people: [
-            { title: 'Back online within hours', text: 'The replacement is waiting at their own site.' },
-            { title: 'One report, not three calls', text: 'Report it once, and IT takes it from there.' },
-            { title: 'Also on the night shift', text: 'The locker hands out replacements at any hour.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Blocking and replacing apart', text: 'The lost device is blocked in one tool and the new one ordered in another.' }, spind: { title: 'Secure first, then replace', text: 'Blocking the lost device and handing out a new one are one flow.' } },
+          { today: { title: 'Days without a phone', text: 'The replacement comes by courier, often two days later.' }, spind: { title: 'Back online within hours', text: 'The replacement is waiting at their own site.' } },
+          { today: { title: 'Gaps in the record', text: 'Who lost what and when is hard to prove at the next audit.' }, spind: { title: 'A record for every audit', text: 'Each loss is documented with person, device and time.' } },
+          { today: { title: 'Three calls to report it', text: 'Service desk, manager and IT each need to hear about it.' }, spind: { title: 'One report, not three calls', text: 'Report it once, and IT takes it from there.' } },
+          { today: { title: 'A courier for every phone', text: 'Each replacement is packed, shipped and tracked to the site.' }, spind: { title: 'No courier for a phone', text: 'The replacement is already on site, not in a parcel.' } },
+          { today: { title: 'Nothing at night', text: 'A phone lost on the night shift waits for the morning.' }, spind: { title: 'Also on the night shift', text: 'The locker hands out replacements at any hour.' } },
+        ],
         connects: [
           { key: 'endpoint', text: 'Blocks the lost device and enrolls the replacement.' },
           { key: 'teams', text: 'Employees report the loss in chat.' },
@@ -940,18 +929,14 @@ const en = {
             { time: 'Fri 17:00', event: 'Wave 3 status', detail: '96 done · 18 pending · 6 expired' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'No slot planning', text: 'Employees exchange within a window, not at a booked time.' },
-            { title: 'Old devices come back', text: 'Return and pickup happen in the same visit to the locker.' },
-            { title: 'A live view of the rollout', text: 'Pending, done and expired exchanges per site in one place.' },
-          ],
-          people: [
-            { title: 'Exchange when it suits them', text: 'Before work, after lunch or on the way home.' },
-            { title: 'A ready-to-use device', text: 'Staged and enrolled before it goes into the drawer.' },
-            { title: 'One stop, two jobs', text: 'Hand in the old device and take the new one in the same visit.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'A slot for every employee', text: 'IT plans hundreds of appointments and reschedules the missed ones.' }, spind: { title: 'No slot planning', text: 'Employees exchange within a window, not at a booked time.' } },
+          { today: { title: 'Exchange at a set time', text: 'Employees leave their work for a slot someone else picked.' }, spind: { title: 'Exchange when it suits them', text: 'Before work, after lunch or on the way home.' } },
+          { today: { title: 'Old devices stay out', text: 'Retired laptops linger in desks long after the new one arrived.' }, spind: { title: 'Old devices come back', text: 'Return and pickup happen in the same visit to the locker.' } },
+          { today: { title: 'Setup on the first morning', text: 'The new device still needs enrolment and updates before it works.' }, spind: { title: 'A ready-to-use device', text: 'Staged and enrolled before it goes into the drawer.' } },
+          { today: { title: 'Progress in a spreadsheet', text: 'Who has swapped and who has not is collected by hand per site.' }, spind: { title: 'A live view of the rollout', text: 'Pending, done and expired exchanges per site in one place.' } },
+          { today: { title: 'Two trips for one exchange', text: 'Handing in the old device and collecting the new one are separate visits.' }, spind: { title: 'One stop, two jobs', text: 'Hand in the old device and take the new one in the same visit.' } },
+        ],
         connects: [
           { key: 'endpoint', text: 'New devices are enrolled before they reach the drawer.' },
           { key: 'lissa', text: 'Old and new devices change owners in the asset record.' },
@@ -1005,18 +990,14 @@ const en = {
             { time: 'Mon 07:52', event: 'Kit collected', detail: 'Laptop, phone, headset · assigned' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'Prepare once, centrally', text: 'Kits are assigned in one place and reach every site the same way.' },
-            { title: 'No first-day handover', text: 'Nobody needs to be at the branch at 8:00.' },
-            { title: 'Clear ownership', text: 'Each device is assigned to the new hire from the first pickup.' },
-          ],
-          people: [
-            { title: 'Working from minute one', text: 'The kit is waiting at their own site.' },
-            { title: 'A welcome, not a wait', text: 'The code arrives before the first day, with no ticket to write.' },
-            { title: 'The same at every site', text: 'Branches without IT onboard just like headquarters.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Kits prepared per site', text: 'Each branch packs and hands out its own kits, each a bit differently.' }, spind: { title: 'Prepare once, centrally', text: 'Kits are assigned in one place and reach every site the same way.' } },
+          { today: { title: 'Day one without a laptop', text: 'New hires spend their first hours waiting for their equipment.' }, spind: { title: 'Working from minute one', text: 'The kit is waiting at their own site.' } },
+          { today: { title: 'Someone on site at 8:00', text: 'A first-day handover needs IT at the branch before work starts.' }, spind: { title: 'No first-day handover', text: 'Nobody needs to be at the branch at 8:00.' } },
+          { today: { title: 'A ticket on the first day', text: 'The first task is asking where the laptop is.' }, spind: { title: 'A welcome, not a wait', text: 'The code arrives before the first day, with no ticket to write.' } },
+          { today: { title: 'Unclear ownership', text: 'Devices handed over in a hurry are assigned later, or not at all.' }, spind: { title: 'Clear ownership', text: 'Each device is assigned to the new hire from the first pickup.' } },
+          { today: { title: 'Branches come second', text: 'Sites without IT wait longer than headquarters.' }, spind: { title: 'The same at every site', text: 'Branches without IT onboard just like headquarters.' } },
+        ],
         connects: [
           { key: 'hr', text: 'A new hire in your HR system prepares the kit request.' },
           { key: 'sso', text: 'The new hire signs in with the corporate identity.' },
@@ -1070,18 +1051,14 @@ const en = {
             { time: 'Mon 09:30', event: 'Collected for wiping', detail: 'Field partner' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'No more chasing', text: 'The return request and its status sit in one place.' },
-            { title: 'An audit trail per leaver', text: 'Each device is logged in and out with person and time.' },
-            { title: 'Back into the pool', text: 'Returned devices are wiped and refurbished for the next employee.' },
-          ],
-          people: [
-            { title: 'Last day, any hour', text: 'Returns fit the leaver’s schedule, not the IT desk’s.' },
-            { title: 'No handover needed', text: 'Everything goes into one drawer, and the goodbye can go on.' },
-            { title: 'A clean finish', text: 'The return is on record, so nobody asks for it again later.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'Chasing every leaver', text: 'IT sends reminders until the devices finally come back.' }, spind: { title: 'No more chasing', text: 'The return request and its status sit in one place.' } },
+          { today: { title: 'Return during desk hours', text: 'Leavers have to fit the return around the IT desk’s hours.' }, spind: { title: 'Last day, any hour', text: 'Returns fit the leaver’s schedule, not the IT desk’s.' } },
+          { today: { title: 'No proof of return', text: 'Whether the kit came back is hard to show months later.' }, spind: { title: 'An audit trail per leaver', text: 'Each device is logged in and out with person and time.' } },
+          { today: { title: 'A handover to arrange', text: 'Someone from IT has to be there to take the devices.' }, spind: { title: 'No handover needed', text: 'Everything goes into one drawer, and the goodbye can go on.' } },
+          { today: { title: 'Devices gather dust', text: 'Returned devices pile up before anyone wipes them for reuse.' }, spind: { title: 'Back into the pool', text: 'Returned devices are wiped and refurbished for the next employee.' } },
+          { today: { title: 'Questions after leaving', text: 'Former employees get asked about devices weeks after their last day.' }, spind: { title: 'A clean finish', text: 'The return is on record, so nobody asks for it again later.' } },
+        ],
         connects: [
           { key: 'hr', text: 'A leaving date in your HR system prepares the return request.' },
           { key: 'access', text: 'Leavers open an empty drawer with a badge or QR code.' },
@@ -1135,18 +1112,14 @@ const en = {
             { time: '15:05', event: 'Depot North · drawers filled', detail: 'Field partner' },
           ],
         },
-        benefits: {
-          it: [
-            { title: 'One process everywhere', text: 'Every site follows the same steps, in the same application.' },
-            { title: 'Fewer trips', text: 'IT stops driving devices between sites.' },
-            { title: 'A partner network', text: 'We manage the partners who service your lockers on site.' },
-          ],
-          people: [
-            { title: 'The service headquarters gets', text: 'Branch staff get replacements just as fast.' },
-            { title: 'Open on their shift', text: 'Plants and warehouses run around the clock, and so does the locker.' },
-            { title: 'No IT visit to wait for', text: 'The device is already on site.' },
-          ],
-        },
+        benefits: [
+          { today: { title: 'A process per site', text: 'Every branch handles devices its own way.' }, spind: { title: 'One process everywhere', text: 'Every site follows the same steps, in the same application.' } },
+          { today: { title: 'Slower service at branches', text: 'Headquarters gets replacements first, branches wait.' }, spind: { title: 'The service headquarters gets', text: 'Branch staff get replacements just as fast.' } },
+          { today: { title: 'Driving devices around', text: 'IT spends hours on the road between sites.' }, spind: { title: 'Fewer trips', text: 'IT stops driving devices between sites.' } },
+          { today: { title: 'Closed when the shift runs', text: 'Plants and warehouses work around the clock, the IT desk does not.' }, spind: { title: 'Open on their shift', text: 'Plants and warehouses run around the clock, and so does the locker.' } },
+          { today: { title: 'Local partners to manage', text: 'Each site has its own contacts, contracts and calls.' }, spind: { title: 'A partner network', text: 'We manage the partners who service your lockers on site.' } },
+          { today: { title: 'Waiting for an IT visit', text: 'The fix comes when IT is next at the site.' }, spind: { title: 'No IT visit to wait for', text: 'The device is already on site.' } },
+        ],
         connects: [
           { key: 'lissa', text: 'Every locker, drawer and device across all sites in one record.' },
           { key: 'sso', text: 'One corporate identity opens lockers at every site.' },

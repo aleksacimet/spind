@@ -40,7 +40,7 @@ const facts = (['who', 'devices', 'start', 'where'] as const).map((k) => ({ labe
   <UcSituation title={s.situation.title} scene={s.situation.scene} pains={s.situation.pains} />
   <UcSteps title={S.flowTitle} steps={s.steps} />
   <UcLog title={s.log.title} text={s.log.text} locker={s.log.locker} entries={s.log.entries} />
-  <UcBenefits title={S.benefitsTitle} it={s.benefits.it} people={s.benefits.people} />
+  <UcBenefits title={S.benefitsTitle} items={s.benefits} />
   <UcConnects items={s.connects} />
   <UcProof slug={s.slug} />
   <Faq locale={locale} id="uc-faq" title={S.faqTitle} items={s.faq} />
