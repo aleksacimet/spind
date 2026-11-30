@@ -1,11 +1,12 @@
 ---
 import { lp } from '../i18n';
 /**
- * Use case card (Figma "Use case card"): nav icon (same Icon/* set as the mega menu) in a 48px washed square,
- * title + body, arrow bottom right. Used in "More use cases" on use case pages and, with href + icon, as the page card
- * in "More of the product" on the product pages (one link card for the whole site).
+ * Link card. Use case (slug): a picture on the left that runs the full height of the card (UseCaseVisual: photo once
+ * it exists, a drawn scene until then), title + body on the right, no icon. Used in "More use cases".
+ * Product page (href + icon): line icon in a 48px washed square, title + body; used in "More of the product".
+ * Arrow bottom right on hover.
  */
-import { solutionIcons } from '../content/icons';
+import UseCaseVisual from './UseCaseVisual.astro';
 interface Props {
   slug?: string; title: string; text: string; delay?: number;
   /** Any page instead of a use case: site path (made local by lp) and a 22px line icon path. */
@@ -13,10 +14,13 @@ interface Props {
 }
 const { slug = '', title, text, delay = 0 } = Astro.props;
 const href = lp(Astro.currentLocale, Astro.props.href ?? `/use-cases/${slug}`);
-const icon = Astro.props.icon ?? solutionIcons[slug];
+const icon = Astro.props.icon;
+const media = !icon && !!slug;
 ---
-<li class="tile uc" data-reveal="drawer" data-spot style={`--d:${delay}ms`}>
-  <span class="uc-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={icon} pathLength="1" /></svg></span>
+<li class:list={['tile uc', { 'uc--media': media }]} data-reveal="drawer" data-spot style={`--d:${delay}ms`}>
+  {media
+    ? <UseCaseVisual slug={slug} class="uc-media" />
+    : <span class="uc-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={icon} pathLength="1" /></svg></span>}
   <div class="title-body">
     <h3><a class="uc-link" href={href}>{title}</a></h3>
     <p>{text}</p>
@@ -42,5 +46,9 @@ const icon = Astro.props.icon ?? solutionIcons[slug];
   .uc:hover .uc-icon svg, .uc:focus-within .uc-icon svg { stroke: var(--icon-neutral-onsurface); }
   .uc:hover .uc-icon path, .uc:focus-within .uc-icon path { animation: icon-draw 300ms var(--ease-out); }
   .uc:hover .arrow, .uc:focus-within .arrow { opacity: 1; }
+  /* Use case: picture edge to edge on the left, full card height; text keeps the card padding. */
+  .uc--media { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr; padding: 0; gap: 0; align-items: stretch; min-height: 176px; }
+  .uc--media :global(.uc-media) { grid-row: 1; height: 100%; min-height: 100%; }
+  .uc--media .title-body { align-self: start; padding: var(--card-pad-block) var(--card-inset); padding-bottom: calc(var(--card-pad-block) + 28px); }
   @media (min-width: 640px) { .uc { grid-column: span 4; } }
 </style>

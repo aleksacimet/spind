@@ -1,0 +1,142 @@
+---
+/**
+ * Picture for a use case card: the photo at public/images/use-cases/<slug>.jpg once it exists, otherwise a drawn
+ * scene in our colours (grey stage, white forms with a soft shadow, Signal blue accents, no dark outlines).
+ * Fills its box (photo: object-fit cover; drawing: fitted inside, the grey stage fills the rest), so the card decides the height.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { slug: string; class?: string }
+const { slug, class: className = '' } = Astro.props;
+const photo = `/images/use-cases/${slug}.jpg`;
+const hasPhoto = existsSync(join(process.cwd(), 'public', photo));
+
+/** A Spind locker: white body, 2 × 4 drawers; `open` = [col, row] of the drawer that is pulled out (blue). */
+const locker = (x: number, y: number, w: number, h: number, open?: [number, number]) => {
+  const dw = (w - 16) / 2, dh = (h - 24) / 4;
+  const drawers = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) {
+    const isOpen = open && open[0] === c && open[1] === r;
+    drawers.push({ x: x + 6 + c * (dw + 4), y: y + 6 + r * (dh + 4), w: dw, h: dh, isOpen, dx: isOpen ? (c === 0 ? -10 : 10) : 0 });
+  }
+  return { x, y, w, h, drawers };
+};
+const laptop = (x: number, y: number, screen: 'on' | 'off' | 'broken') => ({ x, y, screen });
+---
+<div class:list={['ucv', className]} aria-hidden="true">
+  {hasPhoto ? <img src={photo} alt="" loading="lazy" /> : (
+    <svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid meet">
+      <rect width="240" height="180" class="bg" />
+      {slug === 'faulty-device-swap' && (() => { const a = laptop(28, 70, 'broken'), b = laptop(148, 70, 'on'); return (
+        <>
+          {[a, b].map((l) => (
+            <g class="obj">
+              <rect x={l.x} y={l.y} width="64" height="42" rx="4" class="w" />
+              <rect x={l.x + 5} y={l.y + 5} width="54" height="32" rx="2" class={l.screen === 'on' ? 'b' : 'off'} />
+              {l.screen === 'broken' && <polyline points={`${l.x + 18},${l.y + 5} ${l.x + 28},${l.y + 18} ${l.x + 22},${l.y + 24} ${l.x + 34},${l.y + 37}`} class="crack" />}
+              <path d={`M${l.x - 8} ${l.y + 44}h80l-6 8h-68z`} class="w" />
+            </g>
+          ))}
+          <path d="M72 58Q120 28 168 58" class="arr" /><path d="M160 50l8 8-11 2" class="arr" />
+          <path d="M168 136Q120 162 72 136" class="arr" /><path d="M80 146l-8-10 11-1" class="arr" />
+        </>
+      ); })()}
+      {slug === 'temporary-device' && (
+        <>
+          <g class="obj">
+            <rect x="62" y="40" width="44" height="84" rx="7" class="w" />
+            <rect x="68" y="50" width="32" height="62" rx="2" class="b" />
+          </g>
+          <g class="obj">
+            <circle cx="160" cy="76" r="30" class="w" />
+            <path d="M160 52a24 24 0 0 1 22 33" class="arr" />
+            <path d="M160 76V60M160 76l10 6" class="hand" />
+          </g>
+          <path d="M84 140Q122 162 160 120" class="dash" /><path d="M152 122l8-3 1 9" class="arr" />
+        </>
+      )}
+      {slug === 'lost-device' && (() => { const L = locker(132, 26, 78, 128, [0, 1]); return (
+        <>
+          <rect x="34" y="54" width="40" height="72" rx="7" class="dash" />
+          <text x="54" y="98" class="q">?</text>
+          <path d="M86 90h26" class="arr" /><path d="M106 84l6 6-6 6" class="arr" />
+          <g class="obj"><rect x={L.x} y={L.y} width={L.w} height={L.h} rx="4" class="w" />
+            {L.drawers.map((d) => <rect x={d.x + d.dx} y={d.y} width={d.w} height={d.h} rx="1.5" class={d.isOpen ? 'b' : 'dr'} />)}
+          </g>
+        </>
+      ); })()}
+      {slug === 'eou-rollout' && (() => { const l = laptop(144, 78, 'on'); return (
+        <>
+          <g class="obj">
+            <rect x="34" y="108" width="80" height="44" rx="3" class="w" /><rect x="68" y="108" width="12" height="44" class="bl" />
+            <rect x="42" y="70" width="64" height="38" rx="3" class="w" /><rect x="68" y="70" width="12" height="38" class="bl" />
+            <rect x="50" y="38" width="48" height="32" rx="3" class="w" /><rect x="68" y="38" width="12" height="32" class="bl" />
+          </g>
+          <g class="obj">
+            <rect x={l.x} y={l.y} width="64" height="42" rx="4" class="w" />
+            <rect x={l.x + 5} y={l.y + 5} width="54" height="32" rx="2" class="b" />
+            <path d={`M${l.x - 8} ${l.y + 44}h80l-6 8h-68z`} class="w" />
+          </g>
+          <circle cx="206" cy="66" r="11" class="b" /><path d="M201 66l4 4 7-8" class="tick" />
+        </>
+      ); })()}
+      {slug === 'onboarding' && (() => { const l = laptop(140, 84, 'on'); return (
+        <>
+          <g class="obj">
+            <circle cx="76" cy="66" r="18" class="w" />
+            <path d="M44 140q0-38 32-38t32 38z" class="w" />
+            <rect x="82" y="114" width="16" height="11" rx="1.5" class="b" />
+          </g>
+          <g class="obj">
+            <rect x={l.x} y={l.y} width="64" height="42" rx="4" class="w" />
+            <rect x={l.x + 5} y={l.y + 5} width="54" height="32" rx="2" class="b" />
+            <path d={`M${l.x - 8} ${l.y + 44}h80l-6 8h-68z`} class="w" />
+          </g>
+          <circle cx="206" cy="72" r="11" class="b" /><path d="M201 72l4 4 7-8" class="tick" />
+        </>
+      ); })()}
+      {slug === 'offboarding' && (() => { const L = locker(132, 26, 78, 128, [0, 2]); const l = laptop(30, 52, 'off'); return (
+        <>
+          <g class="obj">
+            <rect x={l.x} y={l.y} width="64" height="42" rx="4" class="w" />
+            <rect x={l.x + 5} y={l.y + 5} width="54" height="32" rx="2" class="off" />
+            <path d={`M${l.x - 8} ${l.y + 44}h80l-6 8h-68z`} class="w" />
+          </g>
+          <path d="M66 112Q76 128 120 118" class="arr" /><path d="M112 112l8 6-8 5" class="arr" />
+          <g class="obj"><rect x={L.x} y={L.y} width={L.w} height={L.h} rx="4" class="w" />
+            {L.drawers.map((d) => <rect x={d.x + d.dx} y={d.y} width={d.w} height={d.h} rx="1.5" class={d.isOpen ? 'b' : 'dr'} />)}
+          </g>
+        </>
+      ); })()}
+      {slug === 'multi-site' && (() => { const sites = [locker(24, 44, 44, 70), locker(98, 22, 44, 70), locker(172, 44, 44, 70)]; return (
+        <>
+          <path d="M46 118L120 156M120 96V156M194 118L120 156" class="dash" />
+          {sites.map((L, k) => (
+            <g class="obj"><rect x={L.x} y={L.y} width={L.w} height={L.h} rx="3" class="w" />
+              {L.drawers.map((d, i) => <rect x={d.x} y={d.y} width={d.w} height={d.h} rx="1" class={k === 1 && i === 2 ? 'b' : 'dr'} />)}
+            </g>
+          ))}
+          <circle cx="120" cy="156" r="9" class="b" />
+        </>
+      ); })()}
+    </svg>
+  )}
+</div>
+
+<style>
+  .ucv { position: relative; overflow: hidden; background: var(--neutral-200); }
+  .ucv img, .ucv svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bg { fill: var(--neutral-200); }
+  .obj { filter: drop-shadow(0 6px 8px rgb(16 24 40 / 0.10)); }
+  .w { fill: var(--neutral-white); }
+  .b { fill: var(--surface-action-default); }
+  .bl { fill: var(--primary-200); }
+  .off { fill: var(--neutral-300); }
+  .dr { fill: var(--surface-neutral-page); stroke: var(--border-neutral-default); stroke-width: 1; }
+  .crack { fill: none; stroke: var(--neutral-white); stroke-width: 2; stroke-linejoin: round; }
+  .arr { fill: none; stroke: var(--border-action-default); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .dash { fill: none; stroke: var(--border-action-default); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+  .hand { fill: none; stroke: var(--neutral-800); stroke-width: 3; stroke-linecap: round; }
+  .tick { fill: none; stroke: var(--neutral-white); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .q { font-family: var(--font-display); font-weight: 600; font-size: 30px; text-anchor: middle; fill: var(--text-action-default); }
+</style>

@@ -48,7 +48,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
                       {c.items.map((it) => (
                         <li>
                           <a class="dd-link" href={to(it.href)} data-nav-item>
-                            <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>
+                            {!it.href.startsWith('/use-cases/') && <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>}
                             <span class="title-body">
                               <span class="dd-label">{it.label}</span>
                               <span class="dd-text">{it.text}</span>
