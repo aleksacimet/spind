@@ -50,7 +50,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
                     <ul role="list" class="dd-list">
                       {c.items.map((it) => (
                         <li>
-                          <a class="dd-link" href={to(it.href)} data-nav-item>
+                          <a class:list={['dd-link', { 'dd-link--case': !!caseSlug(it.href) }]} href={to(it.href)} data-nav-item>
                             {caseSlug(it.href)
                               ? <UseCaseVisual slug={caseSlug(it.href)} class="dd-thumb" sizes="64px" />
                               : <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>}
@@ -58,6 +58,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
                               <span class="dd-label">{it.label}</span>
                               <span class="dd-text">{it.text}</span>
                             </span>
+                            <span class="dd-arrow" aria-hidden="true">→</span>
                           </a>
                         </li>
                       ))}
@@ -293,21 +294,29 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
     height: 72px;
     padding: 12px calc(var(--inset) - 8px); /* 8px list + this = icons on the inset line */
     text-decoration: none;
-    transition: background-color var(--dur-fast) var(--ease);
   }
-  /* Same icon tile as the use case cards: 48px washed square, blue line icon; on hover the square turns blue and the icon redraws in white. */
+  /* Same icon tile as the "More of the product" cards: 48px washed square, blue line icon; on hover the icon redraws in place. */
   .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur-fast) var(--ease); }
   .dd-icon svg :is(path, circle, line, rect) { vector-effect: non-scaling-stroke; }
   .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
-  /* Use case items: a small clay render of the use case (UseCaseVisual) in the icon's place, 64 × 48. */
-  .dd-link :global(.dd-thumb) { flex: none; width: 64px; height: 48px; --ucv-zoom: 1.4; }
-  .dd-link:hover, .dd-link:focus-visible { background: var(--surface-action-washed); }
-  .dd-link:hover .dd-icon, .dd-link:focus-visible .dd-icon { background: var(--surface-action-default); }
-  .dd-link:hover .dd-icon svg, .dd-link:focus-visible .dd-icon svg { stroke: var(--icon-neutral-onsurface); }
+  /* Use case items: a small clay render of the use case (UseCaseVisual) in the icon's place, 64 × 48. It sits out of
+     the flow (the text keeps its place); on hover it grows to the item's left and top/bottom edges, 4px short of them. */
+  .dd-link--case { position: relative; padding-left: calc(var(--inset) - 8px + 64px + var(--spacing-gap-general-object-lg)); }
+  .dd-link--case :global(.dd-thumb) {
+    position: absolute; left: calc(var(--inset) - 8px); top: 12px; width: 64px; height: 48px; --ucv-zoom: 1.4;
+    transition: left var(--dur) var(--ease-out), top var(--dur) var(--ease-out), width var(--dur) var(--ease-out), height var(--dur) var(--ease-out);
+  }
+  .dd-link--case:is(:hover, :focus-visible) :global(.dd-thumb) { left: 4px; top: 4px; width: calc(64px + var(--inset) - 8px - 4px); height: calc(100% - 8px); }
+  @media (prefers-reduced-motion: reduce) { .dd-link--case :global(.dd-thumb) { transition: none; } }
+  /* Hover: no fill. The name turns blue and a blue arrow fades in on the right. */
+  /* The arrow sits in the item's right padding, so it never takes room from the name or the subtitle. */
+  .dd-link { position: relative; }
+  .dd-arrow { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  .dd-link:is(:hover, :focus-visible) .dd-arrow { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) {
     .dd-link:hover .dd-icon path { animation: icon-draw 300ms var(--ease-out); }
   }
-  .dd-link:hover .dd-label { color: var(--text-action-default); }
+  .dd-link:is(:hover, :focus-visible) .dd-label { color: var(--text-action-default); }
   .dd-label { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 22px; color: var(--text-neutral-headings); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color var(--dur-fast) var(--ease); }
   /* Menu items show only the name; the subtitle opens right under it (2px) on hover or focus. */
   .dd-link .title-body { min-width: 0; display: grid; grid-template-rows: auto 0fr; row-gap: 0; transition: grid-template-rows var(--dur-fast) var(--ease), row-gap var(--dur-fast) var(--ease); }
