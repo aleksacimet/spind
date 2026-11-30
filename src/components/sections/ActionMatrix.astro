@@ -9,6 +9,7 @@
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import { lp } from '../../i18n';
+import UseCaseVisual from '../UseCaseVisual.astro';
 const t = getContent(Astro.currentLocale);
 const W = t.workflowsPage;
 const cases = t.solutions.items;
@@ -59,7 +60,7 @@ const cols = W.actions.length + 1;
         <tr class="mx-group"><th scope="rowgroup" colspan={cols}><span class="overline">{W.casesHead}</span></th></tr>
         {cases.map((u) => (
           <tr>
-            <th scope="row" class="mx-case"><a href={lp(Astro.currentLocale, `/use-cases/${u.slug}`)}>{u.title}</a></th>
+            <th scope="row" class="mx-case"><a href={lp(Astro.currentLocale, `/use-cases/${u.slug}`)}><UseCaseVisual slug={u.slug} class="mx-thumb" sizes="64px" />{u.title}</a></th>
             {W.actions.map((a) => {
               const on = (W.matrix[u.slug] ?? []).includes(a.key);
               return (
@@ -94,6 +95,9 @@ const cols = W.actions.length + 1;
   .mx-def { display: grid; gap: 2px; padding: var(--card-pad-block) var(--card-inset); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
 
   .mx-table { width: 100%; border-collapse: collapse; text-align: left; }
+  /* Each use case with its clay picture (UseCaseVisual), 64 × 48, beside the name. */
+  .mx-case a { display: inline-flex; align-items: center; gap: var(--spacing-gap-general-object-lg); }
+  .mx-case a :global(.mx-thumb) { flex: none; width: 64px; height: 48px; --ucv-zoom: 1.4; }
   .mx-case a { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); text-decoration: none; transition: color var(--dur-fast) var(--ease); }
   .mx-case a:hover, .mx-case a:focus-visible { color: var(--text-action-default); }
 

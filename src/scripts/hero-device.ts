@@ -58,8 +58,8 @@ import { LOGO_H, LOGO_W } from '../components/logo-path';
 import { buildLocker, logoCanvas, LD as LK_D, LGAP as LK_GAP, LTOP, LW as LK_W, OTTO_LAPTOP, type ModuleKey } from './locker-model';
 
 /* ---------- Phone dimensions (scene units; the phone is the hero, so it's big) ---------- */
-const PW = 0.76; // width
-const PH = 1.56; // height
+export const PW = 0.76; // width
+export const PH = 1.56; // height
 const PR = 0.12; // corner radius
 const PD = 0.034; // body depth (plus the soft edge on both sides): about 8 mm on a real phone, ~11% of the width
 const GLASS_IN = 0.014; // only a hairline of the frame shows around the front glass
@@ -68,8 +68,8 @@ const BEVEL = 0.025;
 const FLOAT = 0.3; // gap between the phone and the floor
 
 /* Colours: same as the lockers */
-const CLAY = 0xeceef1;
-const BLUE = 0x2e8eff;
+export const CLAY = 0xeceef1;
+export const BLUE = 0x2e8eff;
 const HL = '#FFD369'; // CTA yellow, screen only
 
 /* Tilt */
@@ -129,7 +129,7 @@ const ICON: Record<string, Path2D> = {
   wipe: new Path2D('M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5'),
 };
 
-function drawLostScreen() {
+export function drawLostScreen() {
   const W = 690;
   const H = Math.round((W * (PH - SCREEN_IN)) / (PW - SCREEN_IN));
   const [c, ctx] = makeCanvas(W, H);
@@ -310,10 +310,10 @@ function drawScreen(W: number, H: number, draw: (k: Kit) => void) {
 }
 
 /* Laptop size (scene units) */
-const LW = 1.44; // width
-const LD = 0.98; // depth of the base
+export const LW = 1.44; // width
+export const LD = 0.98; // depth of the base
 const LT = 0.036; // base thickness
-const LH = 0.92; // lid height
+export const LH = 0.92; // lid height
 const LL = 0.02; // lid thickness
 const LAP_SCREEN: [number, number] = [LW - 0.1, LH - 0.13];
 const lapPx = (w = 1024) => [w, Math.round((w * LAP_SCREEN[1]) / LAP_SCREEN[0])] as const;
@@ -337,7 +337,7 @@ function lapChrome(k: Kit) {
 }
 
 const monPx = (w = 1280) => [w, Math.round((w * MON_SCREEN[1]) / MON_SCREEN[0])] as const;
-const screens: Record<string, () => Texture> = {
+export const screens: Record<string, () => Texture> = {
   // Platform overview: a map with every site, live status tiles per locker, the activity log.
   dashboard: () =>
     drawScreen(...monPx(), (k) => {
@@ -608,7 +608,7 @@ const screens: Record<string, () => Texture> = {
 };
 
 /* ---------- Floor helpers ---------- */
-function radial(stops: [number, number][]) {
+export function radial(stops: [number, number][]) {
   const [c, ctx] = makeCanvas(256, 256);
   // alphaMap reads the grey value, so draw grey on black (not white with alpha).
   ctx.fillStyle = '#000';
@@ -619,16 +619,16 @@ function radial(stops: [number, number][]) {
   ctx.fillRect(0, 0, 256, 256);
   return texture(c, false);
 }
-const flat = (m: Mesh, y: number, order: number) => {
+export const flat = (m: Mesh, y: number, order: number) => {
   m.rotation.x = -Math.PI / 2;
   m.position.y = y;
   m.renderOrder = order;
   return m;
 };
-const blueMat = (opacity = 0) => new MeshBasicMaterial({ color: BLUE, transparent: true, opacity, depthWrite: false, toneMapped: false });
+export const blueMat = (opacity = 0) => new MeshBasicMaterial({ color: BLUE, transparent: true, opacity, depthWrite: false, toneMapped: false });
 
 /** A soft blue spot on the floor. */
-function floorSpot(size: number, opacity = 0.55) {
+export function floorSpot(size: number, opacity = 0.55) {
   return flat(
     new Mesh(
       new PlaneGeometry(size, size),
@@ -640,7 +640,7 @@ function floorSpot(size: number, opacity = 0.55) {
 }
 
 /** Thin blue rings rippling out (or in) on the floor. Returns the tick. */
-function pings(parent: Group, o: { count?: number; period?: number; r0: number; r1: number; inward?: boolean; strength?: number; x?: number; z?: number; offset?: number }) {
+export function pings(parent: Group, o: { count?: number; period?: number; r0: number; r1: number; inward?: boolean; strength?: number; x?: number; z?: number; offset?: number }) {
   const { count = 3, period = 3.2, r0, r1, inward = false, strength = 0.85, x = 0, z = 0, offset = 0 } = o;
   const geo = new RingGeometry(0.97, 1, 96);
   const rings = Array.from({ length: count }, () => {
@@ -662,7 +662,7 @@ function pings(parent: Group, o: { count?: number; period?: number; r0: number; 
 }
 
 /** A blue arc band with an arrowhead, lying on the floor (angles in radians, counter-clockwise from +x). */
-function arcArrow(R: number, w: number, a0: number, a1: number) {
+export function arcArrow(R: number, w: number, a0: number, a1: number) {
   const s = new Shape();
   const ro = R + w / 2;
   const ri = R - w / 2;
@@ -679,7 +679,7 @@ function arcArrow(R: number, w: number, a0: number, a1: number) {
 }
 
 /** Blue dots running along a floor curve, over a faint dotted trail. */
-function runner(parent: Group, curve: Curve<Vector3>, o: { dots?: number; period?: number; trail?: number; size?: number } = {}) {
+export function runner(parent: Group, curve: Curve<Vector3>, o: { dots?: number; period?: number; trail?: number; size?: number } = {}) {
   const { dots = 4, period = 2.6, trail = 22, size = 0.024 } = o;
   const dotGeo = new CircleGeometry(size, 20);
   const trailGeo = new CircleGeometry(size * 0.55, 12);
@@ -700,7 +700,7 @@ function runner(parent: Group, curve: Curve<Vector3>, o: { dots?: number; period
       (m.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * p) * 0.95;
     });
 }
-const floorCurve = (a: [number, number], b: [number, number], bend = 0) => {
+export const floorCurve = (a: [number, number], b: [number, number], bend = 0) => {
   const mid = new Vector3((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2);
   const dx = b[0] - a[0];
   const dz = b[1] - a[1];
@@ -711,7 +711,7 @@ const floorCurve = (a: [number, number], b: [number, number], bend = 0) => {
 };
 
 /* ---------- Materials (shared by every scene) ---------- */
-function materials() {
+export function materials() {
   const clay = new MeshStandardMaterial({ color: CLAY, roughness: 0.78 });
   const oldClay = new MeshStandardMaterial({ color: 0xd9dce1, roughness: 0.82 });
   // Frame: light satin aluminium, so thin edges catch the light like a real device.
@@ -725,8 +725,8 @@ function materials() {
   const logoMat = (color: string) => new MeshStandardMaterial({ map: texture(logoCanvas(color, 512)), transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 });
   return { clay, oldClay, frame, glass, lens, camRing, groove, port, pad, logo: logoMat('#b8c0ca'), logoLight: logoMat('#8f99a6') };
 }
-type Mats = ReturnType<typeof materials>;
-const mesh = (g: BufferGeometry, m: MeshStandardMaterial | MeshPhysicalMaterial | MeshBasicMaterial, shadows = true) => {
+export type Mats = ReturnType<typeof materials>;
+export const mesh = (g: BufferGeometry, m: MeshStandardMaterial | MeshPhysicalMaterial | MeshBasicMaterial, shadows = true) => {
   const o = new Mesh(g, m);
   o.castShadow = shadows;
   o.receiveShadow = shadows;
@@ -750,8 +750,8 @@ function sheen(w: number, h: number, r: number, strength = 1) {
 }
 
 /* ---------- Phone: upright in its own group, screen facing +z ---------- */
-const P_FRONT = PD / 2 + BEVEL;
-function buildPhone(M: Mats, screenTex: Texture) {
+export const P_FRONT = PD / 2 + BEVEL;
+export function buildPhone(M: Mats, screenTex: Texture) {
   const phone = new Group();
   const bodyGeo = new ExtrudeGeometry(roundRectShape(PW - BEVEL * 2, PH - BEVEL * 2, PR - BEVEL), {
     depth: PD,
@@ -802,7 +802,7 @@ function buildPhone(M: Mats, screenTex: Texture) {
   return phone;
 }
 /** A phone lying screen up on a surface at height y, spun by `spin` in its own plane. */
-function lyingPhone(M: Mats, screenTex: Texture, spin: number, scale = 1, y = 0) {
+export function lyingPhone(M: Mats, screenTex: Texture, spin: number, scale = 1, y = 0) {
   const holder = new Group();
   const p = buildPhone(M, screenTex);
   p.rotation.set(-Math.PI / 2, 0, spin);
@@ -853,7 +853,7 @@ function keyboardTexture() {
   keyTex = texture(c);
   return keyTex;
 }
-function buildLaptop(M: Mats, o: { screen?: Texture; open?: boolean; angle?: number; body?: MeshStandardMaterial | MeshPhysicalMaterial }) {
+export function buildLaptop(M: Mats, o: { screen?: Texture; open?: boolean; angle?: number; body?: MeshStandardMaterial | MeshPhysicalMaterial }) {
   const { screen, open = true, angle = 0.32, body = M.frame } = o;
   const lap = new Group();
   const base = mesh(new RoundedBoxGeometry(LW, LT, LD, 5, 0.016), body);
@@ -919,13 +919,13 @@ function buildLaptop(M: Mats, o: { screen?: Texture; open?: boolean; angle?: num
   }
   return lap;
 }
-const CLOSED_H = LT + LL + 0.006;
+export const CLOSED_H = LT + LL + 0.006;
 
 /* ---------- Monitor (platform): thin panel on a clay stand ---------- */
 const MON_W = 0.76;
 const MON_H = 0.46;
 const MON_SCREEN: [number, number] = [MON_W - 0.03, MON_H - 0.055];
-function buildMonitor(M: Mats, tex: Texture) {
+export function buildMonitor(M: Mats, tex: Texture) {
   const g = new Group();
   const lift = 0.2;
   const panel = mesh(new RoundedBoxGeometry(MON_W, MON_H, 0.02, 5, 0.008), M.frame);
@@ -956,7 +956,7 @@ function buildMonitor(M: Mats, tex: Texture) {
 }
 
 /* ---------- Employee badge (workflows) ---------- */
-function buildBadge(M: Mats) {
+export function buildBadge(M: Mats) {
   const g = new Group();
   const card = mesh(new RoundedBoxGeometry(0.054, 0.0856, 0.0024, 3, 0.001), M.clay);
   g.add(card);
@@ -996,7 +996,7 @@ const TILE_ICON: Record<string, string> = {
   warehouse: 'M3 21V9l9-5 9 5v12M7 21v-7h10v7M7 17.5h10',
   office: 'M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M3 21h18',
 };
-function buildTile(M: Mats, name: string) {
+export function buildTile(M: Mats, name: string) {
   const g = new Group();
   const s = 0.2;
   const block = mesh(new RoundedBoxGeometry(s, s, 0.05, 5, 0.03), M.clay);
@@ -1030,7 +1030,7 @@ function buildTile(M: Mats, name: string) {
 }
 
 /* ---------- Search, return kit: magnifying glass, headset, charger ---------- */
-function buildMagnifier(M: Mats) {
+export function buildMagnifier(M: Mats) {
   const g = new Group();
   const R = 0.42;
   const rim = mesh(new TorusGeometry(R, 0.05, 24, 96), M.frame);
@@ -1055,7 +1055,7 @@ function buildMagnifier(M: Mats) {
   g.add(cap);
   return g;
 }
-function buildHeadset(M: Mats) {
+export function buildHeadset(M: Mats) {
   const g = new Group();
   const band = mesh(new TorusGeometry(0.3, 0.035, 20, 64, Math.PI), M.clay);
   band.position.y = 0.12;
@@ -1072,7 +1072,7 @@ function buildHeadset(M: Mats) {
   }
   return g;
 }
-function buildCharger(M: Mats) {
+export function buildCharger(M: Mats) {
   const g = new Group();
   const brick = mesh(new RoundedBoxGeometry(0.24, 0.1, 0.24, 4, 0.03), M.clay);
   brick.position.y = 0.05;
@@ -1161,7 +1161,7 @@ function sceneLost(M: Mats, pose: string): Built {
 const lapFrame = { span: (a: number) => Math.max(1.75, 2.55 / a), lookY: 0.36, elev: 30, restY: -0.42, maxX: 0.05 };
 
 /** A Spind locker in scene units (k units per metre), with drawer `open` (index) out and lit. */
-function lockerAt(modules: ModuleKey[], k: number, open?: number, screenDrawer?: number) {
+export function lockerAt(modules: ModuleKey[], k: number, open?: number, screenDrawer?: number) {
   const L = buildLocker({ modules, screenDrawer: screenDrawer ?? (open !== undefined ? open + 1 : null), yellow: true });
   L.root.scale.setScalar(k);
   if (open !== undefined) L.setOpen(open, 1);

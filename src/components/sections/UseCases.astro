@@ -1,0 +1,60 @@
+---
+/**
+ * Home "Use cases": every use case as a card with its clay picture on top (UseCaseCard, stack), its name and its
+ * promise, linking to its page. The last tile is the dark business case card, the same one the Use cases menu shows.
+ * 4 per row from 960px (seven use cases + the business case = two full rows), 2 per row below.
+ * Hover: fill only (washed card, blue title, arrow fades in); the business case tile has the yellow CTA.
+ */
+import Section from '../Section.astro';
+import UseCaseCard from '../UseCaseCard.astro';
+import { getContent } from '../../content/site';
+import { lp } from '../../i18n';
+const t = getContent(Astro.currentLocale);
+const cases = t.solutions.items;
+const feature = t.nav.groups.find((g) => g.id === 'use-cases')!.feature;
+---
+<Section id="use-cases" title={t.useCasesHome.title}>
+  <ul class="tiles ucg" role="list">
+    {cases.map((c, i) => (
+      <UseCaseCard stack slug={c.slug} title={c.title} text={c.heroTitle} delay={(i % 4) * 60} sizes="(min-width: 960px) 300px, 50vw" />
+    ))}
+    <li class="tile ucg-feature" data-surface="dark" data-reveal="drawer" style="--d:180ms">
+      <p class="overline">{feature.label}</p>
+      <div class="title-body">
+        <p class="ucg-title">{feature.title}</p>
+        <p class="ucg-text">{feature.text}</p>
+      </div>
+      <a class="btn btn--cta btn--sm" href={lp(Astro.currentLocale, feature.href)}>{feature.cta}<span class="arrow" aria-hidden="true">→</span></a>
+    </li>
+  </ul>
+</Section>
+
+<style>
+  .ucg { grid-auto-rows: auto; }
+  .ucg :global(.uc), .ucg-feature { grid-row: auto; grid-column: span 2; }
+  @media (min-width: 640px) { .ucg :global(.uc), .ucg-feature { grid-column: span 4; } }
+  @media (min-width: 960px) { .ucg :global(.uc), .ucg-feature { grid-column: span 3; } }
+  /* Phones, two per row: the promise line is dropped, the name carries the card. */
+  @media (max-width: 639px) {
+    .ucg :global(.uc p), .ucg :global(.uc .arrow) { display: none; }
+    .ucg :global(.uc .title-body) { padding-bottom: var(--card-pad-block); }
+    .ucg :global(.uc h3) { font-size: 18px; line-height: 24px; }
+  }
+
+  .ucg-feature {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+    gap: var(--spacing-gap-text-lg);
+    background: var(--ice-1100); border-color: transparent;
+    color: var(--text-neutral-onsurface);
+  }
+  .ucg-feature .overline { margin-bottom: auto; color: var(--text-neutral-ondark); }
+  .ucg-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-onsurface); }
+  .ucg-text { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-ondark); }
+  .ucg-feature .btn { margin-top: var(--spacing-gap-text-md); }
+  /* Phones: half-width tile, so the text line goes and the CTA takes the full width and may wrap. */
+  @media (max-width: 639px) {
+    .ucg-feature .ucg-text { display: none; }
+    .ucg-feature .ucg-title { font-size: 18px; line-height: 24px; }
+    .ucg-feature .btn { align-self: stretch; justify-content: space-between; white-space: normal; text-align: left; }
+  }
+</style>

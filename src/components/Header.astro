@@ -14,6 +14,9 @@ const t = getContent(locale ?? Astro.currentLocale);
 const home = locale === 'en' ? '/' : `/${locale}/`;
 import { href as resolve } from '../content/links';
 import { iconFor } from '../content/icons';
+import UseCaseVisual from './UseCaseVisual.astro';
+/** Slug of a use case link (/use-cases/<slug>), or '' for any other link. */
+const caseSlug = (h: string) => (h.startsWith('/use-cases/') ? h.slice('/use-cases/'.length) : '');
 import { switchPath, asLocale } from '../i18n';
 const prefix = locale === 'en' ? '' : `/${locale}`;
 const to = (h: string) => resolve(h, base, prefix);
@@ -48,7 +51,9 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
                       {c.items.map((it) => (
                         <li>
                           <a class="dd-link" href={to(it.href)} data-nav-item>
-                            {!it.href.startsWith('/use-cases/') && <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>}
+                            {caseSlug(it.href)
+                              ? <UseCaseVisual slug={caseSlug(it.href)} class="dd-thumb" sizes="64px" />
+                              : <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>}
                             <span class="title-body">
                               <span class="dd-label">{it.label}</span>
                               <span class="dd-text">{it.text}</span>
@@ -120,7 +125,12 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
               <summary>{g.label}<span class="chev" aria-hidden="true"></span></summary>
               <ul role="list" class="m-sub">
                 {g.columns.flatMap((c) => c.items).map((it) => (
-                  <li><a href={to(it.href)} data-menu-link>{it.label}<span>{it.text}</span></a></li>
+                  <li>
+                    <a class:list={{ 'm-case': !!caseSlug(it.href) }} href={to(it.href)} data-menu-link>
+                      {caseSlug(it.href) && <UseCaseVisual slug={caseSlug(it.href)} class="m-thumb" sizes="56px" />}
+                      <span class="m-tb">{it.label}<span>{it.text}</span></span>
+                    </a>
+                  </li>
                 ))}
               </ul>
             </details>
@@ -289,6 +299,8 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur-fast) var(--ease); }
   .dd-icon svg :is(path, circle, line, rect) { vector-effect: non-scaling-stroke; }
   .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
+  /* Use case items: a small clay render of the use case (UseCaseVisual) in the icon's place, 64 × 48. */
+  .dd-link :global(.dd-thumb) { flex: none; width: 64px; height: 48px; --ucv-zoom: 1.4; }
   .dd-link:hover, .dd-link:focus-visible { background: var(--surface-action-washed); }
   .dd-link:hover .dd-icon, .dd-link:focus-visible .dd-icon { background: var(--surface-action-default); }
   .dd-link:hover .dd-icon svg, .dd-link:focus-visible .dd-icon svg { stroke: var(--icon-neutral-onsurface); }
@@ -418,7 +430,10 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .m-group .chev { width: 10px; height: 10px; }
   .m-sub { display: grid; padding: 0 0 var(--spacing-padding-container-sm); }
   .mobile-list .m-sub a { display: grid; gap: 0; padding: var(--spacing-padding-container-2xs) 0; border: 0; font-size: 18px; line-height: 24px; letter-spacing: 0; }
-  .m-sub a span { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-body); }
+  .mobile-list .m-sub a.m-case { grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: var(--spacing-gap-general-object-lg); }
+  .m-sub a :global(.m-thumb) { width: 56px; height: 56px; --ucv-zoom: 1.3; }
+  .m-tb { display: grid; }
+  .m-sub a .m-tb > span { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-body); }
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu:not([hidden]) li { animation: menu-in 400ms var(--ease) both; animation-delay: calc(var(--k) * 40ms); }
   }

@@ -2,6 +2,7 @@
 import DrawerHead from '../../components/DrawerHead.astro';
 import Base from '../../layouts/Base.astro';
 import Quotes from '../../components/sections/Quotes.astro';
+import UseCaseVisual from '../../components/UseCaseVisual.astro';
 import { getContent, showStories } from '../../content/site';
 import { lp } from '../../i18n';
 
@@ -45,7 +46,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
             <dt class="label">{c.facts.solutions}</dt>
             <dd><ul role="list" class="sol-links">
               {s.solutions.map((k) => (
-                <li><a href={lp(Astro.currentLocale, `/use-cases/${k}`)}>{sol(k).title}</a></li>
+                <li><a href={lp(Astro.currentLocale, `/use-cases/${k}`)}><UseCaseVisual slug={k} class="sol-thumb" sizes="56px" />{sol(k).title}</a></li>
               ))}
             </ul></dd>
           </div>
@@ -102,6 +103,8 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
   .sol-links { display: grid; gap: var(--spacing-gap-text-md); margin-top: var(--spacing-gap-text-sm); }
   .sol-links a { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-md); color: var(--text-action-default); text-decoration: none; }
   .sol-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  /* The use case's clay picture beside its name, 56 × 42. */
+  .sol-links a :global(.sol-thumb) { flex: none; width: 56px; height: 42px; --ucv-zoom: 1.4; }
   .text { display: grid; gap: var(--spacing-gap-general-section-md); max-width: 720px; }
   .text h2 { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); letter-spacing: 0; margin-bottom: var(--spacing-gap-text-md); }
   .text p { color: var(--text-neutral-body); }

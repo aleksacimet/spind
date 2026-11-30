@@ -114,6 +114,11 @@ export const de: SiteContent = {
     },
   },
 
+  /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
+  useCasesHome: {
+    title: 'Ein Locker für jede Geräteübergabe',
+  },
+
   problem: {
     title: 'Kontaktpunkte für ein einziges defektes Gerät',
     intro: '',
@@ -132,6 +137,7 @@ export const de: SiteContent = {
   },
 
   sectionLabels: {
+    'use-cases': 'Anwendungsfälle',
     partners: 'Partnerprogramm',
     problem: 'Das Problem',
     'how-it-works': 'So funktioniert es',

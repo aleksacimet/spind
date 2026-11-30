@@ -159,6 +159,11 @@ const en = {
     },
   },
 
+  /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
+  useCasesHome: {
+    title: 'One locker for every device handover',
+  },
+
   problem: {
     title: 'Touchpoints for one faulty device',
     intro: '',
@@ -182,6 +187,7 @@ const en = {
 
   /** Drawer label strips (mono caps above each section), by section id. */
   sectionLabels: {
+    'use-cases': 'Use cases',
     partners: 'Partner programme',
     problem: 'The problem',
     'how-it-works': 'How it works',

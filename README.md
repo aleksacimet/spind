@@ -110,6 +110,13 @@ public/
 - Real photos: none yet, the site uses the locker drawing and CSS illustrations only.
 - Content that competitors show and Spind could add once the facts are confirmed: security and hosting (EU hosting, ISO 27001, GDPR/DPA), named integrations (for example ServiceNow, Intune, Entra ID), behaviour during a power or network outage, installation requirements and lead time, contract term, and client proof with verified figures.
 
+## Use case pictures
+
+Every use case has a picture in the clay look of the 3D heroes, used wherever use cases are listed (`src/components/UseCaseVisual.astro`: home Use cases, More use cases, header menu, case study links, Workflows table). They are still renders in `public/images/use-cases/<slug>-400.webp` and `-800.webp`, with a transparent background.
+
+- A real photo wins: drop `public/images/use-cases/<slug>.jpg` in and rebuild.
+- To change a render: edit its composition in `src/scripts/usecase-stills.ts` (built from the same parts as `hero-device.ts`), run `npm run dev`, open `/dev/stills` and click **Save all**. The dev server writes the WebP files (plugin `spind-stills` in `astro.config.mjs`). `/dev/stills` exists only in `astro dev`, never in the build.
+
 ## Menus, solution pages and the business case
 
 - **Header menus** (`nav.groups` in `src/content/site.ts`): Product, Solutions and Resources open a full-width panel with link columns and a featured card. `href` is `#section` for a home page section or `/path` for a page. The footer link groups are built from the same data.
