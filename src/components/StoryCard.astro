@@ -38,7 +38,7 @@ const s = t.proof.stories.find((x) => x.slug === slug)!;
   .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-gap-general-object-md); padding-top: var(--spacing-padding-container-sm); }
   .metrics div { display: flex; flex-direction: column-reverse; gap: var(--spacing-gap-text-sm); }
   .metrics dd { font-family: var(--font-display); font-weight: 600; font-size: 32px; line-height: 40px; letter-spacing: -0.03em; color: var(--text-neutral-headings); }
-  .metrics dt { font-size: 16px; line-height: 24px; color: var(--text-neutral-body); }
+  .metrics dt { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-body); }
   .story--featured { background: var(--surface-neutral-dark); }
   .story--featured :global(.ind-mark), .story--featured h3, .story--featured .metrics dd, .story--featured .more { color: var(--text-neutral-onsurface); }
   .story--featured .label, .story--featured .sum, .story--featured .metrics dt { color: var(--text-neutral-decorative); }

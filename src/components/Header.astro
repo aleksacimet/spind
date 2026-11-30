@@ -313,7 +313,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
     background: var(--ice-1100);
   }
   .dd-feature-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-onsurface); }
-  .dd-feature-text { font-size: 16px; line-height: 24px; color: var(--text-neutral-ondark); }
+  .dd-feature-text { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-ondark); }
   .dd-feature .btn { margin-top: var(--spacing-gap-text-md); }
   @media (prefers-reduced-motion: no-preference) {
     .dd:not([hidden]) { animation: dd-in 360ms var(--ease-out) both; }
@@ -418,7 +418,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .m-group .chev { width: 10px; height: 10px; }
   .m-sub { display: grid; padding: 0 0 var(--spacing-padding-container-sm); }
   .mobile-list .m-sub a { display: grid; gap: 0; padding: var(--spacing-padding-container-2xs) 0; border: 0; font-size: 18px; line-height: 24px; letter-spacing: 0; }
-  .m-sub a span { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 24px; color: var(--text-neutral-body); }
+  .m-sub a span { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-body); }
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu:not([hidden]) li { animation: menu-in 400ms var(--ease) both; animation-delay: calc(var(--k) * 40ms); }
   }

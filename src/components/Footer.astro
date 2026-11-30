@@ -52,7 +52,7 @@ const groups = t.nav.groups.map((g) => ({
 
 <style>
   /* Figma: dark ink footer, blue mark, light links, large faint "S" (Ink Muted at 10%) in the background. */
-  .site-footer { position: relative; isolation: isolate; overflow: hidden; border-top: var(--hair) solid var(--line); background: var(--surface-neutral-darkest); color: var(--text-neutral-ondark); padding-top: var(--spacing-padding-section-xl); font-size: 16px; line-height: 24px; }
+  .site-footer { position: relative; isolation: isolate; overflow: hidden; border-top: var(--hair) solid var(--line); background: var(--surface-neutral-darkest); color: var(--text-neutral-ondark); padding-top: var(--spacing-padding-section-xl); font-size: 16px; line-height: var(--lh-body); }
   /* Figma: the S (463×533) sits 124px from the top, 34px left of the container edge, cut off by the bottom. */
   .footer-s { position: absolute; left: calc((100% - var(--container)) / 2 - 34px); top: 124px; width: 463px; height: 533px; pointer-events: none; }
   .footer-grid { position: relative; display: flex; flex-direction: column; gap: var(--spacing-gap-general-section-md); padding-bottom: var(--spacing-padding-section-xl); }

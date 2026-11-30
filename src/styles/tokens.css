@@ -222,7 +222,7 @@
   --fs-subtitle: calc(var(--cell) * 0.19);
   --lh-subtitle: var(--u);
   --fs-body: 16px;
-  --lh-body: var(--u);
+  --lh-body: 1.4;   /* 140% of the font size, for all body text at every width */
   --fs-label: 12px;
   --fs-page: var(--fs-title);
   --lh-page: var(--lh-title);
@@ -286,8 +286,7 @@
     --fs-stat: 40px;
     --fs-subtitle: 18px;  /* Heading/H4 18/24 (4px baseline) */
     --lh-subtitle: 24px;
-    --fs-body: 16px;      /* Body/Default 16/28 */
-    --lh-body: 28px;
+    --fs-body: 16px;      /* Body/Default 16, line height 140% (--lh-body) */
     --fs-label: 12px;     /* UI/Label 12/16 */
     --header-h: 84px;     /* Figma header bar */
   }

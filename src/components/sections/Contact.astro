@@ -40,7 +40,7 @@ const t = getContent(locale ?? Astro.currentLocale);
   .intro { max-width: 360px; color: var(--text-neutral-ondark); }
   .person { font-style: normal; display: grid; gap: var(--spacing-gap-text-sm); }
   .person strong { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-ondark); }
-  .person a { color: var(--text-neutral-ondark); text-decoration: none; width: fit-content; line-height: 28px; }
+  .person a { color: var(--text-neutral-ondark); text-decoration: none; width: fit-content; line-height: var(--lh-body); }
   .person a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @media (min-width: 960px) {
     .contact-grid { flex-direction: row; justify-content: space-between; gap: 0; }

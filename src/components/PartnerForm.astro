@@ -130,7 +130,7 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-gap-text-lg) var(--spacing-gap-general-object-lg); }
-  .status { font-weight: 500; font-size: 15px; line-height: 24px; }
+  .status { font-weight: 500; font-size: 15px; line-height: var(--lh-body); }
   .status.is-error { color: var(--border-status-error); }
   .status.is-ok { color: var(--text-action-ondark); }
   @media (min-width: 1280px) { .pf { padding: var(--spacing-padding-container-xl); } }
