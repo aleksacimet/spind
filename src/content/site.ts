@@ -168,6 +168,16 @@ const en = {
       { icon: 'sites', title: 'Many sites', text: 'Every branch expects the same service, but few have IT staff' },
       { icon: 'offhours', title: 'Off-hours', text: 'Devices break at 6 am and on weekends, not 9 to 5' },
     ],
+    /**
+     * Small snapshots on the grey stage of each card (Rippling-style: a concrete example instead of an icon).
+     * Typical examples, not customer data.
+     */
+    vis: {
+      waste: { label: 'Senior IT hours on handovers', total: '6 h 10 min this week', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], hours: [1.5, 0.8, 1.7, 1.2, 1] },
+      hybrid: { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], rows: [{ who: 'Employee', on: [1, 0, 0, 1, 0] }, { who: 'IT', on: [0, 1, 1, 0, 0] }], note: 'No day in common' },
+      sites: { label: 'IT on site', rows: [['Headquarters', true], ['Branch Graz', false], ['Branch Linz', false], ['Warehouse', false]] as [string, boolean][] },
+      offhours: { time: '06:12', title: 'Laptop won\u2019t start', who: 'Field technician, shift starts at 6:30', note: 'Service desk opens at 9:00' },
+    },
   },
 
   /** Drawer label strips (mono caps above each section), by section id. */
@@ -1335,6 +1345,8 @@ const en = {
 
   goLive: {
     title: 'Go live in 8 weeks',
+    /** Week ruler above the timeline (desktop): "Week 1" … "Week 8". */
+    week: 'Week',
     intro: '',
     phases: [
       { label: 'Week 1', from: 1, to: 1, title: 'Plan', text: 'We map your sites, devices and handover flows in one workshop.' },

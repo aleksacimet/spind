@@ -123,6 +123,12 @@ export const de: SiteContent = {
       { icon: 'sites', title: 'Viele Standorte', text: 'Jede Filiale erwartet denselben Service, doch nur wenige haben IT vor Ort' },
       { icon: 'offhours', title: 'Außerhalb der Bürozeiten', text: 'Geräte fallen um 6 Uhr und am Wochenende aus, nicht nur von 9 bis 17 Uhr' },
     ],
+    vis: {
+      waste: { label: 'Stunden erfahrener IT für Übergaben', total: '6 Std. 10 Min. diese Woche', days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'], hours: [1.5, 0.8, 1.7, 1.2, 1] },
+      hybrid: { days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'], rows: [{ who: 'Mitarbeitende', on: [1, 0, 0, 1, 0] }, { who: 'IT', on: [0, 1, 1, 0, 0] }], note: 'Kein gemeinsamer Tag' },
+      sites: { label: 'IT vor Ort', rows: [['Zentrale', true], ['Filiale Graz', false], ['Filiale Linz', false], ['Lager', false]] as [string, boolean][] },
+      offhours: { time: '06:12', title: 'Laptop startet nicht', who: 'Außendiensttechniker, Schicht ab 6:30', note: 'Service Desk öffnet um 9:00' },
+    },
   },
 
   sectionLabels: {
@@ -1223,6 +1229,7 @@ export const de: SiteContent = {
 
   goLive: {
     title: 'In 8 Wochen live',
+    week: 'Woche',
     intro: '',
     phases: [
       { label: 'Woche 1', from: 1, to: 1, title: 'Planen', text: 'Wir erfassen Standorte, Geräte und Übergabeabläufe in einem Workshop.' },

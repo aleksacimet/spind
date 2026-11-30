@@ -1,28 +1,127 @@
 ---
+/**
+ * Home "The problem": four cards, two per row from 640px (Rippling-style feature cards). Each card opens with a grey
+ * stage holding a small, concrete snapshot of the problem instead of an icon, then the title and one line.
+ *  waste:    a week of senior IT hours spent on handovers (bars per day, total).
+ *  hybrid:   the days the employee and IT are on site, with no day in common.
+ *  sites:    which sites have IT on site (only headquarters).
+ *  offhours: a request at 06:12, while the service desk opens at 9:00.
+ * Information cards, not links: no hover state. Snapshots are typical examples, not customer data.
+ */
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
-import { problemIcons } from '../../content/icons';
 const t = getContent(Astro.currentLocale);
 const p = t.problem;
+const v = p.vis;
+const maxH = Math.max(...v.waste.hours);
 ---
-<!-- Information cards, not links: an icon, title and text; no hover state. -->
 <Section id="problem" title={p.title} intro={p.intro} class="section--problem">
-  <ul class="tiles pains" role="list" data-fit>
+  <ul class="pb" role="list">
     {p.cards.map((c, i) => (
-      <li class="tile" data-reveal="drawer" style={`--d:${i * 80}ms`}>
-        <span class="pain-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={problemIcons[c.icon]} /></svg></span>
-        <h3>{c.title}</h3>
-        <p>{c.text}</p>
+      <li class="pb-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
+        <div class:list={['pb-vis', `pb-vis--${c.icon}`]} aria-hidden="true">
+          {c.icon === 'waste' && (
+            <div class="snap">
+              <p class="s-label">{v.waste.label}</p>
+              <div class="s-bars">
+                {v.waste.hours.map((h, k) => (
+                  <span class="s-bar"><span class="s-fill" style={`--h:${h / maxH}`}></span><span class="s-day">{v.waste.days[k]}</span></span>
+                ))}
+              </div>
+              <p class="s-total">{v.waste.total}</p>
+            </div>
+          )}
+          {c.icon === 'hybrid' && (
+            <div class="snap">
+              <div class="s-week">
+                <span></span>
+                {v.hybrid.days.map((d) => <span class="s-day">{d}</span>)}
+                {v.hybrid.rows.map((r, k) => (
+                  <>
+                    <span class="s-who">{r.who}</span>
+                    {r.on.map((on) => <span class:list={['s-cell', { 'is-on': on, 'is-it': k === 1 }]}></span>)}
+                  </>
+                ))}
+              </div>
+              <p class="s-note">{v.hybrid.note}</p>
+            </div>
+          )}
+          {c.icon === 'sites' && (
+            <div class="snap snap--list">
+              <p class="s-label">{v.sites.label}</p>
+              <ul class="s-sites" role="list">
+                {v.sites.rows.map(([name, it]) => (
+                  <li><span>{name}</span><span class:list={['s-flag', { 'is-yes': it }]}>{it ? '✓' : '–'}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {c.icon === 'offhours' && (
+            <div class="s-req">
+              <div class="snap">
+                <p class="s-time tabular">{v.offhours.time}</p>
+                <p class="s-title">{v.offhours.title}</p>
+                <p class="s-sub">{v.offhours.who}</p>
+              </div>
+              <p class="s-closed">{v.offhours.note}</p>
+            </div>
+          )}
+        </div>
+        <div class="pb-body title-body">
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </div>
       </li>
     ))}
   </ul>
 </Section>
 
 <style>
-  .pains { grid-auto-rows: auto; }
-  .pains .tile { grid-column: span 2; grid-row: auto; min-height: 0; display: flex; flex-direction: column; }
-  .pain-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--spacing-gap-general-object-lg); background: var(--surface-action-washed); }
-  .pain-icon svg { stroke: var(--icon-action-default); }
-  @media (min-width: 640px) { .pains .tile { grid-column: span 4; } }
-  @media (min-width: 960px) { .pains .tile { grid-column: span 3; } }
+  .pb { display: grid; gap: var(--spacing-gap-general-object-lg); }
+  .pb-card { display: flex; flex-direction: column; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .pb-body { padding: var(--card-pad-block) var(--card-inset); }
+  .pb-body h3 { margin: 0; }
+  .pb-body p { color: var(--text-neutral-subtle); }
+
+  /* Grey stage, same height in every card; the snapshot is a small white panel on it. */
+  .pb-vis { display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
+  .snap { width: min(280px, 84%); display: grid; gap: 10px; padding: 14px 16px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 8px 24px rgb(16 24 40 / 0.06); }
+  .s-label { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+  .s-day { font-size: 11px; line-height: 14px; color: var(--text-neutral-subtle); text-align: center; }
+
+  /* Talent waste: hours per weekday. */
+  .s-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 92px; }
+  .s-bar { display: grid; grid-template-rows: 1fr auto; gap: 6px; }
+  .s-fill { align-self: end; height: calc(var(--h) * 100%); background: var(--surface-action-default); }
+  .s-total { font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-neutral-headings); }
+
+  /* Hybrid work: on-site days, employee vs IT. */
+  .s-week { display: grid; grid-template-columns: auto repeat(5, 1fr); gap: 6px; align-items: center; }
+  .s-who { padding-right: 6px; font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-neutral-headings); }
+  .s-cell { height: 22px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); background: var(--surface-neutral-page); }
+  .s-cell.is-on { background: var(--neutral-800); box-shadow: none; }
+  .s-cell.is-on.is-it { background: var(--surface-action-default); }
+  .s-note { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--text-neutral-headings); }
+
+  /* Many sites: which sites have IT on site. */
+  .s-sites { display: grid; }
+  .s-sites li { display: flex; align-items: center; justify-content: space-between; height: 30px; font-size: 13px; line-height: 18px; color: var(--text-neutral-headings); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .s-sites li:last-child { box-shadow: none; }
+  .s-flag { display: grid; place-items: center; width: 22px; height: 22px; font-weight: 600; color: var(--text-neutral-decorative); background: var(--surface-neutral-page); }
+  .s-flag.is-yes { color: var(--neutral-white); background: var(--surface-action-default); }
+
+  /* Off-hours: a request at 06:12, desk closed until 9:00. */
+  .s-req { width: min(280px, 84%); display: grid; gap: 8px; }
+  .s-req .snap { width: 100%; gap: 2px; }
+  .s-time { font-family: var(--font-mono); font-weight: 600; font-size: 24px; line-height: 32px; color: var(--text-action-default); }
+  .s-title { font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--text-neutral-headings); }
+  .s-sub { font-size: 12px; line-height: 16px; color: var(--text-neutral-subtle); }
+  .s-closed { justify-self: start; padding: 4px 10px; font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); }
+
+  @media (min-width: 640px) {
+    .pb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .pb-vis { height: 240px; }
+  }
 </style>

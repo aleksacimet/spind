@@ -200,6 +200,7 @@
   --font-overline: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;        /* uppercase overlines, labels, badges */
   --font-display: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-button: var(--font-body);                                               /* CTA and secondary buttons */
 
   /*
    * THE GRID

@@ -171,7 +171,7 @@ main > .section.glow-band, main > article > .section.glow-band {
   padding: calc(var(--spacing-padding-container-sm) - var(--hair)) calc(var(--spacing-padding-container-md) - var(--hair));
   border: var(--hair) solid transparent;
   border-radius: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-button);
   font-weight: 600;
   font-size: 16px;
   line-height: 20px;

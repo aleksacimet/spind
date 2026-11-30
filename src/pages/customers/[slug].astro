@@ -1,7 +1,6 @@
 ---
 import DrawerHead from '../../components/DrawerHead.astro';
 import Base from '../../layouts/Base.astro';
-import IndustryMark from '../../components/IndustryMark.astro';
 import Quotes from '../../components/sections/Quotes.astro';
 import { getContent, showStories } from '../../content/site';
 import { solutionIcons } from '../../content/icons';
@@ -26,7 +25,6 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
           <h1>{s.headline}</h1>
           <p class="intro">{s.summary}</p>
         </div>
-        <div class="st-brand"><IndustryMark industryKey={s.industryKey} label={s.company} /></div>
       </header>
       <section class="container st-metrics" aria-label={c.sections.results}>
         <dl>
@@ -73,12 +71,9 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
 </Base>
 
 <style>
-  .page-hero :global(.ind-mark) { color: var(--text-neutral-onsurface); }
-  .page-hero :global(.ind-box) { background: color-mix(in srgb, var(--neutral-white) 10%, transparent); }
   .page-hero :global(.ind-box svg) { stroke: var(--surface-cta-default); }
   .q-photo svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; }
   .st-hero { padding-top: var(--hero-top); padding-bottom: var(--hero-bottom); display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); }
-  .st-brand { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); }
   .st-copy { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); }
   /* Title and summary on the left, the company logo on the right, both on the inset lines. */
   @media (min-width: 960px) {
