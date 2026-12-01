@@ -1,8 +1,20 @@
 ---
+/**
+ * Customer story: a long read. Dark hero (industry and reading time, headline, summary) with the three figures, then
+ * the story beside a sticky "On this page" list that follows the reader:
+ * lede → in short (three takeaways) → the company → the starting point (and who paid for it) → what they needed →
+ * the setup (with the quote) → step by step (activity log) → the rollout → results (before and with Spind, a second
+ * voice) → what's next → example note. Then the next step and more stories.
+ * Anonymized: no logos, company names or names of people. While flags.exampleProof is on, every story is an example.
+ */
 import DrawerHead from '../../components/DrawerHead.astro';
 import Base from '../../layouts/Base.astro';
 import Quotes from '../../components/sections/Quotes.astro';
-import { solutionIcons, miscIcons, ICON_VIEWBOX } from '../../content/icons';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import StoryChapter from '../../components/story/StoryChapter.astro';
+import LogCard from '../../components/LogCard.astro';
+import Check from '../../components/Check.astro';
+import { solutionIcons, miscIcons, whoIcons, ICON_VIEWBOX } from '../../content/icons';
 import { getContent, showStories } from '../../content/site';
 import { lp } from '../../i18n';
 
@@ -11,8 +23,35 @@ export function getStaticPaths() {
 }
 const t = getContent(Astro.currentLocale);
 const c = t.customers;
+const S = t.solutions;
 const s = t.proof.stories.find((x) => x.slug === Astro.params.slug)!;
 const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
+const sec = c.sections;
+
+// Chapters in reading order: anchor, short name (overline and "On this page"), the story's own title.
+const chapters = [
+  { id: 'about', label: sec.about, title: s.about.title },
+  { id: 'challenge', label: sec.challenge, title: s.challenge.title },
+  { id: 'needs', label: sec.needs, title: s.needs.title },
+  { id: 'setup', label: sec.solution, title: s.solution.title },
+  { id: 'moment', label: sec.moment, title: s.moment.title },
+  { id: 'rollout', label: sec.rollout, title: s.rollout.title },
+  { id: 'results', label: sec.results, title: s.results.title },
+  { id: 'next', label: sec.next, title: s.next.title },
+];
+const ch = Object.fromEntries(chapters.map((x) => [x.id, x]));
+
+// Reading time from every text on the page body (about 200 words a minute).
+const allText = [
+  s.lede, ...s.takeaways, ...s.about.text,
+  ...s.challenge.text, ...s.challenge.pains.flatMap((p) => [p.title, p.text]),
+  ...s.needs.items.flatMap((n) => [n.title, n.text]),
+  ...s.solution.text, ...s.solution.setup.flatMap((x) => [x.label, x.value]), s.quote.text,
+  s.moment.text, ...s.moment.entries.flatMap((e) => [e.event, e.detail]),
+  s.rollout.text, ...s.rollout.phases.flatMap((p) => [p.title, p.text]),
+  ...s.results.text, ...s.results.compare.flat(), s.voice.text, s.next.text,
+].join(' ');
+const readMin = Math.max(1, Math.round(allText.split(/\s+/).length / 200));
 ---
 <Base title={`${s.company} | ${c.title} | Spind`} description={s.summary} darkHero>
   <article>
@@ -22,11 +61,12 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
       <div class="st-glow" aria-hidden="true"><div class="space-glow"></div></div>
       <header class="container st-hero">
         <div class="st-copy">
+          <p class="st-label">{s.industry} · <span class="nowrap">{readMin} {c.readTime}</span></p>
           <h1>{s.headline}</h1>
           <p class="intro">{s.summary}</p>
         </div>
       </header>
-      <section class="container st-metrics" aria-label={c.sections.results}>
+      <section class="container st-metrics" aria-label={sec.results}>
         <dl>
           {s.metrics.map((m, i) => (
             <div data-reveal="drawer" style={`--d:${i * 90}ms`}><dt>{m.label}</dt><dd class="tabular">{m.value}</dd></div>
@@ -36,8 +76,8 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
     </div>
 
     <section class="section st-section"><div class="container"><DrawerHead label={s.company} /><div class="st-body">
-      <aside class="facts" aria-label={s.company}>
-        <dl>
+      <aside class="st-aside" aria-label={s.company}>
+        <dl class="facts">
           <div><dt class="label">{c.facts.industry}</dt><dd>{s.industry}</dd></div>
           <div><dt class="label">{c.facts.employees}</dt><dd>{s.employees}</dd></div>
           <div><dt class="label">{c.facts.size}</dt><dd>{s.size}</dd></div>
@@ -51,31 +91,157 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
             </ul></dd>
           </div>
         </dl>
+        <!-- "On this page": follows the reader (the chapter in view gets the blue bar). Desktop only. -->
+        <nav class="toc" aria-label={c.toc} data-toc>
+          <p class="overline">{c.toc}</p>
+          <ol role="list">
+            {chapters.map((x) => <li><a href={`#${x.id}`}>{x.label}</a></li>)}
+          </ol>
+        </nav>
       </aside>
+
       <div class="text">
-        <section data-reveal><h2>{c.sections.challenge}</h2><p>{s.challenge}</p></section>
-        <section data-reveal><h2>{c.sections.solution}</h2><p>{s.solution}</p></section>
-        <figure class="big-quote" data-reveal="drawer">
-          <blockquote><p>“{s.quote.text}”</p></blockquote>
-          <figcaption>
-            <span class="q-photo" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="22" height="22"><path d={miscIcons.person} /></svg></span>
-            <span class="q-who"><strong>{s.quote.role}</strong><span>{c.exampleBadge}</span></span>
-          </figcaption>
-        </figure>
-        <section data-reveal><h2>{c.sections.results}</h2><p>{s.results}</p></section>
+        <p class="lede" data-reveal>{s.lede}</p>
+
+        <div class="takeaways" data-reveal="drawer">
+          <p class="overline">{c.takeaways}</p>
+          <ul role="list">
+            {s.takeaways.map((k) => <li><Check size={24} /><span>{k}</span></li>)}
+          </ul>
+        </div>
+
+        <StoryChapter {...ch.about} text={s.about.text} />
+
+        <StoryChapter {...ch.challenge} text={s.challenge.text}>
+          <ul class="pains" role="list" data-reveal="drawer">
+            {s.challenge.pains.map((p) => (
+              <li>
+                <span class="pain-ic" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="24" height="24"><path d={whoIcons[p.who]} /></svg></span>
+                <div class="title-body">
+                  <p class="overline">{S.who[p.who]}</p>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </StoryChapter>
+
+        <StoryChapter {...ch.needs}>
+          <ol class="needs" role="list" data-reveal="drawer">
+            {s.needs.items.map((n, i) => (
+              <li>
+                <span class="need-n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{n.title}</h3>
+                <p>{n.text}</p>
+              </li>
+            ))}
+          </ol>
+        </StoryChapter>
+
+        <StoryChapter {...ch.setup} text={s.solution.text}>
+          <div class="setup" data-reveal="drawer">
+            <p class="overline">{c.setupLabel}</p>
+            <dl>
+              {s.solution.setup.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}
+            </dl>
+          </div>
+          <figure class="big-quote" data-reveal="drawer">
+            <blockquote><p>“{s.quote.text}”</p></blockquote>
+            <figcaption>
+              <span class="q-photo" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="22" height="22"><path d={miscIcons.person} /></svg></span>
+              <span class="q-who"><strong>{s.quote.role}</strong><span>{c.exampleBadge}</span></span>
+            </figcaption>
+          </figure>
+        </StoryChapter>
+
+        <StoryChapter {...ch.moment} text={[s.moment.text]}>
+          <div class="log-stage" data-reveal="drawer">
+            <LogCard locker={s.moment.locker} entries={s.moment.entries} />
+          </div>
+        </StoryChapter>
+
+        <StoryChapter {...ch.rollout} text={[s.rollout.text]}>
+          <ol class="rollout" role="list" data-reveal>
+            {s.rollout.phases.map((p) => (
+              <li>
+                <span class="ro-when overline">{p.when}</span>
+                <span class="ro-mark" aria-hidden="true"></span>
+                <div class="title-body"><h3>{p.title}</h3><p>{p.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </StoryChapter>
+
+        <StoryChapter {...ch.results} text={s.results.text}>
+          <div class="ba" data-reveal="drawer">
+            <div class="ba-head" aria-hidden="true"><span>{c.before}</span><span>{c.after}</span></div>
+            <ul class="ba-rows" role="list">
+              {s.results.compare.map(([before, after]) => (
+                <li>
+                  <span class="ba-c ba-c--before">
+                    <svg class="ba-x" viewBox={ICON_VIEWBOX} width="24" height="24" aria-hidden="true"><path d={miscIcons.cancel} /></svg>
+                    <span><span class="sr-only">{c.before}: </span><s>{before}</s></span>
+                  </span>
+                  <span class="ba-c ba-c--after">
+                    <Check size={24} />
+                    <span><span class="sr-only">{c.after}: </span>{after}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figure class="voice" data-reveal="drawer">
+            <blockquote><p>“{s.voice.text}”</p></blockquote>
+            <figcaption>
+              <span class="q-photo q-photo--light" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="22" height="22"><path d={miscIcons.person} /></svg></span>
+              <span class="q-who"><strong>{s.voice.role}</strong><span>{c.exampleBadge}</span></span>
+            </figcaption>
+          </figure>
+        </StoryChapter>
+
+        <StoryChapter {...ch.next} text={[s.next.text]} />
+
+        <p class="st-note" data-reveal>{c.exampleNote}</p>
       </div>
     </div></div></section>
   </article>
 
+  <CtaBand id="story-cta" title={c.ctaTitle} text={c.ctaText} cta={c.ctaButton} />
   <Quotes title={c.more} exclude={s.slug} allLink />
 </Base>
+
+<script>
+  // "On this page": the chapter whose top has passed 35% of the screen height gets the blue bar.
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    const chapters = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = innerHeight * 0.35;
+      let current: HTMLElement | undefined;
+      for (const el of chapters) if (el.getBoundingClientRect().top <= line) current = el;
+      for (const a of links) {
+        if (current && a.hash === `#${current.id}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
 
 <style>
   .page-hero :global(.ind-box svg) { stroke: var(--surface-cta-default); }
   .q-photo svg { fill: currentColor; stroke: none; }
   .st-hero { padding-top: var(--hero-top); padding-bottom: var(--hero-bottom); display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); }
   .st-copy { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); }
-  /* Title and summary on the left, the company logo on the right, both on the inset lines. */
+  /* Industry and reading time: the same yellow mono overline as the template heroes. */
+  .st-label .nowrap { white-space: nowrap; }
+  .st-label { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--surface-cta-default); }
   @media (min-width: 960px) {
     .st-hero { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-section-md); }
     .st-copy { max-width: 800px; }
@@ -96,39 +262,125 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
   .st-metrics dt { color: var(--text-neutral-body); }
 
   .st-body { display: flex; flex-direction: column; gap: var(--spacing-gap-general-section-md); padding-block: var(--spacing-padding-section-md) var(--spacing-padding-section-xl); }
-  /* Facts widget: white card on the page background. */
-  /* Facts: one row per fact, the same padding above and below each, hairlines between; label 4px over the value. */
-  .facts dl { display: grid; padding: 0 var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
-  .facts dl > div { padding-block: var(--spacing-padding-container-sm); }
-  .facts dl > div + div { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .st-aside { display: flex; flex-direction: column; gap: var(--spacing-gap-general-group-lg); }
+  /* Facts: white card, one row per fact, the same padding above and below each, hairlines between; label 4px over the value. */
+  .facts { display: grid; padding: 0 var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .facts > div { padding-block: var(--spacing-padding-container-sm); }
+  .facts > div + div { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
   .facts dd { margin-top: var(--spacing-gap-text-sm); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
-  .cities { display: block; font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--text-neutral-body); margin-top: var(--spacing-gap-text-sm); }
   .sol-links { display: grid; gap: var(--spacing-gap-text-lg); margin-top: var(--spacing-gap-text-lg); }
   .sol-links a { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-lg); color: var(--text-action-default); text-decoration: none; }
   .sol-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   /* The use case's icon beside its name: 36px washed tile, blue icon (same as the navigation). */
   .sol-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
   .sol-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
-  .text { display: grid; gap: var(--spacing-gap-general-section-md); max-width: 720px; }
-  .text h2 { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); letter-spacing: 0; margin-bottom: var(--spacing-gap-text-md); }
+
+  /* "On this page": a hairline track; the chapter in view gets a Signal blue bar and the heading colour. Hover fills. */
+  .toc { display: none; }
+  .toc .overline { color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-text-lg); }
+  .toc ol { display: grid; box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+  .toc a { display: block; padding: var(--spacing-gap-text-md) var(--spacing-padding-container-sm); font-size: 15px; line-height: 20px; color: var(--text-neutral-body); text-decoration: none; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .toc a:hover { background: var(--surface-action-washed); }
+  .toc a[aria-current='true'] { color: var(--text-neutral-headings); box-shadow: inset 2px 0 0 var(--surface-action-default); }
+
+  .text { display: grid; gap: var(--spacing-gap-general-section-md); min-width: 0; }
+  .text h3 { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); letter-spacing: 0; }
   .text p { color: var(--text-neutral-body); }
-  .text section p + p { margin-top: var(--spacing-gap-general-object-md); }
+  .lede { font-size: 20px; line-height: 28px; color: var(--text-neutral-headings) !important; }
+
+  /* In short: three takeaways, each with the green check. */
+  .takeaways { display: grid; gap: var(--spacing-gap-general-object-md); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .takeaways .overline { color: var(--text-neutral-subtle); }
+  .takeaways ul { display: grid; gap: var(--spacing-gap-general-object-md); }
+  .takeaways li { display: flex; align-items: flex-start; gap: var(--spacing-gap-general-object-md); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+
+  /* Who paid for it: one row per side, washed icon tile, blue role tag. */
+  .pains { display: grid; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .pains li { display: flex; align-items: flex-start; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
+  .pains li + li { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .pains .overline { margin-bottom: var(--spacing-gap-text-sm); }
+  .pain-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface-action-washed); }
+  .pain-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-default); }
+
+  /* What they needed: numbered cells, hairlines between (the grid gap shows the line colour). */
+  .needs { display: grid; gap: var(--hair); padding: var(--hair); background: var(--border-neutral-default); }
+  .needs li { display: grid; align-content: start; gap: var(--spacing-gap-text-md); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); }
+  .need-n { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; color: var(--text-action-default); margin-bottom: var(--spacing-gap-text-sm); }
+
+  /* Setup at a glance: label left, value right, hairlines between. */
+  .setup { padding: var(--card-pad-block) var(--card-inset) var(--spacing-gap-text-md); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .setup .overline { color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-text-md); }
+  .setup dl > div { display: grid; gap: var(--spacing-gap-text-sm); padding-block: var(--spacing-gap-general-object-md); }
+  .setup dl > div + div { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .setup dt { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); }
+  .setup dd { font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+
   /* The quote: dark card, white quote, yellow bar on the left. */
   .big-quote { margin: 0; padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-darkest); box-shadow: inset 4px 0 0 var(--surface-cta-default); color: var(--text-neutral-onsurface); display: grid; gap: var(--spacing-gap-general-object-lg); }
   .big-quote blockquote p { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-onsurface); }
-  .big-quote figcaption { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); }
-  .q-photo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 0; object-fit: cover; background: color-mix(in srgb, var(--neutral-white) 10%, transparent); color: var(--text-neutral-onsurface); font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; }
+  .big-quote figcaption, .voice figcaption { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); }
+  .q-photo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; background: color-mix(in srgb, var(--neutral-white) 10%, transparent); color: var(--text-neutral-onsurface); }
   .q-who { display: grid; }
   .big-quote figcaption span { color: var(--text-neutral-onsurface); }
   .big-quote .q-who span { color: var(--text-neutral-decorative); }
 
+  /* A second voice, from the people who use the locker: light card, Signal blue bar. */
+  .voice { margin: 0; padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 4px 0 0 var(--surface-action-default), inset 0 0 0 var(--hair) var(--border-neutral-default); display: grid; gap: var(--spacing-gap-general-object-lg); }
+  .voice blockquote p { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-headings); }
+  .q-photo--light { background: var(--surface-action-washed); color: var(--icon-action-default); }
+  .voice .q-who strong { color: var(--text-neutral-headings); }
+  .voice .q-who span { color: var(--text-neutral-subtle); font-size: 14px; line-height: 20px; }
+
+  /* Step by step: the activity log on a grey stage, like on the use case pages. */
+  .log-stage { padding: var(--spacing-padding-container-md); background: var(--neutral-100); }
+
+  /* The rollout: week on the left, a blue square on a hairline track, the phase on the right. */
+  .rollout { display: grid; }
+  .rollout li { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: var(--spacing-gap-general-object-lg); row-gap: var(--spacing-gap-text-sm); padding-bottom: var(--spacing-gap-general-object-lg); }
+  .rollout li:last-child { padding-bottom: 0; }
+  .ro-when { grid-column: 2; }
+  .ro-mark { grid-column: 1; grid-row: 1 / span 2; position: relative; align-self: stretch; }
+  .ro-mark::before { content: ''; position: absolute; left: 0; top: 2px; width: 12px; height: 12px; background: var(--surface-action-default); }
+  .ro-mark::after { content: ''; position: absolute; left: 50%; top: 14px; bottom: calc(var(--spacing-gap-general-object-lg) * -1); width: var(--hair); transform: translateX(-50%); background: var(--border-neutral-default); }
+  .rollout li:last-child .ro-mark::after { display: none; }
+  .rollout .title-body { grid-column: 2; }
+
+  /* Before and with Spind: light "before" half crossed out, dark "with Spind" half. */
+  .ba-head { display: none; }
+  .ba-rows { display: grid; gap: var(--spacing-gap-general-object-md); }
+  .ba-rows li { display: grid; }
+  .ba-c { display: flex; align-items: flex-start; gap: var(--spacing-gap-general-object-md); padding: var(--spacing-padding-container-sm) var(--card-inset); }
+  .ba-c--before { background: var(--surface-neutral-default); color: var(--text-neutral-body); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .ba-c--before s { text-decoration-thickness: var(--hair); text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
+  .ba-x { flex: none; fill: currentColor; stroke: none; color: var(--icon-status-error); }
+  .ba-c--after { background: var(--surface-neutral-darkest); color: var(--text-neutral-onsurface); font-family: var(--font-display); font-weight: 600; }
+
+  .st-note { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle) !important; padding-top: var(--spacing-gap-general-object-lg); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+
+  @media (min-width: 768px) {
+    .needs { grid-template-columns: 1fr 1fr; }
+    .setup dl > div { grid-template-columns: 200px minmax(0, 1fr); align-items: baseline; }
+    .rollout li { grid-template-columns: 112px 12px minmax(0, 1fr); }
+    .ro-when { grid-column: 1; grid-row: 1; }
+    .ro-mark { grid-column: 2; grid-row: 1; }
+    .rollout .title-body { grid-column: 3; grid-row: 1; }
+    .ba-head { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--font-display); font-weight: 600; }
+    .ba-head span { padding: var(--spacing-padding-container-sm) var(--card-inset); }
+    .ba-head span:first-child { background: var(--surface-neutral-default); color: var(--text-neutral-body); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+    .ba-head span:last-child { background: var(--surface-neutral-darkest); color: var(--text-neutral-onsurface); box-shadow: inset 4px 0 0 var(--surface-cta-default); }
+    .ba-rows { gap: 0; }
+    .ba-rows li { grid-template-columns: 1fr 1fr; }
+    .ba-c--before { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default), inset calc(var(--hair) * -1) 0 0 var(--border-neutral-default), inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+    .ba-c--after { box-shadow: inset 4px 0 0 var(--surface-cta-default), inset 0 calc(var(--hair) * -1) 0 color-mix(in srgb, var(--neutral-white) 14%, transparent); }
+    .log-stage { padding: var(--spacing-padding-section-xs) var(--spacing-padding-section-sm); }
+  }
+
   @media (min-width: 960px) {
     .st-metrics dl { grid-template-columns: repeat(3, 1fr); }
-    .st-body { flex-direction: row; justify-content: space-between; }
-    .facts { width: 300px; flex: none; }
-    .facts dl { position: sticky; top: calc(var(--header-h) + var(--spacing-gap-general-group-lg)); }
+    .st-body { flex-direction: row; justify-content: space-between; align-items: stretch; }
+    .st-aside { width: 300px; flex: none; }
+    .toc { display: block; position: sticky; top: calc(var(--header-h) + var(--spacing-gap-general-group-lg)); }
     .text { width: 800px; max-width: none; }
-  }
-  @media (min-width: 1280px) {
+    .lede { font-size: 24px; line-height: 36px; }
   }
 </style>

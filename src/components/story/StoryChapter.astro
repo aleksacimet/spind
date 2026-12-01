@@ -1,0 +1,29 @@
+---
+/**
+ * One chapter of a customer story (/customers/<slug>): a mono overline (the chapter's short name, the same as in the
+ * "On this page" list), the story's own title for it, the paragraphs, then whatever the chapter shows (slot).
+ * The id is the anchor the "On this page" list links to and follows while reading.
+ */
+interface Props { id: string; label: string; title: string; text?: string[] }
+const { id, label, title, text = [] } = Astro.props;
+---
+<section class="ch" id={id} aria-labelledby={`${id}-title`} data-chapter>
+  <header class="ch-head" data-reveal>
+    <p class="overline">{label}</p>
+    <h2 id={`${id}-title`}>{title}</h2>
+  </header>
+  {text.length > 0 && <div class="ch-text" data-reveal style="--d:80ms">{text.map((p) => <p>{p}</p>)}</div>}
+  <slot />
+</section>
+
+<style>
+  .ch { display: grid; gap: var(--spacing-gap-general-object-lg); scroll-margin-top: var(--spacing-gap-general-object-lg); }
+  .ch-head { display: grid; gap: var(--spacing-gap-text-md); }
+  .ch-head h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; }
+  .ch-text { display: grid; gap: var(--spacing-gap-general-object-md); }
+  .ch-text p { color: var(--text-neutral-body); }
+  @media (min-width: 960px) {
+    .ch-head h2 { font-size: 32px; line-height: 40px; letter-spacing: -0.02em; }
+    .ch-text p { font-size: 18px; line-height: 28px; }
+  }
+</style>

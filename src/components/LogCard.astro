@@ -1,0 +1,63 @@
+---
+/**
+ * Activity log card: a white panel like the one in our application (green dot + "Activity log", the locker in mono
+ * caps, then one row per entry: time, event, detail). The newest entry, the last row, is in Signal blue.
+ * The rows appear one after another once the card, or a [data-reveal] box around it, comes into view.
+ * Used on the use case pages (UcLog) and on the customer story pages. Information only, no hover.
+ */
+import { getContent } from '../content/site';
+interface Props {
+  locker: string;
+  entries: { time: string; event: string; detail: string }[];
+}
+const { locker, entries } = Astro.props;
+const S = getContent(Astro.currentLocale).solutions;
+// "Mon 09:12" → day and clock in their own columns, so both line up down the list.
+const split = (t: string) => { const m = t.match(/^(\S+)\s+(\d{1,2}:\d{2})$/); return m ? [m[1], m[2]] : ['', t]; };
+const hasDays = entries.some((e) => split(e.time)[0]);
+---
+<div class="log-card">
+  <div class="log-head">
+    <span class="log-title"><span class="log-dot" aria-hidden="true"></span>{S.logHead}</span>
+    <span class="log-locker">{locker}</span>
+  </div>
+  <ol class="log-rows" role="list">
+    {entries.map((e, i) => (
+      <li class="log-row" style={`--k:${i}`}>
+        <span class:list={['log-time tabular', { 'log-time--days': hasDays }]}>{hasDays && <span class="log-day">{split(e.time)[0]}</span>}<span class="log-clock">{split(e.time)[1]}</span></span>
+        <span class="log-event">{e.event}</span>
+        <span class="log-detail">{e.detail}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .log-card { width: 100%; min-width: 0; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .log-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-object-md); padding: var(--spacing-padding-container-sm) var(--spacing-padding-container-md); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .log-title { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-md); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
+  .log-dot { width: 8px; height: 8px; border-radius: 50%; background: #2F9E6B; }
+  .log-locker { font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-neutral-subtle); text-align: right; }
+  .log-rows { display: grid; }
+  .log-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--spacing-gap-general-object-md); row-gap: 2px; padding: var(--spacing-padding-container-xs) var(--spacing-padding-container-md); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .log-row:last-child { box-shadow: none; }
+  /* Times in the body text style, like every time and date on the site (Body/Default, body colour, even figures). */
+  .log-time--days { display: grid; grid-template-columns: 3.2em auto; justify-content: start; }
+  .log-time { grid-row: span 2; font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: 24px; color: var(--text-neutral-body); white-space: nowrap; }
+  .log-event, .log-detail { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+  .log-event { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text-neutral-headings); }
+  .log-detail { font-size: 14px; line-height: 20px; color: var(--text-neutral-body); }
+  /* Newest entry first in focus: the last row is the one that just happened, in Signal blue with white text. */
+  .log-row:last-child { background: var(--surface-action-default); }
+  .log-row:last-child :is(.log-time, .log-event, .log-detail) { color: var(--neutral-white); }
+
+  /* Entries appear one by one when the panel opens. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .log-card .log-row { opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease), transform 500ms var(--ease-out); transition-delay: calc(600ms + var(--k) * 260ms); }
+    :global(.js) :global(.is-visible) .log-card .log-row { opacity: 1; transform: none; }
+  }
+
+  @media (min-width: 960px) {
+    .log-row { grid-template-columns: 104px minmax(0, 1fr); }
+  }
+</style>

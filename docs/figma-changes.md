@@ -13,6 +13,32 @@ When a batch is built, move it from To build to Built and note the date.
 
 _Nothing waiting. Add new Figma changes here._
 
+## Built in code only, Figma still to update (2026-12-01)
+
+### Customer stories become long reads
+
+Every story page (/customers/<slug>, English and German) now reads like a full case study instead of three short paragraphs.
+
+- **Hero**: new yellow mono overline above the title, industry and reading time ("LOGISTICS · 4 MIN READ"), counted from the page text. Title, summary and the three figures unchanged.
+- **Left column**: the facts card (no longer sticky), then **On this page** (desktop only, sticky): the eight chapters on a hairline track; the chapter in view gets a 2px Signal blue bar and the heading colour, hover fills washed blue.
+- **Right column, in order**: lede (20/28, 24/36 on desktop, heading colour) → **In short** (white card, three takeaways with green checks) → eight chapters, each a mono blue overline (the chapter's short name) + its own H2 per story (32/40 on desktop) + paragraphs in 18/28:
+  1. **The company**: who they are.
+  2. **The starting point**: what went wrong + three pain rows (who pays: employee, IT team, company), washed 48px icon tiles.
+  3. **What they needed**: four numbered cells (01–04) in a 2×2 grid with hairlines.
+  4. **The setup**: how Spind runs there + **Setup at a glance** (lockers, modules, access, who fills, connections) + the dark quote card with the yellow bar.
+  5. **Step by step**: one moment told as the activity log (same card as on the use case pages, now the shared `LogCard.astro`).
+  6. **The rollout**: the eight weeks as a timeline (week in mono blue, blue square on a hairline, phase title and text).
+  7. **Results**: paragraphs + **Before / With Spind** (light crossed-out half, dark half with the yellow bar and green checks) + a second voice from someone who uses the locker (white card, Signal blue bar).
+  8. **What's next**: what the customer plans next.
+- Then the example note, **Next step** band ("Write the next story with us", Plan a pilot) and More stories.
+- New: `components/story/StoryChapter.astro`, `components/LogCard.astro` (UcLog uses it too). Copy lives in `proof.stories` (site.ts / site.de.ts); chapter names in `customers.sections`.
+- All story details beyond Pera's short cases are written examples: **Pera to confirm**.
+
+### Navigation and use case heroes
+
+- Product menu: first column title **Spind locker → Product** (German: Produkt).
+- Use case heroes: the overline shows only the use case name ("LOST DEVICE"), no "USE CASE ·" in front.
+
 ## Built in code only, Figma still to update (2026-11-27, round 10)
 
 ### Product section: one job per page, nothing repeated from the home page

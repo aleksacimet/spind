@@ -60,7 +60,7 @@ const en = {
         label: 'Product',
         columns: [
           {
-            title: 'Spind locker',
+            title: 'Product',
             items: [
               { label: 'Modules and sizes', text: 'Start with one, grow as you go', href: '/locker', icon: 'modules' },
               { label: 'Become a partner', text: 'Work with Spind in your region', href: '/partners', icon: 'partners' },
@@ -756,7 +756,6 @@ const en = {
    * faq, cta. Scenes and log entries are typical examples, not customer data.
    */
   solutions: {
-    label: 'Use case',
     breadcrumb: 'Use cases',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
@@ -1236,7 +1235,26 @@ const en = {
     quotesTitle: 'What IT teams say',
     quotesCta: 'All customer stories',
     facts: { industry: 'Industry', employees: 'Employees', size: 'Setup', sites: 'Sites', solutions: 'Use cases' },
-    sections: { challenge: 'The challenge', solution: 'What they did', results: 'Self-service, around the clock' },
+    /**
+     * Story pages (/customers/<slug>): a long read. Every chapter has a short label (overline, and the entry in the
+     * "On this page" list) and its own title per story (see proof.stories).
+     */
+    sections: {
+      about: 'The company',
+      challenge: 'The starting point',
+      needs: 'What they needed',
+      solution: 'The setup',
+      moment: 'Step by step',
+      rollout: 'The rollout',
+      results: 'Results',
+      next: 'What’s next',
+    },
+    toc: 'On this page',
+    readTime: 'min read',
+    takeaways: 'In short',
+    setupLabel: 'Setup at a glance',
+    before: 'Before',
+    after: 'With Spind',
     more: 'More stories',
     ctaTitle: 'Write the next story with us',
     ctaText: 'Start with one Spind at one site and see the results within weeks.',
@@ -1247,6 +1265,8 @@ const en = {
   /**
    * Anonymized SAMPLE cases from Pera's document (Nov 2026). No logos, no company names, no names of people.
    * Quotes are examples attributed to a role only. TODO: replace with approved quotes and results before launch.
+   * The long story text (lede, chapters, activity log, rollout, before/after, second quote) was written out from
+   * Pera's short cases in Dec 2026 to show what a full story reads like. TODO: Pera to confirm every detail.
    */
   proof: {
     stories: [
@@ -1268,10 +1288,98 @@ const en = {
           { value: '24/7', label: 'swaps, also on weekends' },
           { value: '1', label: 'overview of every swap' },
         ],
-        challenge: 'When a scanner failed at one site, it meant a ticket, a courier and often two days without a device.',
-        solution: 'Each site has a Spind locker. Drivers and dispatchers collect the replacement scanner themselves and put the defective one into the drawer, our field service partner collects it and places a new device, and the light shows which drawer needs swapping.',
-        results: 'Swaps happen without a hotline, and dispatchers see every swap per site in one overview. Shift changes, night routes and weekends are covered, because self-pickup works at any time.',
+        lede: 'Twelve depots, shifts around the clock and not one IT person on site: for this logistics company, a broken handheld scanner used to mean a driver without a device and a route that started late. Today a replacement waits in a drawer at every depot, and the swap takes as long as a badge tap.',
+        takeaways: [
+          'A replacement scanner waits in a drawer at all twelve depots, around the clock.',
+          'Drivers swap a broken device themselves in minutes, without a hotline or a courier.',
+          'IT sees every swap per depot in one overview, and a field partner keeps the drawers filled.',
+        ],
+        about: {
+          title: 'Parcels, pallets and shifts around the clock',
+          text: [
+            'The company moves parcels and pallets for retail and industry customers from twelve depots across the region. Around 2,400 people work there, most of them drivers, warehouse staff and dispatchers in shifts that start before dawn and end long after the office has closed.',
+            'Every driver and every warehouse worker depends on a handheld scanner. It records every pickup, every delivery and every signature, so a route without a working scanner is a route that cannot start.',
+            'The IT team works from the head office, and none of the depots has IT staff of its own.',
+          ],
+        },
+        challenge: {
+          title: 'Two days without a scanner',
+          text: [
+            'When a scanner failed at a depot, the driver called the hotline, IT opened a ticket and a replacement went out by courier from the head office. Depending on the depot and the time of day, that took one to two days.',
+            'In the meantime, dispatchers lent out scanners from other shifts, noted serial numbers on paper and tried to keep track of who had which device. Broken devices piled up in drawers and offices, because nobody had time to send them back.',
+            'Nights and weekends were the hardest part, because a scanner that broke on a Friday evening often stayed broken until Monday.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Routes start late', text: 'A driver without a scanner waits for a spare device or borrows one from a colleague.' },
+            { who: 'it', title: 'Tickets and couriers', text: 'Every swap means a ticket, a box and a courier, often for a device worth less than the effort.' },
+            { who: 'company', title: 'No overview', text: 'Nobody knows how many spare scanners there are, where they are or who has them right now.' },
+          ],
+        },
+        needs: {
+          title: 'A swap without IT on site',
+          items: [
+            { title: 'Ready at every hour', text: 'Shifts start at four in the morning and end at midnight, so the replacement has to be there whenever the shift is.' },
+            { title: 'No IT needed on site', text: 'Drivers swap a device on their own, without a call and without training.' },
+            { title: 'One process for twelve depots', text: 'Every depot works the same way, and IT sees all of them in one place.' },
+            { title: 'A clear record', text: 'Every swap shows who took which device, so no scanner goes missing between shifts.' },
+          ],
+        },
+        solution: {
+          title: 'A Spind at every depot',
+          text: [
+            'Every depot now has a Spind locker next to the dispatch office, on the way from the staff entrance to the loading bays. Each locker holds spare scanners and handhelds in small drawers, charged and ready to use.',
+            'When a scanner fails, the driver taps their company badge at the locker. Spind opens a drawer with a ready replacement, the driver takes it and puts the broken device into the next drawer. The swap is recorded with the person, both serial numbers and the time.',
+            'The light on the drawer shows our field service partner which drawers need attention. On a fixed round, the partner collects the broken devices for repair and fills the drawers again, so a replacement is always waiting.',
+          ],
+          setup: [
+            { label: 'Lockers', value: 'One Spind per depot, 12 in total' },
+            { label: 'Modules', value: 'Otto with the screen, Lotte with 24 small drawers' },
+            { label: 'Access', value: 'Company badge, QR code as a backup' },
+            { label: 'Fills and empties', value: 'Our field service partner, on a fixed round' },
+            { label: 'Connected to', value: 'Badge system, MDM and LISSA Asset' },
+          ],
+        },
+        moment: {
+          title: 'A night route, step by step',
+          text: 'A scanner breaks just before a night route, as IT sees it in the activity log the next morning.',
+          locker: 'Depot 7 · Loading bay',
+          entries: [
+            { time: 'Tue 21:58', event: 'Drawer 04 opened', detail: 'Driver, night route 14 · RFID badge' },
+            { time: 'Tue 21:58', event: 'Replacement taken', detail: 'Scanner SN …4471 · assigned' },
+            { time: 'Tue 21:59', event: 'Faulty scanner returned', detail: 'Scanner SN …3082 · marked for repair' },
+            { time: 'Wed 06:40', event: 'Collected and refilled', detail: 'Field service partner · drawer 04 ready' },
+          ],
+        },
+        rollout: {
+          title: 'Two depots first, then the network',
+          text: 'The company started with a pilot at two depots and took the other ten live once the process ran.',
+          phases: [
+            { when: 'Week 1', title: 'Plan', text: 'In one workshop, IT, dispatch and our team mapped the depots, the devices and the right spot for each locker.' },
+            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to the badge system, the MDM and the asset records, so every swap updates who has which device.' },
+            { when: 'Weeks 3–6', title: 'Pilot', text: 'Two depots ran with Spind, and dispatchers showed the swap to every shift at the morning briefing.' },
+            { when: 'Weeks 7–8', title: 'Roll out', text: 'Our field partner installed the other lockers, and every depot started with the same setup.' },
+          ],
+        },
+        results: {
+          title: 'Swaps without a hotline',
+          text: [
+            'A broken scanner is no longer a ticket. Drivers swap it themselves at the start of their route, at any hour, and the hotline only hears about problems that need more than a new device.',
+            'Dispatchers and IT see every swap per depot in one overview. They know how many spare scanners each locker holds, and the field partner fills the drawers before they run out.',
+            'Because every swap is logged with both serial numbers, the asset records stay correct without anyone typing them in, and the question of who has which scanner always has an answer.',
+          ],
+          compare: [
+            ['A ticket and a courier for every broken scanner', 'The driver swaps it at the locker'],
+            ['One to two days without a device', 'A replacement in minutes, also at night'],
+            ['Spare devices lent out on paper', 'Every swap logged with person and serial number'],
+            ['Broken devices pile up at the depots', 'The field partner collects them on a fixed round'],
+          ],
+        },
         quote: { text: 'Our drivers no longer lose a shift to a broken scanner, they swap it at the start of the route.', role: 'Head of IT, logistics company' },
+        voice: { text: 'I tap my badge, take the new scanner and I’m on the road, nobody has to call anyone.', role: 'Driver, logistics company' },
+        next: {
+          title: 'Day one and the busy season',
+          text: 'The company now plans to hand out scanners to new drivers through Spind on their first day, and to use spare drawers for loan devices during the busy weeks before Christmas.',
+        },
       },
       {
         slug: 'hospital-network',
@@ -1291,10 +1399,98 @@ const en = {
           { value: '24/7', label: 'access with the staff badge' },
           { value: '100%', label: 'of accesses logged' },
         ],
-        challenge: 'A failed tablet or a defective scanner during the night shift takes time away from patient care, and IT is not staffed at night.',
-        solution: 'Spind lockers stand on the wards and in the outpatient area, and access uses the staff ID badge. Hospital IT fills the drawers during the day, at night staff take out and exchange devices themselves.',
-        results: 'Removing and returning a device needs no ticket, and every access is logged, so it is always clear who had which device and when. Access is open around the clock, while filling happens during day shifts at fixed times so nothing runs out at night.',
+        lede: 'In a hospital, a tablet that stops working is not an IT problem, it is a care problem. This hospital network put Spind lockers on its wards, so nurses and doctors get a working device at three in the morning just as fast as at noon.',
+        takeaways: [
+          'Spind lockers on the wards and in the outpatient area, opened with the staff ID badge.',
+          'Night staff swap a faulty tablet or scanner themselves, without waiting for the day shift.',
+          'Every access is logged, so it is always clear who had which device and when.',
+        ],
+        about: {
+          title: 'Several hospitals, one IT team',
+          text: [
+            'The hospital network runs several hospitals with around 5,000 employees, from the wards and intensive care to a busy outpatient area. Care runs in three shifts, every day of the year.',
+            'Nurses and doctors work with mobile devices all the time: tablets for the patient record, handheld scanners for medication and samples, and phones on every ward.',
+            'Hospital IT looks after all of these devices, but its service desk is only staffed during the day.',
+          ],
+        },
+        challenge: {
+          title: 'A broken tablet at night waits for the morning',
+          text: [
+            'When a tablet failed during the night shift, there was nobody to call. Staff wrote the problem down, shared a device with a colleague or went back to paper until the day shift arrived.',
+            'In the morning, IT collected the faulty devices from the wards, checked them and brought replacements by hand, which took a technician away from other work for hours every week.',
+            'Short-term needs made it harder still. A ward with extra beds, a training course or a visiting doctor needed devices for a few days, and these loans lived in spreadsheets that were rarely up to date.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Time away from patients', text: 'Nurses share devices, switch to paper or walk to another ward to borrow one.' },
+            { who: 'it', title: 'Morning rounds for devices', text: 'Technicians collect faulty devices ward by ward and bring replacements by hand.' },
+            { who: 'company', title: 'Loans without a record', text: 'Devices lent out for a few days are tracked in spreadsheets and often come back late.' },
+          ],
+        },
+        needs: {
+          title: 'Self-service that fits a hospital',
+          items: [
+            { title: 'Open around the clock', text: 'The night shift needs the same access to devices as the day shift.' },
+            { title: 'The badge staff already carry', text: 'No new app and no extra password, just the staff ID badge that also opens the doors.' },
+            { title: 'A full record of every access', text: 'Every removal and return has to be traceable for data protection and audits.' },
+            { title: 'Loans with an end date', text: 'Temporary devices come back on time, without IT chasing them.' },
+          ],
+        },
+        solution: {
+          title: 'Lockers on the wards, filled by day',
+          text: [
+            'Spind lockers stand on the wards and in the outpatient area, close to the nursing stations. Staff open them with their staff ID badge, so Spind knows who they are and which drawers they may open.',
+            'At night, a nurse whose tablet fails takes a ready replacement from the locker and puts the faulty one into a drawer. In the morning, hospital IT sees the swap in our application, collects the faulty device and fills the drawer during the day shift at a fixed time, so nothing runs out at night.',
+            'Temporary devices for extra beds, training or visiting staff come from the same lockers. IT sets the end date, the borrower gets a reminder before it, and the device goes back into a drawer.',
+          ],
+          setup: [
+            { label: 'Lockers', value: 'On the wards and in the outpatient area' },
+            { label: 'Modules', value: 'Otto with the screen, Lotte with 24 small drawers' },
+            { label: 'Access', value: 'Staff ID badge, around the clock' },
+            { label: 'Fills and empties', value: 'Hospital IT, during day shifts at fixed times' },
+            { label: 'Connected to', value: 'Badge system, MDM and LISSA Asset' },
+          ],
+        },
+        moment: {
+          title: 'Three in the morning on a ward',
+          text: 'A tablet stops working in the middle of a night round, as hospital IT sees it in the activity log the next morning.',
+          locker: 'Ward 3B · Nursing station',
+          entries: [
+            { time: 'Thu 03:04', event: 'Drawer 02 opened', detail: 'Nurse, ward 3B · staff ID badge' },
+            { time: 'Thu 03:04', event: 'Replacement taken', detail: 'Tablet SN …7718 · assigned' },
+            { time: 'Thu 03:05', event: 'Faulty tablet returned', detail: 'Tablet SN …6290 · marked for repair' },
+            { time: 'Thu 10:30', event: 'Collected and refilled', detail: 'Hospital IT · drawer 02 ready' },
+          ],
+        },
+        rollout: {
+          title: 'One ward first, then the whole house',
+          text: 'The hospital network started on one ward with many night shifts and added the other wards and the outpatient area step by step.',
+          phases: [
+            { when: 'Week 1', title: 'Plan', text: 'IT, nursing management and data protection agreed where the lockers stand and who may open which drawers.' },
+            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to the staff ID badges, the MDM and the asset records.' },
+            { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the lockers, IT set up the drawers and ward leads showed the swap to every shift.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'The first ward went live, and the next wards followed once the night shifts were used to it.' },
+          ],
+        },
+        results: {
+          title: 'Self-service, around the clock',
+          text: [
+            'Removing and returning a device needs no ticket. A nurse whose tablet fails at three in the morning has a working one two minutes later and goes back to the patient.',
+            'Every access is logged with the person, the device and the time, so it is always clear who had which device. Data protection and audits get their answers from the log, not from spreadsheets.',
+            'IT no longer starts the day with a round through the wards. It fills the lockers at fixed times during the day shift and spends the rest of the day on work that needs a technician.',
+          ],
+          compare: [
+            ['A broken tablet waits for the day shift', 'A replacement from the locker at any hour'],
+            ['Devices shared or swapped for paper', 'Every nurse has a working device'],
+            ['IT collects faulty devices ward by ward', 'IT fills the lockers at fixed times'],
+            ['Loans tracked in spreadsheets', 'Loans with an end date and a full record'],
+          ],
+        },
         quote: { text: 'At three in the morning a broken tablet is now a two-minute walk, not a problem for the next day.', role: 'IT lead, hospital network' },
+        voice: { text: 'I don’t have to wake anyone or wait for the morning, I take a new tablet and I’m back on the ward.', role: 'Nurse, night shift' },
+        next: {
+          title: 'Devices for new staff',
+          text: 'The hospital network now plans to hand out devices to new staff through Spind on their first day, so starting work no longer depends on IT office hours.',
+        },
       },
       {
         slug: 'office-head-office',
@@ -1314,10 +1510,98 @@ const en = {
           { value: 'Teams', label: 'to request a device' },
           { value: 'Badge', label: 'or QR code to open' },
         ],
-        challenge: 'A broken mouse, dock or headset used to mean a ticket, a wait and often a walk to the IT department, which cost time on both sides.',
-        solution: 'A Spind locker stands in the lobby of the head office. Employees check in with their company badge or a QR code, take the replacement and put the defective device back into the drawer, and the light on the drawer shows which device needs swapping.',
-        results: 'The request runs through Teams and the employee receives a pickup code, while devices are enrolled through the MDM. Access and pickup also work early in the morning and in the evening, when IT is not on site.',
+        lede: 'This company has its own IT team on site, and that was exactly the problem: every broken mouse, dock or headset ended up as a ticket and a walk to the IT office. A Spind locker in the lobby took those small handovers off the IT team’s desk.',
+        takeaways: [
+          'One Spind in the lobby of the head office serves all 600 employees.',
+          'Employees request a replacement in Teams and open the drawer with their badge or a QR code.',
+          'The IT team spends its time on projects instead of handing out headsets.',
+        ],
+        about: {
+          title: 'A head office with its own IT team',
+          text: [
+            'The company employs around 600 people at its head office, in sales, finance, engineering and administration. Most of them work with a laptop, a docking station and a headset, and many split their week between the office and home.',
+            'Its own IT team works on site during office hours. It runs the service desk, looks after every device and handles the projects that keep the company running.',
+          ],
+        },
+        challenge: {
+          title: 'Small requests, big interruptions',
+          text: [
+            'Most requests that reached the IT team were small: a mouse that stopped working, a dock that no longer charged, a headset with a broken microphone. Each one still meant a ticket, a reply and a time when the employee could come by.',
+            'Employees walked across the building to the IT office, often more than once, because the right person or the right device was not there. The IT team was interrupted all day by handovers that took two minutes each but broke up every longer task.',
+            'Early in the morning and in the evening, when IT was not in the office, nobody could get a replacement at all.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Waiting and walking', text: 'A broken headset means a ticket, a wait and a walk to the IT office, sometimes twice.' },
+            { who: 'it', title: 'Constant interruptions', text: 'Short handovers break up the day and keep the team from its projects.' },
+            { who: 'company', title: 'Lost working time', text: 'Hours add up on both sides, for devices that cost far less than that time.' },
+          ],
+        },
+        needs: {
+          title: 'Handovers without the IT office',
+          items: [
+            { title: 'Request where people work', text: 'Employees use Teams all day, so the request should start there.' },
+            { title: 'Pick up without an appointment', text: 'The replacement is ready when the employee is, also before and after office hours.' },
+            { title: 'Devices ready to use', text: 'Laptops are enrolled through the MDM, so they work as soon as they leave the drawer.' },
+            { title: 'Less typing for IT', text: 'Every handover updates the asset records without a manual step.' },
+          ],
+        },
+        solution: {
+          title: 'One locker in the lobby',
+          text: [
+            'A Spind locker stands in the lobby of the head office, next to the reception and the lifts, where every employee passes on the way in. It has small drawers for accessories and wide drawers for laptops and docking stations.',
+            'An employee who needs a replacement asks for it in Teams and gets a pickup code in the same chat. At the locker, they open the drawer with their company badge or the QR code, take the replacement and put the faulty device back in.',
+            'The light on the drawer shows IT which device needs swapping. The IT team keeps spare accessories ready in the drawers, so most swaps need nothing more than a badge tap.',
+          ],
+          setup: [
+            { label: 'Lockers', value: 'One Spind in the lobby of the head office' },
+            { label: 'Modules', value: 'Otto with the screen, Greta with small and wide drawers' },
+            { label: 'Access', value: 'Company badge or QR code' },
+            { label: 'Fills and empties', value: 'The company’s own IT team' },
+            { label: 'Connected to', value: 'Microsoft Teams, MDM and LISSA Asset' },
+          ],
+        },
+        moment: {
+          title: 'A headset swap before the first call',
+          text: 'A headset stops working just before an early client call, long before the IT team is in the office.',
+          locker: 'Head office · Lobby',
+          entries: [
+            { time: 'Mon 07:41', event: 'Swap requested in Teams', detail: 'Employee, Sales · Headset' },
+            { time: 'Mon 07:46', event: 'Drawer 11 opened', detail: 'QR code' },
+            { time: 'Mon 07:46', event: 'Replacement taken', detail: 'Headset · assigned' },
+            { time: 'Mon 07:47', event: 'Faulty headset returned', detail: 'Marked for repair' },
+            { time: 'Mon 12:15', event: 'Collected and refilled', detail: 'IT team · drawer 11 ready' },
+          ],
+        },
+        rollout: {
+          title: 'Live in eight weeks, in one lobby',
+          text: 'With one locker at one site, the company went from the first workshop to the first handover in eight weeks.',
+          phases: [
+            { when: 'Week 1', title: 'Plan', text: 'The IT team listed the devices and accessories that change hands most often and chose the spot in the lobby.' },
+            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to Teams, the company badges, the MDM and the asset records.' },
+            { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker, and IT decided which drawers hold spare accessories and which stay free for requests.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed the locker, and a short post in Teams showed every employee how it works.' },
+          ],
+        },
+        results: {
+          title: 'Self-service, also before nine',
+          text: [
+            'A broken headset no longer means a ticket and a walk to the IT office. Employees swap it in the lobby on their way in, in the time it takes to wait for the lift.',
+            'The request runs through Teams, the pickup code arrives in the same chat, and laptops come out of the drawer enrolled through the MDM. Pickup also works early in the morning and in the evening, when IT is not on site.',
+            'The IT team fills the drawers at set times and otherwise works without interruptions. Every handover is in the log, and the asset records update themselves.',
+          ],
+          compare: [
+            ['A ticket for every broken accessory', 'A request in Teams or just a badge tap'],
+            ['A walk to the IT office, sometimes twice', 'A drawer in the lobby, on the way in'],
+            ['Only during IT office hours', 'Early in the morning and in the evening too'],
+            ['Handovers interrupt the IT team all day', 'IT fills the drawers at set times'],
+          ],
+        },
         quote: { text: 'A broken headset no longer means a ticket and a walk to IT, people just swap it in the lobby.', role: 'Head of IT, mid-sized company' },
+        voice: { text: 'My headset broke ten minutes before a client call, and I had a new one before the call started.', role: 'Account manager, mid-sized company' },
+        next: {
+          title: 'Loan laptops for projects',
+          text: 'The IT team now uses the wide drawers for loan laptops, which teams borrow for workshops, trade fairs and projects and return to the same locker.',
+        },
       },
       {
         slug: 'office-campus',
@@ -1337,10 +1621,97 @@ const en = {
           { value: '1', label: 'shared lobby' },
           { value: 'Per tenant', label: 'access and billing' },
         ],
-        challenge: 'Ten companies on the campus each have their own IT department, devices and rules, and a shared service was not possible because each company may only see its own employees and devices.',
-        solution: 'One Spind system in the campus lobby with tenant-separated access. Each company sees only its own drawers, permissions and devices, and billing is per tenant.',
-        results: 'Employees check in with their own company badge or QR code. The companies stay responsible for their employees, the campus operator provides the infrastructure, the lobby is reachable around the clock and filling runs through the operator on a fixed schedule.',
+        lede: 'Ten companies share one campus, one lobby and one reception, but not their IT. The campus operator wanted to offer all of them a shared IT service, without any company ever seeing another company’s people or devices.',
+        takeaways: [
+          'One Spind system in the shared lobby serves ten tenant companies.',
+          'Each company sees only its own drawers, employees and devices, and is billed on its own.',
+          'Employees open their drawers with their own company badge or a QR code, around the clock.',
+        ],
+        about: {
+          title: 'Ten companies under one roof',
+          text: [
+            'The campus operator runs a business park with offices for ten tenant companies and around 3,500 employees in total. The tenants range from a small engineering firm to the regional office of a large insurer.',
+            'The operator provides the buildings, the reception, security and shared services such as meeting rooms and the canteen. IT is each tenant’s own business: every company has its own IT team or service provider, its own devices and its own rules.',
+          ],
+        },
+        challenge: {
+          title: 'A shared service nobody could share',
+          text: [
+            'Tenants kept asking the operator for help with device handovers. Couriers left laptops for new employees at the reception, repaired devices waited there for days, and the reception team signed for parcels it could not hand over.',
+            'A shared IT service made sense, but not as a shelf behind the reception. Each company may only see its own employees and devices, and no company wanted another tenant’s staff to handle its hardware.',
+            'At the same time, the tenants’ IT teams were rarely on campus. Some came once a week, others only when a ticket made it necessary.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Parcels at the reception', text: 'New employees wait for their laptop at the reception, if it has arrived and if someone is there.' },
+            { who: 'it', title: 'Trips to the campus', text: 'Tenant IT teams drive out for handovers that take a few minutes.' },
+            { who: 'company', title: 'No clear responsibility', text: 'The reception signs for devices it does not own and cannot track.' },
+          ],
+        },
+        needs: {
+          title: 'One system, kept apart by company',
+          items: [
+            { title: 'Strict separation', text: 'Each company sees only its own drawers, employees, devices and history.' },
+            { title: 'Each company’s own badge', text: 'Employees use the badge of their own company, or a QR code if their company has none.' },
+            { title: 'Billing per tenant', text: 'The operator bills each company for the drawers and handovers it uses.' },
+            { title: 'Open when the campus is', text: 'The lobby is open around the clock, and the locker should be too.' },
+          ],
+        },
+        solution: {
+          title: 'One Spind, ten tenants',
+          text: [
+            'One Spind system stands in the campus lobby with tenant-separated access. Each company gets its own drawers and its own space in our application, with its own roles and rules, and its IT team sees only its own employees, devices and log.',
+            'Employees check in with their own company badge or a QR code, and Spind opens only the drawers their company has assigned to them. New employees collect their laptop on the first day, others swap a faulty device or return their equipment when they leave.',
+            'The campus operator provides the infrastructure and fills the lockers on a fixed schedule with the devices the tenants’ IT teams and suppliers deliver. Billing runs per tenant, so every company pays for what it uses.',
+          ],
+          setup: [
+            { label: 'Lockers', value: 'One Spind system in the shared lobby' },
+            { label: 'Modules', value: 'Otto with the screen, Lotte, Bruno and Greta' },
+            { label: 'Access', value: 'Each company’s own badge or a QR code' },
+            { label: 'Fills and empties', value: 'The campus operator, on a fixed schedule' },
+            { label: 'Kept apart', value: 'Drawers, roles, log and billing per tenant' },
+          ],
+        },
+        moment: {
+          title: 'A first day on campus',
+          text: 'A new employee of one tenant collects their laptop before their first meeting, as that company’s IT team sees it.',
+          locker: 'Campus lobby · Tenant 4',
+          entries: [
+            { time: 'Fri 14:10', event: 'Pickup requested', detail: 'Tenant 4 IT · laptop for a new hire' },
+            { time: 'Fri 16:35', event: 'Drawer 21 filled', detail: 'Campus operator · laptop SN …5520' },
+            { time: 'Mon 08:12', event: 'Drawer 21 opened', detail: 'New employee, tenant 4 · QR code' },
+            { time: 'Mon 08:12', event: 'Laptop taken', detail: 'SN …5520 · assigned to the employee' },
+          ],
+        },
+        rollout: {
+          title: 'Three tenants first, then the campus',
+          text: 'The operator started with the three tenants that asked first and opened the system to every company on the campus after that.',
+          phases: [
+            { when: 'Week 1', title: 'Plan', text: 'The operator and the first tenants agreed on roles, drawer sizes, filling times and billing.' },
+            { when: 'Week 2', title: 'Connect', text: 'Spind was set up with one space per tenant and linked to each company’s badges.' },
+            { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker system, and each tenant’s IT team set its own rules and drawers.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed Spind in the lobby, and the first tenants handed over devices through it.' },
+          ],
+        },
+        results: {
+          title: 'The same service for every tenant',
+          text: [
+            'Every tenant now offers its employees the same IT service around the clock, from the same lobby. New employees pick up their laptop on their first day, and leavers return their equipment on their last, without anyone waiting at the reception.',
+            'The companies stay responsible for their own employees and devices, and none of them ever sees another company’s drawers. The operator provides the infrastructure, fills the lockers on a fixed schedule and bills each tenant for what it uses.',
+            'For the operator, the shared IT service has become part of what the campus offers, next to meeting rooms and the canteen.',
+          ],
+          compare: [
+            ['Devices wait at the reception', 'Each tenant’s own drawers in the lobby'],
+            ['Tenant IT drives out for every handover', 'Pickup with the company badge, any time'],
+            ['No shared service, no separation', 'One system, strictly separated by tenant'],
+            ['Unclear who is responsible', 'Clear roles, a full log and billing per tenant'],
+          ],
+        },
         quote: { text: 'We offer every tenant the same IT service, and no company ever sees another company’s devices.', role: 'Managing director, campus operator' },
+        voice: { text: 'Our new colleagues get their laptop in the lobby on day one, and we don’t have to drive out for it.', role: 'IT lead, tenant company' },
+        next: {
+          title: 'More tenants, more modules',
+          text: 'The operator plans to add modules as new tenants move in, and to offer the shared IT service as part of every new lease.',
+        },
       },
     ],
   },

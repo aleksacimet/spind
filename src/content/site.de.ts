@@ -20,7 +20,7 @@ export const de: SiteContent = {
         label: 'Produkt',
         columns: [
           {
-            title: 'Spind Locker',
+            title: 'Produkt',
             items: [
               { label: 'Module und Größen', text: 'Klein starten, mitwachsen', href: '/locker', icon: 'modules' },
               { label: 'Partner werden', text: 'Mit Spind in Ihrer Region arbeiten', href: '/partners', icon: 'partners' },
@@ -635,7 +635,6 @@ export const de: SiteContent = {
   },
 
   solutions: {
-    label: 'Anwendungsfall',
     breadcrumb: 'Anwendungsfälle',
     primary: 'Termin buchen',
     secondary: 'Business Case berechnen',
@@ -1109,7 +1108,22 @@ export const de: SiteContent = {
     quotesTitle: 'Was IT-Teams sagen',
     quotesCta: 'Alle Kundengeschichten',
     facts: { industry: 'Branche', employees: 'Mitarbeitende', size: 'Betrieb', sites: 'Standorte', solutions: 'Anwendungsfälle' },
-    sections: { challenge: 'Die Ausgangslage', solution: 'Was sie getan haben', results: 'Selbstbedienung, rund um die Uhr' },
+    sections: {
+      about: 'Das Unternehmen',
+      challenge: 'Die Ausgangslage',
+      needs: 'Was sie brauchten',
+      solution: 'Das Setup',
+      moment: 'Schritt für Schritt',
+      rollout: 'Die Einführung',
+      results: 'Ergebnisse',
+      next: 'Wie es weitergeht',
+    },
+    toc: 'Auf dieser Seite',
+    readTime: 'Min. Lesezeit',
+    takeaways: 'Kurz gesagt',
+    setupLabel: 'Setup auf einen Blick',
+    before: 'Vorher',
+    after: 'Mit Spind',
     more: 'Weitere Geschichten',
     ctaTitle: 'Schreiben Sie die nächste Geschichte mit uns',
     ctaText: 'Starten Sie mit einem Spind an einem Standort und sehen Sie die Ergebnisse in wenigen Wochen.',
@@ -1137,10 +1151,98 @@ export const de: SiteContent = {
           { value: '24/7', label: 'Tausch, auch am Wochenende' },
           { value: '1', label: 'Übersicht über jeden Tausch' },
         ],
-        challenge: 'Fiel an einem Standort ein Scanner aus, bedeutete das ein Ticket, einen Kurier und oft zwei Tage ohne Gerät.',
-        solution: 'Jeder Standort hat einen Spind Locker. Fahrer und Disponenten holen den Ersatzscanner selbst und legen den defekten ins Fach, unser Field-Service-Partner holt ihn ab und legt ein neues Gerät ein, und das Licht zeigt, welches Fach getauscht werden muss.',
-        results: 'Getauscht wird ohne Hotline, und die Disposition sieht jeden Tausch pro Standort in einer Übersicht. Schichtwechsel, Nachttouren und Wochenenden sind abgedeckt, weil die Selbstabholung jederzeit funktioniert.',
+        lede: 'Zwölf Depots, Schichten rund um die Uhr und keine einzige IT-Person vor Ort: Für dieses Logistikunternehmen bedeutete ein kaputter Handscanner früher einen Fahrer ohne Gerät und eine Tour, die zu spät startete. Heute wartet in jedem Depot ein Ersatz im Fach, und der Tausch dauert so lange wie ein Ausweis-Tap.',
+        takeaways: [
+          'In allen zwölf Depots wartet rund um die Uhr ein Ersatzscanner im Fach.',
+          'Fahrer tauschen ein defektes Gerät in Minuten selbst, ohne Hotline und ohne Kurier.',
+          'Die IT sieht jeden Tausch pro Depot in einer Übersicht, ein Field-Partner hält die Fächer gefüllt.',
+        ],
+        about: {
+          title: 'Pakete, Paletten und Schichten rund um die Uhr',
+          text: [
+            'Das Unternehmen transportiert Pakete und Paletten für Handel und Industrie aus zwölf Depots in der ganzen Region. Rund 2.400 Menschen arbeiten dort, die meisten als Fahrer, im Lager und in der Disposition, in Schichten, die vor Sonnenaufgang beginnen und lange nach Büroschluss enden.',
+            'Jeder Fahrer und jede Lagerkraft braucht einen Handscanner. Er erfasst jede Abholung, jede Zustellung und jede Unterschrift, eine Tour ohne funktionierenden Scanner kann also nicht starten.',
+            'Das IT-Team arbeitet in der Zentrale, und keines der Depots hat eigenes IT-Personal.',
+          ],
+        },
+        challenge: {
+          title: 'Zwei Tage ohne Scanner',
+          text: [
+            'Fiel in einem Depot ein Scanner aus, rief der Fahrer die Hotline an, die IT eröffnete ein Ticket und ein Ersatzgerät ging per Kurier aus der Zentrale raus. Je nach Depot und Tageszeit dauerte das ein bis zwei Tage.',
+            'In der Zwischenzeit verliehen die Disponenten Scanner aus anderen Schichten, notierten Seriennummern auf Papier und versuchten, den Überblick zu behalten, wer welches Gerät hatte. Defekte Geräte stapelten sich in Schubladen und Büros, weil niemand Zeit hatte, sie zurückzuschicken.',
+            'Am schwierigsten waren Nächte und Wochenenden, denn ein Scanner, der am Freitagabend ausfiel, blieb oft bis Montag kaputt.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Touren starten zu spät', text: 'Ein Fahrer ohne Scanner wartet auf ein Ersatzgerät oder leiht sich eines von Kollegen.' },
+            { who: 'it', title: 'Tickets und Kuriere', text: 'Jeder Tausch bedeutet ein Ticket, einen Karton und einen Kurier, oft für ein Gerät, das weniger wert ist als der Aufwand.' },
+            { who: 'company', title: 'Kein Überblick', text: 'Niemand weiß, wie viele Ersatzscanner es gibt, wo sie sind und wer sie gerade hat.' },
+          ],
+        },
+        needs: {
+          title: 'Ein Tausch ohne IT vor Ort',
+          items: [
+            { title: 'Zu jeder Stunde bereit', text: 'Schichten beginnen um vier Uhr morgens und enden um Mitternacht, der Ersatz muss also da sein, wann immer die Schicht da ist.' },
+            { title: 'Keine IT vor Ort nötig', text: 'Fahrer tauschen ein Gerät selbst, ohne Anruf und ohne Schulung.' },
+            { title: 'Ein Ablauf für zwölf Depots', text: 'Jedes Depot arbeitet gleich, und die IT sieht alle an einem Ort.' },
+            { title: 'Ein klares Protokoll', text: 'Jeder Tausch zeigt, wer welches Gerät genommen hat, damit zwischen den Schichten kein Scanner verschwindet.' },
+          ],
+        },
+        solution: {
+          title: 'Ein Spind in jedem Depot',
+          text: [
+            'Jedes Depot hat jetzt einen Spind Locker neben dem Dispositionsbüro, auf dem Weg vom Personaleingang zu den Laderampen. Jeder Locker hält Ersatzscanner und Handhelds in kleinen Fächern bereit, geladen und einsatzfähig.',
+            'Fällt ein Scanner aus, tippt der Fahrer seinen Firmenausweis am Locker an. Spind öffnet ein Fach mit einem bereiten Ersatz, der Fahrer nimmt ihn und legt das defekte Gerät ins nächste Fach. Der Tausch wird mit Person, beiden Seriennummern und Uhrzeit protokolliert.',
+            'Das Licht am Fach zeigt unserem Field-Service-Partner, welche Fächer Aufmerksamkeit brauchen. Auf einer festen Runde holt der Partner die defekten Geräte zur Reparatur ab und füllt die Fächer wieder auf, so wartet immer ein Ersatz.',
+          ],
+          setup: [
+            { label: 'Locker', value: 'Ein Spind pro Depot, 12 insgesamt' },
+            { label: 'Module', value: 'Otto mit dem Bildschirm, Lotte mit 24 kleinen Fächern' },
+            { label: 'Zugang', value: 'Firmenausweis, QR-Code als Reserve' },
+            { label: 'Befüllen und Leeren', value: 'Unser Field-Service-Partner, auf einer festen Runde' },
+            { label: 'Verbunden mit', value: 'Ausweissystem, MDM und LISSA Asset' },
+          ],
+        },
+        moment: {
+          title: 'Eine Nachttour, Schritt für Schritt',
+          text: 'Ein Scanner fällt kurz vor einer Nachttour aus, so wie die IT es am nächsten Morgen im Aktivitätsprotokoll sieht.',
+          locker: 'Depot 7 · Laderampe',
+          entries: [
+            { time: 'Di 21:58', event: 'Fach 04 geöffnet', detail: 'Fahrer, Nachttour 14 · RFID-Ausweis' },
+            { time: 'Di 21:58', event: 'Ersatz entnommen', detail: 'Scanner SN …4471 · zugewiesen' },
+            { time: 'Di 21:59', event: 'Defekter Scanner zurück', detail: 'Scanner SN …3082 · zur Reparatur markiert' },
+            { time: 'Mi 06:40', event: 'Abgeholt und befüllt', detail: 'Field-Service-Partner · Fach 04 bereit' },
+          ],
+        },
+        rollout: {
+          title: 'Erst zwei Depots, dann das Netz',
+          text: 'Das Unternehmen startete mit einem Pilot in zwei Depots und nahm die anderen zehn in Betrieb, sobald der Ablauf lief.',
+          phases: [
+            { when: 'Woche 1', title: 'Planen', text: 'In einem Workshop haben IT, Disposition und unser Team die Depots, die Geräte und den richtigen Platz für jeden Locker erfasst.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit dem Ausweissystem, dem MDM und den Asset-Daten verbunden, so aktualisiert jeder Tausch, wer welches Gerät hat.' },
+            { when: 'Wochen 3–6', title: 'Pilot', text: 'Zwei Depots liefen mit Spind, und die Disponenten zeigten den Tausch jeder Schicht in der Morgenbesprechung.' },
+            { when: 'Wochen 7–8', title: 'Ausrollen', text: 'Unser Field-Partner installierte die übrigen Locker, und jedes Depot startete mit demselben Setup.' },
+          ],
+        },
+        results: {
+          title: 'Tausch ohne Hotline',
+          text: [
+            'Ein kaputter Scanner ist kein Ticket mehr. Fahrer tauschen ihn zu Beginn ihrer Tour selbst, zu jeder Uhrzeit, und die Hotline hört nur noch von Problemen, die mehr als ein neues Gerät brauchen.',
+            'Disposition und IT sehen jeden Tausch pro Depot in einer Übersicht. Sie wissen, wie viele Ersatzscanner jeder Locker hat, und der Field-Partner füllt die Fächer, bevor sie leer sind.',
+            'Weil jeder Tausch mit beiden Seriennummern protokolliert wird, bleiben die Asset-Daten korrekt, ohne dass jemand sie eintippt, und die Frage, wer welchen Scanner hat, hat immer eine Antwort.',
+          ],
+          compare: [
+            ['Ein Ticket und ein Kurier für jeden kaputten Scanner', 'Der Fahrer tauscht ihn am Locker'],
+            ['Ein bis zwei Tage ohne Gerät', 'Ein Ersatz in Minuten, auch nachts'],
+            ['Ersatzgeräte auf Papier verliehen', 'Jeder Tausch mit Person und Seriennummer protokolliert'],
+            ['Defekte Geräte stapeln sich in den Depots', 'Der Field-Partner holt sie auf einer festen Runde ab'],
+          ],
+        },
         quote: { text: 'Unsere Fahrer verlieren keine Schicht mehr wegen eines kaputten Scanners, sie tauschen ihn vor der Tour.', role: 'IT-Leitung, Logistikunternehmen' },
+        voice: { text: 'Ich tippe meinen Ausweis an, nehme den neuen Scanner und bin unterwegs, niemand muss jemanden anrufen.', role: 'Fahrer, Logistikunternehmen' },
+        next: {
+          title: 'Der erste Tag und die Hochsaison',
+          text: 'Das Unternehmen plant, neuen Fahrern ihre Scanner am ersten Tag über Spind zu übergeben und freie Fächer in den Wochen vor Weihnachten für Leihgeräte zu nutzen.',
+        },
       },
       {
         slug: 'hospital-network',
@@ -1160,10 +1262,98 @@ export const de: SiteContent = {
           { value: '24/7', label: 'Zugang mit dem Dienstausweis' },
           { value: '100%', label: 'der Zugriffe protokolliert' },
         ],
-        challenge: 'Ein ausgefallenes Tablet oder ein defekter Scanner in der Nachtschicht kostet Zeit bei der Versorgung der Patienten, und nachts ist keine IT im Haus.',
-        solution: 'Spind Locker stehen auf den Stationen und in der Ambulanz, der Zugang läuft über den Dienstausweis. Die Klinik-IT befüllt die Fächer tagsüber, nachts nimmt und tauscht das Personal Geräte selbst.',
-        results: 'Entnahme und Rückgabe brauchen kein Ticket, und jeder Zugriff wird protokolliert, so ist immer klar, wer wann welches Gerät hatte. Der Zugang ist rund um die Uhr offen, befüllt wird in den Tagschichten zu festen Zeiten, damit nachts nichts ausgeht.',
+        lede: 'Im Krankenhaus ist ein Tablet, das nicht mehr funktioniert, kein IT-Problem, sondern ein Versorgungsproblem. Dieser Klinikverbund hat Spind Locker auf seine Stationen gestellt, damit Pflege und Ärzteschaft um drei Uhr morgens genauso schnell ein funktionierendes Gerät bekommen wie mittags.',
+        takeaways: [
+          'Spind Locker auf den Stationen und in der Ambulanz, geöffnet mit dem Dienstausweis.',
+          'Das Nachtpersonal tauscht ein defektes Tablet oder einen Scanner selbst, ohne auf die Tagschicht zu warten.',
+          'Jeder Zugriff wird protokolliert, so ist immer klar, wer wann welches Gerät hatte.',
+        ],
+        about: {
+          title: 'Mehrere Häuser, eine Klinik-IT',
+          text: [
+            'Der Klinikverbund betreibt mehrere Krankenhäuser mit rund 5.000 Mitarbeitenden, von den Stationen und der Intensivmedizin bis zu einer stark frequentierten Ambulanz. Versorgt wird in drei Schichten, an jedem Tag des Jahres.',
+            'Pflege und Ärzteschaft arbeiten ständig mit mobilen Geräten: Tablets für die Patientenakte, Handscanner für Medikamente und Proben und Telefone auf jeder Station.',
+            'Die Klinik-IT betreut all diese Geräte, ihr Service Desk ist aber nur tagsüber besetzt.',
+          ],
+        },
+        challenge: {
+          title: 'Ein kaputtes Tablet wartet nachts auf den Morgen',
+          text: [
+            'Fiel in der Nachtschicht ein Tablet aus, gab es niemanden, den man anrufen konnte. Das Personal notierte das Problem, teilte sich ein Gerät mit Kollegen oder wechselte auf Papier, bis die Tagschicht kam.',
+            'Am Morgen sammelte die IT die defekten Geräte auf den Stationen ein, prüfte sie und brachte Ersatz von Hand, das kostete einen Techniker jede Woche Stunden, die für andere Arbeit fehlten.',
+            'Kurzfristiger Bedarf machte es noch schwieriger. Eine Station mit zusätzlichen Betten, eine Schulung oder ein Gastarzt brauchten Geräte für ein paar Tage, und diese Ausleihen standen in Tabellen, die selten aktuell waren.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Zeit fehlt bei den Patienten', text: 'Pflegekräfte teilen Geräte, wechseln auf Papier oder gehen auf eine andere Station, um eines zu leihen.' },
+            { who: 'it', title: 'Morgenrunden für Geräte', text: 'Techniker sammeln defekte Geräte Station für Station ein und bringen Ersatz von Hand.' },
+            { who: 'company', title: 'Ausleihen ohne Protokoll', text: 'Für ein paar Tage verliehene Geräte stehen in Tabellen und kommen oft zu spät zurück.' },
+          ],
+        },
+        needs: {
+          title: 'Selbstbedienung, die zum Krankenhaus passt',
+          items: [
+            { title: 'Rund um die Uhr offen', text: 'Die Nachtschicht braucht denselben Zugang zu Geräten wie die Tagschicht.' },
+            { title: 'Der Ausweis, den alle schon haben', text: 'Keine neue App und kein zusätzliches Passwort, nur der Dienstausweis, der auch die Türen öffnet.' },
+            { title: 'Ein vollständiges Protokoll', text: 'Jede Entnahme und Rückgabe muss für Datenschutz und Audits nachvollziehbar sein.' },
+            { title: 'Ausleihen mit Enddatum', text: 'Temporäre Geräte kommen pünktlich zurück, ohne dass die IT ihnen hinterherläuft.' },
+          ],
+        },
+        solution: {
+          title: 'Locker auf den Stationen, tagsüber befüllt',
+          text: [
+            'Spind Locker stehen auf den Stationen und in der Ambulanz, nahe an den Stationszimmern. Das Personal öffnet sie mit dem Dienstausweis, so weiß Spind, wer davor steht und welche Fächer diese Person öffnen darf.',
+            'Fällt nachts ein Tablet aus, nimmt die Pflegekraft einen bereiten Ersatz aus dem Locker und legt das defekte Gerät in ein Fach. Am Morgen sieht die Klinik-IT den Tausch in unserer Anwendung, holt das defekte Gerät ab und befüllt das Fach in der Tagschicht zu einer festen Zeit, damit nachts nichts ausgeht.',
+            'Temporäre Geräte für zusätzliche Betten, Schulungen oder Gastpersonal kommen aus denselben Lockern. Die IT legt das Enddatum fest, die ausleihende Person bekommt vorher eine Erinnerung, und das Gerät kommt zurück ins Fach.',
+          ],
+          setup: [
+            { label: 'Locker', value: 'Auf den Stationen und in der Ambulanz' },
+            { label: 'Module', value: 'Otto mit dem Bildschirm, Lotte mit 24 kleinen Fächern' },
+            { label: 'Zugang', value: 'Dienstausweis, rund um die Uhr' },
+            { label: 'Befüllen und Leeren', value: 'Klinik-IT, in den Tagschichten zu festen Zeiten' },
+            { label: 'Verbunden mit', value: 'Ausweissystem, MDM und LISSA Asset' },
+          ],
+        },
+        moment: {
+          title: 'Drei Uhr morgens auf Station',
+          text: 'Ein Tablet fällt mitten in einer Nachtrunde aus, so wie die Klinik-IT es am nächsten Morgen im Aktivitätsprotokoll sieht.',
+          locker: 'Station 3B · Stationszimmer',
+          entries: [
+            { time: 'Do 03:04', event: 'Fach 02 geöffnet', detail: 'Pflegekraft, Station 3B · Dienstausweis' },
+            { time: 'Do 03:04', event: 'Ersatz entnommen', detail: 'Tablet SN …7718 · zugewiesen' },
+            { time: 'Do 03:05', event: 'Defektes Tablet zurück', detail: 'Tablet SN …6290 · zur Reparatur markiert' },
+            { time: 'Do 10:30', event: 'Abgeholt und befüllt', detail: 'Klinik-IT · Fach 02 bereit' },
+          ],
+        },
+        rollout: {
+          title: 'Erst eine Station, dann das ganze Haus',
+          text: 'Der Klinikverbund startete auf einer Station mit vielen Nachtdiensten und nahm die anderen Stationen und die Ambulanz Schritt für Schritt dazu.',
+          phases: [
+            { when: 'Woche 1', title: 'Planen', text: 'IT, Pflegedirektion und Datenschutz legten fest, wo die Locker stehen und wer welche Fächer öffnen darf.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit den Dienstausweisen, dem MDM und den Asset-Daten verbunden.' },
+            { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute die Locker, die IT richtete die Fächer ein und die Stationsleitungen zeigten den Tausch jeder Schicht.' },
+            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Die erste Station ging live, die nächsten folgten, sobald die Nachtdienste damit vertraut waren.' },
+          ],
+        },
+        results: {
+          title: 'Selbstbedienung, rund um die Uhr',
+          text: [
+            'Entnahme und Rückgabe brauchen kein Ticket. Eine Pflegekraft, deren Tablet um drei Uhr morgens ausfällt, hat zwei Minuten später ein funktionierendes Gerät und ist zurück beim Patienten.',
+            'Jeder Zugriff wird mit Person, Gerät und Uhrzeit protokolliert, so ist immer klar, wer welches Gerät hatte. Datenschutz und Audits bekommen ihre Antworten aus dem Protokoll, nicht aus Tabellen.',
+            'Die IT beginnt den Tag nicht mehr mit einer Runde über die Stationen. Sie befüllt die Locker zu festen Zeiten in der Tagschicht und nutzt den Rest des Tages für Arbeit, die einen Techniker braucht.',
+          ],
+          compare: [
+            ['Ein kaputtes Tablet wartet auf die Tagschicht', 'Ein Ersatz aus dem Locker zu jeder Stunde'],
+            ['Geräte geteilt oder durch Papier ersetzt', 'Jede Pflegekraft hat ein funktionierendes Gerät'],
+            ['Die IT sammelt defekte Geräte Station für Station', 'Die IT befüllt die Locker zu festen Zeiten'],
+            ['Ausleihen in Tabellen', 'Ausleihen mit Enddatum und vollständigem Protokoll'],
+          ],
+        },
         quote: { text: 'Um drei Uhr morgens ist ein kaputtes Tablet jetzt ein Weg von zwei Minuten, kein Problem für den nächsten Tag.', role: 'IT-Leitung, Klinikverbund' },
+        voice: { text: 'Ich muss niemanden wecken und nicht auf den Morgen warten, ich nehme ein neues Tablet und bin zurück auf Station.', role: 'Pflegekraft, Nachtdienst' },
+        next: {
+          title: 'Geräte für neues Personal',
+          text: 'Der Klinikverbund plant, neuem Personal seine Geräte am ersten Tag über Spind zu übergeben, damit der Start nicht mehr von den Bürozeiten der IT abhängt.',
+        },
       },
       {
         slug: 'office-head-office',
@@ -1183,10 +1373,98 @@ export const de: SiteContent = {
           { value: 'Teams', label: 'für die Anfrage' },
           { value: 'Ausweis', label: 'oder QR-Code zum Öffnen' },
         ],
-        challenge: 'Eine kaputte Maus, Dockingstation oder ein Headset bedeutete früher ein Ticket, Warten und oft einen Weg zur IT-Abteilung, das kostete auf beiden Seiten Zeit.',
-        solution: 'Ein Spind Locker steht in der Lobby der Zentrale. Mitarbeitende melden sich mit Firmenausweis oder QR-Code an, nehmen den Ersatz und legen das defekte Gerät ins Fach zurück, das Licht am Fach zeigt, welches Gerät getauscht werden muss.',
-        results: 'Die Anfrage läuft über Teams und die Person erhält einen Abholcode, Geräte werden über das MDM registriert. Zugang und Abholung funktionieren auch früh morgens und abends, wenn die IT nicht vor Ort ist.',
+        lede: 'Dieses Unternehmen hat sein eigenes IT-Team vor Ort, und genau das war das Problem: Jede kaputte Maus, jede Dockingstation und jedes Headset landete als Ticket und Weg ins IT-Büro. Ein Spind Locker in der Lobby hat dem IT-Team diese kleinen Übergaben abgenommen.',
+        takeaways: [
+          'Ein Spind in der Lobby der Zentrale versorgt alle 600 Mitarbeitenden.',
+          'Mitarbeitende fordern Ersatz in Teams an und öffnen das Fach mit Ausweis oder QR-Code.',
+          'Das IT-Team arbeitet an Projekten, statt Headsets auszugeben.',
+        ],
+        about: {
+          title: 'Eine Zentrale mit eigenem IT-Team',
+          text: [
+            'Das Unternehmen beschäftigt rund 600 Menschen in seiner Zentrale, in Vertrieb, Finanzen, Entwicklung und Verwaltung. Die meisten arbeiten mit Laptop, Dockingstation und Headset, viele teilen ihre Woche zwischen Büro und Homeoffice.',
+            'Das eigene IT-Team ist während der Bürozeiten vor Ort. Es betreibt den Service Desk, betreut jedes Gerät und kümmert sich um die Projekte, die das Unternehmen am Laufen halten.',
+          ],
+        },
+        challenge: {
+          title: 'Kleine Anfragen, große Unterbrechungen',
+          text: [
+            'Die meisten Anfragen an das IT-Team waren klein: eine Maus, die nicht mehr funktionierte, ein Dock, das nicht mehr lud, ein Headset mit kaputtem Mikrofon. Jede davon bedeutete trotzdem ein Ticket, eine Antwort und einen Termin, an dem die Person vorbeikommen konnte.',
+            'Mitarbeitende liefen quer durchs Gebäude ins IT-Büro, oft mehr als einmal, weil die richtige Person oder das richtige Gerät nicht da war. Das IT-Team wurde den ganzen Tag von Übergaben unterbrochen, die jeweils zwei Minuten dauerten, aber jede längere Aufgabe zerrissen.',
+            'Früh morgens und abends, wenn die IT nicht im Büro war, konnte niemand überhaupt Ersatz bekommen.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Warten und Laufen', text: 'Ein kaputtes Headset heißt Ticket, Warten und ein Weg ins IT-Büro, manchmal zweimal.' },
+            { who: 'it', title: 'Ständige Unterbrechungen', text: 'Kurze Übergaben zerreißen den Tag und halten das Team von seinen Projekten ab.' },
+            { who: 'company', title: 'Verlorene Arbeitszeit', text: 'Auf beiden Seiten summieren sich Stunden, für Geräte, die weit weniger kosten als diese Zeit.' },
+          ],
+        },
+        needs: {
+          title: 'Übergaben ohne IT-Büro',
+          items: [
+            { title: 'Anfragen, wo gearbeitet wird', text: 'Mitarbeitende nutzen Teams den ganzen Tag, also soll die Anfrage dort beginnen.' },
+            { title: 'Abholen ohne Termin', text: 'Der Ersatz ist bereit, wenn die Person es ist, auch vor und nach den Bürozeiten.' },
+            { title: 'Geräte sofort einsatzbereit', text: 'Laptops werden über das MDM registriert und funktionieren, sobald sie aus dem Fach kommen.' },
+            { title: 'Weniger Tipparbeit für die IT', text: 'Jede Übergabe aktualisiert die Asset-Daten ohne manuellen Schritt.' },
+          ],
+        },
+        solution: {
+          title: 'Ein Locker in der Lobby',
+          text: [
+            'Ein Spind Locker steht in der Lobby der Zentrale, neben dem Empfang und den Aufzügen, wo alle Mitarbeitenden auf dem Weg hinein vorbeikommen. Er hat kleine Fächer für Zubehör und breite Fächer für Laptops und Dockingstationen.',
+            'Wer Ersatz braucht, fordert ihn in Teams an und bekommt im selben Chat einen Abholcode. Am Locker öffnet die Person das Fach mit Firmenausweis oder QR-Code, nimmt den Ersatz und legt das defekte Gerät zurück.',
+            'Das Licht am Fach zeigt der IT, welches Gerät getauscht werden muss. Das IT-Team hält Ersatzzubehör in den Fächern bereit, so braucht ein Tausch meist nicht mehr als einen Ausweis-Tap.',
+          ],
+          setup: [
+            { label: 'Locker', value: 'Ein Spind in der Lobby der Zentrale' },
+            { label: 'Module', value: 'Otto mit dem Bildschirm, Greta mit kleinen und breiten Fächern' },
+            { label: 'Zugang', value: 'Firmenausweis oder QR-Code' },
+            { label: 'Befüllen und Leeren', value: 'Das eigene IT-Team' },
+            { label: 'Verbunden mit', value: 'Microsoft Teams, MDM und LISSA Asset' },
+          ],
+        },
+        moment: {
+          title: 'Ein Headset-Tausch vor dem ersten Call',
+          text: 'Ein Headset fällt kurz vor einem frühen Kunden-Call aus, lange bevor das IT-Team im Büro ist.',
+          locker: 'Zentrale · Lobby',
+          entries: [
+            { time: 'Mo 07:41', event: 'Tausch in Teams angefordert', detail: 'Mitarbeiterin, Vertrieb · Headset' },
+            { time: 'Mo 07:46', event: 'Fach 11 geöffnet', detail: 'QR-Code' },
+            { time: 'Mo 07:46', event: 'Ersatz entnommen', detail: 'Headset · zugewiesen' },
+            { time: 'Mo 07:47', event: 'Defektes Headset zurück', detail: 'Zur Reparatur markiert' },
+            { time: 'Mo 12:15', event: 'Abgeholt und befüllt', detail: 'IT-Team · Fach 11 bereit' },
+          ],
+        },
+        rollout: {
+          title: 'In acht Wochen live, in einer Lobby',
+          text: 'Mit einem Locker an einem Standort kam das Unternehmen in acht Wochen vom ersten Workshop zur ersten Übergabe.',
+          phases: [
+            { when: 'Woche 1', title: 'Planen', text: 'Das IT-Team listete die Geräte und das Zubehör auf, die am häufigsten den Besitzer wechseln, und wählte den Platz in der Lobby.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit Teams, den Firmenausweisen, dem MDM und den Asset-Daten verbunden.' },
+            { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute den Locker, und die IT legte fest, welche Fächer Ersatzzubehör halten und welche für Anfragen frei bleiben.' },
+            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte den Locker, und ein kurzer Beitrag in Teams zeigte allen Mitarbeitenden, wie es funktioniert.' },
+          ],
+        },
+        results: {
+          title: 'Selbstbedienung, auch vor neun',
+          text: [
+            'Ein kaputtes Headset heißt nicht mehr Ticket und Weg ins IT-Büro. Mitarbeitende tauschen es auf dem Weg hinein in der Lobby, in der Zeit, in der sie auf den Aufzug warten.',
+            'Die Anfrage läuft über Teams, der Abholcode kommt im selben Chat, und Laptops kommen über das MDM registriert aus dem Fach. Die Abholung funktioniert auch früh morgens und abends, wenn die IT nicht vor Ort ist.',
+            'Das IT-Team befüllt die Fächer zu festen Zeiten und arbeitet sonst ohne Unterbrechungen. Jede Übergabe steht im Protokoll, und die Asset-Daten aktualisieren sich selbst.',
+          ],
+          compare: [
+            ['Ein Ticket für jedes kaputte Zubehör', 'Eine Anfrage in Teams oder nur ein Ausweis-Tap'],
+            ['Ein Weg ins IT-Büro, manchmal zweimal', 'Ein Fach in der Lobby, auf dem Weg hinein'],
+            ['Nur zu den Bürozeiten der IT', 'Auch früh morgens und abends'],
+            ['Übergaben unterbrechen die IT den ganzen Tag', 'Die IT befüllt die Fächer zu festen Zeiten'],
+          ],
+        },
         quote: { text: 'Ein kaputtes Headset heißt nicht mehr Ticket und Weg zur IT, die Leute tauschen es einfach in der Lobby.', role: 'IT-Leitung, mittelständisches Unternehmen' },
+        voice: { text: 'Mein Headset ging zehn Minuten vor einem Kunden-Call kaputt, und ich hatte ein neues, bevor der Call begann.', role: 'Account Managerin, mittelständisches Unternehmen' },
+        next: {
+          title: 'Leih-Laptops für Projekte',
+          text: 'Das IT-Team nutzt die breiten Fächer jetzt für Leih-Laptops, die Teams für Workshops, Messen und Projekte ausleihen und in denselben Locker zurückgeben.',
+        },
       },
       {
         slug: 'office-campus',
@@ -1206,10 +1484,97 @@ export const de: SiteContent = {
           { value: '1', label: 'gemeinsame Lobby' },
           { value: 'Pro Mieter', label: 'Zugang und Abrechnung' },
         ],
-        challenge: 'Die zehn Unternehmen auf dem Campus haben jeweils eigene IT, Geräte und Regeln, und ein gemeinsamer Service war nicht möglich, weil jedes Unternehmen nur seine eigenen Mitarbeitenden und Geräte sehen darf.',
-        solution: 'Ein Spind System in der Campus-Lobby mit mandantengetrenntem Zugang. Jedes Unternehmen sieht nur seine eigenen Fächer, Rechte und Geräte, abgerechnet wird pro Mieter.',
-        results: 'Mitarbeitende melden sich mit ihrem eigenen Firmenausweis oder QR-Code an. Die Unternehmen bleiben für ihre Mitarbeitenden zuständig, der Campus-Betreiber stellt die Infrastruktur, die Lobby ist rund um die Uhr erreichbar und die Befüllung läuft über den Betreiber nach festem Plan.',
+        lede: 'Zehn Unternehmen teilen sich einen Campus, eine Lobby und einen Empfang, aber nicht ihre IT. Der Campus-Betreiber wollte allen einen gemeinsamen IT-Service bieten, ohne dass je ein Unternehmen die Mitarbeitenden oder Geräte eines anderen sieht.',
+        takeaways: [
+          'Ein Spind System in der gemeinsamen Lobby versorgt zehn Mieter-Unternehmen.',
+          'Jedes Unternehmen sieht nur seine eigenen Fächer, Mitarbeitenden und Geräte und wird einzeln abgerechnet.',
+          'Mitarbeitende öffnen ihre Fächer rund um die Uhr mit dem eigenen Firmenausweis oder einem QR-Code.',
+        ],
+        about: {
+          title: 'Zehn Unternehmen unter einem Dach',
+          text: [
+            'Der Campus-Betreiber führt einen Business Park mit Büros für zehn Mieter-Unternehmen und insgesamt rund 3.500 Mitarbeitenden. Die Mieter reichen von einem kleinen Ingenieurbüro bis zur Regionaldirektion eines großen Versicherers.',
+            'Der Betreiber stellt die Gebäude, den Empfang, die Sicherheit und gemeinsame Services wie Besprechungsräume und die Kantine. IT ist Sache jedes Mieters: Jedes Unternehmen hat sein eigenes IT-Team oder seinen eigenen Dienstleister, eigene Geräte und eigene Regeln.',
+          ],
+        },
+        challenge: {
+          title: 'Ein gemeinsamer Service, den niemand teilen konnte',
+          text: [
+            'Die Mieter baten den Betreiber immer wieder um Hilfe bei Geräteübergaben. Kuriere ließen Laptops für neue Mitarbeitende am Empfang, reparierte Geräte warteten dort tagelang, und das Empfangsteam unterschrieb für Pakete, die es nicht übergeben konnte.',
+            'Ein gemeinsamer IT-Service war sinnvoll, aber nicht als Regal hinter dem Empfang. Jedes Unternehmen darf nur seine eigenen Mitarbeitenden und Geräte sehen, und kein Unternehmen wollte, dass Personal eines anderen Mieters seine Hardware in die Hand nimmt.',
+            'Gleichzeitig waren die IT-Teams der Mieter selten auf dem Campus. Manche kamen einmal pro Woche, andere nur, wenn ein Ticket es nötig machte.',
+          ],
+          pains: [
+            { who: 'employee', title: 'Pakete am Empfang', text: 'Neue Mitarbeitende warten am Empfang auf ihren Laptop, wenn er angekommen ist und jemand da ist.' },
+            { who: 'it', title: 'Fahrten zum Campus', text: 'Die IT-Teams der Mieter fahren für Übergaben raus, die ein paar Minuten dauern.' },
+            { who: 'company', title: 'Keine klare Verantwortung', text: 'Der Empfang unterschreibt für Geräte, die ihm nicht gehören und die er nicht nachverfolgen kann.' },
+          ],
+        },
+        needs: {
+          title: 'Ein System, getrennt nach Unternehmen',
+          items: [
+            { title: 'Strikte Trennung', text: 'Jedes Unternehmen sieht nur seine eigenen Fächer, Mitarbeitenden, Geräte und Historie.' },
+            { title: 'Der Ausweis jedes Unternehmens', text: 'Mitarbeitende nutzen den Ausweis ihres eigenen Unternehmens oder einen QR-Code, wenn es keinen gibt.' },
+            { title: 'Abrechnung pro Mieter', text: 'Der Betreiber rechnet jedem Unternehmen die Fächer und Übergaben ab, die es nutzt.' },
+            { title: 'Offen, wenn der Campus offen ist', text: 'Die Lobby ist rund um die Uhr offen, und der Locker soll es auch sein.' },
+          ],
+        },
+        solution: {
+          title: 'Ein Spind, zehn Mieter',
+          text: [
+            'Ein Spind System steht in der Campus-Lobby, mit mandantengetrenntem Zugang. Jedes Unternehmen bekommt eigene Fächer und einen eigenen Bereich in unserer Anwendung, mit eigenen Rollen und Regeln, und sein IT-Team sieht nur die eigenen Mitarbeitenden, Geräte und das eigene Protokoll.',
+            'Mitarbeitende melden sich mit ihrem eigenen Firmenausweis oder einem QR-Code an, und Spind öffnet nur die Fächer, die ihr Unternehmen ihnen zugewiesen hat. Neue Mitarbeitende holen am ersten Tag ihren Laptop, andere tauschen ein defektes Gerät oder geben ihre Ausstattung zurück, wenn sie gehen.',
+            'Der Campus-Betreiber stellt die Infrastruktur und befüllt die Locker nach festem Plan mit den Geräten, die IT-Teams und Lieferanten der Mieter anliefern. Abgerechnet wird pro Mieter, so zahlt jedes Unternehmen, was es nutzt.',
+          ],
+          setup: [
+            { label: 'Locker', value: 'Ein Spind System in der gemeinsamen Lobby' },
+            { label: 'Module', value: 'Otto mit dem Bildschirm, Lotte, Bruno und Greta' },
+            { label: 'Zugang', value: 'Der eigene Firmenausweis oder ein QR-Code' },
+            { label: 'Befüllen und Leeren', value: 'Der Campus-Betreiber, nach festem Plan' },
+            { label: 'Getrennt', value: 'Fächer, Rollen, Protokoll und Abrechnung pro Mieter' },
+          ],
+        },
+        moment: {
+          title: 'Ein erster Tag auf dem Campus',
+          text: 'Eine neue Mitarbeiterin eines Mieters holt ihren Laptop vor dem ersten Meeting ab, so wie die IT dieses Unternehmens es sieht.',
+          locker: 'Campus-Lobby · Mieter 4',
+          entries: [
+            { time: 'Fr 14:10', event: 'Abholung angefordert', detail: 'IT Mieter 4 · Laptop für eine Neueinstellung' },
+            { time: 'Fr 16:35', event: 'Fach 21 befüllt', detail: 'Campus-Betreiber · Laptop SN …5520' },
+            { time: 'Mo 08:12', event: 'Fach 21 geöffnet', detail: 'Neue Mitarbeiterin, Mieter 4 · QR-Code' },
+            { time: 'Mo 08:12', event: 'Laptop entnommen', detail: 'SN …5520 · der Mitarbeiterin zugewiesen' },
+          ],
+        },
+        rollout: {
+          title: 'Erst drei Mieter, dann der Campus',
+          text: 'Der Betreiber startete mit den drei Mietern, die als Erste gefragt hatten, und öffnete das System danach für jedes Unternehmen auf dem Campus.',
+          phases: [
+            { when: 'Woche 1', title: 'Planen', text: 'Der Betreiber und die ersten Mieter einigten sich auf Rollen, Fachgrößen, Befüllzeiten und Abrechnung.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit einem Bereich pro Mieter eingerichtet und mit den Ausweisen jedes Unternehmens verbunden.' },
+            { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute das Locker-System, und das IT-Team jedes Mieters legte seine eigenen Regeln und Fächer fest.' },
+            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte Spind in der Lobby, und die ersten Mieter übergaben Geräte darüber.' },
+          ],
+        },
+        results: {
+          title: 'Derselbe Service für jeden Mieter',
+          text: [
+            'Jeder Mieter bietet seinen Mitarbeitenden jetzt rund um die Uhr denselben IT-Service, aus derselben Lobby. Neue Mitarbeitende holen ihren Laptop am ersten Tag, und wer geht, gibt seine Ausstattung am letzten Tag zurück, ohne dass jemand am Empfang wartet.',
+            'Die Unternehmen bleiben für ihre eigenen Mitarbeitenden und Geräte zuständig, und keines sieht je die Fächer eines anderen. Der Betreiber stellt die Infrastruktur, befüllt die Locker nach festem Plan und rechnet jedem Mieter ab, was er nutzt.',
+            'Für den Betreiber ist der gemeinsame IT-Service Teil dessen geworden, was der Campus bietet, neben Besprechungsräumen und der Kantine.',
+          ],
+          compare: [
+            ['Geräte warten am Empfang', 'Eigene Fächer jedes Mieters in der Lobby'],
+            ['Die IT der Mieter fährt für jede Übergabe raus', 'Abholung mit dem Firmenausweis, jederzeit'],
+            ['Kein gemeinsamer Service, keine Trennung', 'Ein System, strikt nach Mieter getrennt'],
+            ['Unklar, wer verantwortlich ist', 'Klare Rollen, volles Protokoll und Abrechnung pro Mieter'],
+          ],
+        },
         quote: { text: 'Wir bieten jedem Mieter denselben IT-Service, und kein Unternehmen sieht je die Geräte eines anderen.', role: 'Geschäftsführung, Campus-Betreiber' },
+        voice: { text: 'Unsere neuen Kolleginnen und Kollegen holen ihren Laptop am ersten Tag in der Lobby, und wir müssen dafür nicht rausfahren.', role: 'IT-Leitung, Mieter-Unternehmen' },
+        next: {
+          title: 'Mehr Mieter, mehr Module',
+          text: 'Der Betreiber plant, Module hinzuzufügen, wenn neue Mieter einziehen, und den gemeinsamen IT-Service als Teil jedes neuen Mietvertrags anzubieten.',
+        },
       },
     ],
   },
