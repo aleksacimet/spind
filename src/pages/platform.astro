@@ -1,13 +1,12 @@
 ---
 /**
- * Platform: our application. The overview (mockup), what IT sees (features), who sees what (roles), security
+ * Platform: our application. What IT sees (features), who sees what (roles), security
  * (anchor #security, linked from the Product menu), questions, next step, more of the product.
  * The integrations teaser, Go live and the general FAQ stay on the home page, so nothing here repeats it.
  */
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import TemplateHero from '../components/TemplateHero.astro';
-import Platform from '../components/sections/Platform.astro';
 import Features from '../components/sections/Features.astro';
 import SecurityBand from '../components/sections/SecurityBand.astro';
 import Faq from '../components/sections/Faq.astro';
@@ -22,7 +21,6 @@ const P = t.platformPage;
 ---
 <Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
   <TemplateHero id="platform-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} device="platform" visualLabel={P.title} />
-  <Platform locale={locale} />
   <Features locale={locale} />
 
   <!-- Who sees what: one spotlight card per role (what it does, how it gets in, what it sees, what it opens), with a photo. -->

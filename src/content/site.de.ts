@@ -116,17 +116,15 @@ export const de: SiteContent = {
 
   /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
   resources: {
-    title: 'Planen Sie Ihren Spind-Rollout',
+    title: 'Lernen Sie unsere Lösung kennen',
     learnMore: 'Mehr erfahren',
     prev: 'Zurück',
     next: 'Weiter',
     imagePlaceholder: 'Bild folgt',
     items: [
-      { key: 'checklist', type: 'Checkliste', title: 'Alles, was Ihr Standort vor dem ersten Locker braucht', href: '/resources/rollout-checklist' },
       { key: 'calculator', type: 'Rechner', title: 'So viel IT-Zeit spart Spind an Ihren Standorten', href: '/business-case' },
       { key: 'stories', type: 'Fallstudien', title: 'Wie IT-Teams Übergaben mit Spind abwickeln', href: '/customers' },
       { key: 'integrations', type: 'Leitfaden', title: 'Wie Spind sich mit Ihren Systemen und Partnern verbindet', href: '/integrations' },
-      { key: 'video', type: 'Video', title: 'Eine echte Abholung, von der Anfrage bis zum offenen Fach', href: '#video' },
       { key: 'partners', type: 'Partnerprogramm', title: 'Werden Sie Spind-Partner in Ihrer Region', href: '/partners' },
     ],
   },
@@ -272,10 +270,10 @@ export const de: SiteContent = {
   integrations: {
     title: 'Verbunden mit den Tools, die Sie schon nutzen',
     intro: '',
-    hubTitle: 'Unsere Anwendung',
+    hubTitle: 'Jede Übergabe landet in Ihren Systemen',
     readFull: 'Mehr lesen',
     lissaHref: '/integrations',
-    hubText: 'Ein Datensatz für jeden Locker, jedes Fach, jedes Gerät und jede Übergabe.',
+    hubText: 'Spind verbindet sich mit Ihrer Anmeldung, Ihrem MDM, Ihren Asset-Daten und Ihrem Service Desk, sodass jede Übergabe sie von selbst aktualisiert.',
     items: [
       { key: 'lissa', title: 'LISSA Asset', text: 'Jedes Gerät im Fach ist ein Asset mit seiner ganzen Historie.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Ausweis, QR oder PIN', text: 'Mitarbeitende öffnen Fächer mit RFID-Ausweis, QR-Code oder PIN.', status: 'available' as IntegrationStatus },
@@ -348,7 +346,6 @@ export const de: SiteContent = {
       { key: 'light', title: 'Fachbeleuchtung', examples: 'An jedem Fach', text: 'Ein Licht zeigt, welches Fach zu öffnen ist, damit das richtige Gerät den Besitzer wechselt.', photo: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
     ],
     siteTitle: 'Was Ihr Standort braucht',
-    siteLink: 'Checkliste zur Einführung',
     site: [
       { label: 'Platz', title: 'Ein Ort, an dem täglich alle vorbeikommen', text: 'Platz für die Module Ihrer Wahl, alle 850 mm hoch.' },
       { label: 'Anschluss', title: 'Strom und Netzwerk', text: 'Beides prüfen wir mit Ihnen am gewählten Ort vor dem Liefertermin.' },
@@ -1181,48 +1178,6 @@ export const de: SiteContent = {
     ],
   },
 
-  checklist: {
-    title: 'Checkliste zur Einführung',
-    heading: 'Alles, was Sie vor Ihrem ersten Spind vorbereiten',
-    intro: 'Standort, Module, Systemeinrichtung und Go-live in der Reihenfolge, in der Sie sie brauchen, zum Drucken oder als PDF.',
-    print: 'Drucken oder als PDF sichern',
-    back: 'Zurück zur Startseite',
-    cta: 'Pilot mit uns planen',
-    phases: [
-      {
-        title: 'Standort wählen',
-        items: [
-          'Wählen Sie eine Filiale, in der Geräte oft den Besitzer wechseln oder in der keine IT vor Ort ist.',
-          'Finden Sie einen Platz, an dem Mitarbeitende täglich vorbeikommen, mit Raum für die Module in 850 mm Höhe.',
-          'Fragen Sie uns vor dem Liefertermin nach Strom und Netzwerk an diesem Platz.',
-        ],
-      },
-      {
-        title: 'Module wählen',
-        items: [
-          'Jeder Spind beginnt mit Otto, dem Modul mit Bildschirm und Ausweisleser.',
-          'Ergänzen Sie Lotte für kleine Geräte, Bruno für Laptops und Greta für beides.',
-          'Prüfen Sie Ihre größten Geräte gegen die Fachöffnungen, 175 × 90 mm für Smartphones und 500 × 90 mm für Laptops.',
-        ],
-      },
-      {
-        title: 'Anwendung vorbereiten',
-        items: [
-          'Legen Sie fest, welche Übergaben der Pilot abdeckt, zum Beispiel Tausch, Leihe, Onboarding oder Offboarding.',
-          'Wählen Sie, wie Fächer geöffnet werden: RFID-Ausweis, QR-Code oder PIN, und wie lange Codes gelten.',
-          'Entscheiden Sie, wer die Locker befüllt: unser Field-Partner oder Ihr eigenes IT-Team.',
-        ],
-      },
-      {
-        title: 'Go-live',
-        items: [
-          'Stimmen Sie die ersten Geräte ab, die in die Fächer kommen.',
-          'Erklären Sie den Mitarbeitenden am Standort, wie sie ein Gerät anfragen und ein Fach öffnen.',
-          'Planen Sie eine Auswertung offener, erledigter und abgelaufener Anfragen und des Aktivitätsprotokolls.',
-        ],
-      },
-    ],
-  },
 
   roles: {
     title: 'Wer macht was',
@@ -1385,7 +1340,6 @@ export const de: SiteContent = {
     legalNav: 'Rechtliches',
     pageNav: 'Bereiche',
     pricing: 'Preise',
-    checklist: 'Checkliste zur Einführung',
     faq: 'FAQ',
   },
 

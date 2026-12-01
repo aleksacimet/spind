@@ -291,7 +291,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
     padding: 12px calc(var(--inset) - 8px); /* 8px list + this = icons on the inset line */
     text-decoration: none;
   }
-  /* Same icon tile as the "More of the product" cards: 48px washed square, blue line icon; on hover the icon redraws in place. */
+  /* Same icon tile as the "More of the product" cards: 48px washed square, blue line icon; the icon stays still on hover. */
   .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur-fast) var(--ease); }
   .dd-icon svg :is(path, circle, line, rect) { vector-effect: non-scaling-stroke; }
   .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
@@ -300,9 +300,6 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .dd-link { position: relative; }
   .dd-arrow { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .dd-link:is(:hover, :focus-visible) .dd-arrow { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    .dd-link:hover .dd-icon path { animation: icon-draw 300ms var(--ease-out); }
-  }
   .dd-link:is(:hover, :focus-visible) .dd-label { color: var(--text-action-default); }
   .dd-label { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 22px; color: var(--text-neutral-headings); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color var(--dur-fast) var(--ease); }
   /* Menu items show only the name; the subtitle opens right under it (2px) on hover or focus. */

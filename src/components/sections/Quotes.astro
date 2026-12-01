@@ -53,15 +53,15 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
   }
   .q-body { display: grid; gap: 32px; }
   .q-top { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-  blockquote p { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-neutral-headings); text-wrap: pretty; }
+  blockquote p { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-neutral-headings); text-wrap: pretty; transition: color var(--dur-fast) var(--ease); }
 
   .q-link { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-md); flex: none; color: var(--icon-action-default); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; }
   .q-arrow { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); vector-effect: non-scaling-stroke; stroke-linecap: square; }
   /* Hover on the arrow: "Read full" fades in next to it. Nothing moves. */
   .q-more { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .q-card:is(:hover, :focus-visible) .q-more { opacity: 1; }
-  .q-card:hover { background: var(--surface-action-washed); }
-  .q-card--accent:hover { background: var(--surface-action-hover); }
+  /* Hover: no fill. Only "Read full" appears and the quote turns blue. */
+  .q-card:is(:hover, :focus-visible) blockquote p { color: var(--text-action-default); }
   .q-card:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: calc(var(--border-width-focus) * -1); }
   @media (hover: none) { .q-more { opacity: 1; } }
 

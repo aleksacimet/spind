@@ -161,17 +161,15 @@ const en = {
 
   /** Home "Resources": a carousel of guides and tools (sections/Resources.astro). Images are placeholders until supplied. */
   resources: {
-    title: 'Plan your Spind rollout',
+    title: 'Learn about our solution',
     learnMore: 'Learn more',
     prev: 'Previous',
     next: 'Next',
     imagePlaceholder: 'Image to come',
     items: [
-      { key: 'checklist', type: 'Checklist', title: 'Everything your site needs before the first locker arrives', href: '/resources/rollout-checklist' },
       { key: 'calculator', type: 'Calculator', title: 'See how much IT time Spind saves at your sites', href: '/business-case' },
       { key: 'stories', type: 'Case studies', title: 'How IT teams run handovers with Spind', href: '/customers' },
       { key: 'integrations', type: 'Guide', title: 'How Spind connects to your systems and partners', href: '/integrations' },
-      { key: 'video', type: 'Video', title: 'A real pickup, from the request to the open drawer', href: '#video' },
       { key: 'partners', type: 'Partner programme', title: 'Become a Spind partner in your region', href: '/partners' },
     ],
   },
@@ -335,10 +333,10 @@ const en = {
   integrations: {
     title: 'Connected to the tools you already run',
     intro: '',
-    hubTitle: 'Our application',
+    hubTitle: 'Every handover lands in your systems',
     readFull: 'Read full',
     lissaHref: '/integrations',
-    hubText: 'One record for every locker, drawer, device and handover.',
+    hubText: 'Spind connects to your sign-in, your MDM, your asset records and your service desk, so every handover updates them on its own.',
     items: [
       { key: 'lissa', title: 'LISSA Asset', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Badge, QR or PIN', text: 'Employees open drawers with their RFID badge, a QR code or a PIN.', status: 'available' as IntegrationStatus },
@@ -425,7 +423,6 @@ const en = {
       { key: 'light', title: 'Drawer lights', examples: 'On every drawer', text: 'A light shows which drawer to open, so the right device changes hands.', photo: 'An open drawer lit blue, a laptop inside' },
     ],
     siteTitle: 'What your site needs',
-    siteLink: 'Rollout checklist',
     site: [
       { label: 'Space', title: 'A spot people pass every day', text: 'Room for the modules you choose, all 850 mm high.' },
       { label: 'Connection', title: 'Power and network', text: 'We check both with you at the chosen spot before the delivery date.' },
@@ -1306,48 +1303,6 @@ const en = {
     ],
   },
 
-  checklist: {
-    title: 'Rollout checklist',
-    heading: 'Everything to prepare before your first Spind',
-    intro: 'Site, modules, system setup and go-live in the order you will need them, ready to print or save as a PDF.',
-    print: 'Print or save as PDF',
-    back: 'Back to the homepage',
-    cta: 'Plan a pilot with us',
-    phases: [
-      {
-        title: 'Choose the site',
-        items: [
-          'Pick a branch where devices change hands often or where no IT staff is on site.',
-          'Find a spot employees pass every day, with room for the modules you need at 850 mm height.',
-          'Ask us about power and network at that spot before the delivery date.',
-        ],
-      },
-      {
-        title: 'Choose the modules',
-        items: [
-          'Every Spind starts with Otto, the module that holds the screen and the badge reader.',
-          'Add Lotte for small devices, Bruno for laptops and Greta for a mix of both.',
-          'Check your largest devices against the drawer openings, 175 × 90 mm for phones and 500 × 90 mm for laptops.',
-        ],
-      },
-      {
-        title: 'Prepare the application',
-        items: [
-          'Decide which handovers the pilot covers, for example swap, loan, onboarding or offboarding.',
-          'Choose how employees open drawers: RFID badge, QR code or PIN, and how long codes stay valid.',
-          'Decide who fills the lockers: our field partner, or your own IT team.',
-        ],
-      },
-      {
-        title: 'Go live',
-        items: [
-          'Agree on the first devices that go into the drawers.',
-          'Tell the employees at the site how to request a device and open a drawer.',
-          'Plan a review of pending, done and expired requests and the activity log.',
-        ],
-      },
-    ],
-  },
 
   roles: {
     title: 'Who does what',
@@ -1514,7 +1469,6 @@ const en = {
     legalNav: 'Legal',
     pageNav: 'Sections',
     pricing: 'Pricing',
-    checklist: 'Rollout checklist',
     faq: 'FAQ',
   },
 

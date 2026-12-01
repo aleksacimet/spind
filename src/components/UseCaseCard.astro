@@ -46,7 +46,6 @@ const media = !icon && !!slug;
   .uc-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
   .uc .arrow { position: absolute; right: var(--card-inset); bottom: var(--card-pad-block); font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-action-default); opacity: 0; transition: opacity var(--dur) var(--ease); }
   .uc:hover h3, .uc:focus-within h3 { color: var(--text-action-default); }
-  .uc:hover .uc-icon path, .uc:focus-within .uc-icon path { animation: icon-draw 300ms var(--ease-out); }
   .uc:hover .arrow, .uc:focus-within .arrow { opacity: 1; }
   /* Use case: picture edge to edge on the left, full card height; text keeps the card padding. */
   .uc--media { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr; padding: 0; gap: 0; align-items: stretch; min-height: 176px; }

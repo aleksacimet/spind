@@ -1,7 +1,7 @@
 ---
 /**
  * Feature rows (after Rippling's "Hire in days / Stay compliant / More control before payday"): one row per feature,
- * a small blue label, the title and one line on one side, a framed photo on the grey stage on the other; the sides
+ * a small blue label, the title and one line on one side, a photo filling the other side edge to edge; the sides
  * swap row by row from 960px (phones: photo on top). Photos come from `photo(key)`; until a file exists the photo
  * slot shows a placeholder that describes the shot. Information only, no hover. Used on the Locker page.
  */
@@ -34,14 +34,14 @@ const { items, dir, placeholder } = Astro.props;
   .fr-text .overline { color: var(--text-action-default); }
   .fr-text h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; }
   .fr-text p:not(.overline) { color: var(--text-neutral-body); max-width: 44ch; }
-  /* The photo sits framed on a grey stage, like the app snippets on Rippling's rows. */
-  .fr-stage { order: -1; display: grid; padding: var(--spacing-padding-container-lg); background: var(--neutral-100); }
-  .fr-stage :global(.fr-photo) { aspect-ratio: 4 / 3; box-shadow: 0 12px 32px rgb(16 24 40 / 0.08); }
+  /* The photo fills its whole side of the row, edge to edge (cropped to fit, no grey frame around it). */
+  .fr-stage { order: -1; display: grid; padding: 0; background: var(--neutral-100); }
+  .fr-stage :global(.fr-photo) { aspect-ratio: 4 / 3; width: 100%; }
   @media (min-width: 960px) {
     .fr-row { grid-template-columns: 5fr 7fr; min-height: 440px; }
     .fr-text { padding: var(--pad-block) var(--inset); }
-    .fr-stage { order: 0; padding: var(--pad-block) var(--inset); place-items: center; }
-    .fr-stage :global(.fr-photo) { width: 100%; max-width: 560px; }
+    .fr-stage { order: 0; }
+    .fr-stage :global(.fr-photo) { aspect-ratio: auto; width: 100%; height: 100%; min-height: 440px; }
     .fr-row--flip { grid-template-columns: 7fr 5fr; }
     .fr-row--flip .fr-stage { order: -1; }
   }

@@ -2,7 +2,7 @@
 /**
  * The locker, technically: the 3D locker hero, Modules and sizes, what every Spind has on board (feature rows with
  * photos), what the site needs
- * (with the rollout checklist), questions, next step, more of the product.
+ *, questions, next step, more of the product.
  */
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
@@ -14,7 +14,6 @@ import ProductMore from '../components/sections/ProductMore.astro';
 import FeatureRows from '../components/FeatureRows.astro';
 import LabelTiles from '../components/LabelTiles.astro';
 import { getContent } from '../content/site';
-import { lp } from '../i18n';
 const locale = Astro.currentLocale ?? 'en';
 const t = getContent(locale ?? Astro.currentLocale);
 const L = t.lockerPage;
@@ -28,7 +27,7 @@ const L = t.lockerPage;
     <FeatureRows dir="/images/locker" placeholder={L.photoPlaceholder} items={L.hardware.map((h) => ({ key: h.key, label: h.examples, title: h.title, text: h.text, photo: h.photo }))} />
   </Section>
 
-  <Section id="site-needs" title={L.siteTitle} link={{ label: L.siteLink, href: lp(locale, '/resources/rollout-checklist') }}>
+  <Section id="site-needs" title={L.siteTitle}>
     <LabelTiles items={L.site} span={3} accentFirst={false} />
   </Section>
 

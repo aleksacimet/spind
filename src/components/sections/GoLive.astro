@@ -52,7 +52,8 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
   .tl-seg { position: absolute; background: var(--surface-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   /* Phones: each phase's weeks in the body text style (overrides the uppercase .label), like every time and date on the site. */
   .tl-label { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0; text-transform: none; color: var(--text-neutral-body); transition: color var(--dur-fast) var(--ease); }
-  .tl-phase h3 { transition: color var(--dur-fast) var(--ease); }
+  /* Phase names (Plan, Connect…) in the regular weight; on hover they turn blue and bold. */
+  .tl-phase h3 { font-weight: 400; transition: color var(--dur-fast) var(--ease); }
   .tl-text { color: var(--text-neutral-body); }
 
   /* Mobile: vertical timeline, track on the left. */
@@ -116,9 +117,9 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
     .tl:has(.tl-phase[data-k="2"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="2"],
     .tl:has(.tl-phase[data-k="3"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="3"],
     .tl:has(.tl-phase[data-k="4"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="4"],
-    .tl:has(.tl-phase[data-k="5"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="5"] { color: var(--text-action-default); transition: color var(--dur-fast) var(--ease); }
+    .tl:has(.tl-phase[data-k="5"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="5"] { color: var(--text-action-default); font-weight: 600; transition: color var(--dur-fast) var(--ease); }
     .tl .tl-phase:is(:hover, :focus-visible) .tl-pt { background: var(--surface-action-default); box-shadow: none; transform: scale(1.5); transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
     .tl-pt { transition: transform var(--dur-fast) var(--ease); }
-    .tl-phase:is(:hover, :focus-visible) h3 { color: var(--text-action-default); }
+    .tl-phase:is(:hover, :focus-visible) h3 { color: var(--text-action-default); font-weight: 600; }
   }
 </style>
