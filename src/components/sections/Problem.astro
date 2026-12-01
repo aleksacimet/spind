@@ -1,51 +1,33 @@
 ---
 /**
  * Home "The problem": four cards, two per row from 640px (Rippling-style feature cards). Each card opens with a grey
- * stage holding a small, concrete snapshot of the problem instead of an icon, then the title and one line.
- * Each snapshot plays a short story in a loop while its card is on screen (scripts/problem-anim.ts, engine in scripts/stories.ts), each with its own
- * kind of motion so the four don't compete:
- *  waste:    today's projects (blue rows) get pushed down and out by handovers (grey rows) that cut in on top; the
- *            meter adds up the minutes and the last project left turns "Postponed".
- *  hybrid:   a scheduler sweeps Mon to Fri for a day the employee and IT are both on site, crosses out every day and
- *            ends on "No day in common"; then it tries next week (the days change in a wave), same result.
- *  sites:    a small map, IT only at headquarters. The other sites ping with requests (square ripples, red counts);
- *            IT drives 2 h to Graz while the others keep waiting.
- *  offhours: Saturday, the clock rolls to 06:12, the request drops in with a buzz and the desk opens on Monday; time
- *            runs on to 06:30 and the shift starts without a laptop.
- * The markup is each story's last frame, so without JS or with reduced motion every card shows the whole problem.
- * A picture at public/images/problem/<key>.jpg (waste, hybrid, sites, offhours) replaces a snapshot once it exists.
- * Information cards, not links: no hover state. Snapshots are typical examples, not customer data.
+ * stage holding a simple showcase of the problem (one element, one motion), then the title and one line. The
+ * showcases use the whole stage and may run past its edges (the stage clips them). They move only while on screen
+ * (scripts/problem-anim.ts adds .is-live); without JS or with reduced motion they stand still and still read.
+ *  waste:    handover tickets (icon, name, minutes) scroll up without end.
+ *  hybrid:   Office and Home; the employee and IT keep swapping places, so they are never in the office together.
+ *  sites:    many sites running off the stage, one IT; sites light up red with a ripple, one after another.
+ *  offhours: a big clock, Saturday 06:12 and rolling on, with "Service desk closed".
+ * A picture at public/images/problem/<key>.jpg (waste, hybrid, sites, offhours) replaces a showcase once it exists.
+ * Information cards, not links: no hover state. Typical examples, not customer data.
  */
 import Section from '../Section.astro';
-import Check from '../Check.astro';
 import { getContent } from '../../content/site';
 import { photoIf } from '../../content/brand';
-import { ICON_VIEWBOX, miscIcons } from '../../content/icons';
+import { ICON_VIEWBOX, handoverIcons, solutionIcons, whoIcons, miscIcons } from '../../content/icons';
 const t = getContent(Astro.currentLocale);
 const p = t.problem;
 const v = p.vis;
-
-// Talent waste. Last frame: the handovers on top (newest first), the first project under them, postponed.
-const w = v.waste;
-const nH = w.handovers.length;
-const fmtMin = (min: number) => {
-  const h = Math.floor(min / 60), m = min % 60;
-  return (h && m ? w.fmt.hm : h ? w.fmt.h : w.fmt.m).replace('{h}', String(h)).replace('{m}', String(m));
+const icon: Record<string, string> = {
+  swap: handoverIcons.swap, onboarding: solutionIcons.onboarding, pickup: handoverIcons.pickup,
+  return: handoverIcons.return, validity: handoverIcons.validity,
 };
-const wasteMin = w.handovers.reduce((sum, h) => sum + h.min, 0);
-
-// Hybrid work. Last frame: the first week, every day crossed out.
-const hy = v.hybrid;
-const wk = hy.weeks[0];
-
-// Many sites. Last frame: IT has reached Graz, Linz has 2 requests waiting and the warehouse 1.
-const st = v.sites;
-const hq = st.nodes[0];
-const graz = st.nodes.find((n) => n.key === 'graz')!;
-const lastReq: Record<string, number> = { linz: 2, store: 1 };
-const [waitPre, waitPost] = st.waiting.split('{n}');
-
-const o = v.offhours;
+// Many sites: a loose grid of sites over a map larger than the stage (the edges run out of view), IT in the middle.
+const IT = { x: 48, y: 50 };
+const cols = [6, 20, 34, 48, 62, 76, 90], rows = [18, 50, 82];
+const sites = rows.flatMap((y, r) => cols.map((x, c) => ({ x: x + ((r + c) % 2 ? 3 : -3), y: y + (c % 3 - 1) * 5 })))
+  .filter((pt) => Math.abs(pt.x - IT.x) > 6 || Math.abs(pt.y - IT.y) > 10);
+const waiting = new Set([2, 9, 15]); // still frame: a few sites with a request
 const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
 ---
 <Section id="problem" title={p.title} intro={p.intro} class="section--problem">
@@ -56,91 +38,40 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
           {photo(c.icon) && <img class="pb-photo" src={`/images/problem/${c.icon}.jpg`} alt="" loading="lazy" />}
 
           {!photo(c.icon) && c.icon === 'waste' && (
-            <div class="snap" data-pa="waste" data-fmt={JSON.stringify(w.fmt)}>
-              <p class="s-label">{w.label}</p>
-              <ul class="s-agenda st-fade" role="list">
-                {w.handovers.map((h, j) => (
-                  <li class="s-row is-ho is-in" data-ho data-min={h.min} style={`--slot:${nH - 1 - j}`}>
-                    <span class="s-what">{h.title}</span><span class="s-meta">{fmtMin(h.min)}</span>
-                  </li>
-                ))}
-                {w.projects.map((pr, k) => (
-                  <li class:list={['s-row is-pr', { 'is-off': nH + k > 3, 'is-late': k === 0 }]} data-pr style={`--slot:${nH + k}`}>
-                    <span class="s-what">{pr}</span>
-                    <span class="s-meta"><span class="s-tag-a">{w.project}</span><span class="s-tag-b">{w.postponed}</span></span>
+            <div class="w-stream" data-show="stream">
+              <ul class="w-col" role="list">
+                {[...v.waste.tickets, ...v.waste.tickets].map((tk) => (
+                  <li class="w-tk">
+                    <span class="w-ic"><svg viewBox={ICON_VIEWBOX}><path d={icon[tk.icon]} /></svg></span>
+                    <span class="w-t">{tk.title}</span>
+                    <span class="w-m">{tk.min}</span>
                   </li>
                 ))}
               </ul>
-              <p class="s-meter"><span>{w.total}</span><span class="s-meter-v st-fade" data-meter>{fmtMin(wasteMin)}</span></p>
             </div>
           )}
 
           {!photo(c.icon) && c.icon === 'hybrid' && (
-            <div class="snap is-none" data-pa="hybrid" data-weeks={JSON.stringify(hy.weeks)} data-searching={hy.searching} data-none={hy.note}>
-              <div class="s-head">
-                <p class="s-label">{hy.label}</p>
-                <p class="s-wk" data-week>{wk.name}</p>
-              </div>
-              <div class="s-week">
-                <span></span>
-                {hy.days.map((d) => <span class="s-day" data-day>{d}</span>)}
-                {hy.who.map((who, r) => (
-                  <>
-                    <span class="s-who">{who}</span>
-                    {wk.on[r].map((on, k) => (
-                      <span class:list={['s-cell', { 'is-on': on, 'is-it': r === 1 }]} style={`--c:${k}`} data-cell={`${r}-${k}`}></span>
-                    ))}
-                  </>
-                ))}
-                <span></span>
-                {hy.days.map(() => (
-                  <span class="s-x is-on" data-x><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.close} /></svg></span>
-                ))}
-                <span class="s-scan" data-scan></span>
-              </div>
-              <p class="s-note"><span class="s-sq-dot"></span><span data-note>{hy.note}</span><span class="s-dots"><i>.</i><i>.</i><i>.</i></span></p>
+            <div class="h-scene" data-show="swap">
+              <span class="h-place"><svg viewBox={ICON_VIEWBOX}><path d={whoIcons.company} /></svg><span>{v.hybrid.office}</span></span>
+              <span class="h-place"><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.home} /></svg><span>{v.hybrid.home}</span></span>
+              <span class="h-tok h-tok--emp" title={v.hybrid.employee}><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.person} /></svg></span>
+              <span class="h-tok h-tok--it">{v.hybrid.it}</span>
             </div>
           )}
 
           {!photo(c.icon) && c.icon === 'sites' && (
-            <div class="snap" data-pa="sites">
-              <div class="s-head">
-                <p class="s-label">{st.label}</p>
-                <p class="s-wait st-fade"><span class="s-sq-dot"></span>{waitPre}<span class="roll tabular" data-wait>{lastReq.linz + lastReq.store}</span>{waitPost}</p>
-              </div>
-              <div class="s-map st-fade" style={`--hx:${hq.x};--hy:${hq.y}`}>
-                <svg class="s-routes" viewBox="0 0 100 100" preserveAspectRatio="none">
-                  {st.nodes.slice(1).map((n) => (
-                    <line class:list={{ 'is-on': n.key === 'graz' }} data-route={n.key} x1={hq.x} y1={hq.y} x2={n.x} y2={n.y} />
-                  ))}
-                </svg>
-                <span class="s-drive is-on" data-drive style={`--x:${(hq.x + graz.x) / 2};--y:${(hq.y + graz.y) / 2}`}>{st.drive}</span>
-                {st.nodes.map((n) => (
-                  <span
-                    class:list={['s-node', `s-node--${n.label}`, { 'is-hq': n.key === 'hq', 'is-req': lastReq[n.key], 'is-done': n.key === 'graz' }]}
-                    data-node={n.key}
-                    style={`--x:${n.x};--y:${n.y}`}
-                  >
-                    <span class="s-sq">
-                      {n.key === 'hq' ? st.it : <span class="s-ok"><Check size={12} /></span>}
-                      {n.key !== 'hq' && <span class="s-n" data-n>{lastReq[n.key] ?? 0}</span>}
-                    </span>
-                    <span class="s-name">{n.name}</span>
-                  </span>
-                ))}
-                <span class="s-itdot" data-itdot style={`--x:${graz.x};--y:${graz.y}`}></span>
-              </div>
+            <div class="m-map" data-show="sites">
+              {sites.map((pt, k) => <span class:list={['m-s', { 'is-req': waiting.has(k) }]} data-site style={`--x:${pt.x};--y:${pt.y}`}></span>)}
+              <span class="m-it" style={`--x:${IT.x};--y:${IT.y}`}>{v.sites.it}</span>
             </div>
           )}
 
           {!photo(c.icon) && c.icon === 'offhours' && (
-            <div class="s-req st-fade is-msg is-desk is-late" data-pa="offhours" data-time={o.time} data-end={o.end}>
-              <p class="s-clock">{o.day} <span class="roll" data-clock>{o.end}</span></p>
-              <div class="snap s-msg" data-msg>
-                <p class="s-title">{o.title}</p>
-                <p class="s-sub"><span class="s-sub-a">{o.who}</span><span class="s-sub-b">{o.late}</span></p>
-              </div>
-              <p class="s-closed"><span class="s-sq-dot"></span>{o.note}</p>
+            <div class="o-clock" data-show="clock">
+              <p class="o-day">{v.offhours.day}</p>
+              <p class="o-time"><span class="roll" data-clock>{v.offhours.time}</span></p>
+              <p class="o-closed"><span class="o-dot"></span>{v.offhours.closed}</p>
             </div>
           )}
         </div>
@@ -154,8 +85,8 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
 </Section>
 
 <script>
-  import { initProblemStories } from '../../scripts/problem-anim';
-  initProblemStories();
+  import { initProblemShowcases } from '../../scripts/problem-anim';
+  initProblemShowcases();
 </script>
 
 <style>
@@ -165,139 +96,73 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
   .pb-body h3 { margin: 0; }
   .pb-body p { color: var(--text-neutral-subtle); }
 
-  /* Grey stage, same height in every card; the snapshot is a small white panel on it. */
-  .pb-vis { display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
-  /* A generated picture at public/images/problem/<key>.jpg replaces the snapshot and fills the stage. */
-  .pb-vis:has(.pb-photo) { position: relative; }
+  /* Grey stage, same height in every card; the showcase may run past its edges, the stage clips it. */
+  .pb-vis { position: relative; display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
+  /* A generated picture at public/images/problem/<key>.jpg replaces the showcase and fills the stage. */
   .pb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .snap { width: min(280px, 84%); display: grid; gap: 10px; padding: 14px 16px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 8px 24px rgb(16 24 40 / 0.06); }
-  .s-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .s-label { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); white-space: nowrap; }
-  .s-day { font-size: 11px; line-height: 14px; color: var(--text-neutral-subtle); text-align: center; transition: color 200ms var(--ease); }
-  /* Small status square (red: a problem; blue and blinking: still looking). */
-  .s-sq-dot { flex: none; width: 6px; height: 6px; background: var(--error-500); }
+  .pb-vis svg { fill: currentColor; }
 
-  /* ---------- Talent waste: today's list ---------- */
-  .s-agenda { --pitch: 28px; position: relative; height: calc(var(--pitch) * 4 - 4px); overflow: hidden; }
-  .s-row {
-    position: absolute; inset: 0 0 auto; height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 0 8px; font-size: 12px; line-height: 16px; white-space: nowrap;
-    transform: translateY(calc(var(--slot) * var(--pitch)));
-    transition: transform 650ms var(--ease-out), opacity 450ms var(--ease), clip-path 600ms var(--ease-out), background-color 450ms var(--ease), color 450ms var(--ease);
+  /* ---------- Talent waste: handover tickets scroll up without end ---------- */
+  .w-stream { position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 16px; }
+  /* Two copies of the list; moving up by exactly one copy loops without a seam. */
+  .w-col { width: min(340px, 90%); height: max-content; animation: w-up 16s linear infinite paused; }
+  .is-live .w-col { animation-play-state: running; }
+  @keyframes w-up { to { transform: translateY(-50%); } }
+  .w-tk { display: flex; align-items: center; gap: 12px; height: 52px; margin-bottom: 10px; padding: 0 14px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 6px 18px rgb(16 24 40 / 0.06); }
+  .w-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--icon-action-default); background: var(--surface-action-washed); }
+  .w-ic svg { width: 20px; height: 20px; }
+  /* Names may take two lines (the 52px ticket holds them), never an ellipsis. */
+  .w-t { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 18px; color: var(--text-neutral-headings); }
+  .w-m { flex: none; font-size: 13px; line-height: 18px; color: var(--text-neutral-subtle); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Hybrid work: Office and Home, the employee and IT keep swapping ---------- */
+  .h-scene { --tile: 100px; --gap: 40px; --d: calc(var(--tile) + var(--gap)); position: relative; display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap); }
+  .h-place { display: grid; place-items: center; align-content: center; gap: 6px; height: var(--tile); color: var(--icon-neutral-subtle); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .h-place svg { width: 40px; height: 40px; }
+  .h-place span { font-size: 13px; line-height: 16px; color: var(--text-neutral-subtle); }
+  /* Two lanes so they pass without touching: the employee on the top edge, IT on the bottom edge. */
+  .h-tok { position: absolute; display: grid; place-items: center; width: 36px; height: 36px; left: calc(var(--tile) / 2 - 18px); color: var(--neutral-white); }
+  .h-tok svg { width: 22px; height: 22px; }
+  .h-tok--emp { top: -18px; background: var(--neutral-900); animation: h-there 5s cubic-bezier(0.65, 0, 0.35, 1) infinite paused; }
+  .h-tok--it { top: calc(var(--tile) - 18px); left: calc(var(--d) + var(--tile) / 2 - 18px); font-family: var(--font-display); font-weight: 700; font-size: 13px; background: var(--surface-action-default); animation: h-back 5s cubic-bezier(0.65, 0, 0.35, 1) infinite paused; }
+  .is-live .h-tok { animation-play-state: running; }
+  @keyframes h-there { 0%, 38% { translate: 0 0; } 50%, 88% { translate: var(--d) 0; } 100% { translate: 0 0; } }
+  @keyframes h-back { 0%, 38% { translate: 0 0; } 50%, 88% { translate: calc(var(--d) * -1) 0; } 100% { translate: 0 0; } }
+
+  /* ---------- Many sites: one IT, requests everywhere ---------- */
+  .m-map { position: absolute; inset: -14% -18%; }
+  .m-s, .m-it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+  .m-s { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .m-s.is-req, .m-s.is-ping { background: var(--error-500); box-shadow: none; }
+  .m-s::before, .m-s::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1.5px var(--error-500); opacity: 0; pointer-events: none; }
+  .m-s.is-ping::before { animation: m-ping 1400ms var(--ease-out); }
+  .m-s.is-ping::after { animation: m-ping 1400ms var(--ease-out) 250ms; }
+  @keyframes m-ping { 0% { inset: 0; opacity: 0.8; } 100% { inset: -16px; opacity: 0; } }
+  .m-it { display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--neutral-white); background: var(--surface-action-default); }
+
+  /* ---------- Off-hours: Saturday morning, the desk is closed ---------- */
+  .o-clock { display: grid; justify-items: center; gap: 6px; }
+  .o-day { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+  .o-time { font-family: var(--font-body); font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.02em; color: var(--text-neutral-headings); font-variant-numeric: tabular-nums; }
+  .o-closed { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; font-size: 14px; line-height: 20px; color: var(--text-neutral-body); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .o-dot { width: 8px; height: 8px; background: var(--error-500); }
+
+  @media (max-width: 479px) {
+    .w-tk { gap: 10px; padding: 0 12px; }
+    .w-t { font-size: 14px; }
   }
-  .s-what { overflow: hidden; text-overflow: ellipsis; }
-  .s-row.is-pr { z-index: 1; font-weight: 500; color: var(--text-neutral-onsurface); background: var(--surface-action-default); }
-  /* A handover cuts in from the left, like the site's drawer reveal. */
-  .s-row.is-ho { z-index: 2; color: var(--text-neutral-headings); background: var(--neutral-75); clip-path: inset(0 100% 0 0); }
-  .s-row.is-ho.is-in { clip-path: inset(0); }
-  .s-row.is-off { opacity: 0; }
-  .s-meta { flex: none; display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
-  .s-meta > span { grid-area: 1 / 1; transition: opacity 300ms var(--ease), transform 450ms var(--ease-out); }
-  .is-ho .s-meta { color: var(--text-neutral-subtle); }
-  .is-pr .s-meta { color: rgb(255 255 255 / 0.78); }
-  .s-tag-b { opacity: 0; transform: translateY(8px); }
-  /* The last project left loses its slot: washed blue, "Postponed". */
-  .s-row.is-pr.is-late { color: var(--text-action-default); background: var(--surface-action-washed); }
-  .is-late .s-tag-a { opacity: 0; transform: translateY(-8px); }
-  .is-late .s-tag-b { opacity: 1; transform: none; font-weight: 600; color: var(--text-action-default); }
-  .s-meter { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-neutral-subtle); }
-  .s-meter-v { font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-neutral-headings); font-variant-numeric: tabular-nums; }
-
-  /* ---------- Hybrid work: a scheduler looking for a common day ---------- */
-  .s-wk { font-size: 12px; line-height: 16px; color: var(--text-neutral-subtle); white-space: nowrap; transition: opacity 200ms var(--ease); }
-  .s-wk.is-swap { opacity: 0; }
-  .s-week { position: relative; display: grid; grid-template-columns: auto repeat(5, 1fr); gap: 6px; align-items: center; }
-  .s-who { padding-right: 6px; font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-neutral-headings); }
-  .s-cell { height: 22px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); background: var(--surface-neutral-page); transition: background-color 350ms var(--ease) calc(var(--c) * 70ms), box-shadow 350ms var(--ease) calc(var(--c) * 70ms); }
-  .s-cell.is-on { background: var(--neutral-800); box-shadow: inset 0 0 0 var(--hair) transparent; }
-  .s-cell.is-on.is-it { background: var(--surface-action-default); }
-  .s-day.is-scan { color: var(--text-action-default); }
-  .s-x { display: grid; place-items: center; height: 14px; opacity: 0; transform: translateY(-4px); transition: opacity 200ms var(--ease), transform 300ms var(--ease-out); }
-  .s-x.is-on { opacity: 1; transform: none; }
-  .s-x svg { width: 14px; height: 14px; fill: var(--error-500); stroke: none; }
-  /* The scan frame: outlined column that steps from day to day. Placed by the script (it measures the columns). */
-  .s-scan { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; background: rgb(0 121 255 / 0.07); box-shadow: inset 0 0 0 1px var(--border-action-default); transition: opacity 200ms var(--ease); }
-  .s-scan.is-on { opacity: 1; transition: opacity 200ms var(--ease), transform 320ms var(--ease-out); }
-  .s-note { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--text-neutral-headings); }
-  .s-dots { display: none; }
-  .is-searching .s-sq-dot { background: var(--surface-action-default); animation: pa-blink 900ms var(--ease) infinite; }
-  .is-searching .s-note { color: var(--text-neutral-subtle); }
-  .is-searching .s-dots { display: inline; margin-left: -8px; }
-  .s-dots i { font-style: normal; animation: pa-dot 1.2s var(--ease) infinite; }
-  .s-dots i:nth-child(2) { animation-delay: 200ms; }
-  .s-dots i:nth-child(3) { animation-delay: 400ms; }
-  @keyframes pa-blink { 50% { opacity: 0.25; } }
-  @keyframes pa-dot { 0%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
-
-  /* ---------- Many sites: a small map ---------- */
-  .s-wait { display: flex; align-items: center; gap: 0.3em; font-size: 12px; line-height: 16px; color: var(--text-neutral-headings); white-space: nowrap; }
-  .s-wait .s-sq-dot { margin-right: 4px; }
-  .s-map { position: relative; height: 112px; margin: 2px 0 4px; }
-  .s-routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .s-routes line { fill: none; stroke: var(--neutral-300); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; transition: stroke 300ms var(--ease); }
-  .s-routes line.is-on { stroke: var(--border-action-default); }
-  .is-driving .s-routes line.is-on { animation: pa-march 500ms linear infinite; }
-  @keyframes pa-march { to { stroke-dashoffset: -6; } }
-  /* Each node is a point on the map; its square and name are placed around it. */
-  .s-node { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); z-index: 1; }
-  .s-sq { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 1px var(--neutral-400); transition: background-color 250ms var(--ease), box-shadow 250ms var(--ease); }
-  .s-node.is-req .s-sq { background: var(--neutral-900); box-shadow: inset 0 0 0 1px var(--neutral-900); }
-  .s-node.is-hq .s-sq { left: -11px; top: -11px; width: 22px; height: 22px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 9px; line-height: 1; letter-spacing: 0.04em; color: var(--text-neutral-onsurface); background: var(--surface-action-default); box-shadow: none; }
-  .s-name { position: absolute; font-size: 11px; line-height: 14px; color: var(--text-neutral-body); white-space: nowrap; }
-  .s-node--r .s-name { left: 18px; top: -7px; } /* clear of the count badge */
-  .s-node--b .s-name { left: 0; top: 10px; transform: translateX(-50%); }
-  .s-node.is-hq .s-name { top: 15px; }
-  /* Request count: a red square badge that pops in. */
-  .s-n { position: absolute; right: -9px; top: -9px; min-width: 13px; height: 13px; padding: 0 3px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 9px; line-height: 1; color: var(--neutral-white); background: var(--error-500); opacity: 0; transform: scale(0.4); transition: opacity 200ms var(--ease), transform 350ms var(--ease-out); }
-  .is-req .s-n { opacity: 1; transform: none; }
-  /* IT arrived: the site gets the green check. */
-  .s-ok { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 300ms var(--ease); }
-  .is-done .s-ok { opacity: 1; }
-  .is-done .s-n { opacity: 0; }
-  /* Ping: two square rings grow out of the site (1px lines, so they grow by inset, not by scale). */
-  .s-sq::before, .s-sq::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1px var(--neutral-900); opacity: 0; pointer-events: none; }
-  .is-ping .s-sq::before { animation: pa-ping 1000ms var(--ease-out); }
-  .is-ping .s-sq::after { animation: pa-ping 1000ms var(--ease-out) 200ms; }
-  @keyframes pa-ping { 0% { inset: 0; opacity: 0.7; } 100% { inset: -14px; opacity: 0; } }
-  /* IT on the road: a blue square that drives from headquarters along the blue route. */
-  .s-itdot { position: absolute; z-index: 2; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--surface-action-default); box-shadow: 0 0 0 2px var(--surface-neutral-default); opacity: 0; transition: left 3300ms cubic-bezier(0.45, 0, 0.55, 1), top 3300ms cubic-bezier(0.45, 0, 0.55, 1), opacity 250ms var(--ease); }
-  .s-itdot.is-on { opacity: 1; }
-  .s-drive { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, calc(-100% - 7px)); padding: 1px 5px; font-size: 10px; line-height: 14px; white-space: nowrap; color: var(--text-action-default); background: var(--surface-action-washed); opacity: 0; transition: opacity 300ms var(--ease); }
-  .s-drive.is-on { opacity: 1; }
-
-  /* ---------- Off-hours: Saturday morning ---------- */
-  .s-req { width: min(280px, 84%); display: grid; gap: 8px; }
-  /* Times in the body text style, like every time and date on the site. */
-  .s-clock { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-neutral-body); font-variant-numeric: tabular-nums; }
-  .s-msg { width: 100%; gap: 2px; transition: opacity 400ms var(--ease), transform 550ms var(--ease-out); }
-  .s-req:not(.is-msg) .s-msg { opacity: 0; transform: translateY(-12px); }
-  .s-msg.is-buzz { animation: pa-buzz 420ms linear; }
-  @keyframes pa-buzz { 0%, 100% { translate: 0 0; } 15% { translate: -3px 0; } 30% { translate: 3px 0; } 45% { translate: -2px 0; } 60% { translate: 2px 0; } 75% { translate: -1px 0; } }
-  .s-title { font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--text-neutral-headings); }
-  .s-sub { display: grid; font-size: 12px; line-height: 16px; }
-  .s-sub > span { grid-area: 1 / 1; transition: opacity 300ms var(--ease), transform 450ms var(--ease-out); }
-  .s-sub-a { color: var(--text-neutral-subtle); }
-  .s-sub-b { font-weight: 600; color: var(--text-status-error); opacity: 0; transform: translateY(8px); }
-  .is-late .s-sub-a { opacity: 0; transform: translateY(-8px); }
-  .is-late .s-sub-b { opacity: 1; transform: none; }
-  /* Holds a time, so it is in the body text style too (no uppercase label type). */
-  .s-closed { justify-self: start; display: flex; align-items: center; gap: 8px; padding: 4px 10px; font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: var(--lh-body); color: var(--text-neutral-body); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); clip-path: inset(0); transition: clip-path 550ms var(--ease-out), opacity 300ms var(--ease); }
-  .s-req:not(.is-desk) .s-closed { opacity: 0; clip-path: inset(0 100% 0 0); }
-
-  /* Small phones: wider panels and a tighter week grid, so long row names (DE "Mitarbeitende") still fit. */
-  @media (max-width: 399px) {
-    .snap, .s-req { width: 92%; }
-    .snap { padding: 12px; }
-    .s-req .snap { width: 100%; }
-    .s-head { flex-wrap: wrap; row-gap: 2px; }
-    .s-week { gap: 4px; }
-    .s-who { padding-right: 2px; font-size: 11px; }
-    .s-closed { gap: 6px; padding: 4px 8px; font-size: 13px; }
+  @media (max-width: 359px) {
+    .h-scene { --tile: 88px; --gap: 28px; }
+    .h-place svg { width: 34px; height: 34px; }
+  }
+  @media (min-width: 480px) {
+    .h-scene { --tile: 112px; --gap: 64px; }
   }
   @media (min-width: 640px) {
     .pb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 960px) {
     .pb-vis { height: 240px; }
+    .o-time { font-size: 80px; }
   }
 </style>
