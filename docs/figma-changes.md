@@ -38,6 +38,8 @@ Every story page (/customers/<slug>, English and German) now reads like a full c
 
 - Product menu: first column title **Spind locker → Product** (German: Produkt).
 - Use case heroes: the overline shows only the use case name ("LOST DEVICE"), no "USE CASE ·" in front.
+- Story hero title: Display/Hero (56/64 on desktop, the home hero size) instead of Heading/H2, up to 1000px wide.
+- Use case "How it works with Spind" is now titled **Our framework** (German: Unser Framework); the label strip stays HOW IT WORKS. The step numbers sit in a square with a 1px Signal blue outline and heading-colour figures, no blue fill.
 
 ## Built in code only, Figma still to update (2026-11-27, round 10)
 

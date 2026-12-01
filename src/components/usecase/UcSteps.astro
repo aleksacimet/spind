@@ -1,6 +1,7 @@
 ---
 /**
- * Use case "How it works": four step cards. Each opens with its number in a Signal blue square, then the title and
+ * Use case "Our framework" (label strip How it works): four step cards. Each opens with its number in a square with a
+ * Signal blue outline and heading-colour figures, then the title and
  * one line, all aligned to the top so the titles sit on one line across the row. Under the steps: the inline expert banner (ExpertBanner). One component for every use case page.
  * Information only, no hover.
  */
@@ -30,7 +31,7 @@ const { title, steps } = Astro.props;
      a shorter card simply leaves room at its bottom. */
   .step { grid-column: 1 / -1; grid-row: auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--spacing-gap-general-object-lg); }
   .step h3 { margin: 0; }
-  .step-num { display: grid; place-items: center; width: 44px; height: 44px; background: var(--surface-action-default); color: var(--neutral-white); font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; }
+  .step-num { display: grid; place-items: center; width: 44px; height: 44px; box-shadow: inset 0 0 0 var(--border-width-default) var(--surface-action-default); color: var(--text-neutral-headings); font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; }
   .step-copy p { color: var(--text-neutral-body); }
   @media (min-width: 640px) { .step { grid-column: span 4; } }
   @media (min-width: 960px) { .step { grid-column: span 3; } }

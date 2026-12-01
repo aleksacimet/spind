@@ -642,7 +642,7 @@ export const de: SiteContent = {
     sceneLabel: 'Ein typischer Tag heute',
     who: { employee: 'Mitarbeitende', it: 'IT-Team', company: 'Unternehmen' } as Record<string, string>,
     roles: { employee: 'Mitarbeitende', it: 'IT', spind: 'Spind', partner: 'Partner' } as Record<string, string>,
-    flowTitle: 'So funktioniert es mit Spind',
+    flowTitle: 'Unser Framework',
     logHead: 'Aktivitätsprotokoll',
     logFieldsLabel: 'Jedes Mal erfasst',
     logFields: ['Person', 'Gerät und Seriennummer', 'Locker und Fach', 'Datum und Uhrzeit'],

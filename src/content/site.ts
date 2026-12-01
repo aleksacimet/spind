@@ -767,7 +767,7 @@ const en = {
     who: { employee: 'Employee', it: 'IT team', company: 'Company' } as Record<string, string>,
     /** Who does a step (How it works). */
     roles: { employee: 'Employee', it: 'IT', spind: 'Spind', partner: 'Partner' } as Record<string, string>,
-    flowTitle: 'How it works with Spind',
+    flowTitle: 'Our framework',
     logHead: 'Activity log',
     logFieldsLabel: 'Recorded every time',
     logFields: ['Person', 'Device and serial number', 'Locker and drawer', 'Date and time'],
