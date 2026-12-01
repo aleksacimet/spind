@@ -88,7 +88,7 @@ const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
   .pr { --rot-time: 4s; margin-inline: calc(var(--inset) * -1); display: grid; background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
 
   /* Photo: the slides sit on top of each other and cross-fade. */
-  .pr-stage { position: relative; display: grid; min-width: 0; overflow: hidden; background: var(--neutral-200); }
+  .pr-stage { position: relative; display: grid; min-width: 0; overflow: hidden; background: var(--surface-neutral-stage); }
   /* Phones: photo 240px tall; from 960px it fills the stage. */
   .pr-shot { grid-area: 1 / 1; position: relative; margin: 0; display: grid; grid-template-rows: 240px; opacity: 0; transition: opacity 500ms var(--ease); }
   .pr-shot.is-on { opacity: 1; }

@@ -35,7 +35,7 @@ const { items, dir, placeholder } = Astro.props;
   .fr-text h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; }
   .fr-text p:not(.overline) { color: var(--text-neutral-body); max-width: 44ch; }
   /* The photo fills its whole side of the row, edge to edge (cropped to fit, no grey frame around it). */
-  .fr-stage { order: -1; display: grid; padding: 0; background: var(--neutral-100); }
+  .fr-stage { order: -1; display: grid; padding: 0; background: var(--surface-neutral-stage); }
   .fr-stage :global(.fr-photo) { aspect-ratio: 4 / 3; width: 100%; }
   @media (min-width: 960px) {
     .fr-row { grid-template-columns: 5fr 7fr; min-height: 440px; }

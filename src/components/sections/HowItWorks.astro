@@ -78,10 +78,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     --sh: 420px; --zoom: 1.15; --shift: 0;
     position: relative; overflow: hidden;
     height: var(--sh);
-    background: var(--neutral-200); border-left: var(--hair) solid var(--border-neutral-default);
+    background: var(--surface-neutral-stage); border-left: var(--hair) solid var(--border-neutral-default);
   }
   .story-zoom { position: absolute; left: 50%; top: -1%; height: calc(var(--sh) * var(--zoom)); width: calc(var(--sh) * var(--zoom) * 1.5); transform: translateX(calc(-50% + var(--sh) * var(--zoom) * var(--shift))); }
-  .story-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--neutral-200)); pointer-events: none; }
+  .story-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--surface-neutral-stage)); pointer-events: none; }
   @media (min-width: 640px) { .story-stage { --sh: 480px; --zoom: 1.9; } }
   @media (min-width: 960px) { .story-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .story-stage { --sh: 520px; --zoom: 2.4; } }
   @media (min-width: 1280px) { .story-stage { --sh: 600px; } }

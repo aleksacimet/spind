@@ -62,6 +62,7 @@
   /* Surface */
   --surface-neutral-page: var(--neutral-25);
   --surface-neutral-page-shade: var(--neutral-75);
+  --surface-neutral-stage: var(--neutral-100); /* behind every screen mockup and showcase stage, the same on every page */
   /* Page background: white with 5% less lightness, in the Ice hue (hsl 213 30% 95%). */
   --surface-neutral-canvas: #EEF2F6;
   --surface-neutral-default: var(--neutral-white);
