@@ -4,21 +4,23 @@ import { getContent } from '../../content/site';
 const t = getContent(Astro.currentLocale);
 const g = t.goLive;
 const weeks = Math.max(...g.phases.map((p) => p.to));
+/** Which phase each week belongs to, so hovering a phase can light its weeks in the ruler. */
+const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.to);
 ---
 <!-- Go live as a timeline: a week ruler (Week 1 … Week 8, desktop; on phones each phase keeps its own week line), one thin track with a point where each phase starts and a Signal blue
      point where Spind goes live. When it comes into view a blue line runs from week 1 to week 12 and lights each
      point as it passes. Desktop with a mouse: a phase's text shows only on hover or keyboard focus, and its stretch of
-     the track turns into a thick blue line with a bigger dot. Touch screens and phones always show the text. -->
+     the track turns into a thick blue line with a bigger dot (no halo) and its weeks in the ruler turn blue. Touch screens and phones always show the text. -->
 <Section id="go-live" title={g.title} intro={g.intro}>
   <div class="tl" style={`--weeks:${weeks}`} data-reveal>
     <ol class="tl-ruler" aria-hidden="true">
-      {Array.from({ length: weeks }, (_, i) => <li style={`--w:${i}`}>{g.week} {i + 1}</li>)}
+      {Array.from({ length: weeks }, (_, i) => <li style={`--w:${i}`} data-k={phaseOf(i + 1)}>{g.week} {i + 1}</li>)}
     </ol>
     <div class="tl-body">
       <div class="tl-track" aria-hidden="true"><span class="tl-run"></span><span class="tl-end"></span></div>
       <ol class="tl-phases" role="list">
         {g.phases.map((ph, i) => (
-          <li class="tl-phase" tabindex="0" style={`--from:${ph.from}; --len:${ph.to - ph.from + 1}; --k:${i}`}>
+          <li class="tl-phase" tabindex="0" data-k={i} style={`--from:${ph.from}; --len:${ph.to - ph.from + 1}; --k:${i}`}>
             <span class="tl-seg" aria-hidden="true"></span>
             <span class="tl-pt" aria-hidden="true"></span>
             <p class="label tl-label">{ph.label}</p>
@@ -106,7 +108,16 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
     .tl-phase:is(:hover, :focus-visible) .tl-text { opacity: 1; }
     .tl-seg { --seg: 4px; height: var(--seg); top: calc(var(--pt) / 2 - var(--seg) / 2); }
     .tl-phase:is(:hover, :focus-visible) .tl-seg { opacity: 1; }
-    .tl .tl-phase:is(:hover, :focus-visible) .tl-pt { background: var(--surface-action-default); box-shadow: 0 0 0 4px color-mix(in srgb, var(--surface-action-default) 25%, transparent); transform: scale(1.5); transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+    /* The last phase's thick line stops where the go live square begins, never on top of it. */
+    .tl-phase:last-child .tl-seg { right: var(--pt); }
+    /* The hovered phase's weeks turn blue in the ruler above. */
+    .tl:has(.tl-phase[data-k="0"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="0"],
+    .tl:has(.tl-phase[data-k="1"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="1"],
+    .tl:has(.tl-phase[data-k="2"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="2"],
+    .tl:has(.tl-phase[data-k="3"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="3"],
+    .tl:has(.tl-phase[data-k="4"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="4"],
+    .tl:has(.tl-phase[data-k="5"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="5"] { color: var(--text-action-default); transition: color var(--dur-fast) var(--ease); }
+    .tl .tl-phase:is(:hover, :focus-visible) .tl-pt { background: var(--surface-action-default); box-shadow: none; transform: scale(1.5); transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
     .tl-pt { transition: transform var(--dur-fast) var(--ease); }
     .tl-phase:is(:hover, :focus-visible) h3 { color: var(--text-action-default); }
   }
