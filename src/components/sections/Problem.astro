@@ -117,7 +117,7 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
   .pb-body p { color: var(--text-neutral-subtle); }
 
   /* Light grey stage, same height in every card; the showcase may run past its edges, the stage clips it. */
-  .pb-vis { position: relative; display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-50); overflow: hidden; }
+  .pb-vis { position: relative; display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--surface-neutral-showcase); overflow: hidden; }
   /* A generated picture at public/images/problem/<key>.jpg replaces the showcase and fills the stage. */
   .pb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pb-vis svg { fill: currentColor; }
@@ -159,7 +159,7 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
   .m-road { stroke: var(--surface-neutral-default); stroke-width: 3px; }
   .m-place, .m-it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
   .m-place { width: 0; height: 0; }
-  .m-name { position: absolute; left: 12px; top: -8px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--text-neutral-subtle); text-shadow: 0 0 3px var(--neutral-50), 0 0 3px var(--neutral-50); }
+  .m-name { position: absolute; left: 12px; top: -8px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--text-neutral-subtle); text-shadow: 0 0 3px var(--surface-neutral-showcase), 0 0 3px var(--surface-neutral-showcase); }
   .m-s { position: absolute; width: 14px; height: 14px; left: -7px; top: -7px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
   .m-s.is-req, .m-s.is-ping { background: var(--error-500); box-shadow: none; }
   .m-s::before, .m-s::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1.5px var(--error-500); opacity: 0; pointer-events: none; }

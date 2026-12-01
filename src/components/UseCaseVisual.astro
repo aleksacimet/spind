@@ -4,7 +4,7 @@
  * the five-actions table). The photo at public/images/use-cases/<slug>.jpg wins once one exists; until then the clay
  * render of the use case: <slug>-400.webp and <slug>-800.webp, rendered from scripts/usecase-stills.ts on the dev-only
  * page /dev/stills, in the same clay look as the 3D heroes (white matte objects, soft shadows, blue floor accents).
- * Renders have a transparent background and sit on a soft grey stage (Neutral/100, lighter in the middle).
+ * Renders have a transparent background and sit on a soft grey stage (--surface-neutral-stage, lighter in the middle).
  * Fills its box with object-fit cover; every render keeps its subject in the middle, so any box shape crops cleanly.
  * Small uses (menu, lists) zoom in on the subject with --ucv-zoom (e.g. 1.35), so the objects stay readable.
  */
@@ -31,7 +31,7 @@ const loading = eager ? 'eager' : 'lazy';
 </div>
 
 <style>
-  .ucv { position: relative; overflow: hidden; background: var(--neutral-100); }
-  .ucv--render { background: radial-gradient(120% 100% at 50% 32%, var(--neutral-75), var(--neutral-100) 72%); }
+  .ucv { position: relative; overflow: hidden; background: var(--surface-neutral-stage); }
+  .ucv--render { background: radial-gradient(120% 100% at 50% 32%, var(--neutral-100), var(--surface-neutral-stage) 72%); }
   .ucv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; transform: scale(var(--ucv-zoom, 1)); }
 </style>
