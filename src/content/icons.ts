@@ -1,6 +1,6 @@
 /** Line icons (22 x 22 viewBox, stroke only), shared by menus and tiles. Same set as the Figma "Icon/*" components. */
 export const solutionIcons: Record<string, string> = {
-  'eou-rollout': 'M4 11a7 7 0 0 1 11.95-4.95M16 3v3.05h-3.05M18 11a7 7 0 0 1-11.95 4.95M6 19v-3.05h3.05M8.5 8.5h5v3.5h-5zM7.5 14h7',
+  'eou-rollout': 'M3 4h16v10H3zM1 17h20M7.5 7.5h7M13 6l1.5 1.5L13 9M14.5 11h-7M9 9.5L7.5 11 9 12.5',
   'faulty-device-swap': 'M5 4h8v14H5zM16 8l3 3-3 3M19 11h-6',
   'temporary-device': 'M5 4h8v14H5zM8 15h2M17 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM17 9v2l1.2 1.2',
   'lost-device': 'M5 4h9v14H5zM8 15h3M16.5 8.5a2 2 0 1 1 2.5 1.9c-.6.2-1 .7-1 1.3v.8M18 15.5v.5',
