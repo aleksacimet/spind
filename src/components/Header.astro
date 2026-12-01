@@ -328,7 +328,7 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   }
   .dd-feature-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-onsurface); }
   .dd-feature-text { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-ondark); }
-  .dd-feature .btn { margin-top: var(--spacing-gap-text-md); }
+  .dd-feature .btn { margin-top: var(--spacing-gap-text-md); align-self: stretch; width: 100%; justify-content: center; } /* full card width */
   @media (prefers-reduced-motion: no-preference) {
     .dd:not([hidden]) { animation: dd-in 360ms var(--ease-out) both; }
     .dd:not([hidden]) .dd-col { animation: dd-fade 420ms var(--ease-out) both; }

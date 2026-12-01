@@ -41,6 +41,8 @@ const feature = t.nav.groups.find((g) => g.id === 'use-cases')!.feature;
     .ucg :global(.uc h3) { font-size: 18px; line-height: 24px; }
   }
 
+  /* Button in a card: full card width, label and arrow centred. */
+  .ucg-feature .btn { align-self: stretch; width: 100%; justify-content: center; }
   .ucg-feature {
     display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
     gap: var(--spacing-gap-text-lg);
