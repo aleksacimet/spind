@@ -44,7 +44,7 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
             <div class="dd" id={`dd-${g.id}`} data-dd-panel hidden>
               <div class="container dd-inner">
                 {stacks(g.columns).map((stack) => (
-                  <div class="dd-col">
+                  <div class:list={['dd-col', { 'dd-col--wide': stack.length === 1 && (stack[0] as { wide?: boolean }).wide }]}>
                     {stack.map((c) => (<>
                     <p class="dd-title"><span class="sq" aria-hidden="true"></span>{c.title}</p>
                     <ul role="list" class="dd-list">
@@ -278,6 +278,11 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   .dd-list + .dd-title { border-top: var(--hair) solid var(--line); } /* second section in a stacked column */
   .dd-col { display: flex; flex-direction: column; }
   .dd-col + .dd-col { border-left: var(--hair) solid var(--line); }
+  /* One wide section (Case studies): spans the two link columns, items two per row. */
+  @media (min-width: 960px) {
+    .dd-col--wide { grid-column: span 2; }
+    .dd-col--wide .dd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+  }
   .dd-title {
     display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 var(--inset); line-height: 16px;
     border-bottom: var(--hair) solid var(--line);

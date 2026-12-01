@@ -1639,12 +1639,13 @@ function withCaseStudies(c: SiteContent): SiteContent {
   c.nav.groups.push({
     id: 'case-studies',
     label: c.nav.caseStudies.label,
-    columns: industries.map((ind) => ({
-      title: ind,
-      items: c.proof.stories
-        .filter((s) => s.industry === ind)
-        .map((s) => ({ label: s.navLabel, footerLabel: s.type, text: s.solutions.map(title).join(', '), href: `/customers/${s.slug}`, icon: `ind-${s.industryKey}` })),
-    })),
+    // One section, "Case studies", with every story as a link named by the type of company (no figures), two per row.
+    columns: [{
+      title: c.nav.caseStudies.label,
+      wide: true,
+      items: industries.flatMap((ind) => c.proof.stories.filter((s) => s.industry === ind))
+        .map((s) => ({ label: s.type, footerLabel: s.type, text: s.solutions.map(title).join(', '), href: `/customers/${s.slug}`, icon: `ind-${s.industryKey}` })),
+    }],
     feature: c.nav.caseStudies.feature,
   } as (typeof c.nav.groups)[number]);
   return c;
