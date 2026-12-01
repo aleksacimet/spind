@@ -22,7 +22,7 @@ const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
             ? <img src={s.src} alt={s.photo} loading="lazy" />
             : (
               <div class="pr-ph" role="img" aria-label={s.photo}>
-                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7z" /></svg>
                 <span class="overline">{P.photoPlaceholder}</span>
                 <span class="pr-ph-text">{s.photo}</span>
               </div>
@@ -93,8 +93,7 @@ const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
   .pr-shot.is-on { opacity: 1; }
   .pr-shot img { width: 100%; height: 100%; object-fit: cover; }
   .pr-ph { display: grid; place-content: center; justify-items: center; gap: var(--spacing-gap-text-md); padding: var(--inset); text-align: center; background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--neutral-white) 45%, transparent) 14px 15px); }
-  .pr-ph svg { fill: none; stroke: var(--icon-neutral-default); stroke-width: var(--icon-stroke); stroke-linejoin: round; }
-  .pr-ph svg * { vector-effect: non-scaling-stroke; }
+  .pr-ph svg { fill: var(--icon-neutral-default); stroke: none; fill-rule: evenodd; }
   .pr-ph .overline { color: var(--text-neutral-subtle); }
   .pr-ph-text { max-width: 34ch; font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
 

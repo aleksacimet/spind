@@ -51,8 +51,7 @@ const W = getContent(Astro.currentLocale).workflowsPage;
   .hs-list { display: grid; gap: var(--spacing-gap-text-lg); margin-top: var(--spacing-gap-general-object-lg); margin-bottom: var(--spacing-gap-general-object-lg); }
   .hs-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; column-gap: var(--spacing-gap-text-lg); min-height: 40px; }
   .hs-ic { display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
-  .hs-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .hs-ic svg path { vector-effect: non-scaling-stroke; }
+  .hs-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
   .hs-txt { display: grid; justify-items: start; gap: 2px; min-width: 0; }
   .hs-label { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
   .hs-who { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }

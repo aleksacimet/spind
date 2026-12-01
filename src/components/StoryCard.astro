@@ -1,9 +1,9 @@
 ---
 /**
- * Customer story card (Customers overview). No pictures: the figures carry it. Top: the story's three figures, one
- * row each (big blue value, then what it means), on the grey stage. Then the industry and setup, the headline (the link), the customer's quote
- * behind a blue bar with who said it, and at the bottom the use cases it covers as chips and "Read the story".
- * Featured (first story): dark, full width; the figures sit in a column on the right from 960px.
+ * Customer story card (Customers overview), kept simple: the industry and setup, the headline (the link), the
+ * customer's quote behind a blue bar with who said it, and "Read the story" at the bottom. No pictures, figures or
+ * use case chips (the story page has the figures).
+ * Featured (first story): dark, full width, a larger headline and quote.
  * Link card rule: no fill on hover; the headline turns blue (yellow on the dark card) and the arrow fades in.
  */
 import { getContent } from '../content/site';
@@ -12,12 +12,8 @@ interface Props { slug: string; featured?: boolean; i?: number }
 const { slug, featured = false, i = 0 } = Astro.props;
 const t = getContent(Astro.currentLocale);
 const s = t.proof.stories.find((x) => x.slug === slug)!;
-const ucTitle = (k: string) => t.solutions.items.find((u) => u.slug === k)?.title ?? k;
 ---
 <article class:list={['story', { 'story--featured': featured }]} data-industry={s.industry} data-reveal="drawer" style={`--d:${i * 80}ms`}>
-  <dl class="st-figs">
-    {s.metrics.map((m) => <div class="st-fig"><dt>{m.label}</dt><dd class="tabular">{m.value}</dd></div>)}
-  </dl>
   <div class="st-body">
     <p class="overline st-ind">{featured ? `${t.customers.featured} · ${s.industry}` : s.industry}<span class="st-setup"> · {s.sites}</span></p>
     <h3><a href={lp(Astro.currentLocale, `/customers/${s.slug}`)}>{s.headline}</a></h3>
@@ -25,25 +21,13 @@ const ucTitle = (k: string) => t.solutions.items.find((u) => u.slug === k)?.titl
       <p>“{s.quote.text}”</p>
       <footer>{s.quote.role}</footer>
     </blockquote>
-    <div class="st-foot">
-      <ul class="st-ucs" role="list">{s.solutions.map((k) => <li>{ucTitle(k)}</li>)}</ul>
-      <span class="st-more" aria-hidden="true">{t.customers.read}<span class="st-arrow">→</span></span>
-    </div>
+    <span class="st-more" aria-hidden="true">{t.customers.read}<span class="st-arrow">→</span></span>
   </div>
 </article>
 
 <style>
   .story { position: relative; display: flex; flex-direction: column; background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); border-left: var(--hair) solid var(--border-neutral-default); }
   .story[hidden] { display: none; }
-
-  /* Figures on the grey stage: one row each (big value, then what it means), hairlines between. */
-  .st-figs { display: grid; background: var(--neutral-100); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-  .st-fig { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: center; gap: var(--spacing-gap-general-object-md); padding: var(--spacing-padding-container-xs) var(--card-inset); }
-  .st-fig dd { grid-row: 1; grid-column: 1; }
-  .st-fig dt { grid-row: 1; grid-column: 2; }
-  .st-fig + .st-fig { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
-  .st-fig dd { font-family: var(--font-display); font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; color: var(--text-action-default); overflow-wrap: anywhere; }
-  .st-fig dt { font-size: 14px; line-height: 20px; color: var(--text-neutral-body); }
 
   .st-body { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-md); padding: var(--card-pad-block) var(--card-inset); }
   .st-setup { color: var(--text-neutral-subtle); }
@@ -55,34 +39,22 @@ const ucTitle = (k: string) => t.solutions.items.find((u) => u.slug === k)?.titl
   .st-quote { margin: 0; padding-left: var(--spacing-padding-container-xs); box-shadow: inset 3px 0 0 var(--surface-action-default); }
   .st-quote p { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-headings); }
   .st-quote footer { margin-top: var(--spacing-gap-text-sm); font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); }
-  .st-foot { margin-top: auto; padding-top: var(--spacing-padding-container-xs); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-text-lg); }
-  .st-ucs { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-md); }
-  .st-ucs li { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--text-neutral-body); background: var(--neutral-100); }
-  .st-more { display: inline-flex; gap: var(--spacing-gap-text-md); font-family: var(--font-button); font-weight: 600; color: var(--text-action-default); }
+  .st-more { align-self: flex-start; margin-top: auto; padding-top: var(--spacing-padding-container-xs); display: inline-flex; gap: var(--spacing-gap-text-md); font-family: var(--font-button); font-weight: 600; color: var(--text-action-default); }
   .st-arrow { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .story:is(:hover, :focus-within) h3 { color: var(--text-action-default); }
   .story:is(:hover, :focus-within) .st-arrow { opacity: 1; }
   @media (hover: none) { .st-arrow { opacity: 1; } }
 
-  /* Featured: dark, figures in a column on the right from 960px. */
+  /* Featured: dark, full width. */
   .story--featured { background: var(--surface-neutral-darkest); }
-  .story--featured .st-figs { background: color-mix(in srgb, var(--neutral-white) 5%, transparent); box-shadow: none; }
-  .story--featured .st-fig + .st-fig { box-shadow: inset 0 var(--hair) 0 color-mix(in srgb, var(--neutral-white) 14%, transparent); }
-  .story--featured .st-fig dd { color: var(--surface-cta-default); }
-  .story--featured .st-fig dt, .story--featured .st-quote footer, .story--featured .st-setup { color: var(--text-neutral-decorative); }
+  .story--featured .st-quote footer, .story--featured .st-setup { color: var(--text-neutral-decorative); }
   .story--featured h3, .story--featured .st-quote p { color: var(--text-neutral-onsurface); }
   .story--featured .st-ind { color: var(--surface-cta-default); }
   .story--featured .st-quote { box-shadow: inset 3px 0 0 var(--surface-cta-default); }
-  .story--featured .st-ucs li { color: var(--text-neutral-onsurface); background: color-mix(in srgb, var(--neutral-white) 10%, transparent); }
   .story--featured .st-more { color: var(--surface-cta-default); }
   .story--featured:is(:hover, :focus-within) h3 { color: var(--surface-cta-default); }
 
   @media (min-width: 960px) {
-    .story { min-height: 520px; }
-    .story--featured { flex-direction: row-reverse; min-height: 0; }
-    .story--featured .st-figs { flex: none; width: 34%; align-content: stretch; }
-    .story--featured .st-fig { display: flex; flex-direction: column-reverse; justify-content: center; align-items: flex-start; gap: var(--spacing-gap-text-sm); padding: var(--card-pad-block) var(--card-inset); }
-    .story--featured .st-fig dd { font-size: var(--fs-stat); }
     .story--featured h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.02em; max-width: 640px; }
     .story--featured .st-quote p { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); max-width: 600px; }
   }

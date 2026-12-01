@@ -51,9 +51,9 @@ h3 { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); letter-spac
 p { text-wrap: pretty; }
 .muted { color: var(--text-neutral-subtle); }
 .label {
-  /* Eyebrow (Figma UI/Label): Geist SemiBold, small caps-style uppercase, light tracking. */
-  font-family: var(--font-display);
-  font-weight: 700;
+  /* Eyebrow (Figma UI/Label): the overline family (Geist Mono SemiBold), uppercase, light tracking. */
+  font-family: var(--font-overline);
+  font-weight: 600;
   font-size: var(--fs-label);
   line-height: 16px;
   letter-spacing: 0.04em;
@@ -373,9 +373,6 @@ main > .section.glow-band, main > article > .section.glow-band {
     transition-delay: var(--d, 0ms);
   }
   .js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
-  /* Line icons draw themselves in when their card is revealed. */
-  .js [data-reveal] .line-icon path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .js [data-reveal].is-visible .line-icon path { stroke-dashoffset: 0; animation: icon-draw 1100ms var(--ease-out) forwards; animation-delay: calc(var(--d, 0ms) + 350ms); }
   .js [data-reveal='drawer'].is-visible { clip-path: inset(0 0 0 0); }
   .js .tile--hover[data-reveal].is-visible {
     transition: opacity var(--dur-slow) var(--ease) var(--d, 0ms), clip-path 750ms var(--ease-out) var(--d, 0ms), background-color var(--dur) var(--ease);
@@ -386,6 +383,22 @@ main > .section.glow-band, main > article > .section.glow-band {
   .js [data-split] .line > span { display: block; transform: translateY(105%); transition: transform 800ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + var(--li, 0) * 70ms); }
   .js [data-split].is-visible .line > span { transform: none; }
 }
+
+/*
+ * Story loops (scripts/stories.ts): small animated snapshots in cards. Between rounds the parts marked .st-fade fade
+ * out, jump back to the first frame (.no-anim switches every transition off for that moment) and fade in.
+ * .roll: rolling characters (clocks, counters); each changed character slides up out of its slot, the new one comes in.
+ */
+.st-fade { transition: opacity 300ms var(--ease); }
+.is-fading .st-fade, .st-fade.is-fading { opacity: 0; }
+.no-anim, .no-anim * { transition: none !important; animation: none !important; }
+.roll { display: inline-flex; vertical-align: top; font-variant-numeric: tabular-nums; }
+.roll .ch { position: relative; display: inline-block; overflow: hidden; }
+.roll .ch > span { display: block; }
+.roll .ch > .in { animation: roll-in var(--roll, 260ms) var(--ease-out) both; }
+.roll .ch > .out { position: absolute; inset: 0 auto auto 0; animation: roll-out var(--roll, 260ms) var(--ease-out) both; }
+@keyframes roll-in { from { transform: translateY(100%); } }
+@keyframes roll-out { to { transform: translateY(-100%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -469,10 +482,8 @@ main > .section.glow-band--page:last-child { margin-bottom: 0; border-bottom: 0;
 .glow-panel { background: color-mix(in srgb, var(--surface-neutral-dark) 88%, transparent); outline: var(--hair) solid var(--border-neutral-ondark); outline-offset: calc(var(--hair) * -1); backdrop-filter: blur(6px); }
 
 /* ===== Motion layer (site-wide) ===== */
-/* Line icons: shared stroke style (Figma Icon/*, 22px grid). */
-.line-icon :is(path, circle, line, rect, polyline) { vector-effect: non-scaling-stroke; }
-.line-icon { fill: none; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-@keyframes icon-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+/* Icons (content/icons.ts, Figma Icon/*, 22px grid) are filled shapes: they take the text colour of their svg (set color: on it). */
+.line-icon { fill: currentColor; stroke: none; }
 
 /* Spotlight: on hover a faint neutral grey light follows the cursor inside a card (main.ts sets --mx / --my). */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

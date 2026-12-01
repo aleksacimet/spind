@@ -3,57 +3,85 @@
  * Integrations "Every partner can work with Spind, with or without software": three cards, one per way of working.
  * Each card opens with its own small illustration on a grey stage, then the level label, title and text.
  * No notes, chips or status pills at the bottom. Information only, nothing clickable.
- *  access: badge, QR code and PIN open one drawer.
- *  lissa:  the partner's view in our application, only its own requests.
- *  api:    the partner's system and our application, linked by REST API and webhooks.
+ * Each illustration plays a short story in a loop while its card is on screen (scripts/levels-anim.ts, engine in
+ * scripts/stories.ts). The markup is each story's last frame, so without JS or with reduced motion it still reads.
+ * Narrow enough for three cards in a row from 960px (about 230px per card).
+ *  access: Badge, QR and PIN light up in turn, each with its own motion (NFC waves, a scan line, the PIN typed), and
+ *          each opens a different drawer of a small locker; the label under it rolls to that drawer.
+ *  lissa:  the partner's view in our application: new requests slide in on top, open ones turn Done.
+ *  api:    the partner's system above our application. A request travels down the REST API line, our application gets
+ *          it (blue count, then the green check when done), and a webhook travels back up to the partner (green check).
  */
 import LissaMark from '../LissaMark.astro';
+import Check from '../Check.astro';
 import { getContent } from '../../content/site';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const de = Astro.currentLocale === 'de';
-const req = de
-  ? [{ t: 'Befüllen', d: 'Fach 04', s: 'Offen' }, { t: 'Abholen', d: 'Fach 08', s: 'Offen' }, { t: 'Befüllen', d: 'Fach 02', s: 'Erledigt' }]
-  : [{ t: 'Fill', d: 'Drawer 04', s: 'Open' }, { t: 'Pick up', d: 'Drawer 08', s: 'Open' }, { t: 'Fill', d: 'Drawer 02', s: 'Done' }];
 const L = de
-  ? { partner: 'Partnersystem', app: 'Unsere Anwendung', site: 'Standort München', badge: 'Ausweis', open: 'Fach 04 offen' }
-  : { partner: 'Partner system', app: 'Our application', site: 'Munich site', badge: 'Badge', open: 'Drawer 04 open' };
+  ? { partner: 'Partnersystem', app: 'Unsere Anwendung', site: 'Standort München', badge: 'Ausweis', open: 'Fach {n} offen', st: ['Offen', 'Erledigt'] }
+  : { partner: 'Partner system', app: 'Our application', site: 'Munich site', badge: 'Badge', open: 'Drawer {n} open', st: ['Open', 'Done'] };
+const [openPre, openPost] = L.open.split('{n}');
+// Level 1: which drawer each key opens (index in the 2 x 3 locker, row by row). Last frame: the PIN, drawer 05.
+const keys = [{ k: 'badge', dr: 3 }, { k: 'qr', dr: 1 }, { k: 'pin', dr: 4 }];
+const last = keys[keys.length - 1];
+// Level 2: request feed, oldest first. Last frame: the two newest on top, the first open one below; the rest scrolled out.
+const feed = de
+  ? [{ t: 'Befüllen', d: 'Fach 02' }, { t: 'Abholen', d: 'Fach 08' }, { t: 'Befüllen', d: 'Fach 04' }, { t: 'Abholen', d: 'Fach 06' }, { t: 'Befüllen', d: 'Fach 03' }]
+  : [{ t: 'Fill', d: 'Drawer 02' }, { t: 'Pick up', d: 'Drawer 08' }, { t: 'Fill', d: 'Drawer 04' }, { t: 'Pick up', d: 'Drawer 06' }, { t: 'Fill', d: 'Drawer 03' }];
+const feedDone = [true, false, true, true, false];
 ---
 <ol class="lv" role="list">
   {P.levels.map((l, i) => (
     <li class="lv-card" data-reveal="drawer" style={`--d:${i * 90}ms`}>
       <div class:list={['lv-vis', `lv-vis--${l.key}`]} aria-hidden="true">
         {l.key === 'access' && (
-          <div class="v-access">
+          <div class="v-access is-opened" data-lv="access">
             <div class="v-keys">
-              <span class="v-key v-badge"><span class="v-chip"></span><span class="v-waves"></span><span class="v-cap">{L.badge}</span></span>
-              <span class="v-key v-qr"><svg viewBox="0 0 7 7" width="40" height="40"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg><span class="v-cap">QR</span></span>
-              <span class="v-key v-pin"><span class="v-dots"><i></i><i></i><i></i><i></i></span><span class="v-cap">PIN</span></span>
+              {keys.map((k) => (
+                <span class:list={['v-key', `v-key--${k.k}`, { 'is-on': k === last }]} data-key data-dr={k.dr}>
+                  {k.k === 'badge' && <span class="v-g"><span class="v-card"></span><span class="v-wave"></span><span class="v-wave v-wave--2"></span></span>}
+                  {k.k === 'qr' && <span class="v-g"><svg viewBox="0 0 7 7"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg><span class="v-scan"></span></span>}
+                  {k.k === 'pin' && <span class="v-g"><i></i><i></i><i></i><i></i></span>}
+                  <span class="v-cap">{k.k === 'badge' ? L.badge : k.k.toUpperCase()}</span>
+                </span>
+              ))}
             </div>
             <span class="v-arrow"></span>
-            <div class="v-drawers">
-              {[0, 1, 2, 3, 4, 5].map((d) => <span class:list={['v-dr', { 'is-open': d === 3 }]}></span>)}
-              <span class="v-open">{L.open}</span>
+            <div class="v-locker">
+              {[0, 1, 2, 3, 4, 5].map((d) => <span class:list={['v-dr', { 'is-open': d === last.dr }]} data-drw></span>)}
+              <p class="v-open">{openPre}<span class="roll" data-open-n>{String(last.dr + 1).padStart(2, '0')}</span>{openPost}</p>
             </div>
           </div>
         )}
         {l.key === 'lissa' && (
-          <div class="v-app">
+          <div class="v-app" data-lv="lissa">
             <div class="v-bar"><LissaMark /><span class="v-site">{L.site}</span></div>
-            <ul class="v-rows" role="list">
-              {req.map((r) => (
-                <li class="v-row"><span class="v-rt">{r.t}</span><span class="v-rd">{r.d}</span><span class:list={['v-st', { 'is-done': r.s === 'Done' || r.s === 'Erledigt' }]}>{r.s}</span></li>
+            <ul class="v-feed st-fade" role="list">
+              {feed.map((r, k) => (
+                <li class:list={['v-row', { 'is-in': true, 'is-done': feedDone[k], 'is-off': feed.length - 1 - k > 2 }]} data-row style={`--slot:${feed.length - 1 - k}`}>
+                  <span class="v-rt"><b>{r.t}</b><span>{r.d}</span></span>
+                  <span class="v-st"><span class="v-st-a">{L.st[0]}</span><span class="v-st-b">{L.st[1]}</span></span>
+                </li>
               ))}
             </ul>
           </div>
         )}
         {l.key === 'api' && (
-          <div class="v-api">
-            <span class="v-sys">{L.partner}</span>
-            <div class="v-links">
-              <span class="v-link"><span class="v-lab">REST API</span><span class="v-line v-line--r"></span></span>
-              <span class="v-link"><span class="v-line v-line--l"></span><span class="v-lab">Webhooks</span></span>
+          <div class="v-api st-fade" data-lv="api">
+            <div class="v-sys">
+              <span class="v-ico"><span class="v-sysmark"><i></i><i></i><i></i></span><span class="v-badge is-ok" data-badge-p><span class="v-b1">1</span><span class="v-bok"><Check size={13} /></span></span></span>
+              <span class="v-name">{L.partner}</span>
             </div>
-            <span class="v-sys v-sys--app"><LissaMark />{L.app}</span>
+            <div class="v-links">
+              <span class="v-lab" data-lab-r>REST API</span>
+              <span class="v-line v-line--down" data-line-r><span class="v-pkt"></span></span>
+              <span class="v-line v-line--up" data-line-w><span class="v-pkt"></span></span>
+              <span class="v-lab" data-lab-w>Webhooks</span>
+            </div>
+            <div class="v-sys">
+              <span class="v-ico"><LissaMark /><span class="v-badge is-ok" data-badge-a><span class="v-b1">1</span><span class="v-bok"><Check size={13} /></span></span></span>
+              <span class="v-name">{L.app}</span>
+            </div>
           </div>
         )}
       </div>
@@ -65,6 +93,11 @@ const L = de
   ))}
 </ol>
 
+<script>
+  import { initLevelStories } from '../../scripts/levels-anim';
+  initLevelStories();
+</script>
+
 <style>
   .lv { display: grid; gap: var(--spacing-gap-general-object-lg); }
   .lv-card { display: flex; flex-direction: column; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
@@ -75,52 +108,102 @@ const L = de
 
   /* Illustration stage: grey, same height in every card. */
   .lv-vis { display: grid; place-items: center; height: 200px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
-  .v-cap { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+  .v-cap, .v-lab, .v-open { font-family: var(--font-overline); font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-neutral-subtle); white-space: nowrap; transition: color 250ms var(--ease); }
 
-  /* 1. Badge, QR or PIN → one drawer opens. */
-  .v-access { display: flex; align-items: center; gap: 16px; }
-  .v-keys { display: grid; gap: 8px; }
-  .v-key { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
-  .v-badge .v-chip { width: 22px; height: 16px; border-radius: 2px; background: var(--surface-action-default); }
-  .v-waves { width: 10px; height: 14px; border: 2px solid var(--border-action-default); border-left: 0; border-radius: 0 10px 10px 0; }
-  .v-qr svg { width: 20px; height: 20px; fill: var(--text-neutral-headings); }
-  .v-dots { display: flex; gap: 4px; }
-  .v-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-neutral-headings); }
-  .v-arrow { width: 28px; height: 2px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 6px, transparent 6px 10px); position: relative; }
-  .v-arrow::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--border-action-default); border-right: 0; }
-  .v-drawers { position: relative; display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; padding: 8px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); }
-  .v-dr { height: 22px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); background: var(--surface-neutral-page); }
-  .v-dr.is-open { background: var(--surface-action-default); box-shadow: none; }
-  .v-open { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
+  /* ---------- 1. Badge, QR or PIN → one drawer opens ---------- */
+  .v-access { display: flex; align-items: center; gap: 8px; }
+  .v-keys { display: grid; gap: 6px; }
+  .v-key { display: flex; align-items: center; gap: 8px; width: 84px; height: 30px; padding: 0 8px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); transition: background-color 250ms var(--ease), box-shadow 250ms var(--ease); }
+  .v-key.is-on { background: var(--surface-action-washed); box-shadow: inset 0 0 0 1px var(--border-action-default); }
+  .v-key.is-on .v-cap { color: var(--text-action-default); }
+  .v-g { position: relative; flex: none; display: flex; align-items: center; width: 22px; height: 14px; }
+  /* Badge: a card and two NFC waves; the waves pulse while it is the active key. */
+  .v-card { width: 11px; height: 14px; background: var(--surface-action-default); }
+  .v-wave { position: absolute; left: 13px; top: 3px; width: 5px; height: 8px; border: 1.5px solid var(--border-action-default); border-left: 0; border-radius: 0 8px 8px 0; }
+  .v-wave--2 { left: 15px; top: 0; width: 7px; height: 14px; }
+  .is-on.is-play .v-wave { animation: v-wave 900ms var(--ease) infinite; }
+  .is-on.is-play .v-wave--2 { animation-delay: 150ms; }
+  @keyframes v-wave { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+  /* QR: a scan line sweeps over the code. */
+  .v-key--qr svg { width: 14px; height: 14px; fill: var(--text-neutral-headings); }
+  .v-scan { position: absolute; left: -2px; top: 0; width: 18px; height: 2px; background: var(--surface-action-default); opacity: 0; }
+  .is-on.is-play .v-scan { animation: v-scan 800ms var(--ease) 2; }
+  @keyframes v-scan { 0% { top: -1px; opacity: 1; } 90% { top: 13px; opacity: 1; } 100% { top: 13px; opacity: 0; } }
+  /* PIN: four squares typed in one after another. */
+  .v-key--pin .v-g { gap: 2px; }
+  .v-key--pin i { width: 4px; height: 4px; background: var(--text-neutral-headings); }
+  .is-on.is-play.v-key--pin i { animation: v-pin 200ms var(--ease) backwards; }
+  .is-on.is-play.v-key--pin i:nth-child(2) { animation-delay: 180ms; }
+  .is-on.is-play.v-key--pin i:nth-child(3) { animation-delay: 360ms; }
+  .is-on.is-play.v-key--pin i:nth-child(4) { animation-delay: 540ms; }
+  @keyframes v-pin { from { background: transparent; box-shadow: inset 0 0 0 1px var(--neutral-400); } }
+  /* Dashed arrow; the dashes run while a key is being used. */
+  .v-arrow { position: relative; flex: none; width: 18px; height: 2px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 4px, transparent 4px 7px); background-size: 7px 2px; }
+  .v-arrow::after { content: ''; position: absolute; right: -3px; top: -4px; border: 5px solid transparent; border-left-color: var(--border-action-default); border-right: 0; }
+  .is-flow .v-arrow { animation: v-flow-x 500ms linear infinite; }
+  @keyframes v-flow-x { to { background-position: 7px 0; } }
+  /* A small locker, 2 x 3 drawers; the opened drawer turns blue, its number rolls in under the locker. */
+  .v-locker { position: relative; display: grid; grid-template-columns: repeat(2, 30px); gap: 4px; padding: 6px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); }
+  .v-dr { height: 20px; box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); background: var(--surface-neutral-page); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .v-dr.is-open { background: var(--surface-action-default); box-shadow: inset 0 0 0 var(--hair) transparent; }
+  .v-open { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); color: var(--text-action-default); opacity: 0; transition: opacity 250ms var(--ease); }
+  .is-opened .v-open { opacity: 1; }
 
-  /* 2. The partner's view: only its own requests. */
-  .v-app { width: min(260px, 80%); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 8px 24px rgb(16 24 40 / 0.06); }
-  .v-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-  .v-bar :global(.lissa-mark) { width: 24px; height: 24px; }
-  .v-bar :global(.lissa-mark svg) { width: 12px; height: 16px; }
-  .v-site { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 16px; color: var(--text-neutral-headings); }
-  .v-rows { display: grid; }
-  .v-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; height: 34px; padding: 0 10px; font-size: 12px; line-height: 16px; box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-  .v-row:last-child { box-shadow: none; }
-  .v-rt { font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
-  .v-rd { color: var(--text-neutral-subtle); }
-  .v-st { padding: 2px 6px; font-family: var(--font-overline); font-weight: 600; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-action-default); background: var(--surface-action-washed); }
-  .v-st.is-done { color: var(--text-neutral-subtle); background: var(--surface-neutral-page); }
-
-  /* 3. System to system: REST API one way, webhooks back. */
-  .v-api { display: flex; align-items: center; gap: 8px; }
-  .v-sys { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 92px; height: 92px; padding: 8px; text-align: center; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-neutral-headings); }
-  .v-sys--app :global(.lissa-mark) { width: 28px; height: 28px; }
-  .v-sys--app :global(.lissa-mark svg) { width: 14px; height: 19px; }
-  .v-links { display: grid; gap: 14px; width: 92px; }
-  .v-link { display: grid; gap: 4px; justify-items: center; }
-  .v-lab { font-family: var(--font-overline); font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings); }
-  .v-line { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 6px, transparent 6px 10px); background-size: 10px 2px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .v-line--r { animation: v-flow 1s linear infinite; }
-    .v-line--l { animation: v-flow 1s linear infinite reverse; }
+  /* ---------- 2. The partner's view: a live feed of its own requests ---------- */
+  .v-app { width: min(240px, 86%); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 8px 24px rgb(16 24 40 / 0.06); }
+  .v-bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .v-bar :global(.lissa-mark) { width: 22px; height: 22px; }
+  .v-bar :global(.lissa-mark svg) { width: 11px; height: 15px; }
+  .v-site { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 16px; color: var(--text-neutral-headings); white-space: nowrap; }
+  .v-feed { --pitch: 38px; position: relative; height: calc(var(--pitch) * 3); overflow: hidden; }
+  .v-row {
+    position: absolute; inset: 0 0 auto; height: var(--pitch); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px;
+    background: var(--surface-neutral-default); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default);
+    transform: translateY(calc(var(--slot) * var(--pitch))); clip-path: inset(0 100% 0 0);
+    transition: transform 600ms var(--ease-out), clip-path 550ms var(--ease-out), opacity 400ms var(--ease), background-color 900ms var(--ease);
   }
-  @keyframes v-flow { to { background-position: 10px 0; } }
+  .v-row.is-in { clip-path: inset(0); }
+  .v-row.is-off { opacity: 0; }
+  /* A new request flashes washed blue as it slides in. */
+  .v-row.is-new { background: var(--surface-action-washed); transition: transform 600ms var(--ease-out), clip-path 550ms var(--ease-out), opacity 400ms var(--ease), background-color 0ms; }
+  .v-rt { display: grid; min-width: 0; font-size: 11px; line-height: 14px; color: var(--text-neutral-subtle); white-space: nowrap; }
+  .v-rt b { font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 15px; color: var(--text-neutral-headings); }
+  .v-st { flex: none; display: grid; justify-items: end; }
+  .v-st > span { grid-area: 1 / 1; padding: 2px 6px; font-family: var(--font-overline); font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: 0.04em; text-transform: uppercase; transition: opacity 300ms var(--ease), transform 400ms var(--ease-out); }
+  .v-st-a { color: var(--text-action-default); background: var(--surface-action-washed); }
+  .v-st-b { color: var(--text-neutral-subtle); background: var(--surface-neutral-page); opacity: 0; transform: translateY(6px); }
+  .is-done .v-st-a { opacity: 0; transform: translateY(-6px); }
+  .is-done .v-st-b { opacity: 1; transform: none; }
+
+  /* ---------- 3. System to system: the partner's system above, our application below ---------- */
+  .v-api { display: grid; justify-items: center; width: min(220px, 86%); }
+  .v-sys { display: flex; align-items: center; gap: 10px; width: 100%; height: 42px; padding: 0 10px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-strong); }
+  .v-name { font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-neutral-headings); white-space: nowrap; }
+  .v-ico { position: relative; flex: none; display: grid; place-items: center; width: 24px; height: 24px; }
+  .v-ico :global(.lissa-mark) { width: 24px; height: 24px; }
+  .v-ico :global(.lissa-mark svg) { width: 12px; height: 16px; }
+  /* The partner's own system: a dark tile with three server bars. */
+  .v-sysmark { display: grid; align-content: center; gap: 2px; width: 24px; height: 24px; padding: 0 5px; background: var(--neutral-900); }
+  .v-sysmark i { height: 3px; background: var(--neutral-white); opacity: 0.85; }
+  /* Corner badge: blue count when a request arrives, the green check once it is done. */
+  .v-badge { position: absolute; right: -7px; top: -7px; width: 13px; height: 13px; }
+  .v-badge > span { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(0.4); transition: opacity 200ms var(--ease), transform 350ms var(--ease-out); }
+  .v-b1 { font-family: var(--font-display); font-weight: 700; font-size: 9px; line-height: 1; color: var(--neutral-white); background: var(--surface-action-default); }
+  .is-new .v-b1, .is-ok .v-bok { opacity: 1; transform: none; }
+  /* The two lines: REST API runs down (left), webhooks run back up (right). A packet travels along each in turn. */
+  .v-links { display: grid; grid-template-columns: 1fr 2px 2px 1fr; column-gap: 12px; align-items: center; width: 100%; height: 58px; }
+  .v-lab:first-child { justify-self: end; }
+  .v-lab.is-on { color: var(--text-action-default); }
+  .v-line { position: relative; height: 100%; background: repeating-linear-gradient(180deg, var(--neutral-400) 0 4px, transparent 4px 7px); background-size: 2px 7px; }
+  .v-line--down { animation: v-flow-down 900ms linear infinite; }
+  .v-line--up { animation: v-flow-down 900ms linear infinite reverse; }
+  @keyframes v-flow-down { to { background-position: 0 7px; } }
+  .v-pkt { position: absolute; left: -3px; top: -4px; width: 8px; height: 8px; background: var(--surface-action-default); box-shadow: 0 0 0 2px var(--neutral-200); opacity: 0; }
+  .v-line--down.is-go .v-pkt { animation: v-pkt-down 1000ms cubic-bezier(0.45, 0, 0.55, 1) both; }
+  .v-line--up.is-go .v-pkt { animation: v-pkt-up 1000ms cubic-bezier(0.45, 0, 0.55, 1) both; }
+  @keyframes v-pkt-down { 0% { top: -4px; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 4px); opacity: 0; } }
+  @keyframes v-pkt-up { 0% { top: calc(100% - 4px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: -4px; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .v-line { animation: none; } }
 
   @media (min-width: 960px) {
     .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); }

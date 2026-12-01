@@ -1,15 +1,15 @@
 ---
 // Self-hosted fonts (no Google Fonts CDN, GDPR). Latin subset covers German umlauts too.
-// Titles and UI: IBM Plex Sans (titles in Bold 700, chosen in the round 10 font trial).
+// IBM Plex Sans: the previous title font (round 10), kept loaded as the fallback of --font-display.
 import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-sans/latin-700.css';
+// Overlines, section label strips and uppercase labels (--font-overline): Geist Mono 600, set apart from the titles.
 import '@fontsource/geist-mono/latin-600.css';
-// Overlines and uppercase labels (--font-overline): Space Grotesk 600, trial.
+// Titles (--font-display): Space Grotesk (trial 2026-12-01); IBM Plex kept loaded for a quick switch back.
 import '@fontsource/space-grotesk/latin-500.css';
 import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/space-grotesk/latin-700.css';
-// Titles (--font-display) also use Space Grotesk (trial 2026-12-01: closer to the overlines); IBM Plex kept loaded for a quick switch back.
 import '@fontsource/hanken-grotesk/latin-400.css';
 import '@fontsource/hanken-grotesk/latin-500.css';
 import '@fontsource/hanken-grotesk/latin-600.css';

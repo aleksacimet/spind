@@ -44,8 +44,7 @@ const icons = ['filling', 'hr', 'service', 'supplier', 'shield', 'logistics'];
   .pc-type { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default), inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
   .pc-top { display: flex; align-items: center; justify-content: space-between; }
   .pc-ic { display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface-action-washed); }
-  .pc-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .pc-ic svg path { vector-effect: non-scaling-stroke; }
+  .pc-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
   .pc-n { font-family: var(--font-mono); font-size: 13px; line-height: 16px; color: var(--text-neutral-subtle); }
   .pc-name { margin: 0; font-size: 18px; line-height: 24px; }
   .pc-text { color: var(--text-neutral-body); }

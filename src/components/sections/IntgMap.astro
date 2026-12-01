@@ -84,8 +84,7 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
   /* Chips and sites: full-width rows that share out the card's remaining height. */
   .chips, .sites { flex: 1; display: grid; grid-auto-rows: minmax(48px, 1fr); gap: var(--spacing-gap-text-md); }
   .chip { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); min-height: 48px; padding: 0 var(--spacing-padding-container-xs); background: var(--surface-neutral-page); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--text-neutral-headings); }
-  .chip svg { flex: none; fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .chip svg path { vector-effect: non-scaling-stroke; }
+  .chip svg { flex: none; fill: currentColor; stroke: none; color: var(--icon-action-strong); }
 
   .hub { display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--spacing-gap-text-md); padding: var(--pad-block) var(--inset); min-height: 260px; }
   .hub-mark { display: block; }

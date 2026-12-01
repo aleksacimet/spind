@@ -300,10 +300,9 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   }
   /* Icon tile, 48px: washed blue tile, blue icon; on hover or focus the colours swap (blue tile, white icon). */
   .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur-fast) var(--ease); }
-  .dd-icon svg :is(path, circle, line, rect) { vector-effect: non-scaling-stroke; }
-  .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
+    .dd-icon svg { width: 24px; height: 24px; fill: currentColor; stroke: none; color: var(--icon-action-default); transition: color var(--dur-fast) var(--ease); }
   .dd-link:is(:hover, :focus-visible) .dd-icon { background: var(--surface-action-default); }
-  .dd-link:is(:hover, :focus-visible) .dd-icon svg { stroke: var(--neutral-white); }
+  .dd-link:is(:hover, :focus-visible) .dd-icon svg { color: var(--neutral-white); }
   /* Hover: no fill. The name turns blue and a blue arrow fades in on the right. */
   /* The arrow sits in the item's right padding, so it never takes room from the name or the subtitle. */
   .dd-link { position: relative; }

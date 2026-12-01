@@ -1,74 +1,141 @@
-/** Line icons (22 x 22 viewBox, stroke only), shared by menus and tiles. Same set as the Figma "Icon/*" components. */
+/**
+ * Filled icons (22 x 22 viewBox), shared by menus, tiles and cards. Same motifs as the Figma "Icon/*" components, drawn
+ * as solid shapes: details inside a shape are cut out, lines outside it are solid bars. Built from the helpers in
+ * icon-geometry.ts (rules for holes there). Render: <svg viewBox="0 0 22 22"><path d={…} /></svg> with
+ * fill: currentColor and no stroke (the global .line-icon class does that).
+ */
+import { arc, arcArrow, arrow, disc, dome, ellipse, join, line, poly, rect as r } from './icon-geometry';
+
+const B = 1.8; // solid bars
+const K = 1.4; // cut-outs
+
+/* ---------- Shared motifs ---------- */
+const phone = (x: number, w: number) => join(r(x, 3, w, 16), r(x + w / 2 - 1.5, 15.6, 3, 1.2, true));
+const person = (cx = 11) => join(disc(cx, 7.2, 3.5), dome(cx, 19.5, 7, 7.3));
+const people = join(disc(6.5, 7.4, 2.8), dome(6.5, 19, 4.3, 6.6), disc(15.5, 7.4, 2.8), dome(15.5, 19, 4.3, 6.6));
+const monitor = join(r(3, 3.5, 16, 11), r(10.1, 14.4, B, 3.8), r(7, 18, 8, B));
+const globe = join(
+  disc(11, 11, 8), ellipse(11, 11, 4.1, 7.9, true), ellipse(11, 11, 2.7, 6.5),
+  r(3.2, 10.3, 3.7, K, true), r(8.35, 10.3, 5.3, K, true), r(15.1, 10.3, 3.7, K, true),
+);
+const truck = join(
+  r(1.5, 5, 12, 10), poly([[14.3, 8], [17.4, 8], [20.5, 11.5], [20.5, 15], [14.3, 15]]),
+  poly([[15.5, 9.4], [16.9, 9.4], [18.6, 11.6], [15.5, 11.6]], true),
+  disc(6, 17.6, 2), disc(16, 17.6, 2),
+);
+const office = join(
+  r(3.5, 3, 9.5, 16), r(13.8, 8, 5, 11), r(2, 18.4, 18, 1.6),
+  r(6, 6, 5.5, K, true), r(6, 9.5, 5.5, K, true), r(6, 13, 5.5, K, true),
+  r(15.4, 10.8, B, K, true), r(15.4, 14.2, B, K, true),
+);
+const shieldShape = 'M11 2.5l7 3v5.5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5V5.5z';
+const shield = join(shieldShape, line([[8, 11], [10, 13], [14, 9]], 1.6, true));
+const wrench = 'M14.5 3.5a4 4 0 0 0-4.9 5.4L3.5 15l3.5 3.5 6.1-6.1a4 4 0 0 0 5.4-4.9l-2.6 2.6-2.4-.6-.6-2.4z';
+const refresh = join(arcArrow(11, 11, 7, 15, 150, 2, 3.4, 2.7), arcArrow(11, 11, 7, 195, 330, 2, 3.4, 2.7));
+const finder = (x: number, y: number) => join(r(x, y, 6, 6), r(x + 1.4, y + 1.4, 3.2, 3.2, true), r(x + 2.2, y + 2.2, 1.6, 1.6));
+const qr = join(finder(3, 3), finder(13, 3), finder(3, 13), r(13, 13, 2.6, 2.6), r(16.4, 16.4, 2.6, 2.6), r(13, 16.9, 2.1, 2.1));
+const stopwatch = join(disc(11, 12.5, 7.5), r(10.3, 8, K, 5.2, true), r(11.7, 11.8, 3.2, K, true), r(8.5, 1.8, 5, B), r(10.2, 3.4, 1.6, 2));
+const logDoc = join(r(4.5, 2.5, 13, 17), r(7.5, 6.2, 7, K, true), r(7.5, 9.6, 7, K, true), r(7.5, 13, 4.5, K, true));
+const tray = r(3, 13.5, 16, 6);
+
+/** Use cases (menus, use case cards, case studies). */
 export const solutionIcons: Record<string, string> = {
-  'eou-rollout': 'M3 4h16v10H3zM1 17h20M7.5 7.5h7M13 6l1.5 1.5L13 9M14.5 11h-7M9 9.5L7.5 11 9 12.5',
-  'faulty-device-swap': 'M5 4h8v14H5zM16 8l3 3-3 3M19 11h-6',
-  'temporary-device': 'M5 4h8v14H5zM8 15h2M17 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM17 9v2l1.2 1.2',
-  'lost-device': 'M5 4h9v14H5zM8 15h3M16.5 8.5a2 2 0 1 1 2.5 1.9c-.6.2-1 .7-1 1.3v.8M18 15.5v.5',
-  onboarding: 'M4 19c0-4 3-6 7-6s7 2 7 6M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  offboarding: 'M5 5h9v13H5zM14 11h6M17 8l3 3-3 3',
-  'multi-site': 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16',
+  'eou-rollout': join(
+    r(3, 4, 16, 10.5), r(1, 16.3, 20, 2),
+    arrow([7, 7.6], [15.2, 7.6], K, 2.4, 1.9, true), arrow([15, 11], [6.8, 11], K, 2.4, 1.9, true),
+  ),
+  'faulty-device-swap': join(phone(3.5, 9), arrow([14.3, 11], [20.6, 11], B, 3.6, 3.6)),
+  'temporary-device': join(phone(2.5, 8.5), disc(16.6, 12.6, 4.6), r(15.9, 9.6, K, 3.7, true), r(17.3, 11.9, 2, K, true)),
+  'lost-device': join(phone(3, 9), arc(17.4, 8.6, 2.4, 180, 450, B), r(16.5, 10.9, B, 2.6), r(16.5, 14.9, B, B)),
+  onboarding: person(),
+  offboarding: join(r(3, 3, 9.5, 16), r(9.6, 10.3, 1.5, 1.5, true), arrow([13.8, 11], [20.6, 11], B, 3.6, 3.6)),
+  'multi-site': globe,
 };
+
+/** Product pages and industries (menus). */
 export const productIcons: Record<string, string> = {
-  'how-it-works': 'M5 5h5v5H5zM12 12h5v5h-5zM10 7.5h4.5V12',
-  modules: 'M3 4h7v14H3zM12 4h7v6h-7zM12 12h7v6h-7z',
+  'how-it-works': join(r(3.5, 3.5, 7, 7), r(11.5, 11.5, 7, 7), r(10, 6.1, 5.9, B), r(14.1, 6.1, B, 6)),
+  modules: join(r(3, 3.5, 7, 15), r(12, 3.5, 7, 6.5), r(12, 12, 7, 6.5)),
   /* Industries (Case studies menu) */
-  'ind-logistics': 'M2 6h11v9H2zM13 9h4l3 3v3h-7zM5 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M14 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
-  'ind-office': 'M4 19V4h9v15M13 9h5v10M7 7h3M7 10.5h3M7 14h3M15.5 12h0.5M15.5 15h0.5M2 19h18',
-  'ind-campus': 'M2 19h18M3 19V9l5-3 5 3v10M13 19V5h6v14M6 11h4M6 14.5h4M15.5 8h2M15.5 11.5h2M15.5 15h2',
+  'ind-logistics': truck,
+  'ind-office': office,
+  'ind-campus': join(
+    poly([[2.8, 8.8], [8, 5.6], [13.2, 8.8], [13.2, 19], [2.8, 19]]), r(14, 3.5, 5.5, 15.5), r(2, 18.4, 18, 1.6),
+    r(5.5, 10.6, 5, K, true), r(5.5, 14, 5, K, true),
+    r(15.6, 6.4, 2.3, K, true), r(15.6, 9.8, 2.3, K, true), r(15.6, 13.2, 2.3, K, true),
+  ),
   'ind-healthcare': 'M8.5 3h5v5.5H19v5h-5.5V19h-5v-5.5H3v-5h5.5z',
-  service: 'M14.5 3.5a4 4 0 0 0-5 5L4 14l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z',
-  platform: 'M3 4h16v11H3zM8 19h6M11 15v4',
-  workflows: 'M4 6h5v4H4zM13 12h5v4h-5zM9 8h2a2 2 0 0 1 2 2v4',
-  integrations: 'M8 3v4M14 3v4M6 7h10v4a5 5 0 0 1-10 0zM11 16v3',
-  security: 'M11 2.5l7 3v5.5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5V5.5zM8 11l2 2 4-4',
-  lifecycle: 'M18 11a7 7 0 0 1-12.5 4.3M4 11A7 7 0 0 1 16.5 6.7M16.5 3v3.7h-3.7M5.5 19v-3.7h3.7',
-  partners: 'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 4.5a3 3 0 0 1 0 5.5M17 13.8c1.8.6 3 2.5 3 5.2',
-};
-/** Integration icons (same 22px line style). */
-/** Problem section (Touchpoints for one faulty device). */
-export const problemIcons: Record<string, string> = {
-  waste: 'M6 3h10M6 19h10M7 3v3l4 5-4 5v3M15 3v3l-4 5 4 5v3',
-  hybrid: 'M3 10l8-6 8 6v9H3zM9 19v-5h4v5',
-  sites: 'M8 19s-5-4.5-5-8.5a5 5 0 0 1 10 0c0 4-5 8.5-5 8.5zM8 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.5 5.6A5 5 0 0 1 19 10.5c0 3-3 6-4.5 7.5',
-  offhours: 'M17.5 13.5A7 7 0 0 1 8.5 4.5a7 7 0 1 0 9 9z',
+  service: wrench,
+  platform: monitor,
+  workflows: join(r(3, 4.5, 7, 5.5), r(12, 12, 7, 5.5), r(9.5, 6.35, 4.4, B), r(12.1, 6.35, B, 6)),
+  integrations: join(r(7.1, 2.5, B, 4.8), r(13.1, 2.5, B, 4.8), 'M5.5 7h11v4a5.5 5.5 0 0 1-11 0z', r(10.1, 15.8, B, 3.7)),
+  security: shield,
+  lifecycle: refresh,
+  partners: people,
 };
 
 export const integrationIcons: Record<string, string> = {
-  lissa: 'M3 4h16v11H3zM8 19h6M11 15v4M7 8h8M7 11h5',
-  signin: 'M3 6h16v11H3zM8.5 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 15c.5-1.5 1.6-2 3-2s2.5.5 3 2M13 9h3.5M13 12h3.5',
-  servicedesk: 'M3 7h16v3a1.5 1.5 0 0 0 0 3v3H3v-3a1.5 1.5 0 0 0 0-3zM13 7v9M6.5 10.5h3M6.5 13h2',
-  erp: 'M3 4h16v14H3zM3 9h16M9 9v9M3 13.5h16',
-  hr: 'M2.5 18c0-3 2.2-5 5-5s5 2 5 5M7.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM14.5 10.5a2.5 2.5 0 1 0 0-5M15.5 13c2.2.4 4 2.2 4 5',
-  endpoint: 'M3 5h16v10H3zM7 19h8M11 15v4M8 10l2 2 4-4',
-  api: 'M7 6l-5 5 5 5M15 6l5 5-5 5M12.5 4l-3 14',
+  lissa: join(monitor, r(6.5, 6.8, 9, K, true), r(6.5, 9.8, 5.5, K, true)),
+  signin: join(r(2, 5, 18, 12.5), disc(7.8, 9.8, 1.9, true), dome(7.8, 15.2, 3.2, 2.6, true), r(12.5, 8.6, 5, K, true), r(12.5, 11.8, 3.5, K, true)),
+  servicedesk: join(
+    'M2.5 6.5h17v3.2a1.8 1.8 0 0 0 0 3.6v3.2h-17v-3.2a1.8 1.8 0 0 0 0-3.6z',
+    r(13.3, 7.6, 1.3, 1.6, true), r(13.3, 10.7, 1.3, 1.6, true), r(13.3, 13.8, 1.3, 1.6, true),
+    r(5.5, 9.5, 5, K, true), r(5.5, 12.1, 3.4, K, true),
+  ),
+  erp: join(r(3, 4, 16, 14), r(4.4, 9.6, 3.8, 2.8, true), r(9.6, 9.6, 8, 2.8, true), r(4.4, 13.8, 3.8, 2.8, true), r(9.6, 13.8, 8, 2.8, true)),
+  hr: people,
+  endpoint: join(monitor, line([[8, 9.2], [10, 11.2], [14, 7.2]], 1.6, true)),
+  api: join(line([[7, 5.5], [2.5, 11], [7, 16.5]], 2), line([[15, 5.5], [19.5, 11], [15, 16.5]], 2), line([[12.8, 3.8], [9.2, 18.2]], 2)),
   events: 'M12 2 5 12.5h6L10 20l7-10.5h-6z',
-  file: 'M6 3h7l4 4v12H6zM13 3v4h4M9 12h5M9 15h5',
-  sso: 'M15 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM11.5 11v8M11.5 15h3M11.5 18h2',
-  shield: 'M11 2.5l7 3v5.5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5V5.5zM8 11l2 2 4-4',
-  log: 'M5 3h12v16H5zM8 7h6M8 10.5h6M8 14h4',
-  roles: 'M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-3.5 2.6-6 6-6s6 2.5 6 6',
-  eu: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16',
-  partners: 'M2 6h11v9H2zM13 9h4l3 3v3h-7zM5 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M14 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
-  logistics: 'M2 6h11v9H2zM13 9h4l3 3v3h-7zM5 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M14 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
-  iso: 'M11 2.5l7 3v5.5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5V5.5zM11 7.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9.5 13l-1 3.5 2.5-1.2 2.5 1.2-1-3.5',
-  tenant: 'M3 3h7v7H3zM12 3h7v7h-7zM3 12h7v7H3zM12 12h7v7h-7z',
-  teams: 'M3 5h12v9H8l-4 3v-3H3zM17 9h2v8h-1v2.5L15.5 17H11v-1.5',
-  ai: 'M5 6h12v10H5zM8 3v3M14 3v3M8 16v3M14 16v3M2 9h3M2 13h3M17 9h3M17 13h3M9 9.5h4v3H9z',
-  access: 'M4 6h14v10H4zM7 10h4M7 13h2M15 9.5v3',
-  filling: 'M4 4h14v15H4zM4 9h14M4 14h14M9 6.5h4M9 11.5h4M9 16.5h4',
-  service: 'M14.5 3.5a4 4 0 0 0-4.9 5.4L3.5 15l3.5 3.5 6.1-6.1a4 4 0 0 0 5.4-4.9l-2.6 2.6-2.4-.6-.6-2.4z',
+  file: join(poly([[4.5, 2.5], [13, 2.5], [17.5, 7], [17.5, 19.5], [4.5, 19.5]]), poly([[12, 3.9], [12, 8], [16.1, 8]], true), r(7.5, 11.2, 7, K, true), r(7.5, 14.4, 7, K, true)),
+  sso: join(disc(11, 7, 4.2), disc(11, 7, 1.7, true), r(10.1, 10.5, B, 9), r(11.6, 14.2, 3, 1.7), r(11.6, 17.2, 2.4, 1.7)),
+  shield,
+  log: logDoc,
+  roles: person(),
+  eu: globe,
+  partners: truck,
+  logistics: truck,
+  iso: join(
+    shieldShape, disc(11, 9.4, 2.8, true),
+    poly([[9.4, 12.6], [10.6, 12.6], [10, 15.8], [8.8, 15]], true), poly([[11.4, 12.6], [12.6, 12.6], [13.2, 15], [12, 15.8]], true),
+  ),
+  tenant: join(r(3, 3, 7, 7), r(12, 3, 7, 7), r(3, 12, 7, 7), r(12, 12, 7, 7)),
+  teams: join(
+    poly([[2.5, 4], [15, 4], [15, 13.3], [8.4, 13.3], [4.8, 16.5], [4.8, 13.3], [2.5, 13.3]]),
+    poly([[16.4, 8], [19.5, 8], [19.5, 16.8], [18.2, 16.8], [18.2, 19.4], [15.3, 16.8], [11, 16.8], [11, 14.8], [16.4, 14.8]]),
+  ),
+  ai: join(
+    r(5, 5, 12, 12),
+    r(7.1, 2.5, B, 2.7), r(13.1, 2.5, B, 2.7), r(7.1, 16.8, B, 2.7), r(13.1, 16.8, B, 2.7),
+    r(2.5, 7.1, 2.7, B), r(2.5, 13.1, 2.7, B), r(16.8, 7.1, 2.7, B), r(16.8, 13.1, 2.7, B),
+    r(8.4, 8.4, 5.2, 5.2, true), r(9.8, 9.8, 2.4, 2.4),
+  ),
+  access: join(r(2.5, 5, 17, 12), r(5.5, 9.2, 5.5, K, true), r(5.5, 12.3, 3.5, K, true), r(14.6, 8.6, 1.6, 4.8, true)),
+  filling: join(r(4, 3, 14, 5), r(4, 8.75, 14, 5), r(4, 14.5, 14, 5), r(9, 4.9, 4, 1.2, true), r(9, 10.65, 4, 1.2, true), r(9, 16.4, 4, 1.2, true)),
+  service: wrench,
   /* Service partners (Integrations > Services): the client's own partner, suppliers, repair. */
-  partner: 'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3.3 2.2-5.5 5-5.5M13 12h7v7h-7zM15 15.5h3',
-  supplier: 'M3 7l8-4 8 4v8l-8 4-8-4zM3 7l8 4 8-4M11 11v8',
-  repair: 'M18 11a7 7 0 0 1-12.5 4.3M4 11A7 7 0 0 1 16.5 6.7M16.5 3v3.7h-3.7M5.5 19v-3.7h3.7',
+  partner: join(disc(7, 7.2, 3), dome(7, 19.5, 5, 6.6), r(13, 11.5, 7, 8), r(14.8, 14.8, 3.4, K, true)),
+  supplier: join(
+    poly([[11, 2.6], [18.8, 6.5], [11, 10.4], [3.2, 6.5]]),
+    poly([[2.6, 7.6], [10.3, 11.5], [10.3, 19.5], [2.6, 15.6]]),
+    poly([[19.4, 7.6], [19.4, 15.6], [11.7, 19.5], [11.7, 11.5]]),
+  ),
+  repair: refresh,
 };
 
 /** Use case pages: who pays for the problem (pain cards) and the two benefit columns. */
 export const whoIcons: Record<string, string> = {
-  employee: 'M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-3.5 2.6-6 6-6s6 2.5 6 6',
-  it: 'M3 4h16v11H3zM8 19h6M11 15v4',
-  company: 'M4 19V4h9v15M13 9h5v10M7 7h3M7 10.5h3M7 14h3M15.5 12h0.5M15.5 15h0.5M2 19h18',
+  employee: person(),
+  it: monitor,
+  company: office,
 };
+
+/** Small extras: a clock (use case scene card), a person (quote avatars without a photo). */
+export const miscIcons = {
+  clock: join(disc(11, 11, 8), r(10.3, 6.5, K, 5.2, true), r(11.7, 10.3, 3.2, K, true)),
+  person: person(),
+};
+
 const all: Record<string, string> = { ...solutionIcons, ...productIcons };
 /** Icon for a menu link: its own icon key, else the slug of its /use-cases/<slug> or #section href. */
 export const iconFor = (item: { href: string; icon?: string }) => all[item.icon ?? item.href.replace('/use-cases/', '').replace('#', '')];
@@ -80,35 +147,43 @@ export const iconForHref = (href: string) => solutionIcons[href.replace('/use-ca
  * Actions share one drawer shape (the tray at the bottom) so they read as a set.
  */
 export const handoverIcons: Record<string, string> = {
-  app: 'M7 2.5h8v17H7zM10 16.5h2',
-  qr: 'M3 3h6v6H3zM13 3h6v6h-6zM3 13h6v6H3zM13 13h2v2h-2zM17 17h2v2h-2zM5.8 6h.4M15.8 6h.4M5.8 16h.4',
-  pin: 'M3 6h16v10H3zM7 11h.5M10.75 11h.5M14.5 11h.5',
-  pickup: 'M3 13h16v6H3zM11 3v8M7.5 6.5 11 3l3.5 3.5',
-  return: 'M3 13h16v6H3zM11 3v8M7.5 7.5 11 11l3.5-3.5',
-  swap: 'M4 7.5h13M14 4.5l3 3-3 3M18 14.5H5M8 11.5l-3 3 3 3',
-  fill: 'M3 13h16v6H3zM6 10h10M7.5 6.5h7M9 3h4',
-  empty: 'M3 13h16v6H3zM8 10l7-7M10 3h5v5',
-  check: 'M5 11.5l4 4 8-9',
-  validity: 'M11 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 8v4l3 2M8 1.5h6',
+  app: join(r(6.5, 2, 9, 18), r(9.75, 16.4, 2.5, 1.2, true)),
+  qr,
+  pin: join(r(2, 6, 18, 10), r(5.6, 10.1, B, B, true), r(10.1, 10.1, B, B, true), r(14.6, 10.1, B, B, true)),
+  pickup: join(tray, r(10.1, 6, B, 6), poly([[6.8, 7], [11, 2.5], [15.2, 7]])),
+  return: join(tray, r(10.1, 2.5, B, 6), poly([[6.8, 7.5], [15.2, 7.5], [11, 12]])),
+  swap: join(r(3, 6.6, 11.5, B), poly([[14, 3.6], [18.4, 7.5], [14, 11.4]]), r(7.5, 13.6, 11.5, B), poly([[8, 10.6], [3.6, 14.5], [8, 18.4]])),
+  fill: join(tray, r(5.5, 9.6, 11, 2.2), r(7, 6.2, 8, 2.2), r(8.5, 2.8, 5, 2.2)),
+  empty: join(tray, line([[6.5, 11], [13.6, 3.9]], B), poly([[10, 2.4], [16.6, 2.4], [16.6, 9]])),
+  check: line([[4.5, 11.5], [9, 16], [17.5, 6.5]], 2.2),
+  validity: stopwatch,
 };
 
 /** Locker page: what every Spind has on board. */
 export const hardwareIcons: Record<string, string> = {
-  screen: 'M5 2.5h12v17H5zM8 5.5h6v6H8zM9.5 15h3',
-  badge: 'M3 7h10v9H3zM6 10.5h4M6 13h2M15.5 8.5a3.5 3.5 0 0 1 0 6M18 6.5a6.5 6.5 0 0 1 0 10',
-  qr: 'M3 3h6v6H3zM13 3h6v6h-6zM3 13h6v6H3zM13 13h2v2h-2zM17 17h2v2h-2zM5.8 6h.4M15.8 6h.4M5.8 16h.4',
-  light: 'M3 9h16v8H3zM9 13h4M11 2.5V5M6 4l1.5 1.8M16 4l-1.5 1.8',
+  screen: join(r(4.5, 2, 13, 18), r(7, 4.8, 8, 7.5, true), r(9.5, 14.8, 3, K, true)),
+  badge: join(r(1.5, 6, 11.5, 11), r(4, 9.6, 5.5, K, true), r(4, 12.6, 3.5, K, true), arc(13.8, 11.5, 3.4, -58, 58, B), arc(13.8, 11.5, 6.1, -50, 50, B)),
+  qr,
+  light: join(r(3, 9.5, 16, 8), r(8.5, 12.8, 5, K, true), r(10.1, 2, B, 4.2), line([[5.4, 3.4], [7.4, 5.8]], B), line([[16.6, 3.4], [14.6, 5.8]], B)),
 };
 
 /** Any icon by key, for components that mix sets (integration, handover and hardware icons). */
 export const anyIcon = (k: string) => integrationIcons[k] ?? handoverIcons[k] ?? hardwareIcons[k] ?? '';
 
-/** Platform feature cards (22×22 line icons, same style as the rest). */
+/** Platform feature cards. */
 export const featureIcons: Record<string, string> = {
-  status: 'M2 11h4l2-5 4 10 2-5h6',
-  capacity: 'M3 3h16v16H3zM3 9h16M3 14h16M11 9v10',
-  requests: 'M5 3h12v16H5zM8 8l1.5 1.5L12 7M8 13l1.5 1.5L12 12M14 8h1M14 13h1',
-  expiry: 'M11 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 8v4l3 2M8 1.5h6',
-  log: 'M5 3h12v16H5zM8 7h6M8 10.5h6M8 14h4',
-  maps: 'M2 5l6-2 6 2 6-2v14l-6 2-6-2-6 2zM8 3v14M14 5v14',
+  status: line([[2, 11], [6, 11], [8, 5.5], [12, 16.5], [14, 11], [20, 11]], B),
+  capacity: join(r(3, 3, 16, 4.6), r(3, 8.7, 16, 4.6), r(3, 14.4, 16, 4.6), r(4.4, 15.8, 13.2, B, true)),
+  requests: join(
+    r(4.5, 2.5, 13, 17),
+    line([[7.2, 8.4], [9, 10.2], [12, 7.2]], K, true), line([[7.2, 13.6], [9, 15.4], [12, 12.4]], K, true),
+    r(13.4, 8, 2.4, K, true), r(13.4, 13.2, 2.4, K, true),
+  ),
+  expiry: stopwatch,
+  log: logDoc,
+  maps: join(
+    poly([[2, 5], [7.3, 3.2], [7.3, 17.2], [2, 19]]),
+    poly([[8.7, 3.2], [13.3, 4.8], [13.3, 18.8], [8.7, 17.2]]),
+    poly([[14.7, 4.8], [20, 3], [20, 17], [14.7, 18.8]]),
+  ),
 };

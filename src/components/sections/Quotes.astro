@@ -3,6 +3,7 @@ import Section from '../Section.astro';
 import IndustryMark from '../IndustryMark.astro';
 import { getContent, flags } from '../../content/site';
 import { lp } from '../../i18n';
+import { miscIcons } from '../../content/icons';
 interface Props { locale?: string; exclude?: string; title?: string; allLink?: boolean }
 const { exclude, title, allLink = false } = Astro.props;
 const locale = Astro.props.locale ?? Astro.currentLocale;
@@ -29,7 +30,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
             </blockquote>
           </div>
           <div class="person">
-            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-3.5 2.6-6 6-6s6 2.5 6 6" /></svg></span>
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={miscIcons.person} /></svg></span>
             <p class="who"><strong>{s.quote.role}</strong><span>{s.industry} · {s.size}</span></p>
           </div>
           </a>
@@ -72,8 +73,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
     background: var(--surface-action-washed); color: var(--text-action-default);
     font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 16px;
   }
-  .avatar svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; }
-  .avatar svg path { vector-effect: non-scaling-stroke; }
+  .avatar svg { fill: currentColor; stroke: none; }
   .q-card--accent :global(.ind-box svg) { stroke: var(--icon-neutral-onsurface); }
   .who { display: grid; gap: 0; font-size: 16px; line-height: var(--lh-body); } /* role and context read as one block */
   .who strong { font-weight: 600; color: var(--text-neutral-headings); }

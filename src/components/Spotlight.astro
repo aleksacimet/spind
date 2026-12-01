@@ -91,8 +91,7 @@ const many = slides.length > 1;
   .sp-statement { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-headings) !important; max-width: 32ch; }
   .sp-line { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings) !important; }
   .sp-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-action-washed); }
-  .sp-icon svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .sp-icon svg path { vector-effect: non-scaling-stroke; }
+  .sp-icon svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
   /* Two values side by side, a hairline between them. */
   .sp-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 560px; margin-top: auto; }
   .sp-cell { display: grid; align-content: start; gap: 4px; padding-right: var(--spacing-gap-general-object-lg); }

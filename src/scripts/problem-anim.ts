@@ -1,64 +1,8 @@
 /**
- * Home "The problem": each card's snapshot plays a short story in a loop (see sections/Problem.astro for the stories).
- *
- * The server markup is each story's last frame, so without JS or with reduced motion nothing here runs and every card
- * shows the whole problem. With motion allowed, each snapshot is set to its first frame, starts once its card is half
- * on screen (cards that come into view together start one after another, so the eye travels across them), stops when
- * the card leaves the screen or the tab is hidden, and comes back with a short fade to the first frame.
- *
- * The script only switches classes and text; the motion itself is CSS transitions in Problem.astro.
+ * Home "The problem": each card's snapshot plays a short story in a loop (see sections/Problem.astro for the stories;
+ * the engine, visibility rules and fallbacks are in stories.ts).
  */
-
-type At = (ms: number, fn: () => void) => void;
-interface Story {
-  /** Jump to the first frame, no transitions. */
-  first(): void;
-  /** Schedule one round. fresh: the snapshot already shows the first frame. Returns the round's length in ms. */
-  loop(at: At, fresh: boolean): number;
-}
-
-const FADE = 320; // between rounds: fade out, jump to the first frame, fade in
-
-/** Run fn with every transition in root switched off, so the change lands at once. */
-function instant(root: HTMLElement, fn: () => void) {
-  root.classList.add('no-anim');
-  fn();
-  void root.offsetWidth;
-  root.classList.remove('no-anim');
-}
-
-/** Fade the round's moving parts out, jump to the first frame, fade back in. Returns when the next step can start. */
-function fadeToFirst(root: HTMLElement, at: At, story: Story): number {
-  at(0, () => root.classList.add('is-fading'));
-  at(FADE, () => instant(root, () => story.first()));
-  at(FADE + 60, () => root.classList.remove('is-fading'));
-  return FADE + 400;
-}
-
-/* ---------- Rolling characters ---------- */
-const chars = (text: string) => [...text].map((c) => `<span class="ch"><span>${c}</span></span>`).join('');
-/** Set the text at once. */
-function setRoll(el: HTMLElement, text: string) {
-  el.innerHTML = chars(text);
-}
-/** Roll to new text: each changed character slides up and out, the new one slides in from below. */
-function roll(el: HTMLElement, text: string, ms = 260) {
-  if (!el.querySelector('.ch')) setRoll(el, el.textContent ?? '');
-  const slots = [...el.children] as HTMLElement[];
-  if (slots.length !== text.length) { setRoll(el, text); return; }
-  el.style.setProperty('--roll', `${ms}ms`);
-  [...text].forEach((c, i) => {
-    const slot = slots[i];
-    const cur = slot.lastElementChild as HTMLElement;
-    if (cur.textContent === c) return;
-    const next = document.createElement('span');
-    next.className = 'in';
-    next.textContent = c;
-    cur.className = 'out';
-    slot.append(next);
-    window.setTimeout(() => cur.remove(), ms);
-  });
-}
+import { type At, type Story, fadeToFirst, playStories, roll, setRoll } from './stories';
 
 /* ---------- Talent waste: handovers cut in on top of today's projects ---------- */
 function waste(root: HTMLElement): Story {
@@ -298,68 +242,9 @@ function offhours(root: HTMLElement): Story {
 const STORIES: Record<string, (root: HTMLElement) => Story> = { waste, hybrid, sites, offhours };
 
 export function initProblemStories() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const players = [...document.querySelectorAll<HTMLElement>('[data-pa]')].flatMap((root) => {
-    const make = STORIES[root.dataset.pa ?? ''];
-    if (!make) return [];
-    const story = make(root);
-    instant(root, () => story.first());
-    let timers: number[] = [];
-    let running = false;
-    let fresh = true;
-    let onScreen = false;
-    const at: At = (ms, fn) => { timers.push(window.setTimeout(fn, ms)); };
-    const round = () => {
-      timers = [];
-      const len = story.loop(at, fresh);
-      fresh = false;
-      at(len, round);
-    };
-    return [{
-      root,
-      card: root.closest<HTMLElement>('.pb-card') ?? root,
-      get onScreen() { return onScreen; },
-      set onScreen(v: boolean) { onScreen = v; },
-      start(delay: number) {
-        if (running) return;
-        running = true;
-        at(delay, round);
-      },
-      stop() {
-        if (!running) return;
-        timers.forEach((id) => window.clearTimeout(id));
-        timers = [];
-        running = false;
-        fresh = false; // when it comes back: fade to the first frame
-      },
-    }];
-  });
-  if (!players.length) return;
-
-  const byCard = new Map(players.map((p) => [p.card, p]));
-  const io = new IntersectionObserver((entries) => {
-    let n = 0;
-    entries
-      .sort((a, b) => players.findIndex((p) => p.card === a.target) - players.findIndex((p) => p.card === b.target))
-      .forEach((e) => {
-        const p = byCard.get(e.target as HTMLElement);
-        if (!p) return;
-        if (e.intersectionRatio >= 0.5) {
-          p.onScreen = true;
-          if (!document.hidden) p.start(350 + n++ * 550);
-        } else if (!e.isIntersecting) {
-          p.onScreen = false;
-          p.stop();
-        }
-      });
-  }, { threshold: [0, 0.5] });
-  players.forEach((p) => io.observe(p.card));
-
-  document.addEventListener('visibilitychange', () => {
-    let n = 0;
-    players.forEach((p) => {
-      if (document.hidden) p.stop();
-      else if (p.onScreen) p.start(350 + n++ * 550);
-    });
-  });
+  playStories(
+    [...document.querySelectorAll<HTMLElement>('[data-pa]')],
+    (root) => STORIES[root.dataset.pa ?? '']?.(root) ?? null,
+    (root) => root.closest<HTMLElement>('.pb-card') ?? root,
+  );
 }

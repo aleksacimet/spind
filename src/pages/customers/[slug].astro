@@ -2,7 +2,7 @@
 import DrawerHead from '../../components/DrawerHead.astro';
 import Base from '../../layouts/Base.astro';
 import Quotes from '../../components/sections/Quotes.astro';
-import { solutionIcons } from '../../content/icons';
+import { solutionIcons, miscIcons } from '../../content/icons';
 import { getContent, showStories } from '../../content/site';
 import { lp } from '../../i18n';
 
@@ -58,7 +58,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
         <figure class="big-quote" data-reveal="drawer">
           <blockquote><p>“{s.quote.text}”</p></blockquote>
           <figcaption>
-            <span class="q-photo" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-3.5 2.6-6 6-6s6 2.5 6 6" /></svg></span>
+            <span class="q-photo" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={miscIcons.person} /></svg></span>
             <span class="q-who"><strong>{s.quote.role}</strong><span>{c.exampleBadge}</span></span>
           </figcaption>
         </figure>
@@ -72,7 +72,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
 
 <style>
   .page-hero :global(.ind-box svg) { stroke: var(--surface-cta-default); }
-  .q-photo svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; }
+  .q-photo svg { fill: currentColor; stroke: none; }
   .st-hero { padding-top: var(--hero-top); padding-bottom: var(--hero-bottom); display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); }
   .st-copy { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); }
   /* Title and summary on the left, the company logo on the right, both on the inset lines. */
@@ -108,8 +108,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
   .sol-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   /* The use case's icon beside its name: 36px washed tile, blue line icon (same as the navigation). */
   .sol-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
-  .sol-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .sol-ic svg path { vector-effect: non-scaling-stroke; }
+  .sol-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
   .text { display: grid; gap: var(--spacing-gap-general-section-md); max-width: 720px; }
   .text h2 { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); letter-spacing: 0; margin-bottom: var(--spacing-gap-text-md); }
   .text p { color: var(--text-neutral-body); }

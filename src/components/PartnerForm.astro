@@ -119,16 +119,18 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}
   /* Toggle chips (partner types: several; API: one). Fill only on hover; checked = signal yellow on dark. */
   .group { border: 0; padding: 0; margin: 0; display: grid; gap: var(--spacing-gap-text-md); min-width: 0; }
   .group legend { padding: 0; margin-bottom: var(--spacing-gap-text-md); }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-md); }
+  /* Chips fill the row in equal columns (three when they fit, fewer on narrow screens), so ticking one never changes
+     any chip's size: the check has its own reserved slot before the label and only becomes visible. */
+  .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(176px, 100%), 1fr)); gap: var(--spacing-gap-text-md); }
   .chip { position: relative; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chip span { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--spacing-padding-container-sm); font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--text-neutral-ondark); background: color-mix(in srgb, var(--neutral-white, #fff) 8%, transparent); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-ondark); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .chip span { display: flex; align-items: center; min-height: 44px; height: 100%; padding: 6px 12px; font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 18px; color: var(--text-neutral-ondark); background: color-mix(in srgb, var(--neutral-white, #fff) 8%, transparent); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-ondark); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
   .chip:hover span { background: color-mix(in srgb, var(--neutral-white, #fff) 16%, transparent); }
   .chip input:checked + span { background: var(--surface-cta-default); color: var(--icon-cta-default); box-shadow: none; }
   /* Checked chips show a check before the label (hidden when not checked). */
-  .chip-ck { display: none; width: 18px; height: 18px; margin-right: 8px; margin-left: -4px; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: square; stroke-linejoin: miter; }
+  .chip-ck { flex: none; visibility: hidden; width: 18px; height: 18px; margin-right: 8px; margin-left: -4px; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: square; stroke-linejoin: miter; }
   .chip-ck path { vector-effect: non-scaling-stroke; }
-  .chip input:checked + span .chip-ck { display: block; }
+  .chip input:checked + span .chip-ck { visibility: visible; }
   .chip input:focus-visible + span { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 2px; }
   .group[aria-invalid='true'] .chip span { box-shadow: inset 0 0 0 var(--hair) var(--border-status-error); }
 

@@ -295,9 +295,9 @@ const reqTab = ['requests', 'log'];
   .fx-btn { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); width: 100%; min-height: 64px; padding: 12px var(--card-inset); border: 0; background: transparent; text-align: left; font: inherit; cursor: pointer; }
   .fx-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--border-width-focus) var(--border-focus); }
   .fx-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: transparent; transition: background-color var(--dur) var(--ease); }
-  .fx-ic svg { stroke: var(--text-neutral-headings); transition: stroke var(--dur) var(--ease); }
+  .fx-ic svg { color: var(--text-neutral-headings); transition: color var(--dur) var(--ease); }
   .fx-item.is-open .fx-ic { background: var(--surface-action-washed); }
-  .fx-item.is-open .fx-ic svg { stroke: var(--icon-action-strong); }
+  .fx-item.is-open .fx-ic svg { color: var(--icon-action-strong); }
   .fx-title { flex: 1; font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); transition: color var(--dur-fast) var(--ease); }
   .fx-item.is-open .fx-title { font-weight: 600; }
   .fx-btn:hover .fx-title { color: var(--text-action-default); }

@@ -23,7 +23,8 @@ const { title, backLabel, backHref = '/' } = Astro.props;
   .legal h1 { margin-top: var(--spacing-padding-container-2xl); }
   .legal h1 { font-size: var(--fs-title); line-height: var(--lh-title); margin-bottom: var(--spacing-gap-general-section-sm); }
   .legal-body { max-width: 68ch; display: grid; gap: var(--spacing-gap-general-object-md); color: var(--text-neutral-subtle); }
-  .legal-body :global(h2) { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); margin-top: var(--spacing-gap-general-object-md); }
+  /* Section headings read as overlines (Geist Mono caps), set apart from the page title. */
+  .legal-body :global(h2) { margin-top: var(--spacing-gap-general-object-md); font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings); }
   .legal-body a { color: var(--text-action-default); }
   .legal-body :global(.legal-section) { display: grid; gap: var(--spacing-gap-general-object-sm); }
   .legal-body :global(.legal-section p) { margin: 0; }

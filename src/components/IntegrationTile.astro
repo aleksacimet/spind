@@ -44,7 +44,7 @@ const { icon, title, examples, text, status, logo = false, delay = 0, class: cla
   /* Top row: icon box on the left, status pill on the right, centred on the icon box. */
   .it-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-text-lg); }
   .ic-box { display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur) var(--ease); }
-  .ic-box svg { stroke: var(--icon-action-strong); transition: stroke var(--dur-fast) var(--ease); }
+  .ic-box svg { color: var(--icon-action-strong); transition: color var(--dur-fast) var(--ease); }
   .ex { font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-action-default) !important; }
   @media (min-width: 640px) { .it-tile { grid-column: span 4; } }
   @media (min-width: 960px) { .it-tile { grid-column: span var(--span, 3); min-height: 240px; } }
