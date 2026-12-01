@@ -24,6 +24,8 @@ const stacks = (cols: typeof groups[number]['columns']) => cols.length <= 2 ? co
 const current = t.nav.languages.find((l) => l.code === locale) ?? t.nav.languages[0];
 // Each language links to the same page in that language (not to its home page).
 const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code));
+// On the contact page the visitor is already where every "Book a call" leads, so those buttons are hidden.
+const onContact = /\/contact\/?$/.test(Astro.url.pathname);
 ---
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
   <div class="nav-overlay" aria-hidden="true"></div>
@@ -99,7 +101,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
       </ul>
     </nav>
 
-    <a class="btn btn--cta btn--sm header-cta" href={to('/contact')}>{t.nav.cta}<span class="arrow" aria-hidden="true">→</span></a>
+    {!onContact && <a class="btn btn--cta btn--sm header-cta" href={to('/contact')}>{t.nav.cta}<span class="arrow" aria-hidden="true">→</span></a>}
 
     <button
       class="menu-toggle"
@@ -144,7 +146,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
           </div>
         </li>
       </ul>
-      <a class="btn btn--cta" href={to("/contact")} data-menu-link>{t.nav.cta}<span class="arrow" aria-hidden="true">→</span></a>
+      {!onContact && <a class="btn btn--cta" href={to("/contact")} data-menu-link>{t.nav.cta}<span class="arrow" aria-hidden="true">→</span></a>}
     </nav>
   </div>
 </header>

@@ -667,3 +667,4 @@ Everything below was built. Website-only details:
   - **Case study pages**: use cases in the facts list show icons again (36px washed tile), facts are rows with even padding and hairlines; the quote card is dark with a yellow bar.
 - 2026-12-01 · Built in code: home Integrations dark card: the fill-up animation of the Spind mark is removed; the mark is always filled (yellow) and the yellow signals keep flowing along the lines into it without pause (3.6 s, 600 ms apart). Figma still to update.
 - 2026-12-01 · Built in code: home "Learn about our solution": "Learn more" is underlined only on card hover or keyboard focus (with the arrow); no underline at rest. Touch screens keep the underline. Figma still to update.
+- 2026-12-01 · Built in code: contact page (EN and DE) shows no "Book a call" buttons: not in the header, the phone menu or the footer (the footer keeps its title and line). Figma still to update.
