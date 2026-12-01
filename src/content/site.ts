@@ -1478,20 +1478,149 @@ const en = {
     impressum: {
       title: 'Impressum',
       description: 'Legal notice for the Spind website.',
-      body: [
-        'This page is a placeholder. The final legal notice will be provided before launch.',
+      intro: [
+        'Information according to § 5 of the German Digital Services Act (DDG).',
       ],
-      heading: 'Company details',
-      todo: 'TODO: legal text (company name, address, commercial register number, VAT ID, managing directors, contact details, supervisory authority if applicable).',
+      sections: [
+        {
+          heading: 'Provider',
+          body: [
+            '[Company name]',
+            '[Street and number]',
+            '[Postcode and city]',
+            '[Country]',
+          ]
+        },
+        {
+          heading: 'Represented by',
+          body: [
+            '[Managing director(s)]',
+          ]
+        },
+        {
+          heading: 'Contact',
+          body: [
+            'Phone: [phone number]',
+            'Email: [email address]',
+          ]
+        },
+        {
+          heading: 'Register entry',
+          body: [
+            'Registered in the commercial register.',
+            'Register court: [register court]',
+            'Register number: [register number]',
+          ]
+        },
+        {
+          heading: 'VAT ID',
+          body: [
+            'VAT identification number according to § 27a of the German VAT Act: [VAT ID]',
+          ]
+        },
+        {
+          heading: 'Responsible for content',
+          body: [
+            'Responsible for content according to § 18 (2) of the German Interstate Media Treaty (MStV): [name], [address as above]',
+          ]
+        },
+        {
+          heading: 'EU dispute resolution',
+          body: [
+            'We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.',
+          ]
+        },
+        {
+          heading: 'Liability for content',
+          body: [
+            'We create the content of this website with great care. However, we cannot guarantee that it is correct, complete or up to date. As a service provider we are responsible for our own content on these pages under general law. We are not obliged to monitor third-party information that is transmitted or stored, or to look for circumstances that indicate illegal activity. Obligations to remove or block the use of information under general law remain unaffected. Liability in this respect only begins from the moment we become aware of a specific infringement. As soon as we become aware of such infringements, we will remove the content immediately.',
+          ]
+        },
+        {
+          heading: 'Liability for links',
+          body: [
+            'This website contains links to external websites over whose content we have no control. We therefore cannot accept any liability for this external content. The respective provider or operator of the linked pages is always responsible for their content. The linked pages were checked for possible legal violations at the time of linking; no illegal content was recognisable at that time. Permanent monitoring of linked pages is not reasonable without concrete evidence of an infringement. If we become aware of any infringements, we will remove such links immediately.',
+          ]
+        },
+        {
+          heading: 'Copyright',
+          body: [
+            'The content and works on these pages created by the site operator are subject to copyright law. Reproduction, editing, distribution and any kind of use beyond the limits of copyright law require the written consent of the respective author or creator. Where content on this site was not created by the operator, the copyrights of third parties are respected and such content is marked as such. Should you nevertheless become aware of a copyright infringement, please let us know. As soon as we become aware of infringements, we will remove such content immediately.',
+          ]
+        },
+      ]
     },
     privacy: {
       title: 'Privacy',
       description: 'Privacy policy for the Spind website.',
-      body: [
-        'This page is a placeholder. The final privacy policy will be provided before launch.',
+      intro: [
+        'This privacy policy explains what personal data we process when you visit this website or contact us, why we do so and what rights you have. Personal data is any information that relates to an identified or identifiable person.',
       ],
-      heading: 'Data we process',
-      todo: 'TODO: legal text (controller, data from the contact form and where it is sent, hosting on Cloudflare Pages, analytics if enabled, retention periods, rights of data subjects). Technical note: this site self-hosts its fonts, loads no third-party trackers and sets no cookies.',
+      sections: [
+        {
+          heading: 'Controller',
+          body: [
+            'The controller responsible for data processing on this website is:',
+            '[Company name], [street and number], [postcode and city], [country]',
+            'Email: [email address], Phone: [phone number]',
+          ]
+        },
+        {
+          heading: 'Data protection officer',
+          body: [
+            'You can reach our data protection officer at: [email address of the data protection officer]',
+          ]
+        },
+        {
+          heading: 'Hosting and server log files',
+          body: [
+            'This website is hosted by an external service provider (hoster). When you visit the website, the hoster automatically collects information that your browser transmits, such as the IP address, date and time of the request, the page requested, the referrer URL, browser type and version, and operating system. This data is technically required to deliver the website and to ensure its stability and security. The legal basis is Art. 6 (1) (f) GDPR; our legitimate interest lies in the secure and reliable operation of the website. We have concluded a data processing agreement with the hoster. Log data is deleted as soon as it is no longer needed for these purposes.',
+          ]
+        },
+        {
+          heading: 'Contact form and email',
+          body: [
+            'If you contact us via the contact form, the partner form or by email, we process the data you provide (such as name, company, email address, phone number and your message) to handle your enquiry and any follow-up questions. The legal basis is Art. 6 (1) (b) GDPR where your enquiry relates to a contract or pre-contractual measures, and otherwise Art. 6 (1) (f) GDPR, based on our legitimate interest in responding to enquiries. Form submissions may be transmitted via a form service provider acting on our behalf. We delete the data once your enquiry has been fully handled, unless statutory retention obligations require us to keep it longer.',
+          ]
+        },
+        {
+          heading: 'Cookies and tracking',
+          body: [
+            'This website does not set cookies and does not use analytics or tracking tools. Fonts are hosted on our own server, so no connection to third-party font providers is made when you load a page.',
+          ]
+        },
+        {
+          heading: 'Links to other websites',
+          body: [
+            'This website contains links to external websites. When you follow such a link, the privacy policy of the respective provider applies. We have no influence on how they process your data.',
+          ]
+        },
+        {
+          heading: 'Recipients and transfers to third countries',
+          body: [
+            'We only pass on personal data to service providers who support us in operating this website and handling enquiries, and only to the extent necessary. Where a provider processes data outside the European Economic Area, we ensure an adequate level of data protection, for example through an adequacy decision of the European Commission or standard contractual clauses.',
+          ]
+        },
+        {
+          heading: 'Your rights',
+          body: [
+            'You have the right to access the personal data we hold about you, to have it corrected or erased, to restrict its processing, to data portability and to object to processing based on Art. 6 (1) (f) GDPR. Where processing is based on your consent, you can withdraw it at any time with effect for the future. To exercise your rights, simply contact us using the details above.',
+            'You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU member state of your residence, place of work or the place of the alleged infringement.',
+          ]
+        },
+        {
+          heading: 'SSL/TLS encryption',
+          body: [
+            'For security reasons, this website uses SSL/TLS encryption to protect the transmission of content such as enquiries you send to us. You can recognise an encrypted connection by the lock icon in your browser and the address starting with https://.',
+          ]
+        },
+        {
+          heading: 'Changes to this policy',
+          body: [
+            'We may update this privacy policy when our website or the legal requirements change. The version published on this page applies. Last updated: [date].',
+          ]
+        },
+      ]
     },
     back: 'Back to the homepage',
   },

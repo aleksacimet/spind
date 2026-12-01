@@ -8,8 +8,12 @@ const page = t.legal.impressum;
 ---
 <Base title={`${page.title} | Spind`} description={page.description}>
   <LegalPage title={page.title} backLabel={t.legal.back} backHref={lp(Astro.currentLocale, '/')}>
-    {page.body.map((p) => <p>{p}</p>)}
-    <h2>{page.heading}</h2>
-    <p>{page.todo}</p>
+    {page.intro.map((p) => <p>{p}</p>)}
+    {page.sections.map((s) => (
+      <section class="legal-section">
+        <h2>{s.heading}</h2>
+        {s.body.map((p) => <p>{p}</p>)}
+      </section>
+    ))}
   </LegalPage>
 </Base>

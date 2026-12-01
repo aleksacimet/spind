@@ -1349,16 +1349,149 @@ export const de: SiteContent = {
     impressum: {
       title: 'Impressum',
       description: 'Impressum der Spind Website.',
-      body: ['Diese Seite ist ein Platzhalter. Das endgültige Impressum wird vor dem Launch bereitgestellt.'],
-      heading: 'Angaben zum Unternehmen',
-      todo: 'TODO: Rechtstext (Firmenname, Anschrift, Handelsregisternummer, USt-IdNr., Geschäftsführung, Kontaktdaten, ggf. Aufsichtsbehörde).',
+      intro: [
+        'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).',
+      ],
+      sections: [
+        {
+          heading: 'Anbieter',
+          body: [
+            '[Firmenname]',
+            '[Straße und Hausnummer]',
+            '[PLZ und Ort]',
+            '[Land]',
+          ]
+        },
+        {
+          heading: 'Vertreten durch',
+          body: [
+            '[Geschäftsführung]',
+          ]
+        },
+        {
+          heading: 'Kontakt',
+          body: [
+            'Telefon: [Telefonnummer]',
+            'E-Mail: [E-Mail-Adresse]',
+          ]
+        },
+        {
+          heading: 'Registereintrag',
+          body: [
+            'Eintragung im Handelsregister.',
+            'Registergericht: [Registergericht]',
+            'Registernummer: [Registernummer]',
+          ]
+        },
+        {
+          heading: 'Umsatzsteuer-ID',
+          body: [
+            'Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: [USt-IdNr.]',
+          ]
+        },
+        {
+          heading: 'Verantwortlich für den Inhalt',
+          body: [
+            'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: [Name], [Anschrift wie oben]',
+          ]
+        },
+        {
+          heading: 'Verbraucherstreitbeilegung',
+          body: [
+            'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+          ]
+        },
+        {
+          heading: 'Haftung für Inhalte',
+          body: [
+            'Die Inhalte dieser Website erstellen wir mit größter Sorgfalt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.',
+          ]
+        },
+        {
+          heading: 'Haftung für Links',
+          body: [
+            'Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren zu diesem Zeitpunkt nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.',
+          ]
+        },
+        {
+          heading: 'Urheberrecht',
+          body: [
+            'Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Soweit Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet und entsprechend gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Inhalte umgehend.',
+          ]
+        },
+      ]
     },
     privacy: {
       title: 'Datenschutz',
       description: 'Datenschutzerklärung der Spind Website.',
-      body: ['Diese Seite ist ein Platzhalter. Die endgültige Datenschutzerklärung wird vor dem Launch bereitgestellt.'],
-      heading: 'Welche Daten wir verarbeiten',
-      todo: 'TODO: Rechtstext (Verantwortlicher, Daten aus dem Kontaktformular und wohin sie gehen, Hosting auf Cloudflare Pages, ggf. Analyse, Speicherfristen, Rechte der Betroffenen). Technischer Hinweis: Die Website hostet ihre Schriften selbst, lädt keine Tracker von Dritten und setzt keine Cookies.',
+      intro: [
+        'Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns kontaktieren, zu welchem Zweck wir dies tun und welche Rechte Sie haben. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare Person beziehen.',
+      ],
+      sections: [
+        {
+          heading: 'Verantwortlicher',
+          body: [
+            'Verantwortlich für die Datenverarbeitung auf dieser Website ist:',
+            '[Firmenname], [Straße und Hausnummer], [PLZ und Ort], [Land]',
+            'E-Mail: [E-Mail-Adresse], Telefon: [Telefonnummer]',
+          ]
+        },
+        {
+          heading: 'Datenschutzbeauftragter',
+          body: [
+            'Unseren Datenschutzbeauftragten erreichen Sie unter: [E-Mail-Adresse des Datenschutzbeauftragten]',
+          ]
+        },
+        {
+          heading: 'Hosting und Server-Logfiles',
+          body: [
+            'Diese Website wird bei einem externen Dienstleister (Hoster) gehostet. Beim Besuch der Website erfasst der Hoster automatisch Informationen, die Ihr Browser übermittelt, etwa IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, Referrer-URL, Browsertyp und -version sowie Betriebssystem. Diese Daten sind technisch erforderlich, um die Website auszuliefern und ihre Stabilität und Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website. Mit dem Hoster haben wir einen Vertrag zur Auftragsverarbeitung geschlossen. Logdaten werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind.',
+          ]
+        },
+        {
+          heading: 'Kontaktformular und E-Mail',
+          body: [
+            'Wenn Sie uns über das Kontaktformular, das Partnerformular oder per E-Mail kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (etwa Name, Unternehmen, E-Mail-Adresse, Telefonnummer und Ihre Nachricht), um Ihre Anfrage und mögliche Anschlussfragen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres berechtigten Interesses an der Beantwortung von Anfragen. Formulareingaben können über einen in unserem Auftrag tätigen Formulardienst übermittelt werden. Wir löschen die Daten, sobald Ihre Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.',
+          ]
+        },
+        {
+          heading: 'Cookies und Tracking',
+          body: [
+            'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Schriften werden auf unserem eigenen Server gehostet, sodass beim Laden einer Seite keine Verbindung zu externen Schriftanbietern aufgebaut wird.',
+          ]
+        },
+        {
+          heading: 'Links zu anderen Websites',
+          body: [
+            'Diese Website enthält Links zu externen Websites. Wenn Sie einem solchen Link folgen, gilt die Datenschutzerklärung des jeweiligen Anbieters. Auf deren Datenverarbeitung haben wir keinen Einfluss.',
+          ]
+        },
+        {
+          heading: 'Empfänger und Übermittlung in Drittländer',
+          body: [
+            'Wir geben personenbezogene Daten nur an Dienstleister weiter, die uns beim Betrieb dieser Website und bei der Bearbeitung von Anfragen unterstützen, und nur im erforderlichen Umfang. Verarbeitet ein Dienstleister Daten außerhalb des Europäischen Wirtschaftsraums, stellen wir ein angemessenes Datenschutzniveau sicher, etwa durch einen Angemessenheitsbeschluss der Europäischen Kommission oder Standardvertragsklauseln.',
+          ]
+        },
+        {
+          heading: 'Ihre Rechte',
+          body: [
+            'Sie haben das Recht auf Auskunft über die bei uns gespeicherten personenbezogenen Daten, auf Berichtigung oder Löschung, auf Einschränkung der Verarbeitung, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Beruht eine Verarbeitung auf Ihrer Einwilligung, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Zur Ausübung Ihrer Rechte genügt eine Nachricht an die oben genannten Kontaktdaten.',
+            'Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem EU-Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.',
+          ]
+        },
+        {
+          heading: 'SSL/TLS-Verschlüsselung',
+          body: [
+            'Aus Sicherheitsgründen nutzt diese Website eine SSL/TLS-Verschlüsselung, um die Übertragung von Inhalten wie Ihren Anfragen an uns zu schützen. Eine verschlüsselte Verbindung erkennen Sie am Schloss-Symbol in Ihrem Browser und daran, dass die Adresse mit https:// beginnt.',
+          ]
+        },
+        {
+          heading: 'Änderungen dieser Datenschutzerklärung',
+          body: [
+            'Wir passen diese Datenschutzerklärung an, wenn sich unsere Website oder die rechtlichen Vorgaben ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung. Stand: [Datum].',
+          ]
+        },
+      ]
     },
     back: 'Zurück zur Startseite',
   },

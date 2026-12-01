@@ -674,3 +674,4 @@ Everything below was built. Website-only details:
   - Use case "How it works": the dashed track lines and the role labels with icons are gone. Each card: blue number square, then title and text right under it, aligned to the top so the titles sit on one line (shorter cards leave space at the bottom).
   - Every checkmark is a green square (Green/500) with a white check (Check.astro and the home Problem "IT on site" flags).
   - Figma still to update.
+- 2026-12-01 · Built in code: navigation menu icons back to blue (washed blue tile, blue icon); on hover or focus the tile inverts (Signal blue tile, white icon). Figma still to update.
