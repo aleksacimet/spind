@@ -420,7 +420,6 @@ const en = {
       { key: 'screen', title: 'Touch screen', examples: 'On Otto', text: 'Guides every pickup, return and swap step by step, and takes the PIN when there is no badge.', photo: 'Close-up of Otto’s touch screen guiding a pickup' },
       { key: 'badge', title: 'Badge reader', examples: 'RFID', text: 'Reads the company badge your employees already carry, so most handovers need nothing else.', photo: 'An employee tapping a company badge on the reader' },
       { key: 'qr', title: 'QR scanner', examples: 'From the app or a message', text: 'Scans the code an employee or a new hire receives with the request.', photo: 'A phone with a QR code held up to the scanner' },
-      { key: 'light', title: 'Drawer lights', examples: 'On every drawer', text: 'A light shows which drawer to open, so the right device changes hands.', photo: 'An open drawer lit blue, a laptop inside' },
     ],
     siteTitle: 'What your site needs',
     site: [
@@ -460,10 +459,10 @@ const en = {
         title: 'Starts where people already are',
         items: [
           { icon: 'app', label: 'In the app', who: 'Employee' },
-          { icon: 'teams', label: 'In Microsoft Teams', status: 'request' as IntegrationStatus },
+          { icon: 'teams', label: 'In Microsoft Teams', who: '' },
           { icon: 'access', label: 'At the locker, with a badge tap', who: 'Employee' },
           { icon: 'lissa', label: 'In our application', who: 'IT' },
-          { icon: 'hr', label: 'From your HR system', status: 'pilot' as IntegrationStatus },
+          { icon: 'hr', label: 'From your HR system', who: '' },
         ],
         note: '',
       },

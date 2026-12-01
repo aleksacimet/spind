@@ -343,7 +343,6 @@ export const de: SiteContent = {
       { key: 'screen', title: 'Touchscreen', examples: 'Am Modul Otto', text: 'Führt Schritt für Schritt durch jede Abholung, Rückgabe und jeden Tausch und nimmt die PIN entgegen, wenn kein Ausweis dabei ist.', photo: 'Nahaufnahme des Touchscreens an Otto während einer Abholung' },
       { key: 'badge', title: 'Ausweisleser', examples: 'RFID', text: 'Liest den Firmenausweis, den Ihre Mitarbeitenden ohnehin dabeihaben, mehr braucht es meist nicht.', photo: 'Eine Mitarbeiterin hält ihren Firmenausweis an den Leser' },
       { key: 'qr', title: 'QR-Scanner', examples: 'Aus der App oder einer Nachricht', text: 'Scannt den Code, den Mitarbeitende oder neue Kolleginnen und Kollegen mit der Anfrage erhalten.', photo: 'Ein Smartphone mit QR-Code vor dem Scanner' },
-      { key: 'light', title: 'Fachbeleuchtung', examples: 'An jedem Fach', text: 'Ein Licht zeigt, welches Fach zu öffnen ist, damit das richtige Gerät den Besitzer wechselt.', photo: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
     ],
     siteTitle: 'Was Ihr Standort braucht',
     site: [
@@ -378,10 +377,10 @@ export const de: SiteContent = {
         title: 'Beginnt dort, wo die Menschen schon sind',
         items: [
           { icon: 'app', label: 'In der App', who: 'Mitarbeitende' },
-          { icon: 'teams', label: 'In Microsoft Teams', status: 'request' as IntegrationStatus },
+          { icon: 'teams', label: 'In Microsoft Teams', who: '' },
           { icon: 'access', label: 'Am Locker, per Ausweis', who: 'Mitarbeitende' },
           { icon: 'lissa', label: 'In unserer Anwendung', who: 'IT' },
-          { icon: 'hr', label: 'Aus Ihrem HR-System', status: 'pilot' as IntegrationStatus },
+          { icon: 'hr', label: 'Aus Ihrem HR-System', who: '' },
         ],
         note: '',
       },

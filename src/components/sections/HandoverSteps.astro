@@ -5,7 +5,6 @@
  * and what is recorded. All four tiles are white (a blue tile reads as selected). Information only, no hover.
  */
 import Section from '../Section.astro';
-import StatusPill from '../StatusPill.astro';
 import { getContent } from '../../content/site';
 import { anyIcon } from '../../content/icons';
 import { brandLogo } from '../../content/brand';
@@ -26,9 +25,7 @@ const W = getContent(Astro.currentLocale).workflowsPage;
               <span class="hs-ic" aria-hidden="true">{brandLogo(it.icon) ? <img class="brand-logo" src={brandLogo(it.icon)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox="0 0 22 22" width="20" height="20"><path d={anyIcon(it.icon)} /></svg>}</span>
               <span class="hs-txt">
                 <span class="hs-label">{it.label}</span>
-                {'status' in it && it.status
-                  ? <StatusPill status={it.status} class="hs-pill" />
-                  : ('who' in it && it.who && <span class="hs-who">{it.who}</span>)}
+                {'who' in it && it.who && <span class="hs-who">{it.who}</span>}
               </span>
             </li>
           ))}
@@ -48,17 +45,15 @@ const W = getContent(Astro.currentLocale).workflowsPage;
   .hs-num { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-subtle); }
   .hs-step-name { color: var(--text-action-default); }
 
-  /* Options: icon square + label, with who does it (mono, subtle) or a status pill under the label. */
+  /* Options: icon square + label, regular weight, with who does it (mono, subtle) under the label. */
   .hs-list { display: grid; gap: var(--spacing-gap-text-lg); margin-top: var(--spacing-gap-general-object-lg); margin-bottom: var(--spacing-gap-general-object-lg); }
   .hs-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; column-gap: var(--spacing-gap-text-lg); min-height: 40px; }
   .hs-ic { display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
   .hs-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
   .hs-ic svg path { vector-effect: non-scaling-stroke; }
   .hs-txt { display: grid; justify-items: start; gap: 2px; min-width: 0; }
-  .hs-label { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
+  .hs-label { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
   .hs-who { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
-  .hs-txt :global(.hs-pill) { height: 22px; padding: 0 8px; font-size: 11px; }
-  .hs-txt :global(.hs-pill .pill-dot) { width: 6px; height: 6px; }
   .hs-note { margin-top: auto; padding-top: var(--spacing-padding-container-xs); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); font-size: 15px; line-height: var(--lh-body); }
 
   @media (min-width: 640px) { .hs-step { grid-column: span 4; } }

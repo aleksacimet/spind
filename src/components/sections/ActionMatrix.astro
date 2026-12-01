@@ -1,19 +1,18 @@
 ---
 /**
- * Workflows "Five actions cover every use case": a table with the five actions as columns (name only, no icons).
- * Under the names: who does each action (one row each for Employee, IT, Partner), a row with what the action does,
- * then the seven use cases (each a link to its page). A check marks where something applies, a short dash where not.
+ * Workflows "Five actions cover every use case": a table with the five actions as columns. Each column head holds the
+ * action's name, who does it (blue overline) and what it does, so the body is a clean grid: the seven use cases (each a
+ * link to its page) against the five actions. A straight-cornered check on a washed blue cell marks where an action is
+ * used, a short dash where not.
  * Phones: the five actions as a list (name, who, what it does), then one card per use case with its actions as chips.
  * Hover: only the use case links (the only clickable thing here) turn blue. Rows have no hover.
  */
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import { lp } from '../../i18n';
-import UseCaseVisual from '../UseCaseVisual.astro';
 const t = getContent(Astro.currentLocale);
 const W = t.workflowsPage;
 const cases = t.solutions.items;
-const cols = W.actions.length + 1;
 ---
 <Section id="actions" title={W.actionsTitle}>
   <div class="mx" data-reveal>
@@ -29,44 +28,26 @@ const cols = W.actions.length + 1;
       <caption class="sr-only">{W.actionsTitle}</caption>
       <thead>
         <tr>
-          <th scope="col" class="mx-corner"><span class="overline">{W.actionHead}</span></th>
-          {W.actions.map((a) => <th scope="col" class="mx-act"><span class="mx-name">{a.title}</span></th>)}
+          <th scope="col" class="mx-corner"><span class="overline">{W.casesHead}</span></th>
+          {W.actions.map((a) => (
+            <th scope="col" class="mx-act">
+              <span class="mx-name">{a.title}</span>
+              <span class="mx-who">{a.who}</span>
+              <span class="mx-text">{a.text}</span>
+            </th>
+          ))}
         </tr>
       </thead>
-      <tbody class="mx-meta">
-        <tr class="mx-group"><th scope="rowgroup" colspan={cols}><span class="overline">{W.whoHead}</span></th></tr>
-        {W.actionRoles.map((r) => (
-          <tr>
-            <th scope="row" class="mx-rowhead">{r.label}</th>
-            {W.actions.map((a) => {
-              const on = (a.by as string[]).includes(r.key);
-              return (
-                <td class:list={['mx-cell', { on }]}>
-                  {on
-                    ? <svg class="mx-check" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 11.5l4 4 8-9" /></svg>
-                    : <span class="mx-dash" aria-hidden="true"></span>}
-                  <span class="sr-only">{on ? W.used : W.notUsed}</span>
-                </td>
-              );
-            })}
-          </tr>
-        ))}
-        <tr class="mx-desc">
-          <th scope="row" class="mx-rowhead">{W.textHead}</th>
-          {W.actions.map((a) => <td class="mx-text">{a.text}</td>)}
-        </tr>
-      </tbody>
       <tbody class="mx-cases">
-        <tr class="mx-group"><th scope="rowgroup" colspan={cols}><span class="overline">{W.casesHead}</span></th></tr>
         {cases.map((u) => (
           <tr>
-            <th scope="row" class="mx-case"><a href={lp(Astro.currentLocale, `/use-cases/${u.slug}`)}><UseCaseVisual slug={u.slug} class="mx-thumb" sizes="64px" />{u.title}</a></th>
+            <th scope="row" class="mx-case"><a href={lp(Astro.currentLocale, `/use-cases/${u.slug}`)}>{u.title}</a></th>
             {W.actions.map((a) => {
               const on = (W.matrix[u.slug] ?? []).includes(a.key);
               return (
                 <td class:list={['mx-cell', { on }]}>
                   {on
-                    ? <svg class="mx-check" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 11.5l4 4 8-9" /></svg>
+                    ? <svg class="mx-check" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M4.5 11.5l4.5 4.5 8.5-9.5" /></svg>
                     : <span class="mx-dash" aria-hidden="true"></span>}
                   <span class="sr-only">{on ? W.used : W.notUsed}</span>
                   {on && <span class="mx-chip">{a.title}</span>}
@@ -86,27 +67,25 @@ const cols = W.actions.length + 1;
   .mx-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); }
   .mx-who { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
   .mx-text { font-family: var(--font-body); font-weight: 400; font-size: 15px; line-height: var(--lh-body); color: var(--text-neutral-subtle); }
-  .mx-check { fill: none; stroke: var(--icon-action-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; }
+  /* Check: straight strokes, square ends and a sharp corner (no rounding). */
+  .mx-check { fill: none; stroke: var(--icon-action-strong); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; display: block; margin: 0 auto; }
   .mx-check path { vector-effect: non-scaling-stroke; }
-  .mx-dash { display: inline-block; width: 12px; height: var(--hair); background: var(--border-neutral-strong); vertical-align: middle; }
+  .mx-dash { display: block; margin: 0 auto; width: 12px; height: var(--hair); background: var(--border-neutral-strong); }
 
   /* Definitions list (below 960px). */
   .mx-defs { display: grid; }
   .mx-def { display: grid; gap: 2px; padding: var(--card-pad-block) var(--card-inset); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
 
   .mx-table { width: 100%; border-collapse: collapse; text-align: left; }
-  /* Each use case with its clay picture (UseCaseVisual), 64 × 48, beside the name. */
-  .mx-case a { display: inline-flex; align-items: center; gap: var(--spacing-gap-general-object-lg); }
-  .mx-case a :global(.mx-thumb) { flex: none; width: 64px; height: 48px; --ucv-zoom: 1.4; }
-  .mx-case a { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); text-decoration: none; transition: color var(--dur-fast) var(--ease); }
+  .mx-case a { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); text-decoration: none; transition: color var(--dur-fast) var(--ease); }
   .mx-case a:hover, .mx-case a:focus-visible { color: var(--text-action-default); }
 
   /* Below 960px: one card per use case, its actions as chips. */
   @media (max-width: 959px) {
-    .mx-table thead, .mx-meta, .mx-group { display: none; }
+    .mx-table thead { display: none; }
     .mx-table, .mx-cases { display: block; }
     .mx-cases tr { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-md); padding: var(--card-pad-block) var(--card-inset); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-    .mx-cases tr:nth-child(2) { box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default), inset 0 var(--hair) 0 var(--border-neutral-strong); }
+    .mx-cases tr:first-child { box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default), inset 0 var(--hair) 0 var(--border-neutral-strong); }
     .mx-case { flex-basis: 100%; margin-bottom: var(--spacing-gap-text-sm); }
     .mx-cell { display: none; }
     .mx-cell.on { display: inline-flex; }
@@ -114,7 +93,7 @@ const cols = W.actions.length + 1;
     .mx-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-action-default); background: var(--surface-action-washed); }
   }
 
-  /* 960px and up: the table. Label column 4 of 12 columns, each action 8/5 of a column. */
+  /* 960px and up: the table. Use case column a third of the width, the five actions share the rest. */
   @media (min-width: 960px) {
     .mx { border-top: 0; }
     .mx-defs { display: none; }
@@ -122,17 +101,19 @@ const cols = W.actions.length + 1;
     .mx-corner { width: calc(100% / 3); }
     .mx-table th, .mx-table td { border-top: var(--hair) solid var(--border-neutral-default); border-left: var(--hair) solid var(--border-neutral-default); }
     .mx-table tr > :first-child { border-left: 0; }
-    .mx-corner, .mx-act { vertical-align: bottom; padding: var(--card-pad-block) var(--card-inset); }
+    /* Head: each action as a small text block, name, who, what it does, top aligned. */
+    .mx-corner { vertical-align: bottom; padding: var(--card-pad-block) var(--card-inset); }
     .mx-corner .overline { color: var(--text-neutral-subtle); }
-    .mx-act { text-align: center; }
-    /* Group label rows (Who does it, Used in): a shaded strip with a small overline. */
-    .mx-group th { padding: var(--spacing-gap-text-lg) var(--card-inset); background: var(--surface-neutral-page-shade); }
-    .mx-group .overline { color: var(--text-neutral-subtle); }
-    .mx-rowhead { padding: 0 var(--card-inset); height: 56px; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
-    .mx-desc .mx-rowhead { vertical-align: top; padding-top: var(--spacing-padding-container-sm); }
-    .mx-desc .mx-text { vertical-align: top; text-align: center; padding: var(--spacing-padding-container-sm) var(--card-inset); }
+    .mx-act { vertical-align: top; padding: var(--card-pad-block) var(--spacing-padding-container-sm); }
+    .mx-act > span { display: block; }
+    .mx-act .mx-who { margin-top: 2px; }
+    .mx-act .mx-text { margin-top: var(--spacing-gap-text-lg); font-size: 14px; }
+    /* The head sits on a stronger line, so the grid below reads as its own block. */
+    .mx-table thead th { border-bottom: var(--hair) solid var(--border-neutral-strong); }
+    /* Body: one row per use case, a calm grid of checks; cells with a check get a washed blue fill. */
     .mx-case { padding: 0 var(--card-inset); height: 64px; }
-    .mx-cell { text-align: center; vertical-align: middle; }
+    .mx-cell { vertical-align: middle; }
+    .mx-cell.on { background: var(--surface-action-washed); }
     .mx-chip { display: none; }
   }
 </style>
