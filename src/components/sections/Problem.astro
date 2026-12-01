@@ -6,7 +6,7 @@
  * (scripts/problem-anim.ts adds .is-live); without JS or with reduced motion they stand still and still read.
  *  waste:    handover tickets (icon, name, minutes) scroll up without end.
  *  hybrid:   Office and Home; the employee and IT keep swapping places, so they are never in the office together.
- *  sites:    many sites running off the stage, one IT; sites light up red with a ripple, one after another.
+ *  sites:    a road map with named towns running off the stage, IT at headquarters; towns light up red with a ripple.
  *  offhours: a big clock, Saturday 06:12 and rolling on, with "Service desk closed".
  * A picture at public/images/problem/<key>.jpg (waste, hybrid, sites, offhours) replaces a showcase once it exists.
  * Information cards, not links: no hover state. Typical examples, not customer data.
@@ -22,12 +22,22 @@ const icon: Record<string, string> = {
   swap: handoverIcons.swap, onboarding: solutionIcons.onboarding, pickup: handoverIcons.pickup,
   return: handoverIcons.return, validity: handoverIcons.validity,
 };
-// Many sites: a loose grid of sites over a map larger than the stage (the edges run out of view), IT in the middle.
-const IT = { x: 48, y: 50 };
-const cols = [6, 20, 34, 48, 62, 76, 90], rows = [18, 50, 82];
-const sites = rows.flatMap((y, r) => cols.map((x, c) => ({ x: x + ((r + c) % 2 ? 3 : -3), y: y + (c % 3 - 1) * 5 })))
-  .filter((pt) => Math.abs(pt.x - IT.x) > 6 || Math.abs(pt.y - IT.y) > 10);
-const waiting = new Set([2, 9, 15]); // still frame: a few sites with a request
+// Many sites: a small road map larger than the stage (the edges run out of view): IT at headquarters in the middle,
+// named towns around it joined by roads, a river across. Positions in % of the map.
+const IT = { x: 54, y: 46 };
+const sites = [
+  { x: 33, y: 30, name: 'Linz' }, { x: 20, y: 44, name: 'Wels' }, { x: 9, y: 62, name: 'Salzburg' },
+  { x: 47, y: 15, name: 'Krems' }, { x: 74, y: 30, name: 'Tulln' }, { x: 79, y: 60, name: 'Eisenstadt' },
+  { x: 63, y: 78, name: 'Graz' }, { x: 40, y: 72, name: 'Steyr' }, { x: 24, y: 86, name: 'Villach' },
+  { x: 91, y: 40, name: 'Bratislava' },
+];
+// Roads: every town to headquarters, plus a few between neighbours.
+const roads = [
+  ...sites.map((s) => [IT, s]),
+  [sites[0], sites[1]], [sites[1], sites[2]], [sites[7], sites[8]], [sites[6], sites[8]], [sites[4], sites[9]],
+].map(([a, b]) => `M${a.x} ${a.y}L${b.x} ${b.y}`).join('');
+const river = 'M-2 22C14 26 24 18 36 22S52 34 62 30 82 20 102 26';
+const waiting = new Set([1, 6, 9]); // still frame: a few sites with a request
 const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
 ---
 <Section id="problem" title={p.title} intro={p.intro} class="section--problem">
@@ -62,7 +72,17 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
 
           {!photo(c.icon) && c.icon === 'sites' && (
             <div class="m-map" data-show="sites">
-              {sites.map((pt, k) => <span class:list={['m-s', { 'is-req': waiting.has(k) }]} data-site style={`--x:${pt.x};--y:${pt.y}`}></span>)}
+              <svg class="m-roads" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path class="m-river" d={river} />
+                <path class="m-road-case" d={roads} />
+                <path class="m-road" d={roads} />
+              </svg>
+              {sites.map((pt, k) => (
+                <span class="m-place" style={`--x:${pt.x};--y:${pt.y}`}>
+                  <span class:list={['m-s', { 'is-req': waiting.has(k) }]} data-site></span>
+                  <span class="m-name">{pt.name}</span>
+                </span>
+              ))}
               <span class="m-it" style={`--x:${IT.x};--y:${IT.y}`}>{v.sites.it}</span>
             </div>
           )}
@@ -96,8 +116,8 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
   .pb-body h3 { margin: 0; }
   .pb-body p { color: var(--text-neutral-subtle); }
 
-  /* Grey stage, same height in every card; the showcase may run past its edges, the stage clips it. */
-  .pb-vis { position: relative; display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
+  /* Light grey stage, same height in every card; the showcase may run past its edges, the stage clips it. */
+  .pb-vis { position: relative; display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-50); overflow: hidden; }
   /* A generated picture at public/images/problem/<key>.jpg replaces the showcase and fills the stage. */
   .pb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pb-vis svg { fill: currentColor; }
@@ -131,8 +151,16 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
 
   /* ---------- Many sites: one IT, requests everywhere ---------- */
   .m-map { position: absolute; inset: -14% -18%; }
-  .m-s, .m-it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
-  .m-s { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  /* The map underneath: a river and roads (a white road with a grey edge), lines stay crisp at any stage size. */
+  .m-roads { position: absolute; inset: 0; width: 100%; height: 100%; fill: none !important; }
+  .m-roads path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .m-river { stroke: var(--primary-100); stroke-width: 10px; }
+  .m-road-case { stroke: var(--neutral-200); stroke-width: 5px; }
+  .m-road { stroke: var(--surface-neutral-default); stroke-width: 3px; }
+  .m-place, .m-it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+  .m-place { width: 0; height: 0; }
+  .m-name { position: absolute; left: 12px; top: -8px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--text-neutral-subtle); text-shadow: 0 0 3px var(--neutral-50), 0 0 3px var(--neutral-50); }
+  .m-s { position: absolute; width: 14px; height: 14px; left: -7px; top: -7px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
   .m-s.is-req, .m-s.is-ping { background: var(--error-500); box-shadow: none; }
   .m-s::before, .m-s::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1.5px var(--error-500); opacity: 0; pointer-events: none; }
   .m-s.is-ping::before { animation: m-ping 1400ms var(--ease-out); }
