@@ -90,6 +90,10 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
     :global(.js) .tl .tl-pt { transition: background-color var(--dur-fast) var(--ease) calc(var(--start) + (var(--from) - 1) * var(--step)), box-shadow var(--dur-fast) var(--ease) calc(var(--start) + (var(--from) - 1) * var(--step)); }
     :global(.js) .tl .tl-ruler li { transition: color var(--dur-fast) var(--ease) calc(var(--start) + var(--w) * var(--step)); }
     :global(.js) .tl.is-visible .tl-run { transform: none; }
+    /* Once the run has reached the end, the staggered delays are dropped: a week number or point that stops being
+       hovered goes back at once, with no delayed fade. */
+    :global(.js) .tl.is-settled .tl-ruler li { transition: none; }
+    :global(.js) .tl.is-settled .tl-pt { transition: transform var(--dur-fast) var(--ease); }
     :global(.js) .tl.is-visible .tl-end { transform: none; }
     @media (min-width: 960px) { :global(.js) .tl .tl-run { transform: scaleX(0); } :global(.js) .tl.is-visible .tl-run { transform: none; } }
   }
@@ -123,3 +127,12 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
     .tl-phase:is(:hover, :focus-visible) h3 { color: var(--text-action-default); font-weight: 600; }
   }
 </style>
+
+<script>
+  // The go live square appears last; when its transition ends the timeline is settled (see the CSS above).
+  document.querySelectorAll<HTMLElement>('.tl').forEach((tl) => {
+    const settle = () => tl.classList.add('is-settled');
+    tl.querySelector('.tl-end')?.addEventListener('transitionend', settle, { once: true });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settle();
+  });
+</script>
