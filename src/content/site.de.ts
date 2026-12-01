@@ -1256,7 +1256,7 @@ export const de: SiteContent = {
     title: 'Planen Sie Ihren ersten Spind-Standort in einem Gespräch',
     intro: 'Zeigen Sie uns Ihre Standorte und Geräte, und in 30 Minuten zeigen wir Ihnen, wie Spind passt und was ein Pilot braucht.',
     form: {
-      name: 'Name',
+      name: 'Vollständiger Name',
       company: 'Unternehmen',
       email: 'Geschäftliche E-Mail',
       sites: 'Anzahl der Standorte',
@@ -1297,7 +1297,7 @@ export const de: SiteContent = {
     form: {
       company: 'Firma',
       website: 'Website',
-      name: 'Ansprechperson',
+      name: 'Vollständiger Name',
       email: 'Geschäftliche E-Mail',
       countries: 'Länder, in denen Sie arbeiten',
       types: 'Was Sie anbieten',

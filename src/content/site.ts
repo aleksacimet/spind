@@ -1383,7 +1383,7 @@ const en = {
     title: 'Plan your first Spind site in one call',
     intro: 'Show us your sites and devices, and in 30 minutes we will show you how Spind fits and what a pilot needs.',
     form: {
-      name: 'Name',
+      name: 'Full name',
       company: 'Company',
       email: 'Work email',
       sites: 'Number of sites',
@@ -1426,7 +1426,7 @@ const en = {
     form: {
       company: 'Company',
       website: 'Website',
-      name: 'Contact person',
+      name: 'Full name',
       email: 'Work email',
       countries: 'Countries you work in',
       types: 'What you offer',
