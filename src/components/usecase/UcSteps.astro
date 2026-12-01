@@ -1,37 +1,19 @@
 ---
 /**
- * Use case "How it works": four step cards read as one sequence. Each card opens with its number in a Signal blue
- * square on a track line that runs on to the next card (the line stops after the last), then who does the step
- * (a small icon tile and the role in blue caps), and at the bottom the title and one line, so the titles line up
- * across the row. Under the steps: the inline expert banner (ExpertBanner). One component for every use case page.
+ * Use case "How it works": four step cards. Each opens with its number in a Signal blue square, then the title and
+ * one line, all aligned to the top so the titles sit on one line across the row. Under the steps: the inline expert banner (ExpertBanner). One component for every use case page.
  * Information only, no hover.
  */
 import Section from '../Section.astro';
 import ExpertBanner from '../ExpertBanner.astro';
-import { getContent } from '../../content/site';
 interface Props { title: string; steps: { role: string; title: string; text: string }[] }
 const { title, steps } = Astro.props;
-const S = getContent(Astro.currentLocale).solutions;
-/** Who does the step: 22×22 line icons. */
-const roleIcon: Record<string, string> = {
-  employee: 'M11 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-3.5 2.6-6 6-6s6 2.5 6 6',
-  it: 'M3 4h16v11H3zM8 19h6M11 15v4',
-  spind: 'M5 2.5h12v17H5zM5 9h12M5 14h12M9 5.75h4M9 11.5h4M9 16.75h4',
-  partner: 'M2 6h11v9H2zM13 9h4l3 3v3h-7zM5 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M14 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
-};
 ---
 <Section id="flow" title={title}>
   <ol class="tiles flow" role="list">
     {steps.map((st, i) => (
       <li class:list={['tile', 'step', { 'step--last': i === steps.length - 1 }]} data-reveal="drawer" style={`--d:${i * 90}ms`}>
-        <div class="step-rail" aria-hidden="true">
-          <span class="step-num tabular">{String(i + 1).padStart(2, '0')}</span>
-          <span class="step-line"></span>
-        </div>
-        <p class="step-who">
-          <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d={roleIcon[st.role] ?? roleIcon.spind} /></svg></span>
-          <span class="overline step-role">{S.roles[st.role]}</span>
-        </p>
+        <span class="step-num tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <div class="title-body step-copy">
           <h3>{st.title}</h3>
           <p>{st.text}</p>
@@ -44,26 +26,12 @@ const roleIcon: Record<string, string> = {
 
 <style>
   .flow { grid-auto-rows: auto; }
-  .step { grid-column: 1 / -1; grid-row: auto; min-height: 0; display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-md); }
+  /* Number on top, title and text right under it: titles line up across the row however long the text is;
+     a shorter card simply leaves room at its bottom. */
+  .step { grid-column: 1 / -1; grid-row: auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--spacing-gap-general-object-lg); }
   .step h3 { margin: 0; }
-
-  /* Number square on the track: the line runs from the square to the card's right edge (into the next card). */
-  .step-rail { display: flex; align-items: center; margin-right: calc(var(--card-inset) * -1); }
-  .step-num { flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: var(--surface-action-default); color: var(--neutral-white); font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; }
-  .step-line { flex: 1; height: 0; border-top: 1.5px dashed var(--border-neutral-strong); margin-left: var(--spacing-gap-text-lg); }
-  .step--last .step-line { visibility: hidden; }
-
-  .step-who { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); margin-top: var(--spacing-gap-text-lg); }
-  .step-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; background: var(--surface-action-washed); }
-  .step-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .step-ic svg path { vector-effect: non-scaling-stroke; }
-  .step-role { color: var(--text-action-default); }
-  .step-copy { margin-top: auto; padding-top: var(--spacing-gap-general-object-lg); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .step-num { display: grid; place-items: center; width: 44px; height: 44px; background: var(--surface-action-default); color: var(--neutral-white); font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; }
   .step-copy p { color: var(--text-neutral-body); }
-
-  /* Phones: one card per row, so no track line; two per row (tablet): the line stops at the end of each row. */
-  @media (max-width: 639px) { .step-line { visibility: hidden; } }
-  @media (min-width: 640px) and (max-width: 959px) { .step:nth-child(2n) .step-line { visibility: hidden; } }
   @media (min-width: 640px) { .step { grid-column: span 4; } }
-  @media (min-width: 960px) { .step { grid-column: span 3; min-height: 300px; } }
+  @media (min-width: 960px) { .step { grid-column: span 3; } }
 </style>

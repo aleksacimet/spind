@@ -22,8 +22,8 @@ export const de: SiteContent = {
           {
             title: 'Spind Locker',
             items: [
-              { label: 'So funktioniert es', text: 'Anfragen, ausweisen, öffnen', href: '#how-it-works' },
               { label: 'Module und Größen', text: 'Klein starten, mitwachsen', href: '/locker', icon: 'modules' },
+              { label: 'Partner werden', text: 'Mit Spind in Ihrer Region arbeiten', href: '/partners', icon: 'partners' },
             ],
           },
           {
@@ -534,8 +534,7 @@ export const de: SiteContent = {
       { title: 'Lösch-Partner', text: 'Löscht zurückgegebene Geräte mit zertifizierter Datenlöschung.' },
       { title: 'Logistik-Partner', text: 'Bringt Geräte zwischen Lieferanten, Standorten und Lockern.' },
     ],
-    partnerAskTitle: 'Schreiben Sie uns in wenigen Zeilen',
-    partnerAsk: ['Wer Sie sind und in welchen Ländern Sie arbeiten', 'Welche dieser Services Sie anbieten', 'Ob sich Ihr System per API mit unserem verbinden lässt'],
+    partnerBand: 'Eines davon ist Ihr Geschäft? Erzählen Sie uns in einem kurzen Formular davon.',
     partnerCta: 'Als Partner bewerben',
     faqTitle: 'Fragen zur Integration',
     faq: [

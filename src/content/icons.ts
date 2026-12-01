@@ -22,6 +22,7 @@ export const productIcons: Record<string, string> = {
   integrations: 'M8 3v4M14 3v4M6 7h10v4a5 5 0 0 1-10 0zM11 16v3',
   security: 'M11 2.5l7 3v5.5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5V5.5zM8 11l2 2 4-4',
   lifecycle: 'M18 11a7 7 0 0 1-12.5 4.3M4 11A7 7 0 0 1 16.5 6.7M16.5 3v3.7h-3.7M5.5 19v-3.7h3.7',
+  partners: 'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 4.5a3 3 0 0 1 0 5.5M17 13.8c1.8.6 3 2.5 3 5.2',
 };
 /** Integration icons (same 22px line style). */
 /** Problem section (Touchpoints for one faulty device). */

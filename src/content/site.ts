@@ -62,8 +62,8 @@ const en = {
           {
             title: 'Spind locker',
             items: [
-              { label: 'How it works', text: 'Request, identify, open, logged', href: '#how-it-works' },
               { label: 'Modules and sizes', text: 'Start with one, grow as you go', href: '/locker', icon: 'modules' },
+              { label: 'Become a partner', text: 'Work with Spind in your region', href: '/partners', icon: 'partners' },
             ],
           },
           {
@@ -641,8 +641,7 @@ const en = {
       { title: 'Erase partner', text: 'Wipes returned devices with certified data erasure.' },
       { title: 'Logistics partner', text: 'Moves devices between suppliers, sites and lockers.' },
     ],
-    partnerAskTitle: 'Tell us in a few lines',
-    partnerAsk: ['Who you are and in which countries you work', 'Which of these services you offer', 'Whether your system can connect to ours by API'],
+    partnerBand: 'One of these is your business? Tell us about it in a short form.',
     partnerCta: 'Apply as a partner',
     faqTitle: 'Integration questions',
     faq: [

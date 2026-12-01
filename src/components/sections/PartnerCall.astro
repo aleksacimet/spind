@@ -1,61 +1,64 @@
 ---
 /**
  * Integrations "We are looking for partners worldwide" (Pera, 2026-11-27): Spind builds a partner ecosystem so clients
- * can get device as a service at every site, worldwide. Left: what to tell us and the apply button (to the
- * application form on /partners). Right: the six partner types as a ruled list.
- * Only the button is clickable, so only the button has a hover.
+ * can get device as a service at every site, worldwide. The six partner types as cards (icon tile, number, name, one
+ * line), three per row on desktop, two on tablets, one on phones; under them a dark band with one line and the yellow
+ * apply button (to the application form on /partners). Only the button is clickable, so only the button has a hover.
  */
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
+import { anyIcon } from '../../content/icons';
 import { lp } from '../../i18n';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const href = lp(Astro.currentLocale, '/partners');
+/** Icons in the order of partnerTypes: field service, reseller, service, staging, erase, logistics. */
+const icons = ['filling', 'hr', 'service', 'supplier', 'shield', 'logistics'];
 ---
 <Section id="partners" title={P.partnerTitle}>
-  <div class="pc" data-reveal="drawer">
-    <div class="pc-main">
-      <div class="pc-ask">
-        <p class="overline">{P.partnerAskTitle}</p>
-        <ol class="pc-ask-list" role="list">
-          {P.partnerAsk.map((a, i) => <li><span class="pc-n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{a}</li>)}
-        </ol>
-      </div>
-      <a class="btn btn--cta pc-btn" href={href}>{P.partnerCta}<span class="arrow" aria-hidden="true">→</span></a>
-    </div>
+  <div class="pc">
     <ul class="pc-types" role="list">
-      {P.partnerTypes.map((p) => (
-        <li class="pc-type">
-          <span class="pc-sq" aria-hidden="true"></span>
-          <span class="pc-txt"><span class="pc-name">{p.title}</span><span class="pc-text">{p.text}</span></span>
+      {P.partnerTypes.map((p, i) => (
+        <li class="pc-type" data-reveal="drawer" style={`--d:${i * 60}ms`}>
+          <div class="pc-top">
+            <span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 22 22" width="24" height="24"><path d={anyIcon(icons[i] ?? 'partners')} /></svg></span>
+            <span class="pc-n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <div class="title-body">
+            <h3 class="pc-name">{p.title}</h3>
+            <p class="pc-text">{p.text}</p>
+          </div>
         </li>
       ))}
     </ul>
+    <div class="pc-band" data-surface="dark" data-reveal="drawer" style="--d:200ms">
+      <p class="pc-band-t">{P.partnerBand}</p>
+      <a class="btn btn--cta pc-btn" href={href}>{P.partnerCta}<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </div>
 </Section>
 
 <style>
-  .pc { margin-inline: calc(var(--inset) * -1); display: grid; background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); }
-  .pc-main { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
-  .pc-ask { display: grid; gap: var(--spacing-gap-text-lg); }
-  .pc-ask .overline { color: var(--text-neutral-subtle); }
-  .pc-ask-list { display: grid; gap: var(--spacing-gap-text-md); }
-  .pc-ask-list li { display: flex; gap: var(--spacing-gap-text-lg); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
-  .pc-n { font-family: var(--font-mono); font-size: 12px; line-height: 24px; color: var(--text-action-default); }
-  .pc-btn { align-self: flex-start; margin-top: auto; }
-  .pc-types { display: grid; box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
-  .pc-type { display: flex; gap: var(--spacing-gap-text-lg); padding: var(--spacing-padding-container-sm) var(--card-inset); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-  .pc-type:last-child { box-shadow: none; }
-  .pc-sq { flex: none; width: 8px; height: 8px; margin-top: 8px; background: var(--surface-action-default); }
-  .pc-txt { display: grid; gap: 2px; }
-  .pc-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); }
-  .pc-text { color: var(--text-neutral-subtle); }
+  .pc { margin-inline: calc(var(--inset) * -1); }
+  /* Cards on one white surface, hairlines between (top and left lines, clipped at the outer edge). */
+  .pc-types { display: grid; grid-template-columns: 1fr; background: var(--surface-neutral-default); clip-path: inset(0 0 0 var(--hair)); border-top: var(--hair) solid var(--border-neutral-default); }
+  .pc-type { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default), inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
+  .pc-top { display: flex; align-items: center; justify-content: space-between; }
+  .pc-ic { display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface-action-washed); }
+  .pc-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+  .pc-ic svg path { vector-effect: non-scaling-stroke; }
+  .pc-n { font-family: var(--font-mono); font-size: 13px; line-height: 16px; color: var(--text-neutral-subtle); }
+  .pc-name { margin: 0; font-size: 18px; line-height: 24px; }
+  .pc-text { color: var(--text-neutral-body); }
+
+  /* Dark band under the cards: one line and the yellow apply button. */
+  .pc-band { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-darkest); }
+  .pc-band-t { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-onsurface); }
+  @media (min-width: 640px) {
+    .pc-types { grid-template-columns: repeat(2, 1fr); }
+    .pc-band { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
   @media (min-width: 960px) {
-    .pc { grid-template-columns: 5fr 7fr; }
-    .pc-main { padding-block: var(--spacing-padding-container-md); }
-    .pc-types { grid-template-columns: 1fr 1fr; box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
-    .pc-type { padding-block: var(--spacing-padding-container-md); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-    .pc-type:nth-child(even) { box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default), inset var(--hair) 0 0 var(--border-neutral-default); }
-    .pc-type:nth-last-child(-n + 2) { box-shadow: none; }
-    .pc-type:nth-last-child(1):nth-child(even) { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
+    .pc-types { grid-template-columns: repeat(3, 1fr); }
+    .pc-type { min-height: 220px; }
   }
 </style>

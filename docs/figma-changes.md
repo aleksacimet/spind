@@ -668,3 +668,9 @@ Everything below was built. Website-only details:
 - 2026-12-01 · Built in code: home Integrations dark card: the fill-up animation of the Spind mark is removed; the mark is always filled (yellow) and the yellow signals keep flowing along the lines into it without pause (3.6 s, 600 ms apart). Figma still to update.
 - 2026-12-01 · Built in code: home "Learn about our solution": "Learn more" is underlined only on card hover or keyboard focus (with the arrow); no underline at rest. Touch screens keep the underline. Figma still to update.
 - 2026-12-01 · Built in code: contact page (EN and DE) shows no "Book a call" buttons: not in the header, the phone menu or the footer (the footer keeps its title and line). Figma still to update.
+- 2026-12-01 · Built in code (EN and DE):
+  - Navigation Product > Spind locker: "How it works" removed, "Become a partner" added (to /partners, new partners icon; DE "Partner werden"). The footer Product list follows. Menu icons are grey (grey tile, grey line icon) at rest and turn blue (washed blue tile, blue icon) on hover or focus.
+  - Integrations "We are looking for partners worldwide" redesigned: the "Tell us in a few lines" column is gone. The six partner types are cards (blue icon tile, number 01–06, name, one line), three per row, two on tablets, one on phones; under them a dark band "One of these is your business? Tell us about it in a short form." with the yellow "Apply as a partner".
+  - Use case "How it works": the dashed track lines and the role labels with icons are gone. Each card: blue number square, then title and text right under it, aligned to the top so the titles sit on one line (shorter cards leave space at the bottom).
+  - Every checkmark is a green square (Green/500) with a white check (Check.astro and the home Problem "IT on site" flags).
+  - Figma still to update.

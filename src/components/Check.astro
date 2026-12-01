@@ -1,6 +1,6 @@
 ---
 /**
- * The site's one checkmark: a Signal blue square with a white check (straight strokes). The cell or row it sits
+ * The site's one checkmark: a green square (checkbox) with a white check (straight strokes). The cell or row it sits
  * in keeps no fill of its own. size = the square's edge in px.
  */
 interface Props { size?: number; class?: string }
@@ -9,7 +9,7 @@ const { size = 24, class: cls } = Astro.props;
 <span class:list={['ck', cls]} style={`--ck:${size}px`} aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M5.5 11.5l3.8 3.8 7.2-8" /></svg></span>
 
 <style>
-  .ck { flex: none; display: inline-grid; place-items: center; width: var(--ck); height: var(--ck); background: var(--surface-action-default); vertical-align: middle; }
+  .ck { flex: none; display: inline-grid; place-items: center; width: var(--ck); height: var(--ck); background: var(--success-500); vertical-align: middle; }
   .ck svg { width: 72%; height: 72%; fill: none; stroke: var(--neutral-white); stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; }
   .ck svg path { vector-effect: non-scaling-stroke; }
 </style>

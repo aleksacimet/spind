@@ -293,10 +293,12 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
     padding: 12px calc(var(--inset) - 8px); /* 8px list + this = icons on the inset line */
     text-decoration: none;
   }
-  /* Same icon tile as the "More of the product" cards: 48px washed square, blue line icon; the icon stays still on hover. */
-  .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur-fast) var(--ease); }
+  /* Icon tile, 48px: grey tile and grey icon at rest; on hover or focus the tile turns washed blue and the icon blue. */
+  .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--neutral-100); transition: background-color var(--dur-fast) var(--ease); }
   .dd-icon svg :is(path, circle, line, rect) { vector-effect: non-scaling-stroke; }
-  .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
+  .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-neutral-subtle, #8A94A3); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
+  .dd-link:is(:hover, :focus-visible) .dd-icon { background: var(--surface-action-washed); }
+  .dd-link:is(:hover, :focus-visible) .dd-icon svg { stroke: var(--icon-action-default); }
   /* Hover: no fill. The name turns blue and a blue arrow fades in on the right. */
   /* The arrow sits in the item's right padding, so it never takes room from the name or the subtitle. */
   .dd-link { position: relative; }
