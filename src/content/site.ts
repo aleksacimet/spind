@@ -189,14 +189,58 @@ const en = {
       { icon: 'offhours', title: 'Off-hours', text: 'Devices break at 6 am and on weekends, not 9 to 5' },
     ],
     /**
-     * Small snapshots on the grey stage of each card (Rippling-style: a concrete example instead of an icon).
+     * Small animated snapshots on the grey stage of each card (Rippling-style: a concrete example instead of an icon).
+     * Each plays a short story in a loop while on screen; the markup is the story's last frame (no JS, reduced motion).
      * Typical examples, not customer data.
+     *  waste:    today's projects get pushed out by handovers; the meter adds up the minutes.
+     *  hybrid:   a scheduler looks for a day both are on site, this week and next, and finds none.
+     *  sites:    requests come in from every site; IT drives from headquarters to one of them.
+     *  offhours: Saturday 06:12, a laptop won't start; the shift starts at 6:30, the desk opens on Monday.
+     * Time formats: {h} hours, {m} minutes; {n} a count.
      */
     vis: {
-      waste: { label: 'Senior IT hours on handovers', total: '6 h 10 min this week', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], hours: [1.5, 0.8, 1.7, 1.2, 1] },
-      hybrid: { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], rows: [{ who: 'Employee', on: [1, 0, 0, 1, 0] }, { who: 'IT', on: [0, 1, 1, 0, 0] }], note: 'No day in common' },
-      sites: { label: 'IT on site', rows: [['Headquarters', true], ['Branch Graz', false], ['Branch Linz', false], ['Warehouse', false]] as [string, boolean][] },
-      offhours: { time: '06:12', title: 'Laptop won\u2019t start', who: 'Field technician, shift starts at 6:30', note: 'Service desk opens at 9:00' },
+      waste: {
+        label: 'Senior engineer \u00b7 today',
+        projects: ['Network upgrade', 'Security audit', 'Cloud migration'],
+        project: 'Project',
+        postponed: 'Postponed',
+        handovers: [{ title: 'New starter laptop', min: 50 }, { title: 'Phone swap', min: 35 }, { title: 'Laptop return', min: 50 }],
+        total: 'On handovers today',
+        fmt: { hm: '{h} h {m} min', h: '{h} h', m: '{m} min' },
+      },
+      hybrid: {
+        label: 'Handover day',
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        who: ['Employee', 'IT'],
+        weeks: [
+          { name: 'This week', on: [[1, 0, 0, 1, 0], [0, 1, 1, 0, 0]] },
+          { name: 'Next week', on: [[0, 1, 0, 0, 1], [1, 0, 1, 1, 0]] },
+        ],
+        searching: 'Searching',
+        note: 'No day in common',
+      },
+      sites: {
+        label: 'Sites',
+        waiting: '{n} waiting',
+        it: 'IT',
+        drive: '2 h drive',
+        /** x, y: position on the map in %; label: r (right) or b (below). Graz is where IT drives to. */
+        nodes: [
+          { key: 'hq', name: 'Headquarters', x: 15, y: 50, label: 'b' },
+          { key: 'linz', name: 'Linz', x: 52, y: 14, label: 'r' },
+          { key: 'graz', name: 'Graz', x: 86, y: 56, label: 'b' },
+          { key: 'store', name: 'Warehouse', x: 46, y: 86, label: 'r' },
+        ],
+      },
+      offhours: {
+        day: 'Sat',
+        time: '06:12',
+        end: '06:30',
+        title: 'Laptop won\u2019t start',
+        who: 'Field technician, shift starts at 6:30',
+        late: 'Shift started without a laptop',
+        note: 'Service desk opens Mon 9:00',
+      },
     },
   },
 

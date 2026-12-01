@@ -216,7 +216,7 @@ Do not include: any text, letters, numbers, flags or logos; real country outline
 
 ## Home page — "The problem" (four card pictures)
 
-Section title: *Device handovers don't fit how companies work today*. Four cards, two per row. Each card has a wide picture strip on top (today a grey stage with a small chart), then a title and one line. Once a file exists at the path below, it replaces the chart in that card automatically.
+Section title: *Device handovers don't fit how companies work today*. Four cards, two per row. Each card has a wide picture strip on top (today a grey stage with a small animated snapshot), then a title and one line. Once a file exists at the path below, it replaces the snapshot and its animation in that card automatically.
 
 | Files | Size to generate | How the site shows it |
 |---|---|---|
