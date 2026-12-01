@@ -115,20 +115,6 @@ export const de: SiteContent = {
   },
 
   /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
-  resources: {
-    title: 'Lernen Sie unsere Lösung kennen',
-    learnMore: 'Mehr erfahren',
-    prev: 'Zurück',
-    next: 'Weiter',
-    imagePlaceholder: 'Bild folgt',
-    items: [
-      { key: 'calculator', type: 'Rechner', title: 'So viel IT-Zeit spart Spind an Ihren Standorten', href: '/business-case' },
-      { key: 'stories', type: 'Fallstudien', title: 'Wie IT-Teams Übergaben mit Spind abwickeln', href: '/customers' },
-      { key: 'integrations', type: 'Leitfaden', title: 'Wie Spind sich mit Ihren Systemen und Partnern verbindet', href: '/integrations' },
-      { key: 'partners', type: 'Partnerprogramm', title: 'Werden Sie Spind-Partner in Ihrer Region', href: '/partners' },
-    ],
-  },
-
   useCasesHome: {
     title: 'Ein Locker für jede Geräteübergabe',
   },
@@ -160,7 +146,6 @@ export const de: SiteContent = {
 
   sectionLabels: {
     'use-cases': 'Anwendungsfälle',
-    resources: 'Ressourcen',
     partners: 'Partnerprogramm',
     problem: 'Das Problem',
     'how-it-works': 'So funktioniert es',

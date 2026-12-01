@@ -159,21 +159,6 @@ const en = {
     },
   },
 
-  /** Home "Resources": a carousel of guides and tools (sections/Resources.astro). Images are placeholders until supplied. */
-  resources: {
-    title: 'Learn about our solution',
-    learnMore: 'Learn more',
-    prev: 'Previous',
-    next: 'Next',
-    imagePlaceholder: 'Image to come',
-    items: [
-      { key: 'calculator', type: 'Calculator', title: 'See how much IT time Spind saves at your sites', href: '/business-case' },
-      { key: 'stories', type: 'Case studies', title: 'How IT teams run handovers with Spind', href: '/customers' },
-      { key: 'integrations', type: 'Guide', title: 'How Spind connects to your systems and partners', href: '/integrations' },
-      { key: 'partners', type: 'Partner programme', title: 'Become a Spind partner in your region', href: '/partners' },
-    ],
-  },
-
   /** Home "Use cases": every use case as a card with its picture (sections/UseCases.astro). */
   useCasesHome: {
     title: 'One locker for every device handover',
@@ -215,7 +200,6 @@ const en = {
   /** Drawer label strips (mono caps above each section), by section id. */
   sectionLabels: {
     'use-cases': 'Use cases',
-    resources: 'Resources',
     partners: 'Partner programme',
     problem: 'The problem',
     'how-it-works': 'How it works',

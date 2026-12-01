@@ -41,6 +41,13 @@ Every story page (/customers/<slug>, English and German) now reads like a full c
 - Story hero title: Display/Hero (56/64 on desktop, the home hero size) instead of Heading/H2, up to 1000px wide.
 - Use case "How it works with Spind" is now titled **Our framework** (German: Unser Framework); the label strip stays HOW IT WORKS. The step numbers sit in a square with a 1px Signal blue outline and heading-colour figures, no blue fill.
 
+### Home: "Learn about our solution" removed
+
+- The resources carousel (RESOURCES strip, "Learn about our solution" / "Lernen Sie unsere Lösung kennen", four cards: Calculator, Case studies, Guide, Partner programme, progress line and arrows) is gone from the home page, English and German. Go live is now followed directly by the FAQ.
+- It appeared nowhere else. Deleted: `sections/Resources.astro`, the `resources` copy and its section label in site.ts / site.de.ts, and PhotoSlot's dark tone (only those cards used it).
+- The four card images stay in `public/images/resources/` but nothing shows them now; they can be reused or deleted.
+- Figma: delete the Resources section from the home frame.
+
 ## Built in code only, Figma still to update (2026-11-27, round 10)
 
 ### Product section: one job per page, nothing repeated from the home page

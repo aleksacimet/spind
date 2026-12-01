@@ -4,7 +4,7 @@ Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, 
 
 **After generating:** save as JPG at the path given (or hand the files over in any size, PNG or JPG, and they get converted and placed). The site picks a file up automatically at that path on the next deploy; until then the placeholder stays.
 
-**Status (2026-12-01):** 11 of 12 placed. Still to generate: **11. Video** (`public/images/resources/video.jpg`) and the four home "The problem" pictures (**13–16**, `public/images/problem/`).
+**Status (2026-12-01):** 11 of 12 placed. Still to generate: the four home "The problem" pictures (**13–16**, `public/images/problem/`). The home Resources section was removed on 2026-12-01, so the Resources group (**7–12**) is no longer shown anywhere and needs nothing more.
 
 **Tips**
 - Generate 3–4 variants per prompt and pick the one where the locker looks most like the description (white, no handles, screen on the first module, blue light only on the open drawer).
@@ -16,7 +16,7 @@ Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, 
 |---|---|---|---|
 | Locker | `public/images/locker/{screen,badge,qr,light}.jpg` | 4:3, 2000 × 1500 | Whole image, framed on a grey stage, up to 560 × 420 px (Locker page, "What every Spind has on board") |
 | Roles | `public/images/roles/{employee,tenant}.jpg` | 4:3, 2400 × 1800 | Cropped to fill: about 1.15 : 1 on desktop, 1.4 : 1 on phones. Keep the subject in the middle 60 % of the width and 70 % of the height (Platform page, "Everyone sees only their own work") |
-| Resources | `public/images/resources/{checklist,calculator,stories,integrations,video,partners}.jpg` | 16:10, 1600 × 1000 | Top of each resource card, about 430 × 270 px, slight crop. Keep objects in the middle 70 % (home page, "Plan your Spind rollout") |
+| Resources | `public/images/resources/{checklist,calculator,stories,integrations,video,partners}.jpg` | 16:10, 1600 × 1000 | Not shown anymore: the home Resources section was removed on 2026-12-01 |
 
 ---
 

@@ -3,15 +3,14 @@
  * A photo, or until the file exists a placeholder that says which shot is needed: a light diagonal hatch on the grey
  * stage, a camera icon, "Photo to come" and the description (same placeholder as the Integrations partner photos).
  * src: public path checked at build time (photoIf). Fills its box (object-fit cover); the parent sets the size.
- * tone="dark": the placeholder on the dark surface (resources cards).
  */
 import { photoIf } from '../content/brand';
 import { ICON_VIEWBOX, miscIcons } from '../content/icons';
-interface Props { src: string; alt: string; label: string; class?: string; tone?: 'light' | 'dark'; eager?: boolean }
-const { src, alt, label, class: className = '', tone = 'light', eager = false } = Astro.props;
+interface Props { src: string; alt: string; label: string; class?: string; eager?: boolean }
+const { src, alt, label, class: className = '', eager = false } = Astro.props;
 const file = photoIf(src);
 ---
-<div class:list={['ps', `ps--${tone}`, className]}>
+<div class:list={['ps', className]}>
   {file
     ? <img src={file} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     : (
@@ -30,9 +29,4 @@ const file = photoIf(src);
   .ps-ph svg { fill: var(--icon-neutral-default); stroke: none; }
   .ps-ph .overline { color: var(--text-neutral-subtle); }
   .ps-text { max-width: 34ch; font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
-  .ps--dark { background: var(--ice-1100); }
-  .ps--dark .ps-ph { background: repeating-linear-gradient(135deg, transparent 0 14px, rgb(255 255 255 / 0.06) 14px 15px); }
-  .ps--dark .ps-ph svg { fill: var(--text-neutral-ondark); }
-  .ps--dark .ps-ph .overline { color: var(--text-neutral-ondark); }
-  .ps--dark .ps-text { color: var(--text-neutral-onsurface); }
 </style>
