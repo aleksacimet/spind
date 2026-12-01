@@ -4,6 +4,8 @@ Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, 
 
 **After generating:** save as JPG at the path given (or hand the files over in any size, PNG or JPG, and they get converted and placed). The site picks a file up automatically at that path on the next deploy; until then the placeholder stays.
 
+**Status (2026-12-01):** 11 of 12 placed. Still to generate: **11. Video** (`public/images/resources/video.jpg`).
+
 **Tips**
 - Generate 3–4 variants per prompt and pick the one where the locker looks most like the description (white, no handles, screen on the first module, blue light only on the open drawer).
 - Check hands, fingers, badges and phones closely; regenerate if anything is distorted.
