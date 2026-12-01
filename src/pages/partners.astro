@@ -1,8 +1,7 @@
 ---
 /**
  * Partner programme (/partners): partners worldwide apply to work with Spind (Pera, 2026-11-27). Dark band like the
- * contact page: left, title, intro, who we are looking for (the six partner types) and what happens next; right, the
- * application form. Linked from "We are looking for partners worldwide" on the Integrations page.
+ * contact page: left, label, title and intro; right, the application form. Linked from "We are looking for partners worldwide" on the Integrations page.
  */
 import Base from '../layouts/Base.astro';
 import PartnerForm from '../components/PartnerForm.astro';
@@ -10,7 +9,6 @@ import { getContent } from '../content/site';
 const locale = Astro.currentLocale ?? 'en';
 const t = getContent(locale);
 const P = t.partnerPage;
-const types = t.integrationsPage.partnerTypes;
 ---
 <Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
   <section id="partner-apply" class="section pa glow-band glow-band--page on-accent" data-hero aria-labelledby="pa-title">
@@ -21,18 +19,6 @@ const types = t.integrationsPage.partnerTypes;
           <p class="overline pa-label">{P.label}</p>
           <h1 id="pa-title" data-split>{P.title}</h1>
           <p class="pa-intro">{P.intro}</p>
-        </div>
-        <div class="pa-block">
-          <p class="overline">{P.typesTitle}</p>
-          <ul class="pa-types" role="list">
-            {types.map((p) => <li><span class="pa-sq" aria-hidden="true"></span><span><strong>{p.title}</strong><span class="pa-t">{p.text}</span></span></li>)}
-          </ul>
-        </div>
-        <div class="pa-block">
-          <p class="overline">{P.nextTitle}</p>
-          <ol class="pa-next" role="list">
-            {P.next.map((n, i) => <li><span class="pa-n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{n}</li>)}
-          </ol>
         </div>
       </div>
       <div class="pa-form" data-reveal="drawer">
@@ -50,16 +36,6 @@ const types = t.integrationsPage.partnerTypes;
   .pa-label { color: var(--text-action-ondark); }
   .pa-head h1 { font-size: var(--fs-page); line-height: var(--lh-page); letter-spacing: -0.03em; color: var(--text-neutral-onsurface); }
   .pa-intro { max-width: 440px; color: var(--text-neutral-ondark); }
-  .pa-block { display: grid; gap: var(--spacing-gap-general-object-md); }
-  .pa-block .overline { color: var(--text-neutral-placeholder-ondark); }
-  .pa-types { display: grid; gap: var(--spacing-gap-text-lg); }
-  .pa-types li { display: flex; gap: var(--spacing-gap-text-lg); }
-  .pa-types strong { display: block; font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-onsurface); }
-  .pa-t { display: block; font-size: 15px; line-height: var(--lh-body); color: var(--text-neutral-ondark); }
-  .pa-sq { flex: none; width: 8px; height: 8px; margin-top: 8px; background: var(--surface-cta-default); }
-  .pa-next { display: grid; gap: var(--spacing-gap-text-md); }
-  .pa-next li { display: flex; gap: var(--spacing-gap-text-lg); color: var(--text-neutral-ondark); }
-  .pa-n { font-family: var(--font-mono); font-size: 12px; line-height: 24px; color: var(--text-action-ondark); }
   @media (min-width: 960px) {
     .pa-grid { flex-direction: row; justify-content: space-between; gap: var(--spacing-gap-general-group-lg); }
     .pa-info { width: 440px; flex: none; }
