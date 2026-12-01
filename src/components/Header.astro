@@ -14,9 +14,7 @@ const t = getContent(locale ?? Astro.currentLocale);
 const home = locale === 'en' ? '/' : `/${locale}/`;
 import { href as resolve } from '../content/links';
 import { iconFor } from '../content/icons';
-import UseCaseVisual from './UseCaseVisual.astro';
 /** Slug of a use case link (/use-cases/<slug>), or '' for any other link. */
-const caseSlug = (h: string) => (h.startsWith('/use-cases/') ? h.slice('/use-cases/'.length) : '');
 import { switchPath, asLocale } from '../i18n';
 const prefix = locale === 'en' ? '' : `/${locale}`;
 const to = (h: string) => resolve(h, base, prefix);
@@ -50,10 +48,8 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
                     <ul role="list" class="dd-list">
                       {c.items.map((it) => (
                         <li>
-                          <a class:list={['dd-link', { 'dd-link--case': !!caseSlug(it.href) }]} href={to(it.href)} data-nav-item>
-                            {caseSlug(it.href)
-                              ? <UseCaseVisual slug={caseSlug(it.href)} class="dd-thumb" sizes="64px" />
-                              : <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>}
+                          <a class="dd-link" href={to(it.href)} data-nav-item>
+                            <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>
                             <span class="title-body">
                               <span class="dd-label">{it.label}</span>
                               <span class="dd-text">{it.text}</span>
@@ -127,8 +123,7 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
               <ul role="list" class="m-sub">
                 {g.columns.flatMap((c) => c.items).map((it) => (
                   <li>
-                    <a class:list={{ 'm-case': !!caseSlug(it.href) }} href={to(it.href)} data-menu-link>
-                      {caseSlug(it.href) && <UseCaseVisual slug={caseSlug(it.href)} class="m-thumb" sizes="56px" />}
+                    <a href={to(it.href)} data-menu-link>
                       <span class="m-tb">{it.label}<span>{it.text}</span></span>
                     </a>
                   </li>
@@ -300,15 +295,6 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .dd-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--surface-action-washed); transition: background-color var(--dur-fast) var(--ease); }
   .dd-icon svg :is(path, circle, line, rect) { vector-effect: non-scaling-stroke; }
   .dd-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-fast) var(--ease); }
-  /* Use case items: a small clay render of the use case (UseCaseVisual) in the icon's place, 64 × 48. It sits out of
-     the flow (the text keeps its place); on hover it grows to the item's left and top/bottom edges, 4px short of them. */
-  .dd-link--case { position: relative; padding-left: calc(var(--inset) - 8px + 64px + var(--spacing-gap-general-object-lg)); }
-  .dd-link--case :global(.dd-thumb) {
-    position: absolute; left: calc(var(--inset) - 8px); top: 12px; width: 64px; height: 48px; --ucv-zoom: 1.4;
-    transition: left var(--dur) var(--ease-out), top var(--dur) var(--ease-out), width var(--dur) var(--ease-out), height var(--dur) var(--ease-out);
-  }
-  .dd-link--case:is(:hover, :focus-visible) :global(.dd-thumb) { left: 4px; top: 4px; width: calc(64px + var(--inset) - 8px - 4px); height: calc(100% - 8px); }
-  @media (prefers-reduced-motion: reduce) { .dd-link--case :global(.dd-thumb) { transition: none; } }
   /* Hover: no fill. The name turns blue and a blue arrow fades in on the right. */
   /* The arrow sits in the item's right padding, so it never takes room from the name or the subtitle. */
   .dd-link { position: relative; }
@@ -440,8 +426,6 @@ const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code)
   .m-group .chev { width: 10px; height: 10px; }
   .m-sub { display: grid; padding: 0 0 var(--spacing-padding-container-sm); }
   .mobile-list .m-sub a { display: grid; gap: 0; padding: var(--spacing-padding-container-2xs) 0; border: 0; font-size: 18px; line-height: 24px; letter-spacing: 0; }
-  .mobile-list .m-sub a.m-case { grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: var(--spacing-gap-general-object-lg); }
-  .m-sub a :global(.m-thumb) { width: 56px; height: 56px; --ucv-zoom: 1.3; }
   .m-tb { display: grid; }
   .m-sub a .m-tb > span { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-body); }
   @media (prefers-reduced-motion: no-preference) {
