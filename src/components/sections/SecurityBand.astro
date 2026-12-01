@@ -2,7 +2,7 @@
 /** Security band: dark glow band with a label strip, title and a 2-column grid of icon items. One component, used wherever security is shown. */
 import DrawerHead from '../DrawerHead.astro';
 import { getContent } from '../../content/site';
-import { integrationIcons } from '../../content/icons';
+import { integrationIcons, ICON_VIEWBOX } from '../../content/icons';
 interface Props { locale?: string; id?: string; title: string; items: { key: string; title: string; text: string }[] }
 const { locale, id = 'security', title, items } = Astro.props;
 const t = getContent(locale ?? Astro.currentLocale);
@@ -16,7 +16,7 @@ const t = getContent(locale ?? Astro.currentLocale);
     <ul class="sec-grid" role="list">
       {items.map((s, i) => (
         <li class="sec-item glow-panel" data-reveal="drawer" style={`--d:${i * 80}ms`}>
-          <svg class="line-icon sec-ic" viewBox="0 0 22 22" width="28" height="28" aria-hidden="true"><path d={integrationIcons[s.key]} pathLength="1" /></svg>
+          <svg class="line-icon sec-ic" viewBox={ICON_VIEWBOX} width="28" height="28" aria-hidden="true"><path d={integrationIcons[s.key]} /></svg>
           <div class="title-body"><h3>{s.title}</h3><p>{s.text}</p></div>
         </li>
       ))}

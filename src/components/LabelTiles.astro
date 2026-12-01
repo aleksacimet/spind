@@ -6,7 +6,7 @@
  * span: desktop columns per tile (4 = three in a row, 3 = four in a row).
  */
 import StatusPill from './StatusPill.astro';
-import { integrationIcons } from '../content/icons';
+import { integrationIcons, ICON_VIEWBOX } from '../content/icons';
 import type { IntegrationStatus } from '../content/site';
 interface Item { label: string; title: string; text: string; key?: string; note?: string; chips?: string[]; status?: IntegrationStatus }
 interface Props { items: Item[]; accentFirst?: boolean; span?: number }
@@ -17,7 +17,7 @@ const { items, accentFirst = false, span = 4 } = Astro.props;
     <li class:list={['tile', 'lt-tile', { 'tile--accent': accentFirst && i === 0 }]} data-reveal="drawer" style={`--d:${i * 90}ms`}>
       <div class="lt-top">
         <p class="overline lt-label">{it.label}</p>
-        {it.key && <svg class="line-icon lt-icon" viewBox="0 0 22 22" width="24" height="24" aria-hidden="true"><path d={integrationIcons[it.key]} pathLength="1" /></svg>}
+        {it.key && <svg class="line-icon lt-icon" viewBox={ICON_VIEWBOX} width="24" height="24" aria-hidden="true"><path d={integrationIcons[it.key]} /></svg>}
       </div>
       <div class="title-body"><h3>{it.title}</h3><p>{it.text}</p></div>
       {it.chips && it.chips.length > 0 && <ul class="lt-chips" role="list">{it.chips.map((c) => <li>{c}</li>)}</ul>}

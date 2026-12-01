@@ -1,7 +1,7 @@
 /**
- * Real product logos that replace our line icons wherever that integration is shown (diagram, stages, home
+ * Real product logos that replace our icons wherever that integration is shown (diagram, stages, home
  * integrations, use case "What it connects to", workflows steps).
- * A logo is used only when its file exists in public/, checked at build time, so the line icon stays as a fallback.
+ * A logo is used only when its file exists in public/, checked at build time, so the icon stays as a fallback.
  * Microsoft Teams: drop the official SVG at public/images/logos/microsoft-teams.svg.
  */
 import { existsSync } from 'node:fs';

@@ -2,7 +2,7 @@
 import DrawerHead from '../../components/DrawerHead.astro';
 import Base from '../../layouts/Base.astro';
 import Quotes from '../../components/sections/Quotes.astro';
-import { solutionIcons, miscIcons } from '../../content/icons';
+import { solutionIcons, miscIcons, ICON_VIEWBOX } from '../../content/icons';
 import { getContent, showStories } from '../../content/site';
 import { lp } from '../../i18n';
 
@@ -46,7 +46,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
             <dt class="label">{c.facts.solutions}</dt>
             <dd><ul role="list" class="sol-links">
               {s.solutions.map((k) => (
-                <li><a href={lp(Astro.currentLocale, `/use-cases/${k}`)}><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d={solutionIcons[k]} /></svg></span>{sol(k).title}</a></li>
+                <li><a href={lp(Astro.currentLocale, `/use-cases/${k}`)}><span class="sol-ic" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={solutionIcons[k]} /></svg></span>{sol(k).title}</a></li>
               ))}
             </ul></dd>
           </div>
@@ -58,7 +58,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
         <figure class="big-quote" data-reveal="drawer">
           <blockquote><p>“{s.quote.text}”</p></blockquote>
           <figcaption>
-            <span class="q-photo" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={miscIcons.person} /></svg></span>
+            <span class="q-photo" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="22" height="22"><path d={miscIcons.person} /></svg></span>
             <span class="q-who"><strong>{s.quote.role}</strong><span>{c.exampleBadge}</span></span>
           </figcaption>
         </figure>
@@ -106,7 +106,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
   .sol-links { display: grid; gap: var(--spacing-gap-text-lg); margin-top: var(--spacing-gap-text-lg); }
   .sol-links a { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-lg); color: var(--text-action-default); text-decoration: none; }
   .sol-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  /* The use case's icon beside its name: 36px washed tile, blue line icon (same as the navigation). */
+  /* The use case's icon beside its name: 36px washed tile, blue icon (same as the navigation). */
   .sol-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
   .sol-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
   .text { display: grid; gap: var(--spacing-gap-general-section-md); max-width: 720px; }

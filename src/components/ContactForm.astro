@@ -1,5 +1,6 @@
 ---
 import { getContent, contact } from '../content/site';
+import { ICON_VIEWBOX, miscIcons } from '../content/icons';
 const t = getContent(Astro.currentLocale);
 const f = t.contact.form;
 // TODO: form endpoint not decided (Formspree or a Cloudflare Pages Function). Set PUBLIC_FORM_ENDPOINT in .env.
@@ -50,8 +51,8 @@ const action = endpoint || mailto;
       <div class="counter">
         <input id="cf-sites" name="sites" type="number" inputmode="numeric" min="1" step="1" placeholder={f.placeholders.sites} aria-describedby="cf-sites-err" data-counter />
         <span class="steps">
-          <button type="button" class="step" data-step="-1" aria-label={f.fewer} aria-controls="cf-sites"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" style="stroke-width: var(--icon-stroke)" vector-effect="non-scaling-stroke" /></svg></button>
-          <button type="button" class="step" data-step="1" aria-label={f.moreSites} aria-controls="cf-sites"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" style="stroke-width: var(--icon-stroke)" vector-effect="non-scaling-stroke" /></svg></button>
+          <button type="button" class="step" data-step="-1" aria-label={f.fewer} aria-controls="cf-sites"><svg viewBox={ICON_VIEWBOX} width="20" height="20" aria-hidden="true"><path d={miscIcons.expandMore} fill="currentColor" /></svg></button>
+          <button type="button" class="step" data-step="1" aria-label={f.moreSites} aria-controls="cf-sites"><svg viewBox={ICON_VIEWBOX} width="20" height="20" aria-hidden="true"><path d={miscIcons.expandLess} fill="currentColor" /></svg></button>
         </span>
       </div>
       <p class="err" id="cf-sites-err" aria-live="polite"></p>

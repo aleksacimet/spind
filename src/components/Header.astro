@@ -13,7 +13,7 @@ const { overlay = false, base = '', locale = 'en' } = Astro.props;
 const t = getContent(locale ?? Astro.currentLocale);
 const home = locale === 'en' ? '/' : `/${locale}/`;
 import { href as resolve } from '../content/links';
-import { iconFor } from '../content/icons';
+import { iconFor, ICON_VIEWBOX } from '../content/icons';
 /** Slug of a use case link (/use-cases/<slug>), or '' for any other link. */
 import { switchPath, asLocale } from '../i18n';
 const prefix = locale === 'en' ? '' : `/${locale}`;
@@ -51,7 +51,7 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
                       {c.items.map((it) => (
                         <li>
                           <a class="dd-link" href={to(it.href)} data-nav-item>
-                            <span class="dd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={iconFor(it)} pathLength="1" /></svg></span>
+                            <span class="dd-icon" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="22" height="22"><path d={iconFor(it)} /></svg></span>
                             <span class="title-body">
                               <span class="dd-label">{it.label}</span>
                               <span class="dd-text">{it.text}</span>
@@ -309,10 +309,11 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   .dd-arrow { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .dd-link:is(:hover, :focus-visible) .dd-arrow { opacity: 1; }
   .dd-link:is(:hover, :focus-visible) .dd-label { color: var(--text-action-default); }
-  .dd-label { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 22px; color: var(--text-neutral-headings); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color var(--dur-fast) var(--ease); }
+  /* Names and subtitles wrap instead of being cut off with an ellipsis (two lines at most; the 72px item holds them). */
+  .dd-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 22px; color: var(--text-neutral-headings); transition: color var(--dur-fast) var(--ease); }
   /* Menu items show only the name; the subtitle opens right under it (2px) on hover or focus. */
   .dd-link .title-body { min-width: 0; display: grid; grid-template-rows: auto 0fr; row-gap: 0; transition: grid-template-rows var(--dur-fast) var(--ease), row-gap var(--dur-fast) var(--ease); }
-  .dd-text { min-height: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0; font-size: 15px; line-height: 20px; color: var(--text-neutral-body); transition: opacity var(--dur-fast) var(--ease); }
+  .dd-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 0; overflow: hidden; opacity: 0; font-size: 15px; line-height: 20px; color: var(--text-neutral-body); transition: opacity var(--dur-fast) var(--ease); }
   .dd-link:is(:hover, :focus-visible) .title-body { grid-template-rows: auto 1fr; row-gap: 2px; }
   .dd-link:is(:hover, :focus-visible) .dd-text { opacity: 1; }
   @media (hover: none) { .dd-link .title-body { grid-template-rows: auto 1fr; row-gap: 2px; } .dd-text { opacity: 1; } }
@@ -328,6 +329,18 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   .dd-feature-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-onsurface); }
   .dd-feature-text { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-ondark); }
   .dd-feature .btn { margin-top: var(--spacing-gap-text-md); align-self: stretch; width: 100%; justify-content: center; } /* full card width */
+  /* Narrow desktops (960-1279px, columns 270-340px): a compact item (40px tile, tighter gap, 16px name that may take
+     two lines) and no hover subtitle, so nothing is cut off (German names are the longest); the dark card gets less
+     padding so its button fits. */
+  @media (min-width: 960px) and (max-width: 1279px) {
+    .dd-link { gap: var(--spacing-gap-text-lg); }
+    .dd-icon { width: 40px; height: 40px; }
+    .dd-icon svg { width: 22px; height: 22px; }
+    .dd-label { font-size: 16px; line-height: 20px; }
+    .dd-text { display: none; }
+    .dd-link .title-body, .dd-link:is(:hover, :focus-visible) .title-body { grid-template-rows: auto; row-gap: 0; }
+    .dd-feature.dd-feature { margin: var(--spacing-padding-container-sm); padding: var(--spacing-padding-container-md); }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .dd:not([hidden]) { animation: dd-in 360ms var(--ease-out) both; }
     .dd:not([hidden]) .dd-col { animation: dd-fade 420ms var(--ease-out) both; }

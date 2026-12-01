@@ -9,6 +9,7 @@
  */
 import PhotoSlot from './PhotoSlot.astro';
 import { lp } from '../i18n';
+import { ICON_VIEWBOX } from '../content/icons';
 export interface SpotlightSlide {
   label: string;
   statement: string;
@@ -30,7 +31,7 @@ const many = slides.length > 1;
           <p class="sp-statement">{s.statement}</p>
           {s.line && (
             <p class="sp-line">
-              <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d={s.line.icon} /></svg></span>
+              <span class="sp-icon" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={s.line.icon} /></svg></span>
               <span>{s.line.text}</span>
             </p>
           )}

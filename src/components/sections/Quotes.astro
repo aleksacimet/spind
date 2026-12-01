@@ -3,7 +3,7 @@ import Section from '../Section.astro';
 import IndustryMark from '../IndustryMark.astro';
 import { getContent, flags } from '../../content/site';
 import { lp } from '../../i18n';
-import { miscIcons } from '../../content/icons';
+import { miscIcons, ICON_VIEWBOX } from '../../content/icons';
 interface Props { locale?: string; exclude?: string; title?: string; allLink?: boolean }
 const { exclude, title, allLink = false } = Astro.props;
 const locale = Astro.props.locale ?? Astro.currentLocale;
@@ -22,7 +22,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
               <IndustryMark industryKey={s.industryKey} label={s.company} />
               <span class="q-link">
                 <span class="q-more">{t.customers.readFull}</span><span class="sr-only">: {s.headline}</span>
-                <svg class="q-arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
+                <svg class="q-arrow" viewBox={ICON_VIEWBOX} width="24" height="24" aria-hidden="true"><path d={miscIcons.arrowOutward} /></svg>
               </span>
             </div>
             <blockquote>
@@ -30,7 +30,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
             </blockquote>
           </div>
           <div class="person">
-            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d={miscIcons.person} /></svg></span>
+            <span class="avatar" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="22" height="22"><path d={miscIcons.person} /></svg></span>
             <p class="who"><strong>{s.quote.role}</strong><span>{s.industry} · {s.size}</span></p>
           </div>
           </a>
@@ -57,7 +57,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
   blockquote p { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--text-neutral-headings); text-wrap: pretty; transition: color var(--dur-fast) var(--ease); }
 
   .q-link { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-md); flex: none; color: var(--icon-action-default); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; }
-  .q-arrow { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); vector-effect: non-scaling-stroke; stroke-linecap: square; }
+  .q-arrow { fill: currentColor; stroke: none; }
   /* Hover on the arrow: "Read full" fades in next to it. Nothing moves. */
   .q-more { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .q-card:is(:hover, :focus-visible) .q-more { opacity: 1; }

@@ -4,14 +4,15 @@ import { lp } from '../i18n';
  * Link card. Use case (slug): a picture on the left that runs the full height of the card (UseCaseVisual: photo once
  * it exists, the clay render of the use case until then), title + body on the right, no icon. Used in "More use cases".
  * stack: the picture on top (4:3, edge to edge) and title + body under it. Used in the home "Use cases" grid.
- * Product page (href + icon): line icon in a 48px washed square, title + body; used in "More of the product".
+ * Product page (href + icon): Material Symbols icon in a 48px washed square, title + body; used in "More of the product".
  * Hover (and keyboard focus): the card keeps its white fill; only the title turns blue and the arrow appears bottom
  * right (product cards: the icon redraws in place). No fill change, no spotlight.
  */
 import UseCaseVisual from './UseCaseVisual.astro';
+import { ICON_VIEWBOX } from '../content/icons';
 interface Props {
   slug?: string; title: string; text: string; delay?: number;
-  /** Any page instead of a use case: site path (made local by lp) and a 22px line icon path. */
+  /** Any page instead of a use case: site path (made local by lp) and an icon path from content/icons.ts (Material Symbols). */
   href?: string; icon?: string;
   /** Picture on top instead of on the left (use case cards only). */
   stack?: boolean;
@@ -26,7 +27,7 @@ const media = !icon && !!slug;
 <li class:list={['tile uc', { 'uc--media': media, 'uc--stack': media && stack }]} data-reveal="drawer" style={`--d:${delay}ms`}>
   {media
     ? <UseCaseVisual slug={slug} class="uc-media" sizes={sizes} />
-    : <span class="uc-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 22 22" width="24" height="24"><path d={icon} pathLength="1" /></svg></span>}
+    : <span class="uc-icon" aria-hidden="true"><svg class="line-icon" viewBox={ICON_VIEWBOX} width="24" height="24"><path d={icon} /></svg></span>}
   <div class="title-body">
     <h3><a class="uc-link" href={href}>{title}</a></h3>
     <p>{text}</p>

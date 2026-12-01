@@ -36,10 +36,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Section>
 
 <style>
-  .story { display: grid; box-shadow: var(--hair) var(--hair) 0 0 var(--border-neutral-default); --step-time: 3s; --hl: var(--surface-cta-default); }
+  .story { display: grid; grid-template-columns: minmax(0, 1fr); box-shadow: var(--hair) var(--hair) 0 0 var(--border-neutral-default); --step-time: 3s; --hl: var(--surface-cta-default); }
 
   /* Tabs: one row of four, hairline frame like the other card grids. */
-  .story-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .story-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-tab {
     position: relative; display: flex; align-items: center; gap: 12px;
     min-height: 80px; padding: 0 var(--inset);
@@ -62,6 +62,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   :global(.story.is-playing) .story-tab[aria-selected='true'] .tab-progress::after { animation: tab-fill var(--step-time) linear both; }
   :global(.story.is-paused) .story-tab[aria-selected='true'] .tab-progress::after { animation-play-state: paused; }
   @keyframes tab-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  /* Phones: the number sits above the name and the tab is tighter, so two tabs fit side by side on 320px screens
+     (long German names hyphenate, e.g. "Protokolliert"). */
+  @media (max-width: 479px) {
+    .story-tab { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 12px var(--spacing-padding-container-sm); }
+    .tab-title { font-size: 16px; line-height: 20px; hyphens: auto; overflow-wrap: break-word; max-width: 100%; }
+  }
 
   /* Stage: grey studio surface. The locker box is much taller than the stage and pinned to its top, so the camera's
      fixed framing shows the upper part large (screen and top drawers); the lower part runs out of the frame and fades. */
@@ -77,6 +83,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .story-zoom { position: absolute; left: 50%; top: -1%; height: calc(var(--sh) * var(--zoom)); width: calc(var(--sh) * var(--zoom) * 1.5); transform: translateX(calc(-50% + var(--sh) * var(--zoom) * var(--shift))); }
   .story-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--neutral-200)); pointer-events: none; }
   @media (min-width: 640px) { .story-stage { --sh: 480px; --zoom: 1.9; } }
-  @media (min-width: 960px) { .story-tabs { grid-template-columns: repeat(4, 1fr); } .story-stage { --sh: 520px; --zoom: 2.4; } }
+  @media (min-width: 960px) { .story-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .story-stage { --sh: 520px; --zoom: 2.4; } }
   @media (min-width: 1280px) { .story-stage { --sh: 600px; } }
 </style>

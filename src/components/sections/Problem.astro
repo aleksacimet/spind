@@ -20,6 +20,7 @@ import Section from '../Section.astro';
 import Check from '../Check.astro';
 import { getContent } from '../../content/site';
 import { photoIf } from '../../content/brand';
+import { ICON_VIEWBOX, miscIcons } from '../../content/icons';
 const t = getContent(Astro.currentLocale);
 const p = t.problem;
 const v = p.vis;
@@ -93,7 +94,7 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
                 ))}
                 <span></span>
                 {hy.days.map(() => (
-                  <span class="s-x is-on" data-x><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" /></svg></span>
+                  <span class="s-x is-on" data-x><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.close} /></svg></span>
                 ))}
                 <span class="s-scan" data-scan></span>
               </div>
@@ -211,10 +212,9 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
   .s-cell.is-on { background: var(--neutral-800); box-shadow: inset 0 0 0 var(--hair) transparent; }
   .s-cell.is-on.is-it { background: var(--surface-action-default); }
   .s-day.is-scan { color: var(--text-action-default); }
-  .s-x { display: grid; place-items: center; height: 10px; opacity: 0; transform: translateY(-4px); transition: opacity 200ms var(--ease), transform 300ms var(--ease-out); }
+  .s-x { display: grid; place-items: center; height: 14px; opacity: 0; transform: translateY(-4px); transition: opacity 200ms var(--ease), transform 300ms var(--ease-out); }
   .s-x.is-on { opacity: 1; transform: none; }
-  .s-x svg { width: 9px; height: 9px; fill: none; stroke: var(--error-500); stroke-width: var(--icon-stroke); stroke-linecap: square; }
-  .s-x path { vector-effect: non-scaling-stroke; }
+  .s-x svg { width: 14px; height: 14px; fill: var(--error-500); stroke: none; }
   /* The scan frame: outlined column that steps from day to day. Placed by the script (it measures the columns). */
   .s-scan { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; background: rgb(0 121 255 / 0.07); box-shadow: inset 0 0 0 1px var(--border-action-default); transition: opacity 200ms var(--ease); }
   .s-scan.is-on { opacity: 1; transition: opacity 200ms var(--ease), transform 320ms var(--ease-out); }

@@ -505,5 +505,5 @@ main > .section.glow-band--page:last-child { margin-bottom: 0; border-bottom: 0;
 :root { --placeholder-opacity: 0.5; }
 ::placeholder { opacity: var(--placeholder-opacity); }
 
-/* Real product logos (src/content/brand.ts) in place of a line icon: same box as the icon, never recoloured. */
+/* Real product logos (src/content/brand.ts) in place of an icon: same box as the icon, never recoloured. */
 .brand-logo { display: block; flex: none; object-fit: contain; }

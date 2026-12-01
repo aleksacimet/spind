@@ -7,6 +7,7 @@ import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import Logo from '../Logo.astro';
 import Check from '../Check.astro';
+import { ICON_VIEWBOX, miscIcons } from '../../content/icons';
 const t = getContent(Astro.currentLocale);
 const w = t.workflows;
 ---
@@ -20,10 +21,10 @@ const w = t.workflows;
       {w.compare.map(([today, spind], i) => (
         <li class="cmp-row" style={`--k:${i}`}>
           <span class="c c--today">
-            <svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 1.5C6.15 1.5 1.5 6.15 1.5 12S6.15 22.5 12 22.5 22.5 17.85 22.5 12 17.85 1.5 12 1.5Zm4.05 15.75L12 13.2l-4.05 4.05-1.2-1.2L10.8 12 6.75 7.95l1.2-1.2L12 10.8l4.05-4.05 1.2 1.2L13.2 12l4.05 4.05-1.2 1.2Z" fill="currentColor" /></svg>
+            <svg class="ic" viewBox={ICON_VIEWBOX} width="28" height="28" aria-hidden="true"><path d={miscIcons.cancel} /></svg>
             <span class="txt"><span class="sr-only">{w.today}: </span><span class="strike">{today}</span></span>
           </span>
-          <span class="c-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" style="stroke-width: var(--icon-stroke)" vector-effect="non-scaling-stroke" /></svg></span>
+          <span class="c-arrow" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={miscIcons.arrowForward} fill="currentColor" /></svg></span>
           <span class="c c--spind">
             <Check size={28} class="ic" />
             <span class="txt"><span class="sr-only">{w.withLead} {w.withBrand}: </span>{spind}</span>
@@ -45,7 +46,7 @@ const w = t.workflows;
   .cmp-rows { display: grid; }
   .cmp-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
   .c { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); min-height: 88px; padding: var(--spacing-padding-container-sm) var(--inset); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
-  .c .ic { flex: none; width: 28px; height: 28px; transition: color var(--dur) var(--ease); }
+  .c .ic { flex: none; width: 28px; height: 28px; fill: currentColor; transition: color var(--dur) var(--ease); }
   .c--today { background: var(--surface-neutral-default); color: var(--text-neutral-body); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default), inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
   .c--today .ic { color: var(--icon-status-error); }
   .c--today .txt { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); }
