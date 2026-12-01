@@ -194,7 +194,8 @@ const reqTab = ['requests', 'log'];
     width: min(520px, 100%); height: 380px; display: grid; grid-template-columns: 44px minmax(0, 1fr); overflow: hidden;
     border-radius: 8px; background: #F2F2F2; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 16px 40px rgb(16 24 40 / 0.1);
     font-family: Inter, var(--font-body); font-size: 12px; line-height: 16px; color: var(--ink); text-align: left; }
-  .lx svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .lx svg path { vector-effect: non-scaling-stroke; }
+  .lx svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
   .lx-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; background: #FFFFFF; box-shadow: inset -1px 0 0 var(--line); }
   .lx-logo { width: 16px; height: 22px; margin-bottom: 8px; stroke: none !important; }
   .lx-nav { display: grid; place-items: center; width: 30px; height: 26px; border-radius: 4px; color: #64748B; }
@@ -300,7 +301,7 @@ const reqTab = ['requests', 'log'];
   .fx-title { flex: 1; font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 24px; color: var(--text-neutral-headings); transition: color var(--dur-fast) var(--ease); }
   .fx-item.is-open .fx-title { font-weight: 600; }
   .fx-btn:hover .fx-title { color: var(--text-action-default); }
-  .fx-chev { flex: none; width: 8px; height: 8px; border-right: 1.5px solid var(--text-neutral-subtle); border-bottom: 1.5px solid var(--text-neutral-subtle); rotate: 45deg; translate: 0 -2px; transition: rotate var(--dur) var(--ease); }
+  .fx-chev { flex: none; width: 8px; height: 8px; border-right: var(--icon-stroke) solid var(--text-neutral-subtle); border-bottom: var(--icon-stroke) solid var(--text-neutral-subtle); rotate: 45deg; translate: 0 -2px; transition: rotate var(--dur) var(--ease); }
   .fx-item.is-open .fx-chev { rotate: 225deg; translate: 0 2px; }
   /* The open line: grid rows 0fr → 1fr, so it opens to its own height. */
   .fx-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur) var(--ease); }

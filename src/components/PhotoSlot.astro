@@ -26,7 +26,8 @@ const file = photoIf(src);
   .ps { position: relative; overflow: hidden; background: var(--neutral-100); }
   .ps img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .ps-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--spacing-gap-text-md); padding: var(--card-inset); text-align: center; background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--neutral-white) 45%, transparent) 14px 15px); }
-  .ps-ph svg { fill: none; stroke: var(--icon-neutral-default); stroke-width: 1.5; stroke-linejoin: round; }
+  .ps-ph svg { fill: none; stroke: var(--icon-neutral-default); stroke-width: var(--icon-stroke); stroke-linejoin: round; }
+  .ps-ph svg * { vector-effect: non-scaling-stroke; }
   .ps-ph .overline { color: var(--text-neutral-subtle); }
   .ps-text { max-width: 34ch; font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
   .ps--dark { background: var(--ice-1100); }

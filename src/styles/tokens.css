@@ -173,7 +173,7 @@
   --lissa-border: #CDCDD9;
   --hair: var(--border-width-hair); /* every stroke: grid lines, borders, dividers */
   --stroke: var(--hair);
-  --icon-stroke: 2px; /* every line icon (menus, cards, arrows), non-scaling, so it is 2px at any icon size */ /* the same width for icon and illustration strokes (used with vector-effect: non-scaling-stroke) */
+  --icon-stroke: 1px; /* every line icon (menus, cards, checks, arrows), non-scaling, so it is 1px at any icon size */ /* the same width for icon and illustration strokes (used with vector-effect: non-scaling-stroke) */
 
   /* Type */
   /* Drawer frame lines (rails, label strips, menu columns): Ice/1000 or white at 15%. */

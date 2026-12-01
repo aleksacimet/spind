@@ -83,7 +83,7 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
   .net-line { fill: none; stroke: color-mix(in srgb, var(--neutral-white) 18%, transparent); stroke-width: 1; }
   .net-flow { fill: none; stroke: var(--surface-cta-default); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 6 154; stroke-dashoffset: 0; opacity: 0; }
   .net-node rect { fill: color-mix(in srgb, var(--neutral-white) 6%, transparent); stroke: color-mix(in srgb, var(--neutral-white) 22%, transparent); stroke-width: 1; }
-  .net-node path { fill: none; stroke: var(--neutral-white); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .net-node path { fill: none; stroke: var(--neutral-white); stroke-width: var(--icon-stroke); vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   .intg-item :global(.lissa-mark) { width: 40px; height: 40px; }
 
   .intg-list { display: grid; grid-template-columns: 1fr; box-shadow: var(--hair) var(--hair) 0 0 var(--border-neutral-default); }

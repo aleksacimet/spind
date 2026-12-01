@@ -675,3 +675,4 @@ Everything below was built. Website-only details:
   - Every checkmark is a green square (Green/500) with a white check (Check.astro and the home Problem "IT on site" flags).
   - Figma still to update.
 - 2026-12-01 · Built in code: navigation menu icons back to blue (washed blue tile, blue icon); on hover or focus the tile inverts (Signal blue tile, white icon). Figma still to update.
+- 2026-12-01 · Built in code: every icon line is 1px (token --icon-stroke 2px → 1px, non-scaling): menus, cards, use case and integration icons, checkmarks and crosses, Platform LISSA views, role cards, photo placeholders, the home integrations system icons and the accordion chevrons. Figma still to update (icon stroke 1px).
