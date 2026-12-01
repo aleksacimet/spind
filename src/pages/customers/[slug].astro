@@ -2,7 +2,7 @@
 import DrawerHead from '../../components/DrawerHead.astro';
 import Base from '../../layouts/Base.astro';
 import Quotes from '../../components/sections/Quotes.astro';
-import UseCaseVisual from '../../components/UseCaseVisual.astro';
+import { solutionIcons } from '../../content/icons';
 import { getContent, showStories } from '../../content/site';
 import { lp } from '../../i18n';
 
@@ -46,7 +46,7 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
             <dt class="label">{c.facts.solutions}</dt>
             <dd><ul role="list" class="sol-links">
               {s.solutions.map((k) => (
-                <li><a href={lp(Astro.currentLocale, `/use-cases/${k}`)}><UseCaseVisual slug={k} class="sol-thumb" sizes="56px" />{sol(k).title}</a></li>
+                <li><a href={lp(Astro.currentLocale, `/use-cases/${k}`)}><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><path d={solutionIcons[k]} /></svg></span>{sol(k).title}</a></li>
               ))}
             </ul></dd>
           </div>
@@ -97,24 +97,31 @@ const sol = (slug: string) => t.solutions.items.find((i) => i.slug === slug)!;
 
   .st-body { display: flex; flex-direction: column; gap: var(--spacing-gap-general-section-md); padding-block: var(--spacing-padding-section-md) var(--spacing-padding-section-xl); }
   /* Facts widget: white card on the page background. */
-  .facts dl { display: grid; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  /* Facts: one row per fact, the same padding above and below each, hairlines between; label 4px over the value. */
+  .facts dl { display: grid; padding: 0 var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .facts dl > div { padding-block: var(--spacing-padding-container-sm); }
+  .facts dl > div + div { box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
   .facts dd { margin-top: var(--spacing-gap-text-sm); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
   .cities { display: block; font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--text-neutral-body); margin-top: var(--spacing-gap-text-sm); }
-  .sol-links { display: grid; gap: var(--spacing-gap-text-md); margin-top: var(--spacing-gap-text-sm); }
-  .sol-links a { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-md); color: var(--text-action-default); text-decoration: none; }
+  .sol-links { display: grid; gap: var(--spacing-gap-text-lg); margin-top: var(--spacing-gap-text-lg); }
+  .sol-links a { display: inline-flex; align-items: center; gap: var(--spacing-gap-text-lg); color: var(--text-action-default); text-decoration: none; }
   .sol-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  /* The use case's clay picture beside its name, 56 × 42. */
-  .sol-links a :global(.sol-thumb) { flex: none; width: 56px; height: 42px; --ucv-zoom: 1.4; }
+  /* The use case's icon beside its name: 36px washed tile, blue line icon (same as the navigation). */
+  .sol-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
+  .sol-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+  .sol-ic svg path { vector-effect: non-scaling-stroke; }
   .text { display: grid; gap: var(--spacing-gap-general-section-md); max-width: 720px; }
   .text h2 { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); letter-spacing: 0; margin-bottom: var(--spacing-gap-text-md); }
   .text p { color: var(--text-neutral-body); }
   .text section p + p { margin-top: var(--spacing-gap-general-object-md); }
-  .big-quote { margin: 0; padding: var(--card-pad-block) var(--card-inset); background: var(--surface-action-default); color: var(--text-neutral-onsurface); display: grid; gap: var(--spacing-gap-general-object-lg); }
+  /* The quote: dark card, white quote, yellow bar on the left. */
+  .big-quote { margin: 0; padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-darkest); box-shadow: inset 4px 0 0 var(--surface-cta-default); color: var(--text-neutral-onsurface); display: grid; gap: var(--spacing-gap-general-object-lg); }
   .big-quote blockquote p { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-onsurface); }
   .big-quote figcaption { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); }
-  .q-photo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--scale-max); object-fit: cover; background: var(--surface-action-hover); color: var(--text-neutral-onsurface); font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; }
+  .q-photo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 0; object-fit: cover; background: color-mix(in srgb, var(--neutral-white) 10%, transparent); color: var(--text-neutral-onsurface); font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; }
   .q-who { display: grid; }
   .big-quote figcaption span { color: var(--text-neutral-onsurface); }
+  .big-quote .q-who span { color: var(--text-neutral-decorative); }
 
   @media (min-width: 960px) {
     .st-metrics dl { grid-template-columns: repeat(3, 1fr); }

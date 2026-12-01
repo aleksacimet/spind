@@ -4,7 +4,7 @@ Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, 
 
 **After generating:** save as JPG at the path given (or hand the files over in any size, PNG or JPG, and they get converted and placed). The site picks a file up automatically at that path on the next deploy; until then the placeholder stays.
 
-**Status (2026-12-01):** 11 of 12 placed. Still to generate: **11. Video** (`public/images/resources/video.jpg`).
+**Status (2026-12-01):** 11 of 12 placed. Still to generate: **11. Video** (`public/images/resources/video.jpg`) and the four home "The problem" pictures (**13–16**, `public/images/problem/`).
 
 **Tips**
 - Generate 3–4 variants per prompt and pick the one where the locker looks most like the description (white, no handles, screen on the first module, blue light only on the open drawer).
@@ -210,4 +210,84 @@ Objects: a large flat round white clay disc lying on the floor like a simplified
 Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF), on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
 
 Do not include: any text, letters, numbers, flags or logos; real country outlines; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
+```
+
+---
+
+## Home page — "The problem" (four card pictures)
+
+Section title: *Device handovers don't fit how companies work today*. Four cards, two per row. Each card has a wide picture strip on top (today a grey stage with a small chart), then a title and one line. Once a file exists at the path below, it replaces the chart in that card automatically.
+
+| Files | Size to generate | How the site shows it |
+|---|---|---|
+| `public/images/problem/{waste,hybrid,sites,offhours}.jpg` | 5:2, 2400 × 960 | Fills the strip edge to edge: about 600 × 240 px on desktop, about 340 × 220 px on phones (sides cropped). Keep the subject in the middle 55 % of the width; nothing important near the edges. |
+
+Shared look for all four (repeated inside every prompt, so each one works alone): one photoshoot, same light and colour grading, so the four strips read as a set next to each other.
+
+### 13. Talent waste → `public/images/problem/waste.jpg`
+Card text: *Talent waste — Senior people spend hours on handovers instead of working*
+
+```
+Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+
+Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says that experienced, well-paid IT specialists lose hours every week handing out and taking back laptops and phones by hand, instead of doing their actual expert work. The picture must show that waste of a skilled person's time, calmly, without drama.
+
+Subject: a senior IT engineer, around 45, smart-casual (plain light grey or navy knit, no logos), standing at a small desk in a bright modern office corridor. The engineer is doing a routine, low-value task: peeling a sticker off a laptop box, with three or four more unopened laptop boxes and a clipboard with a paper form stacked beside them. Behind the person, softly out of focus, a large monitor on their own desk shows abstract dashboards and architecture diagrams (only coloured shapes and lines) - the important work that is waiting. A wall clock or wristwatch is visible but its face is blurred or has no numbers. The person's expression is neutral and patient, slightly glancing at their watch.
+
+Composition: camera at chest height, 35 mm look. The person and the boxes sit in the middle of the frame (middle 55 % of the width); the left and right edges are only soft, out-of-focus office (white walls, plants, glass) so they can be cropped away. Shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company. Bright, airy, soft natural daylight from a large window, cool neutral palette (white, light grey, pale ice blue) with a few small blue accents (#2E8EFF), for example a blue lanyard. No harsh shadows, no warm orange cast, no dramatic lighting.
+
+Do not include: any readable text, letters, numbers or logos (on boxes, screens, clothes, stickers or the clock); brand names on devices; watermarks or AI sparkle marks in the corners; stressed or angry faces; a messy or dark office; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 14. Hybrid work → `public/images/problem/hybrid.jpg`
+Card text: *Hybrid work — Employees are rarely on site when IT staff is*
+
+```
+Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+
+Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says that in hybrid work, employees and the IT team are rarely in the office on the same day, so handing over a laptop in person is hard to arrange. The picture must show "we keep missing each other".
+
+Subject: a modern open-plan office in daylight, seen across a row of empty desks. On the left side of the middle area, an employee (woman, around 30, casual blazer, no logos) has just arrived and stands at an empty hot desk with her bag, looking around. On the right side of the middle area, a closed glass door to a small IT room with the light switched off and an empty chair inside: IT is not here today. On the desk between them lies a small sealed laptop box or an envelope waiting, untouched. Most desks are empty, chairs pushed in, monitors dark.
+
+Composition: camera at standing eye height, wide 28-35 mm look, slightly from the side so the row of desks leads the eye from the employee to the empty IT room. Keep both the employee and the IT door inside the middle 55 % of the width; the outer edges are only soft office space (windows, plants, white walls) that can be cropped away. Moderate depth of field.
+
+Look: clean editorial photography for a European B2B technology company. Bright, airy, soft natural daylight from large windows, cool neutral palette (white, light grey, pale ice blue) with a few small blue accents (#2E8EFF), for example a blue chair or notebook. Calm and quiet, a little lonely, not gloomy. No harsh shadows, no warm orange cast.
+
+Do not include: any readable text, letters, numbers, signs or logos (on doors, screens, boxes or clothes); calendars with dates; watermarks or AI sparkle marks in the corners; crowds; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+### 15. Many sites → `public/images/problem/sites.jpg`
+Card text: *Many sites — Every branch expects the same service, but few have IT staff*
+
+```
+Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+
+Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says a company has many locations (a head office, branches, warehouses), everyone expects the same IT service everywhere, but most locations have no IT person on site. The picture must show "many places, spread out, far apart".
+
+Subject: an aerial drone view, late morning, of a calm European business park and small town edge: a modern glass head office building in the middle, and further away, connected by roads, two or three smaller buildings - a small branch office and a low white warehouse with loading docks. Fields, trees and roads between them make the distances clear. Very subtle thin glowing blue lines (#2E8EFF), like a soft light trail, run along the roads from the head office to each smaller building; they are faint and elegant, not a graphic overlay with arrows or icons.
+
+Composition: high oblique drone angle (about 45 degrees), wide view. Keep the head office and the other buildings inside the middle 55 % of the width; the left and right edges are only fields, trees and roads that can be cropped away. Everything sharp, slight atmospheric haze in the distance.
+
+Look: clean editorial photography for a European B2B technology company. Soft daylight with a light overcast, cool neutral palette (white roofs, light grey concrete, pale greens, pale ice blue sky) with the small blue light accents. No dramatic sunset, no warm orange cast, no heavy contrast.
+
+Do not include: any readable text, letters, numbers, signs or logos on buildings, trucks or roads; map pins, icons, labels or UI elements; watermarks or AI sparkle marks in the corners; cars with readable plates; a futuristic sci-fi city; cartoon, 3D render or illustration styles.
+```
+
+### 16. Off-hours → `public/images/problem/offhours.jpg`
+Card text: *Off-hours — Devices break at 6 am and on weekends, not 9 to 5*
+
+```
+Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+
+Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says devices break early in the morning, late in the evening and on weekends, when the company's IT service desk is closed. The picture must show "it is very early, I need help now, and nobody from IT is here".
+
+Subject: just before sunrise in a quiet company building - a lobby or factory office near the entrance. A field technician or shift worker (man, around 35, plain dark work jacket with a reflective strip, no logos) sits on the edge of a bench or stands at a high table, holding an open laptop that shows a plain black screen with no image, frowning slightly and checking his phone. Behind him, softly out of focus, the glass door of a closed service desk / IT counter with its lights off and a pulled-down shutter. Through large windows, the sky is deep blue with the first pale light of dawn; outside lamps are still on.
+
+Composition: camera at seated eye height, 35-50 mm look. The person and the laptop sit in the middle 55 % of the width; the closed IT counter is visible behind him within that area too. The outer edges are only soft, dark-blue window and wall that can be cropped away. Shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as bright daylight office photos but at dawn: cool blue morning light from the windows (#2E8EFF tones), a soft neutral fill light on the person's face, white and light grey interior. Quiet and calm, not dark or gloomy - the picture still reads well when small. No warm orange cast, no neon.
+
+Do not include: any readable text, letters, numbers, clocks with readable faces, signs or logos (on the laptop, phone, jacket or counter); error messages written on the screen; watermarks or AI sparkle marks in the corners; distorted hands or faces; cartoon, 3D render or illustration styles.
 ```

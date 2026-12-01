@@ -55,7 +55,6 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
           </li>
         ))}
       </ul>
-      <p class="lockers-text">{P.mapRightText}</p>
     </div>
   </div>
 </Section>
@@ -90,7 +89,9 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
 
   .hub { display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--spacing-gap-text-md); padding: var(--pad-block) var(--inset); min-height: 260px; }
   .hub-mark { display: block; }
-  .hub-mark :global(.lissa-mark) { width: 56px; height: 56px; }
+  /* Inverted on the dark hub: indigo tile, white mark. */
+  .hub-mark :global(.lissa-mark) { width: 56px; height: 56px; background: var(--indigo-500); }
+  .hub-mark :global(.lm) { fill: var(--neutral-white); }
   .hub-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-onsurface); margin-top: var(--spacing-gap-text-md); }
   .hub-text { color: var(--text-neutral-ondark); max-width: 260px; }
 

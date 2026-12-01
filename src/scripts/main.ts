@@ -86,7 +86,8 @@ window.matchMedia('(min-width: 960px)').addEventListener('change', (e) => { if (
 
 /* ---------- Mega menu ----------
  * Disclosure pattern: each trigger is a button with aria-expanded that shows its panel.
- * Opens on click, and on hover for mouse users. Escape, a click outside or moving away closes it.
+ * Opens on click, and on hover for mouse users. Escape, a click outside or moving away closes it; a click on the
+ * open item's own trigger closes it only once it has been open for 2 s.
  */
 const dds = [...document.querySelectorAll<HTMLElement>('[data-dd]')].map((item) => ({
   item,
@@ -94,7 +95,11 @@ const dds = [...document.querySelectorAll<HTMLElement>('[data-dd]')].map((item) 
   panel: item.querySelector<HTMLElement>('[data-dd-panel]')!,
 }));
 let hoverTimer = 0;
+// When a menu opens, a click on its own trigger in the next 2 s doesn't close it (with a mouse the hover opens it
+// first, so that click would otherwise shut it right away). It still closes on another item, Escape or moving away.
+let ddOpenedAt = 0;
 function setDD(target: (typeof dds)[number] | null) {
+  if (target && openDD() !== target) ddOpenedAt = performance.now();
   dds.forEach((d) => {
     const open = d === target;
     d.trigger.setAttribute('aria-expanded', String(open));
@@ -107,7 +112,10 @@ function setDD(target: (typeof dds)[number] | null) {
 const openDD = () => dds.find((d) => !d.panel.hidden) ?? null;
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 dds.forEach((d) => {
-  d.trigger.addEventListener('click', () => setDD(openDD() === d ? null : d));
+  d.trigger.addEventListener('click', () => {
+    if (openDD() === d) { if (performance.now() - ddOpenedAt >= 2000) setDD(null); }
+    else setDD(d);
+  });
   d.trigger.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setDD(d); d.panel.querySelector<HTMLElement>('a')?.focus(); }
   });

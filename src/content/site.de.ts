@@ -134,7 +134,7 @@ export const de: SiteContent = {
   },
 
   problem: {
-    title: 'Kontaktpunkte für ein einziges defektes Gerät',
+    title: 'Geräteübergaben passen nicht mehr zur heutigen Arbeitsweise',
     intro: '',
     cards: [
       { icon: 'waste', title: 'Verschwendetes Talent', text: 'Erfahrene Leute verbringen Stunden mit Übergaben statt mit ihrer Arbeit' },
@@ -391,8 +391,9 @@ export const de: SiteContent = {
           { icon: 'access', label: 'RFID-Firmenausweis', who: '' },
           { icon: 'qr', label: 'QR-Code aus der Anfrage', who: '' },
           { icon: 'pin', label: 'PIN für eine Anfrage', who: '' },
+          { icon: 'validity', label: 'Die IT legt fest, wie lange jeder Code gilt', who: '' },
         ],
-        note: 'Die IT legt fest, wie lange jeder Code gilt.',
+        note: '',
       },
       {
         step: 'Öffnen',
@@ -1330,6 +1331,9 @@ export const de: SiteContent = {
   },
 
   footer: {
+    callTitle: 'Planen Sie Ihren Spind mit uns',
+    callText: 'Ein Gespräch von 30 Minuten: Ihre Standorte, Ihre Anwendungsfälle und wie ein Pilot aussehen würde.',
+    callCta: 'Termin buchen',
     byline: 'Spind',
     impressum: 'Impressum',
     privacy: 'Datenschutz',

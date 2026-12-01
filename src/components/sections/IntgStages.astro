@@ -10,6 +10,7 @@ import StatusPill from '../StatusPill.astro';
 import { getContent } from '../../content/site';
 import { anyIcon } from '../../content/icons';
 import { brandLogo } from '../../content/brand';
+import LissaMark from '../LissaMark.astro';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filter((s) => s.stage === i + 1) }));
 ---
@@ -25,7 +26,7 @@ const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filt
           {row.systems.map((s) => (
             <li class="rm-sys">
               {'logo' in s && s.logo
-                ? <img class="rm-logo" src="/images/lissa-asset-logo-dark.svg" alt="" width="60" height="24" loading="lazy" />
+                ? <span class="rm-lissa"><LissaMark /></span>
                 : <span class="rm-ic" aria-hidden="true">{brandLogo(s.key) ? <img class="brand-logo" src={brandLogo(s.key)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox="0 0 22 22" width="20" height="20"><path d={anyIcon(s.key)} /></svg>}</span>}
               <span class="rm-txt">
                 <span class="rm-name">{s.title}</span>
@@ -54,7 +55,9 @@ const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filt
   .rm-ic { display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
   .rm-ic svg { fill: none; stroke: var(--icon-action-strong); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
   .rm-ic svg path { vector-effect: non-scaling-stroke; }
-  .rm-logo { width: 36px; height: auto; object-fit: contain; object-position: left center; }
+  /* LISSA Asset: the logomark only (no wordmark), the size of the other icon squares. */
+  .rm-lissa :global(.lissa-mark) { width: 36px; height: 36px; }
+  .rm-lissa :global(.lissa-mark svg) { width: 16px; height: 21px; }
   .rm-txt { display: grid; gap: 2px; min-width: 0; }
   .rm-name { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
   .rm-ex { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); }

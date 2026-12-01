@@ -8,6 +8,7 @@
  * Hover: only the use case links (the only clickable thing here) turn blue. Rows have no hover.
  */
 import Section from '../Section.astro';
+import Check from '../Check.astro';
 import { getContent } from '../../content/site';
 import { lp } from '../../i18n';
 const t = getContent(Astro.currentLocale);
@@ -47,7 +48,7 @@ const cases = t.solutions.items;
               return (
                 <td class:list={['mx-cell', { on }]}>
                   {on
-                    ? <svg class="mx-check" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M4.5 11.5l4.5 4.5 8.5-9.5" /></svg>
+                    ? <Check size={26} class="mx-check" />
                     : <span class="mx-dash" aria-hidden="true"></span>}
                   <span class="sr-only">{on ? W.used : W.notUsed}</span>
                   {on && <span class="mx-chip">{a.title}</span>}
@@ -68,8 +69,7 @@ const cases = t.solutions.items;
   .mx-who { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
   .mx-text { font-family: var(--font-body); font-weight: 400; font-size: 15px; line-height: var(--lh-body); color: var(--text-neutral-subtle); }
   /* Check: straight strokes, square ends and a sharp corner (no rounding). */
-  .mx-check { fill: none; stroke: var(--icon-action-strong); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; display: block; margin: 0 auto; }
-  .mx-check path { vector-effect: non-scaling-stroke; }
+  .mx-cell :global(.mx-check) { display: grid; margin: 0 auto; }
   .mx-dash { display: block; margin: 0 auto; width: 12px; height: var(--hair); background: var(--border-neutral-strong); }
 
   /* Definitions list (below 960px). */
@@ -89,7 +89,7 @@ const cases = t.solutions.items;
     .mx-case { flex-basis: 100%; margin-bottom: var(--spacing-gap-text-sm); }
     .mx-cell { display: none; }
     .mx-cell.on { display: inline-flex; }
-    .mx-check, .mx-dash { display: none; }
+    .mx-cell :global(.mx-check), .mx-dash { display: none; }
     .mx-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-action-default); background: var(--surface-action-washed); }
   }
 
@@ -110,10 +110,9 @@ const cases = t.solutions.items;
     .mx-act .mx-text { margin-top: var(--spacing-gap-text-lg); font-size: 14px; }
     /* The head sits on a stronger line, so the grid below reads as its own block. */
     .mx-table thead th { border-bottom: var(--hair) solid var(--border-neutral-strong); }
-    /* Body: one row per use case, a calm grid of checks; cells with a check get a washed blue fill. */
+    /* Body: one row per use case, a calm grid of checks; checks are blue squares, cells keep no fill. */
     .mx-case { padding: 0 var(--card-inset); height: 64px; }
     .mx-cell { vertical-align: middle; }
-    .mx-cell.on { background: var(--surface-action-washed); }
     .mx-chip { display: none; }
   }
 </style>

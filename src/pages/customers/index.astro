@@ -1,6 +1,6 @@
 ---
 /**
- * Customer stories: industry filter, featured story, cards. Anonymized: no logos, company names or names of people.
+ * Customer stories: industry filter (with counts), the featured story full width, then two cards per row. Anonymized: no logos, company names or names of people.
  * Built when showStories is true. While flags.exampleProof is on, everything here is fictional and labelled "Example".
  */
 import DrawerHead from '../../components/DrawerHead.astro';
@@ -31,8 +31,8 @@ const industries = [...new Set(stories.map((s) => s.industry))];
     <DrawerHead label={c.title} />
     <h2 id="cs-list-title" class="sr-only">{c.title}</h2>
     <div class="filters" role="group" aria-label={c.filterLabel} data-filters data-one={c.countOne} data-many={c.countMany}>
-      <button type="button" class="chip" aria-pressed="true" data-filter="">{c.all}</button>
-      {industries.map((ind) => <button type="button" class="chip" aria-pressed="false" data-filter={ind}>{ind}</button>)}
+      <button type="button" class="chip" aria-pressed="true" data-filter="">{c.all}<span class="chip-n tabular">{stories.length}</span></button>
+      {industries.map((ind) => <button type="button" class="chip" aria-pressed="false" data-filter={ind}>{ind}<span class="chip-n tabular">{stories.filter((s) => s.industry === ind).length}</span></button>)}
     </div>
     <div class="grid" data-stories>
       <StoryCard slug={stories[0].slug} featured />
@@ -75,13 +75,20 @@ const industries = [...new Set(stories.map((s) => s.industry))];
   .cs-list.container { padding-bottom: var(--spacer) !important; }
   .filters { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-md); padding-top: var(--pad-block); margin-bottom: var(--spacing-gap-general-group-lg); }
   .chip { height: 40px; padding: 0 var(--spacing-padding-container-sm); border: var(--hair) solid var(--border-neutral-default); background: var(--surface-neutral-default); color: var(--text-neutral-headings); font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; }
+  .chip-n { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--text-neutral-subtle); }
+  .chip[aria-pressed='true'] .chip-n { color: var(--text-neutral-decorative); }
   .chip:hover { background: var(--surface-action-washed); }
   .chip[aria-pressed='true']:hover { background: var(--surface-neutral-darkest); }
   .chip[aria-pressed='true'] { background: var(--surface-neutral-darkest); border-color: var(--border-neutral-dark); color: var(--text-neutral-onsurface); }
   .grid { display: grid; box-shadow: var(--hair) var(--hair) 0 0 var(--border-neutral-default); }
-  @media (min-width: 960px) {
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid > :global(.story:last-child:nth-child(even)), .grid > :global(.story--featured) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
-    .grid > :global(.story--featured) { grid-column: 1 / -1; }
+    .grid > :global(.story:last-child:nth-child(even)) { grid-column: auto; }
   }
   @media (min-width: 1280px) {
     .cs-hero h1 { font-size: var(--fs-page); line-height: var(--lh-page); letter-spacing: -0.03em; }

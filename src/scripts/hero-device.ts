@@ -424,24 +424,58 @@ export const screens: Record<string, () => Texture> = {
       }
       ctx.fillStyle = 'rgba(255, 211, 105, 0.22)';
       ctx.fillRect(420, H * 0.71 - 4, 380, 4);
-      // Cracks from a knock in the lower right corner.
-      ctx.strokeStyle = 'rgba(230, 240, 255, 0.55)';
-      ctx.lineWidth = 2.5;
+      // A hard knock in the lower right: a dead (black) patch around the impact, bright thick cracks running far
+      // across the screen with side branches, and fine rings round the impact, so the damage reads even at card size.
+      const ox = W * 0.8;
+      const oy = H * 0.74;
+      const dead = ctx.createRadialGradient(ox, oy, 0, ox, oy, 210);
+      dead.addColorStop(0, 'rgba(2, 8, 20, 0.95)');
+      dead.addColorStop(0.55, 'rgba(2, 8, 20, 0.7)');
+      dead.addColorStop(1, 'rgba(2, 8, 20, 0)');
+      ctx.fillStyle = dead;
+      ctx.fillRect(ox - 220, oy - 220, 440, 440);
       ctx.lineCap = 'round';
-      const ox = W * 0.82;
-      const oy = H * 0.78;
-      for (const [a, len, kink] of [[3.5, 340, 0.3], [3.9, 260, -0.4], [4.4, 300, 0.25], [2.9, 220, -0.2], [5.0, 180, 0.35], [3.2, 140, 0.5]] as const) {
+      ctx.lineJoin = 'round';
+      const rays = [[3.45, 620, 0.22], [3.85, 470, -0.3], [4.35, 380, 0.2], [2.95, 360, -0.18], [4.95, 260, 0.3], [3.15, 300, 0.42], [4.1, 520, -0.12], [2.6, 240, 0.25], [5.6, 200, -0.3], [1.2, 160, 0.3]] as const;
+      for (const pass of [0, 1]) {
+        // Pass 0: a soft wide glow under each crack; pass 1: the crack itself, white and thick.
+        ctx.strokeStyle = pass ? 'rgba(245, 250, 255, 0.95)' : 'rgba(170, 210, 255, 0.35)';
+        for (const [a, len, kink] of rays) {
+          ctx.lineWidth = pass ? 5 : 14;
+          const mx = ox + Math.cos(a) * len * 0.45;
+          const my = oy + Math.sin(a) * len * 0.45;
+          const ex = mx + Math.cos(a + kink) * len * 0.55;
+          const ey = my + Math.sin(a + kink) * len * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(mx, my);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+          // A side branch off the kink.
+          ctx.lineWidth = pass ? 3 : 10;
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mx + Math.cos(a - kink * 2.2) * len * 0.28, my + Math.sin(a - kink * 2.2) * len * 0.28);
+          ctx.stroke();
+        }
+      }
+      // Rings of shattered glass round the impact.
+      ctx.strokeStyle = 'rgba(245, 250, 255, 0.8)';
+      for (const [r, w] of [[34, 4], [70, 3], [112, 2.5]] as const) {
+        ctx.lineWidth = w;
         ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        const mx = ox + Math.cos(a) * len * 0.5;
-        const my = oy + Math.sin(a) * len * 0.5;
-        ctx.lineTo(mx, my);
-        ctx.lineTo(mx + Math.cos(a + kink) * len * 0.5, my + Math.sin(a + kink) * len * 0.5);
+        for (let i = 0; i <= 12; i++) {
+          const ang = (i / 12) * Math.PI * 2;
+          const rr2 = r * (0.85 + ((i * 37) % 7) / 20);
+          const px = ox + Math.cos(ang) * rr2;
+          const py = oy + Math.sin(ang) * rr2;
+          if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        }
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.arc(ox, oy, 26, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(230, 240, 255, 0.25)';
+      ctx.arc(ox, oy, 20, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(245, 250, 255, 0.9)';
       ctx.fill();
       const cx = 150 + (W - 150) / 2;
       badge(cx, H * 0.4, 62, 'warn');

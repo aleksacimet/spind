@@ -5,6 +5,7 @@
  * One component for every use case page. Information only, no hover.
  */
 import Section from '../Section.astro';
+import Check from '../Check.astro';
 import { getContent } from '../../content/site';
 interface Props {
   title: string;
@@ -14,6 +15,9 @@ interface Props {
 }
 const { title, text, locker, entries } = Astro.props;
 const S = getContent(Astro.currentLocale).solutions;
+// "Mon 09:12" → day and clock in their own columns, so both line up down the list.
+const split = (t: string) => { const m = t.match(/^(\S+)\s+(\d{1,2}:\d{2})$/); return m ? [m[1], m[2]] : ['', t]; };
+const hasDays = entries.some((e) => split(e.time)[0]);
 ---
 <Section id="log" title={title}>
   <div class="tiles log">
@@ -23,7 +27,7 @@ const S = getContent(Astro.currentLocale).solutions;
         <p class="overline">{S.logFieldsLabel}</p>
         <ul role="list">
           {S.logFields.map((f) => (
-            <li><svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 11.5l4 4 8-9" /></svg>{f}</li>
+            <li><Check size={20} />{f}</li>
           ))}
         </ul>
       </div>
@@ -37,7 +41,7 @@ const S = getContent(Astro.currentLocale).solutions;
         <ol class="log-rows" role="list">
           {entries.map((e, i) => (
             <li class="log-row" style={`--k:${i}`}>
-              <span class="log-time tabular">{e.time}</span>
+              <span class:list={['log-time tabular', { 'log-time--days': hasDays }]}>{hasDays && <span class="log-day">{split(e.time)[0]}</span>}<span class="log-clock">{split(e.time)[1]}</span></span>
               <span class="log-event">{e.event}</span>
               <span class="log-detail">{e.detail}</span>
             </li>
@@ -56,8 +60,6 @@ const S = getContent(Astro.currentLocale).solutions;
   .log-fields .overline { color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-text-lg); }
   .log-fields ul { display: grid; gap: var(--spacing-gap-text-md); }
   .log-fields li { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
-  .log-fields svg { flex: none; fill: none; stroke: var(--icon-action-default); stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
-  .log-fields svg path { vector-effect: non-scaling-stroke; }
 
   /* The log window: a white card on a grey stage (Ice/100, a step lighter than the How it works stage), like a panel in our application. */
   .log-stage { display: flex; align-items: center; background: var(--neutral-100); }
@@ -70,12 +72,14 @@ const S = getContent(Astro.currentLocale).solutions;
   .log-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--spacing-gap-general-object-md); row-gap: 2px; padding: var(--spacing-padding-container-xs) var(--spacing-padding-container-md); box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
   .log-row:last-child { box-shadow: none; }
   /* Times in the body text style, like every time and date on the site (Body/Default, body colour, even figures). */
+  .log-time--days { display: grid; grid-template-columns: 3.2em auto; justify-content: start; }
   .log-time { grid-row: span 2; font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: 24px; color: var(--text-neutral-body); white-space: nowrap; }
   .log-event, .log-detail { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
   .log-event { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text-neutral-headings); }
   .log-detail { font-size: 14px; line-height: 20px; color: var(--text-neutral-body); }
-  /* Newest entry first in focus: the last row is the one that just happened. */
-  .log-row:last-child { background: var(--surface-action-washed); }
+  /* Newest entry first in focus: the last row is the one that just happened, in Signal blue with white text. */
+  .log-row:last-child { background: var(--surface-action-default); }
+  .log-row:last-child :is(.log-time, .log-event, .log-detail) { color: var(--neutral-white); }
 
   /* Entries appear one by one when the panel opens. */
   @media (prefers-reduced-motion: no-preference) {

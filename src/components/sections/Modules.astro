@@ -5,17 +5,21 @@ import { getContent } from '../../content/site';
 const t = getContent(Astro.currentLocale);
 const m = t.modules;
 const keys = ['master', 's24', 'n8', 'm124'] as const;
+/** Space between the four modules (viewBox units, module width 200): they stand clearly apart. */
+const GAP = 36;
+/** The labels' column gap matches, so each name stays centred over its module. */
+const labelGap = `${(GAP / (4 * 200 + 3 * GAP)) * 100}%`;
 ---
 <Section id="modules" title={m.title} intro={m.intro} class="section--strong-intro">
   <!-- Full-width locker: every module spans a quarter of the container. -->
   <div class="mod-figure" data-modules data-snap>
-    <div class="module-labels" role="group" aria-label={m.title}>
+    <div class="module-labels" role="group" aria-label={m.title} style={`column-gap:${labelGap}`}>
       {keys.map((k) => (
         <button type="button" class="module-label" data-module-btn={k} aria-pressed="false">{m.labels[k]}</button>
       ))}
     </div>
     <div class="mod-locker" data-reveal>
-      <LockerDrawing id="modules" label={m.lockerLabel} />
+      <LockerDrawing id="modules" label={m.lockerLabel} gap={GAP} />
     </div>
   </div>
 
@@ -81,6 +85,8 @@ const keys = ['master', 's24', 'n8', 'm124'] as const;
   .module-label:hover, .module-label[aria-pressed='true'] { color: var(--text-action-default); border-bottom-color: var(--border-action-default); }
 
   .mod-figure :global(.locker) { filter: none; }
+  /* Hovered drawer: the primary CTA colour (Signal blue on light), not the drawing's own accent. */
+  .mod-locker :global(.dr.is-open .dr-fill) { fill: var(--surface-cta-onlight-default) !important; }
   .mod-figure[data-active] :global(.mod) { opacity: 0.25; }
   .mod-figure[data-active] :global(.mod.is-active) { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) {

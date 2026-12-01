@@ -6,6 +6,7 @@
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import Logo from '../Logo.astro';
+import Check from '../Check.astro';
 const t = getContent(Astro.currentLocale);
 const w = t.workflows;
 ---
@@ -24,7 +25,7 @@ const w = t.workflows;
           </span>
           <span class="c-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" style="stroke-width: var(--icon-stroke)" vector-effect="non-scaling-stroke" /></svg></span>
           <span class="c c--spind">
-            <svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M11.49 21.75c.29.16.66.16.96 0 8.01-4.3 8.58-12.71 8.57-15.1a1 1 0 0 0-.6-.9l-8.05-3.57a1 1 0 0 0-.81 0L3.57 5.75a1 1 0 0 0-.6.89c-.03 2.38.45 10.8 8.52 15.11ZM8.67 10.29l2.3 2.3 4.29-4.3 1.41 1.42-5.7 5.7-3.71-3.7 1.41-1.42Z" fill="currentColor" /></svg>
+            <Check size={28} class="ic" />
             <span class="txt"><span class="sr-only">{w.withLead} {w.withBrand}: </span>{spind}</span>
           </span>
         </li>

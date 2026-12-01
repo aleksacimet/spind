@@ -180,7 +180,7 @@ const en = {
   },
 
   problem: {
-    title: 'Touchpoints for one faulty device',
+    title: 'Device handovers don\u2019t fit how companies work today',
     intro: '',
     cards: [
       { icon: 'waste', title: 'Talent waste', text: 'Senior people spend hours on handovers instead of working' },
@@ -473,8 +473,9 @@ const en = {
           { icon: 'access', label: 'RFID company badge', who: '' },
           { icon: 'qr', label: 'QR code from the request', who: '' },
           { icon: 'pin', label: 'PIN for one request', who: '' },
+          { icon: 'validity', label: 'IT sets how long each code stays valid', who: '' },
         ],
-        note: 'IT sets how long each code stays valid.',
+        note: '',
       },
       {
         step: 'Open',
@@ -1459,6 +1460,9 @@ const en = {
   },
 
   footer: {
+    callTitle: 'Plan your Spind with us',
+    callText: 'A 30-minute call: your sites, your use cases and what a pilot would look like.',
+    callCta: 'Book a call',
     byline: 'Spind',
     impressum: 'Impressum',
     privacy: 'Privacy',

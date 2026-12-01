@@ -88,6 +88,7 @@ export const handoverIcons: Record<string, string> = {
   fill: 'M3 13h16v6H3zM6 10h10M7.5 6.5h7M9 3h4',
   empty: 'M3 13h16v6H3zM8 10l7-7M10 3h5v5',
   check: 'M5 11.5l4 4 8-9',
+  validity: 'M11 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 8v4l3 2M8 1.5h6',
 };
 
 /** Locker page: what every Spind has on board. */

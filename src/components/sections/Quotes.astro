@@ -68,7 +68,7 @@ const stories = t.proof.stories.filter((s) => s.slug !== exclude).slice(0, 3);
   .person { display: flex; align-items: center; gap: var(--spacing-gap-general-object-md); }
   .avatar {
     flex: none; display: grid; place-items: center;
-    width: 48px; height: 48px; border-radius: var(--scale-max); object-fit: cover;
+    width: 48px; height: 48px; border-radius: 0; object-fit: cover;
     background: var(--surface-action-washed); color: var(--text-action-default);
     font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 16px;
   }

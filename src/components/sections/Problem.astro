@@ -6,10 +6,12 @@
  *  hybrid:   the days the employee and IT are on site, with no day in common.
  *  sites:    which sites have IT on site (only headquarters).
  *  offhours: a request at 06:12, while the service desk opens at 9:00.
+ * A picture at public/images/problem/<key>.jpg (waste, hybrid, sites, offhours) replaces a snapshot once it exists.
  * Information cards, not links: no hover state. Snapshots are typical examples, not customer data.
  */
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
+import { photoIf } from '../../content/brand';
 const t = getContent(Astro.currentLocale);
 const p = t.problem;
 const v = p.vis;
@@ -20,7 +22,8 @@ const maxH = Math.max(...v.waste.hours);
     {p.cards.map((c, i) => (
       <li class="pb-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
         <div class:list={['pb-vis', `pb-vis--${c.icon}`]} aria-hidden="true">
-          {c.icon === 'waste' && (
+          {photoIf(`/images/problem/${c.icon}.jpg`) && <img class="pb-photo" src={`/images/problem/${c.icon}.jpg`} alt="" loading="lazy" />}
+          {!photoIf(`/images/problem/${c.icon}.jpg`) && c.icon === 'waste' && (
             <div class="snap">
               <p class="s-label">{v.waste.label}</p>
               <div class="s-bars">
@@ -31,7 +34,7 @@ const maxH = Math.max(...v.waste.hours);
               <p class="s-total">{v.waste.total}</p>
             </div>
           )}
-          {c.icon === 'hybrid' && (
+          {!photoIf(`/images/problem/${c.icon}.jpg`) && c.icon === 'hybrid' && (
             <div class="snap">
               <div class="s-week">
                 <span></span>
@@ -46,7 +49,7 @@ const maxH = Math.max(...v.waste.hours);
               <p class="s-note">{v.hybrid.note}</p>
             </div>
           )}
-          {c.icon === 'sites' && (
+          {!photoIf(`/images/problem/${c.icon}.jpg`) && c.icon === 'sites' && (
             <div class="snap snap--list">
               <p class="s-label">{v.sites.label}</p>
               <ul class="s-sites" role="list">
@@ -56,7 +59,7 @@ const maxH = Math.max(...v.waste.hours);
               </ul>
             </div>
           )}
-          {c.icon === 'offhours' && (
+          {!photoIf(`/images/problem/${c.icon}.jpg`) && c.icon === 'offhours' && (
             <div class="s-req">
               <div class="snap">
                 <p class="s-time tabular">{v.offhours.time}</p>
@@ -85,6 +88,9 @@ const maxH = Math.max(...v.waste.hours);
 
   /* Grey stage, same height in every card; the snapshot is a small white panel on it. */
   .pb-vis { display: grid; place-items: center; height: 220px; margin: var(--hair); background: var(--neutral-200); overflow: hidden; }
+  /* A generated picture at public/images/problem/<key>.jpg replaces the snapshot and fills the stage. */
+  .pb-vis:has(.pb-photo) { position: relative; }
+  .pb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .snap { width: min(280px, 84%); display: grid; gap: 10px; padding: 14px 16px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 8px 24px rgb(16 24 40 / 0.06); }
   .s-label { font-family: var(--font-overline); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
   .s-day { font-size: 11px; line-height: 14px; color: var(--text-neutral-subtle); text-align: center; }

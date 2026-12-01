@@ -24,7 +24,7 @@ const items = R.items.filter((r) => r.key !== 'stories' || showStories);
           <div class="rs-body">
             <p class="overline rs-type">{r.type}</p>
             <h3><a class="rs-link" href={lp(Astro.currentLocale, r.href)}>{r.title}</a></h3>
-            <span class="rs-more" aria-hidden="true">{R.learnMore}</span>
+            <span class="rs-more-row" aria-hidden="true"><span class="rs-more">{R.learnMore}</span><span class="rs-arrow-in">→</span></span>
           </div>
         </li>
       ))}
@@ -76,7 +76,12 @@ const items = R.items.filter((r) => r.key !== 'stories' || showStories);
   .rs-body h3 { margin: 0 0 var(--spacing-gap-general-object-lg); font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); transition: color var(--dur-fast) var(--ease); }
   .rs-link { color: inherit; text-decoration: none; }
   .rs-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
-  .rs-more { margin-top: auto; font-family: var(--font-button); font-weight: 600; color: var(--text-neutral-headings); text-decoration: underline; text-decoration-color: var(--signal, var(--surface-action-default)); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color var(--dur-fast) var(--ease); }
+  /* "Learn more" with an arrow that fades in beside it on hover (nothing moves). */
+  .rs-more-row { margin-top: auto; display: inline-flex; align-items: baseline; gap: 8px; }
+  .rs-arrow-in { font-family: var(--font-button); font-weight: 600; color: var(--text-action-default); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  .rs-card:is(:hover, :focus-within) .rs-arrow-in { opacity: 1; }
+  @media (hover: none) { .rs-arrow-in { opacity: 1; } }
+  .rs-more { font-family: var(--font-button); font-weight: 600; color: var(--text-neutral-headings); text-decoration: underline; text-decoration-color: var(--signal, var(--surface-action-default)); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color var(--dur-fast) var(--ease); }
   .rs-card:is(:hover, :focus-within) h3, .rs-card:is(:hover, :focus-within) .rs-more { color: var(--text-action-default); }
 
   /* Progress line and arrows. */

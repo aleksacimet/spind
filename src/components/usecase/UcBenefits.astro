@@ -2,10 +2,11 @@
 /**
  * Use case "What changes": the good and the bad side of every point, no split by audience. Each row pairs how it
  * goes today (red cross) with how it goes with Spind (green check), side by side from 640px under a "Today" /
- * "With Spind" head; on phones each pair stacks, cross first. One component for every use case page.
+ * "With Spind" head in the title style; on phones each pair stacks, cross first. One component for every use case page.
  * Information only, no hover.
  */
 import Section from '../Section.astro';
+import Check from '../Check.astro';
 import { getContent } from '../../content/site';
 type Item = { title: string; text: string };
 interface Props { title: string; items: { today: Item; spind: Item }[] }
@@ -20,14 +21,14 @@ const sides = [
   <div class="tiles ben">
     <div class="tile ben-card" data-reveal="drawer">
       <div class="ben-head" aria-hidden="true">
-        {sides.map((sd) => <p class={`ben-h ben-h--${sd.key}`}><span class="sq"></span>{sd.label}</p>)}
+        {sides.map((sd) => <p class={`ben-h ben-h--${sd.key}`}>{sd.label}</p>)}
       </div>
       <ul class="ben-rows" role="list">
         {items.map((row) => (
           <li class="ben-row">
             {sides.map((sd) => (
               <div class={`ben-item ben-item--${sd.key}`}>
-                <span class={`ben-mark ben-mark--${sd.key}`} aria-hidden="true"><svg viewBox="0 0 22 22" width="24" height="24"><path d={sd.mark} /></svg></span>
+                <span class={`ben-mark ben-mark--${sd.key}`} aria-hidden="true">{sd.key === 'spind' ? <Check size={24} /> : <svg viewBox="0 0 22 22" width="24" height="24"><path d={sd.mark} /></svg>}</span>
                 <div class="title-body">
                   <p class="ben-t"><span class="sr-only">{sd.label}: </span>{row[sd.key].title}</p>
                   <p>{row[sd.key].text}</p>
@@ -59,10 +60,8 @@ const sides = [
     /* Two columns: today on the left, with Spind on the right, one hairline between them running the full height. */
     .ben-head, .ben-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .ben-head { box-shadow: inset 0 calc(var(--hair) * -1) 0 var(--border-neutral-default); }
-    .ben-h { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 var(--card-inset); font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings); }
-    .ben-h .sq { width: 6px; height: 6px; flex: none; }
-    .ben-h--today .sq { background: var(--icon-status-error); }
-    .ben-h--spind .sq { background: var(--icon-status-success); }
+    /* Head: "Today" and "With Spind" in the title style (H3), no colour marks. */
+    .ben-h { display: flex; align-items: center; padding: var(--spacing-padding-container-sm) var(--card-inset); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-headings); }
     .ben-h--spind, .ben-item--spind { box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
     .ben-item, .ben-item--today { padding: var(--spacing-padding-container-sm) var(--card-inset); }
   }

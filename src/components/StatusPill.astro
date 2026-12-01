@@ -1,8 +1,7 @@
 ---
 /**
  * Integration status pill (overline type: Geist Mono caps). One component for every integration card.
- * available: green, the dot blinks (the connection is live). request: neutral grey ("On request", to be confirmed).
- * pilot: light blue (proposal, pilot recommended). Labels come from site.ts → status.
+ * available: green, the dot blinks (the connection is live). request and pilot: the same plain grey pill, no dot. Labels come from site.ts → status.
  */
 import { getContent } from '../content/site';
 import type { IntegrationStatus } from '../content/site';
@@ -21,9 +20,9 @@ const t = getContent(Astro.currentLocale);
   .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   .pill--available { background: #DDF3E8; box-shadow: inset 0 0 0 var(--hair) #9FD8BC; color: #17663F; }
   .pill--available .pill-dot { background: #2F9E6B; }
-  .pill--request { background: var(--surface-neutral-page, #F1F4F7); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); color: var(--text-neutral-body); }
-  .pill--request .pill-dot { background: var(--icon-neutral-subtle, #8A94A3); }
-  .pill--pilot { background: var(--surface-action-washed); box-shadow: inset 0 0 0 var(--hair) var(--primary-300, #A9C2FF); color: var(--text-action-default); }
+  /* On request and Pilot: one plain grey pill, no dot. */
+  .pill--request, .pill--pilot { background: var(--surface-neutral-page, #F1F4F7); box-shadow: none; color: var(--text-neutral-body); }
+  .pill--request .pill-dot, .pill--pilot .pill-dot { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     .pill--available { animation: pill-blink 2s var(--ease) infinite; animation-delay: var(--d, 0ms); }
     .pill--available .pill-dot { animation: pill-dot 1s steps(1) infinite; animation-delay: var(--d, 0ms); }

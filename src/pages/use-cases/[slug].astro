@@ -1,7 +1,7 @@
 ---
 /**
  * Use case page. Every use case tells the same story in the same order, each section is one shared component:
- * hero (the promise) → at a glance (does it fit me) → the problem (a typical day today, who pays for it) →
+ * hero (the promise) → the problem (a typical day today, who pays for it) →
  * how it works (four steps, who does what) → activity log (what IT sees) → what changes (for IT, for employees) →
  * what it connects to (systems and service partners) → questions → next step → more use cases.
  * Structure follows what competitors do well (Cora: situation, how it works, advantages per side; NetLocker: starting
@@ -11,7 +11,6 @@ import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import TemplateHero from '../../components/TemplateHero.astro';
 import UseCaseCard from '../../components/UseCaseCard.astro';
-import UcFacts from '../../components/usecase/UcFacts.astro';
 import UcSituation from '../../components/usecase/UcSituation.astro';
 import UcSteps from '../../components/usecase/UcSteps.astro';
 import UcLog from '../../components/usecase/UcLog.astro';
@@ -30,12 +29,10 @@ const t = getContent(locale ?? Astro.currentLocale);
 const S = t.solutions;
 const s = S.items.find((i) => i.slug === Astro.params.slug)!;
 const others = S.items.filter((i) => i.slug !== s.slug);
-const facts = (['who', 'devices', 'start', 'where'] as const).map((k) => ({ label: S.facts[k], value: s.facts[k] }));
 ---
 <Base title={`${s.title} | Spind`} description={s.intro} locale={locale} darkHero>
   <TemplateHero id="sol" label={`${S.label} · ${s.title}`} title={s.heroTitle} intro={s.intro} primary={S.primary} secondary={S.secondary} visualLabel={`${s.title} ${S.visualLabel}`} device={s.slug} />
 
-  <UcFacts items={facts} />
   <UcSituation title={s.situation.title} scene={s.situation.scene} pains={s.situation.pains} />
   <UcSteps title={S.flowTitle} steps={s.steps} />
   <UcLog title={s.log.title} text={s.log.text} locker={s.log.locker} entries={s.log.entries} />
