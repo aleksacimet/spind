@@ -77,10 +77,11 @@ const industries = [...new Set(stories.map((s) => s.industry))];
   .chip { height: 40px; padding: 0 var(--spacing-padding-container-sm); border: var(--hair) solid var(--border-neutral-default); background: var(--surface-neutral-default); color: var(--text-neutral-headings); font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
   .chip { display: inline-flex; align-items: center; gap: 10px; }
   .chip-n { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--text-neutral-subtle); }
-  .chip[aria-pressed='true'] .chip-n { color: var(--text-neutral-decorative); }
+  .chip[aria-pressed='true'] .chip-n { color: color-mix(in srgb, var(--neutral-white) 75%, transparent); }
   .chip:hover { background: var(--surface-action-washed); }
-  .chip[aria-pressed='true']:hover { background: var(--surface-neutral-darkest); }
-  .chip[aria-pressed='true'] { background: var(--surface-neutral-darkest); border-color: var(--border-neutral-dark); color: var(--text-neutral-onsurface); }
+  .chip[aria-pressed='true']:hover { background: var(--surface-cta-onlight-hover); }
+  /* Selected filter: primary blue (Signal blue) with white text. */
+  .chip[aria-pressed='true'] { background: var(--surface-cta-onlight-default); border-color: var(--surface-cta-onlight-default); color: var(--neutral-white); }
   .grid { display: grid; box-shadow: var(--hair) var(--hair) 0 0 var(--border-neutral-default); }
   @media (min-width: 768px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
