@@ -1,11 +1,14 @@
 ---
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
+interface Props { locale?: string; title?: string; intro?: string }
 const t = getContent(Astro.currentLocale);
 const v = t.video;
+const title = Astro.props.title ?? v.title;
+const intro = Astro.props.intro ?? v.intro;
 ---
-<!-- Figma "video": 16:9 player over all 12 columns. Until a video URL is set in site.ts it shows the placeholder. -->
-<Section id="video" title={v.title} intro={v.intro}>
+<!-- Figma "video": 16:9 player over all 12 columns, on the Video page (/video). Until a video URL is set in site.ts it shows the placeholder. -->
+<Section id="video" title={title} intro={intro}>
   <div class="player" data-reveal>
     {v.src ? (
       <video controls preload="none" playsinline poster={v.poster || undefined} aria-label={v.title}>

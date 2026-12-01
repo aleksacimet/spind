@@ -73,7 +73,7 @@ const en = {
               { label: 'Platform', text: 'Every locker in one application', href: '/platform', icon: 'platform' },
               { label: 'Workflows', text: 'Five actions behind every handover', href: '/workflows', icon: 'workflows' },
               { label: 'Integrations', text: 'Your systems and your partners', href: '/integrations', icon: 'integrations' },
-              { label: 'Security', text: 'ISO 27001, roles and audit trail', href: '/platform#security', icon: 'security' },
+              { label: 'Security', text: 'ISO 27001, roles and audit trail', href: '/security', icon: 'security' },
             ],
           },
         ],
@@ -82,7 +82,7 @@ const en = {
           title: 'See Spind in action',
           text: 'A short film of a real pickup, from the request to the open drawer.',
           cta: 'Watch the video',
-          href: '#video',
+          href: '/video',
         },
       },
       {
@@ -424,8 +424,27 @@ const en = {
       { key: 'lissa', title: 'IT team', examples: 'Our application', text: 'Creates requests, sets how long codes stay valid and follows every locker, site and handover.', sees: 'Every locker, site and handover', opens: 'Any drawer, through a request', link: { label: 'What IT sees', href: '#features' }, photo: 'An IT colleague with a tablet checking the locker', img: '/images/partners/filling.jpg' },
       { key: 'partner', title: 'Service partners', examples: 'Badge, code or login', text: 'See only their own sites, requests and history, and open only the drawers of their requests.', sees: 'Their own sites, requests and history', opens: 'Only the drawers of their requests', link: { label: 'How partners get access', href: '/integrations#levels' }, photo: 'A service partner opening a drawer with a badge', img: '/images/partners/partner.jpg' },
       // TODO (Pera): tenant separation is the core of the campus case; confirm it explicitly before launch.
-      { key: 'tenant', title: 'Companies on a shared site', examples: 'Tenant separation', text: 'Each company sees only its own drawers, permissions and devices, even in one shared lobby.', sees: 'Only their company’s drawers and devices', opens: 'Only their own drawers, in a shared lobby', link: { label: 'Security and tenant separation', href: '#security' }, photo: 'Employees of two companies using one locker in a shared lobby', img: '/images/roles/tenant.jpg' },
+      { key: 'tenant', title: 'Companies on a shared site', examples: 'Tenant separation', text: 'Each company sees only its own drawers, permissions and devices, even in one shared lobby.', sees: 'Only their company’s drawers and devices', opens: 'Only their own drawers, in a shared lobby', link: { label: 'Security and tenant separation', href: '/security' }, photo: 'Employees of two companies using one locker in a shared lobby', img: '/images/roles/tenant.jpg' },
     ],
+    faqTitle: 'Questions about the platform',
+    faq: [
+      { q: 'Can we prove who had which device and when?', a: 'Yes, every fill, pickup, return and swap is logged with person, device, drawer and time.' },
+      { q: 'Can a service partner see our other sites?', a: 'No, a partner sees only its own sites, requests and history, and opens only the drawers of its requests.' },
+      { q: 'Do we need a separate asset tool?', a: 'No, LISSA Asset is included, so every device in a drawer is an asset with its full history.' },
+    ],
+    ctaTitle: 'See our application with your own sites',
+    ctaText: 'In a short demo we walk you through requests, statuses and the activity log, with your sites and devices as the example.',
+    cta: 'Book a demo',
+  },
+
+  /** Security page (/security): copy-only hero, the security band, questions, next step. Linked from the Product menu. */
+  securityPage: {
+    label: 'Security',
+    meta: 'Spind security: ISO 27001 certified information security management, a full audit trail, roles and permissions, tenant separation and data in the EU.',
+    title: 'Every handover secured, logged and in the EU',
+    intro: 'Our information security management is ISO 27001 certified, every fill, pickup, return and swap is logged, and each role and each company sees only what is theirs.',
+    primary: 'Book a call',
+    secondary: 'Calculate your business case',
     securityTitle: 'Built for enterprise security reviews',
     security: [
       { key: 'iso', title: 'ISO 27001 certified', text: 'Our information security management is certified to ISO 27001 by TÜV Austria.' },
@@ -436,16 +455,28 @@ const en = {
       { key: 'eu', title: 'Data in the EU', text: 'Hosting and processing in the EU, in line with GDPR.' },
       { key: 'shield', title: 'Security review support', text: 'We answer your questionnaire and join the call with your security team.' },
     ],
-    faqTitle: 'Questions about the platform',
+    faqTitle: 'Security questions',
     faq: [
       { q: 'Where is our data stored?', a: 'In the EU, in line with GDPR, and our information security management is ISO 27001 certified by TÜV Austria.' },
-      { q: 'Can we prove who had which device and when?', a: 'Yes, every fill, pickup, return and swap is logged with person, device, drawer and time.' },
-      { q: 'Can a service partner see our other sites?', a: 'No, a partner sees only its own sites, requests and history, and opens only the drawers of its requests.' },
-      { q: 'Do we need a separate asset tool?', a: 'No, LISSA Asset is included, so every device in a drawer is an asset with its full history.' },
       { q: 'Can several companies share one locker?', a: 'Yes, with tenant separation each company sees only its own drawers, permissions and devices.' },
+      { q: 'Who can see and open what?', a: 'Each role sees and opens only what it allows: employees the drawer meant for them, service partners the drawers of their own requests, and IT any drawer, through a request.' },
     ],
-    ctaTitle: 'See our application with your own sites',
-    ctaText: 'In a short demo we walk you through requests, statuses and the activity log, with your sites and devices as the example.',
+    ctaTitle: 'Bring your security questionnaire',
+    ctaText: 'Send us your questionnaire or book a short call with your security team. We walk you through the certification, the audit trail, roles and where your data is stored.',
+    cta: 'Book a call',
+  },
+
+  /** Video page (/video): the film of a real pickup. Linked from the Product menu card and the home hero. */
+  videoPage: {
+    label: 'Video',
+    meta: 'Watch Spind in action: a short film of a real pickup, from the request to the open drawer.',
+    title: 'See Spind in action',
+    intro: 'A short film of a real pickup, from the request to the open drawer.',
+    primary: 'Book a call',
+    secondary: 'Calculate your business case',
+    playerTitle: 'A real pickup, start to finish',
+    ctaTitle: 'See it with your own sites',
+    ctaText: 'In a short demo we walk you through a pickup with your sites and devices as the example.',
     cta: 'Book a demo',
   },
   /** The locker itself, technically: modules, what is on board, what the site needs. Modular: start with one module and grow. */

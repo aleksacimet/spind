@@ -1,14 +1,13 @@
 ---
 /**
- * Platform: our application. What IT sees (features), who sees what (roles), security
- * (anchor #security, linked from the Product menu), questions, next step, more of the product.
+ * Platform: our application. What IT sees (features), who sees what (roles), questions, next step, more of the
+ * product. Security has its own page (/security).
  * The integrations teaser, Go live and the general FAQ stay on the home page, so nothing here repeats it.
  */
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import TemplateHero from '../components/TemplateHero.astro';
 import Features from '../components/sections/Features.astro';
-import SecurityBand from '../components/sections/SecurityBand.astro';
 import Faq from '../components/sections/Faq.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import ProductMore from '../components/sections/ProductMore.astro';
@@ -41,7 +40,6 @@ const P = t.platformPage;
     />
   </Section>
 
-  <SecurityBand title={P.securityTitle} items={P.security} />
   <Faq locale={locale} id="platform-faq" title={P.faqTitle} items={P.faq} />
   <CtaBand id="pf-cta" title={P.ctaTitle} text={P.ctaText} cta={P.cta} />
   <ProductMore current="platform" />

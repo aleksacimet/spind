@@ -21,7 +21,7 @@ const t = getContent(Astro.currentLocale);
 
     <div class="hero-actions">
       <a class="btn btn--cta" href={lp(Astro.currentLocale, '/contact')}>{t.hero.primary}<span class="arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn--secondary" href="#video">{t.hero.secondary}</a>
+      <a class="btn btn--secondary" href={lp(Astro.currentLocale, '/video')}>{t.hero.secondary}</a>
     </div>
   </div>
 </section>

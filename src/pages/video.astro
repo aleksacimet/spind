@@ -1,0 +1,18 @@
+---
+/**
+ * Video: its own page, linked from the Product menu card and the home hero's secondary button. Copy-only hero, the
+ * player (moved here from the bottom of the home page), next step.
+ */
+import Base from '../layouts/Base.astro';
+import TemplateHero from '../components/TemplateHero.astro';
+import Video from '../components/sections/Video.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { getContent } from '../content/site';
+const locale = Astro.currentLocale ?? 'en';
+const P = getContent(locale).videoPage;
+---
+<Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
+  <TemplateHero id="video-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} visual={false} />
+  <Video title={P.playerTitle} />
+  <CtaBand id="video-cta" title={P.ctaTitle} text={P.ctaText} cta={P.cta} />
+</Base>

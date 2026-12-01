@@ -1,0 +1,23 @@
+---
+/**
+ * Security: its own page, linked from the Product menu and from the Platform page's "Companies on a shared site" role.
+ * Copy-only hero, the security band (moved here from the Platform page), security questions, next step, more of the
+ * product.
+ */
+import Base from '../layouts/Base.astro';
+import TemplateHero from '../components/TemplateHero.astro';
+import SecurityBand from '../components/sections/SecurityBand.astro';
+import Faq from '../components/sections/Faq.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import ProductMore from '../components/sections/ProductMore.astro';
+import { getContent } from '../content/site';
+const locale = Astro.currentLocale ?? 'en';
+const P = getContent(locale).securityPage;
+---
+<Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
+  <TemplateHero id="security-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} visual={false} />
+  <SecurityBand title={P.securityTitle} items={P.security} />
+  <Faq locale={locale} id="security-faq" title={P.faqTitle} items={P.faq} />
+  <CtaBand id="sec-cta" title={P.ctaTitle} text={P.ctaText} cta={P.cta} />
+  <ProductMore current="security" />
+</Base>
