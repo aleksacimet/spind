@@ -27,7 +27,7 @@ const sides = [
           <li class="ben-row">
             {sides.map((sd) => (
               <div class={`ben-item ben-item--${sd.key}`}>
-                <span class={`ben-mark ben-mark--${sd.key}`} aria-hidden="true"><svg viewBox="0 0 22 22" width="16" height="16"><path d={sd.mark} /></svg></span>
+                <span class={`ben-mark ben-mark--${sd.key}`} aria-hidden="true"><svg viewBox="0 0 22 22" width="24" height="24"><path d={sd.mark} /></svg></span>
                 <div class="title-body">
                   <p class="ben-t"><span class="sr-only">{sd.label}: </span>{row[sd.key].title}</p>
                   <p>{row[sd.key].text}</p>
@@ -50,7 +50,7 @@ const sides = [
   .ben-item--today { padding-bottom: 0; }
   /* The marks: a red cross and a green check, icon only (no fill behind), centred on the title's first line. */
   .ben-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: calc((var(--lh-subtitle) - 28px) / 2); }
-  .ben-mark svg { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ben-mark svg { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .ben-mark--today svg { stroke: var(--icon-status-error); }
   .ben-mark--spind svg { stroke: var(--icon-status-success); }
   .ben-t { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-headings) !important; }
