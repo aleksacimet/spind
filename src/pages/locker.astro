@@ -1,12 +1,13 @@
 ---
 /**
- * The locker, technically: the 3D locker hero, Modules and sizes, what every Spind has on board (feature rows with
+ * The locker, technically: the 3D locker hero, How it works (the four-step story), Modules and sizes, what every Spind has on board (feature rows with
  * photos), what the site needs
  *, questions, next step, more of the product.
  */
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import TemplateHero from '../components/TemplateHero.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
 import Modules from '../components/sections/Modules.astro';
 import Faq from '../components/sections/Faq.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
@@ -20,6 +21,7 @@ const L = t.lockerPage;
 ---
 <Base title={`${L.label} | Spind`} description={L.meta} locale={locale} darkHero>
   <TemplateHero id="locker-page" label={L.label} title={L.title} intro={L.intro} primary={L.primary} secondary={L.secondary} visualLabel={L.visualLabel} />
+  <HowItWorks locale={locale} />
   <Modules locale={locale} />
 
   <!-- On board: one row per part (label, title, line) beside its photo, sides swapping (FeatureRows). -->

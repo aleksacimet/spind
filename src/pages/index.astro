@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Quotes from '../components/sections/Quotes.astro';
 import Problem from '../components/sections/Problem.astro';
-import HowItWorks from '../components/sections/HowItWorks.astro';
 import UseCases from '../components/sections/UseCases.astro';
 import Integrations from '../components/sections/Integrations.astro';
 import Clients from '../components/sections/Clients.astro';
@@ -17,7 +16,6 @@ const locale = Astro.currentLocale ?? 'en';
 <Base home locale={locale}>
   <Hero locale={locale} />
   <Problem locale={locale} />
-  <HowItWorks locale={locale} />
   <UseCases />
   <Integrations locale={locale} />
   {flags.showClients && <Clients locale={locale} />}
