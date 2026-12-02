@@ -1,7 +1,7 @@
 ---
 /**
  * How it works (Locker page): the four steps as four cards, two per row from 640px, built like the home "The problem"
- * cards. Each card opens with a picture strip (5:2), then the step number, title and one line. Until a picture exists at
+ * cards. Each card opens with a picture strip (5:2), then the title and one line. Until a picture exists at
  * public/images/how/<key>.jpg (request, identify, open, tracked) the strip shows the "Photo to come" placeholder with
  * the shot it needs (PhotoSlot). Prompts for the four pictures: docs/image-prompts.md, 17-20.
  * Information cards, not links: no hover state.
@@ -11,7 +11,6 @@ import PhotoSlot from '../PhotoSlot.astro';
 import { getContent } from '../../content/site';
 const t = getContent(Astro.currentLocale);
 const h = t.how;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Section id="how-it-works" title={h.title} intro={h.intro}>
   <ol class="hw" role="list">
@@ -19,7 +18,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <li class="hw-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
         <PhotoSlot class="hw-vis" src={`/images/how/${s.key}.jpg`} alt={s.shot} label={h.photoPlaceholder} />
         <div class="hw-body title-body">
-          <span class="hw-num tabular" aria-hidden="true">{pad(i + 1)}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
         </div>
@@ -36,7 +34,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hw-body { padding: var(--card-pad-block) var(--card-inset); }
   .hw-body h3 { margin: 0; }
   .hw-body p { color: var(--text-neutral-subtle); }
-  .hw-num { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; color: var(--text-neutral-subtle); }
 
   @media (min-width: 640px) {
     .hw { grid-template-columns: repeat(2, minmax(0, 1fr)); }

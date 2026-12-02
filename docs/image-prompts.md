@@ -296,7 +296,7 @@ Do not include: any readable text, letters, numbers, clocks with readable faces,
 
 ## Locker page — "How it works" (four step pictures)
 
-Section title: *From request to device in 4 steps*. Four cards, two per row, built like the home "The problem" cards: a wide picture strip on top, then the step number, title and one line. Until a file exists at the path below, the strip shows the "Photo to come" placeholder with the shot it needs.
+Section title: *From request to device in 4 steps*. Four cards, two per row, built like the home "The problem" cards: a wide picture strip on top, then the title and one line. Until a file exists at the path below, the strip shows the "Photo to come" placeholder with the shot it needs.
 
 | Files | Size to generate | How the site shows it |
 |---|---|---|
