@@ -4,18 +4,13 @@ import { getContent } from '../../content/site';
 const t = getContent(Astro.currentLocale);
 const g = t.goLive;
 const weeks = Math.max(...g.phases.map((p) => p.to));
-/** Which phase each week belongs to, so hovering a phase can light its weeks in the ruler. */
-const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.to);
 ---
-<!-- Go live as a timeline: a week ruler (Week 1 … Week 8, desktop; on phones each phase keeps its own week line), one thin track with a point where each phase starts and a Signal blue
-     point where Spind goes live. When it comes into view a blue line runs from week 1 to week 12 and lights each
-     point as it passes. Desktop with a mouse: a phase's text shows only on hover or keyboard focus, and its stretch of
-     the track turns into a thick blue line with a bigger dot (no halo) and its weeks in the ruler turn blue. Touch screens and phones always show the text. -->
+<!-- Go live as a timeline: one thin track with a point where each phase starts and a Signal blue point where Spind
+     goes live; every phase shows its weeks, name and text (desktop: four equal columns; phones: a vertical list).
+     When it comes into view a blue line runs along the track and lights each point as it passes. Desktop with a
+     mouse: hovering a phase turns its stretch into a thick blue line with a bigger dot and its name blue. -->
 <Section id="go-live" title={g.title} intro={g.intro}>
-  <div class="tl" style={`--weeks:${weeks}`} data-reveal>
-    <ol class="tl-ruler" aria-hidden="true">
-      {Array.from({ length: weeks }, (_, i) => <li style={`--w:${i}`} data-k={phaseOf(i + 1)}>{g.week} {i + 1}</li>)}
-    </ol>
+  <div class="tl" style={`--weeks:${weeks}; --phases:${g.phases.length}`} data-reveal>
     <div class="tl-body">
       <div class="tl-track" aria-hidden="true"><span class="tl-run"></span><span class="tl-end"></span></div>
       <ol class="tl-phases" role="list">
@@ -37,7 +32,6 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
   /* White panel rail to rail, like the tile grids; text starts on the --inset line. */
   .tl { --step: 180ms; --start: 300ms; --pt: 12px; --line: var(--hair); background: var(--surface-neutral-default); border-top: var(--hair) solid var(--border-neutral-default); padding: var(--pad-block) var(--inset); }
   .tl-body { position: relative; }
-  .tl-ruler { display: none; }
 
   /* Track: a thin grey line, the blue run on top of it, a point in the signal colour at the end (go live):
      Signal blue here on the white panel, yellow if the timeline ever sits on a dark surface. */
@@ -67,19 +61,19 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
 
   @media (min-width: 960px) {
     /* Desktop: one column per week; each phase starts on its week. */
-    .tl-ruler, .tl-phases { display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); }
-    .tl-ruler { list-style: none; padding: 0; margin-bottom: var(--spacing-gap-text-lg); }
-    /* Week labels in the body text style, like every time and date on the site. */
-    .tl-ruler li { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); white-space: nowrap; color: var(--text-neutral-decorative); transition: color var(--dur-fast) var(--ease); }
+    /* Desktop: one equal column per phase, each with its weeks, title and text always visible (the week ruler is
+       not needed: every phase names its own weeks). Equal columns keep the short phases readable. */
+    .tl-phases { display: grid; grid-template-columns: repeat(var(--phases), minmax(0, 1fr)); }
 
     .tl-track { left: 0; right: 0; top: calc(var(--pt) / 2 - var(--line) / 2); bottom: auto; width: auto; height: var(--line); }
     .tl-run { transform-origin: left; }
     .tl-end { left: auto; right: 0; bottom: auto; top: calc(var(--line) / 2 - var(--pt) / 2); }
 
     .tl-phases { gap: 0; padding-bottom: 0; }
-    .tl-phase { grid-column: var(--from) / span var(--len); padding: calc(var(--pt) + var(--spacing-gap-general-object-md)) var(--spacing-gap-general-object-lg) 0 0; }
+    .tl-phase { padding: calc(var(--pt) + var(--spacing-gap-general-object-md)) var(--spacing-gap-general-object-lg) 0 0; }
     .tl-pt { top: 0; }
-    .tl-label { display: none; } /* the week ruler above already says it */
+    /* Weeks above the phase name, in the blue mono label style. */
+    .tl-label { font-family: var(--font-overline); font-weight: 600; font-size: var(--fs-label); line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-action-default); }
     .tl-seg { left: 0; right: 0; top: calc(var(--pt) / 2 - var(--line) / 2); bottom: auto; width: auto; height: var(--line); }
   }
 
@@ -87,41 +81,29 @@ const phaseOf = (w: number) => g.phases.findIndex((p) => w >= p.from && w <= p.t
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .tl .tl-run { transform: scaleY(0); transition: transform calc(var(--weeks) * var(--step)) linear var(--start); }
     :global(.js) .tl .tl-end { transform: scale(0); transition: transform var(--dur) var(--ease-out) calc(var(--start) + var(--weeks) * var(--step)); }
-    :global(.js) .tl .tl-pt { transition: background-color var(--dur-fast) var(--ease) calc(var(--start) + (var(--from) - 1) * var(--step)), box-shadow var(--dur-fast) var(--ease) calc(var(--start) + (var(--from) - 1) * var(--step)); }
-    :global(.js) .tl .tl-ruler li { transition: color var(--dur-fast) var(--ease) calc(var(--start) + var(--w) * var(--step)); }
+    /* Each point lights when the run passes its column (phases are equal columns, so the delay follows the phase index). */
+    :global(.js) .tl .tl-pt { transition: background-color var(--dur-fast) var(--ease) calc(var(--start) + var(--k) / var(--phases) * var(--weeks) * var(--step)), box-shadow var(--dur-fast) var(--ease) calc(var(--start) + var(--k) / var(--phases) * var(--weeks) * var(--step)); }
     :global(.js) .tl.is-visible .tl-run { transform: none; }
     /* Once the run has reached the end, the staggered delays are dropped: a week number or point that stops being
        hovered goes back at once, with no delayed fade. */
-    :global(.js) .tl.is-settled .tl-ruler li { transition: none; }
     :global(.js) .tl.is-settled .tl-pt { transition: transform var(--dur-fast) var(--ease); }
     :global(.js) .tl.is-visible .tl-end { transform: none; }
     @media (min-width: 960px) { :global(.js) .tl .tl-run { transform: scaleX(0); } :global(.js) .tl.is-visible .tl-run { transform: none; } }
   }
   /* Reached (always on without motion): points filled light blue, week numbers in ink. */
   .tl-pt { background: var(--primary-300); box-shadow: inset 0 0 0 var(--line) var(--primary-300); }
-  .tl-ruler li { color: var(--text-neutral-body); }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .tl:not(.is-visible) .tl-pt { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--line) var(--neutral-300); }
-    :global(.js) .tl:not(.is-visible) .tl-ruler li { color: var(--text-neutral-decorative); }
   }
 
-  /* Hover / focus a phase (desktop with a mouse): text fades in, its stretch becomes a thick blue line, the dot grows. */
+  /* Hover / focus a phase (desktop with a mouse): its stretch becomes a thick blue line and the dot grows; the text is always shown. */
   .tl-phase:focus-visible { outline: none; }
   @media (min-width: 960px) and (hover: hover) {
     .tl-phase { cursor: default; }
-    .tl-text { opacity: 0; transition: opacity var(--dur) var(--ease); }
-    .tl-phase:is(:hover, :focus-visible) .tl-text { opacity: 1; }
     .tl-seg { --seg: 4px; height: var(--seg); top: calc(var(--pt) / 2 - var(--seg) / 2); }
     .tl-phase:is(:hover, :focus-visible) .tl-seg { opacity: 1; }
     /* The last phase's thick line stops where the go live square begins, never on top of it. */
     .tl-phase:last-child .tl-seg { right: var(--pt); }
-    /* The hovered phase's weeks turn blue in the ruler above. */
-    .tl:has(.tl-phase[data-k="0"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="0"],
-    .tl:has(.tl-phase[data-k="1"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="1"],
-    .tl:has(.tl-phase[data-k="2"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="2"],
-    .tl:has(.tl-phase[data-k="3"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="3"],
-    .tl:has(.tl-phase[data-k="4"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="4"],
-    .tl:has(.tl-phase[data-k="5"]:is(:hover, :focus-visible)) .tl-ruler li[data-k="5"] { color: var(--text-action-default); font-weight: 600; transition: color var(--dur-fast) var(--ease); }
     .tl .tl-phase:is(:hover, :focus-visible) .tl-pt { background: var(--surface-action-default); box-shadow: none; transform: scale(1.5); transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
     .tl-pt { transition: transform var(--dur-fast) var(--ease); }
     .tl-phase:is(:hover, :focus-visible) h3 { color: var(--text-action-default); font-weight: 600; }

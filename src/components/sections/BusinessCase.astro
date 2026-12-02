@@ -23,7 +23,9 @@ const h = (n: number) => Math.round(n).toLocaleString(numberLocale(Astro.current
   <div class="container">
   <div class:list={['bc-top', { 'bc-top--page': page }]}>
   <header class="bc-head" data-reveal>
+    {page && <p class="bc-label">{t.sectionLabels['business-case']}</p>}
     {page ? <h1 id="bc-title" data-split>{b.title}</h1> : <h2 id="bc-title" data-split>{b.title}</h2>}
+    <p class="intro">{b.intro}</p>
   </header>
   {page && <div class="bc-stage"><Device3D kind="business-case" label={b.title} surface="dark" /></div>}
   </div>
@@ -109,16 +111,20 @@ const h = (n: number) => Math.round(n).toLocaleString(numberLocale(Astro.current
   /* Dark band, same look as the contact form section. */
   .bc { padding-block: var(--spacing-padding-section-xl); }
   .bc.glow-band--page { padding-top: var(--hero-top); }
-  .bc-stage { width: 100%; max-width: 384px; aspect-ratio: 7 / 5; margin-bottom: var(--spacing-gap-general-section-sm); }
+  .bc-stage { width: 100%; max-width: 320px; aspect-ratio: 7 / 5; margin-bottom: var(--spacing-gap-general-group-md); }
+  /* Yellow overline, same as the other page heroes (TemplateHero). */
+  .bc-label { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--surface-cta-default); }
   @media (min-width: 960px) {
     .bc-top--page { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-section-md); }
-    .bc-top--page .bc-head { margin-bottom: var(--spacing-gap-general-section-sm); }
+    /* Page: title, intro and the 3D model on one compact row, so the calculator starts on the first screen. */
+    .bc-top--page { margin-bottom: var(--spacing-gap-general-group-lg); }
+    .bc-top--page .bc-head, .bc-top--page .bc-stage { margin-bottom: 0; }
   }
-  @media (min-width: 1280px) { .bc-stage { max-width: 512px; } }
+  @media (min-width: 1280px) { .bc-stage { max-width: 400px; } }
   .bc-head { display: grid; gap: var(--spacing-gap-text-md); margin-bottom: var(--spacing-gap-general-section-sm); max-width: 640px; }
   .bc-head h1, .bc-head h2 { color: var(--text-neutral-onsurface); }
   .bc-head h1 { font-size: var(--fs-page); line-height: var(--lh-page); letter-spacing: -0.03em; }
-  .bc-head .intro { color: var(--text-neutral-ondark); }
+  .bc-head .intro { max-width: 520px; color: var(--text-neutral-ondark); }
   .calc { box-shadow: none; gap: var(--spacing-gap-general-group-md); }
   .calc .tile { border: 0; box-shadow: none; }
   fieldset.glow-panel { border: 0; }

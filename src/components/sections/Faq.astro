@@ -72,6 +72,8 @@ const f = { title: t.sectionLabels.faq, items: items ?? (only ? only.map((i) => 
   @keyframes qa-open { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   @media (min-width: 960px) {
     .faq-grid { flex-direction: row; gap: var(--spacing-column); }
-    .faq-grid h2 { width: 400px; flex: none; }
+    /* Heading up to 400px (Figma), but never more than a third of the row, so the questions keep their room at 1024px. */
+    .faq-grid h2 { width: clamp(240px, 33%, 400px); flex: none; }
+    .faq-list { min-width: 0; }
   }
 </style>

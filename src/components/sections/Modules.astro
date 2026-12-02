@@ -104,7 +104,8 @@ const labelGap = `${(GAP / (4 * 200 + 3 * GAP)) * 100}%`;
   /* Front-view drawing of the hovered device in its drawer (mm). Lines draw in; nothing else moves. */
   .fit-draw { display: none; position: relative; flex: 1; min-height: 0; }
   .fit-hint { position: absolute; left: 0; bottom: 0; font-size: 14px; line-height: 20px; color: var(--text-neutral-placeholder-ondark); transition: opacity var(--dur-fast) var(--ease); }
-  .draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  /* The drawing sits above the hint line, so the hint can stay visible under it. */
+  .draw { position: absolute; inset: 0 0 auto 0; width: 100%; height: calc(100% - 32px); overflow: visible; opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .d-open { fill: none; stroke: var(--neutral-white); stroke-width: var(--stroke); vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .d-dim { fill: none; stroke: var(--text-neutral-placeholder-ondark); stroke-width: var(--stroke); vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .d-dev { fill: var(--surface-cta-default); opacity: 0; transition: opacity var(--dur) var(--ease); }
@@ -112,13 +113,13 @@ const labelGap = `${(GAP / (4 * 200 + 3 * GAP)) * 100}%`;
   .d-t--dev { fill: var(--surface-cta-default); }
   @media (min-width: 640px) { .fit-draw { display: block; } }
 
-  /* Shown by hovering a drawer on the locker (main.ts sets data-show on .fit). */
-  .fit:is([data-show='small']) .draw--small,
+  /* Shown by hovering a drawer on the locker (main.ts sets data-show on .fit). With nothing hovered the small drawer
+     is drawn, so the tile is never empty; the hint under it says the other drawers can be explored too. */
+  .fit:is([data-show='small'], :not([data-show])) .draw--small,
   .fit:is([data-show='wide']) .draw--wide { opacity: 1; }
-  .fit:is([data-show]) .fit-hint { opacity: 0; }
-  .fit:is([data-show='small']) .draw--small :is(.d-open, .d-dim),
+  .fit:is([data-show='small'], :not([data-show])) .draw--small :is(.d-open, .d-dim),
   .fit:is([data-show='wide']) .draw--wide :is(.d-open, .d-dim) { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease-out); }
-  .fit:is([data-show='small']) .draw--small :is(.d-dev, .d-t),
+  .fit:is([data-show='small'], :not([data-show])) .draw--small :is(.d-dev, .d-t),
   .fit:is([data-show='wide']) .draw--wide :is(.d-dev, .d-t) { opacity: 1; transition-delay: 350ms; }
   /* The hovered card's twin: the device card for the hovered drawer gets the same washed fill. */
   .fit[data-show='small'] [data-fit-drawer='small'], .fit[data-show='wide'] [data-fit-drawer='wide'] { background: var(--surface-action-washed); }
@@ -127,10 +128,12 @@ const labelGap = `${(GAP / (4 * 200 + 3 * GAP)) * 100}%`;
   .fit-item { grid-column: span 2; --rows: 2; display: flex; flex-direction: column; }
   /* Two example devices: each takes the remaining half next to the title tile on desktop. */
   .dev { margin-bottom: var(--spacing-gap-text-lg); }
-  .dims { display: flex; gap: var(--spacing-gap-general-object-lg); margin-top: var(--spacing-gap-text-md); }
+  .dims { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-lg) var(--spacing-gap-general-object-lg); margin-top: var(--spacing-gap-text-md); }
   .dims > div { display: grid; gap: var(--spacing-gap-text-sm); }
   .dims dt { font-size: 12px; line-height: 16px; }
-  .dims dd { color: var(--text-neutral-headings); line-height: var(--lh-body); font-size: 16px; }
+  /* A size never breaks across lines ("163 × 78 × 9" stays whole). */
+  .dims dd { color: var(--text-neutral-headings); line-height: var(--lh-body); font-size: 16px; white-space: nowrap; }
+  .dims dt { white-space: nowrap; }
   .res { margin-top: auto; color: var(--text-action-default); font-family: var(--font-display); font-weight: 600; line-height: 24px; }
 
   @media (min-width: 640px) {

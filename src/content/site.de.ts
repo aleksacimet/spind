@@ -268,7 +268,6 @@ export const de: SiteContent = {
     hubTitle: 'Jede Übergabe landet in Ihren Systemen',
     readFull: 'Mehr lesen',
     lissaHref: '/integrations',
-    hubText: 'Spind verbindet sich mit Ihrer Anmeldung, Ihrem MDM, Ihren Asset-Daten und Ihrem Service Desk, sodass jede Übergabe sie von selbst aktualisiert.',
     items: [
       { key: 'lissa', title: 'LISSA Asset', text: 'Jedes Gerät im Fach ist ein Asset mit seiner ganzen Historie.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Ausweis, QR oder PIN', text: 'Mitarbeitende öffnen Fächer mit RFID-Ausweis, QR-Code oder PIN.', status: 'available' as IntegrationStatus },
@@ -1133,7 +1132,7 @@ export const de: SiteContent = {
           { value: '24/7', label: 'Tausch, auch am Wochenende' },
           { value: '1', label: 'Übersicht über jeden Tausch' },
         ],
-        lede: 'Zwölf Depots, Schichten rund um die Uhr und keine einzige IT-Person vor Ort: Für dieses Logistikunternehmen bedeutete ein kaputter Handscanner früher einen Fahrer ohne Gerät und eine Tour, die zu spät startete. Heute wartet in jedem Depot ein Ersatz im Fach, und der Tausch dauert so lange wie ein Ausweis-Tap.',
+        lede: 'Ein kaputter Scanner hielt Fahrer früher einen Tag auf, heute wartet in jedem Depot ein Ersatz im Fach.',
         takeaways: [
           'In allen zwölf Depots wartet rund um die Uhr ein Ersatzscanner im Fach.',
           'Fahrer tauschen ein defektes Gerät in Minuten selbst, ohne Hotline und ohne Kurier.',
@@ -1244,7 +1243,7 @@ export const de: SiteContent = {
           { value: '24/7', label: 'Zugang mit dem Dienstausweis' },
           { value: '100%', label: 'der Zugriffe protokolliert' },
         ],
-        lede: 'Im Krankenhaus ist ein Tablet, das nicht mehr funktioniert, kein IT-Problem, sondern ein Versorgungsproblem. Dieser Klinikverbund hat Spind Locker auf seine Stationen gestellt, damit Pflege und Ärzteschaft um drei Uhr morgens genauso schnell ein funktionierendes Gerät bekommen wie mittags.',
+        lede: 'Pflege und Ärzteschaft bekommen auf jeder Station um drei Uhr morgens genauso schnell ein funktionierendes Tablet wie mittags.',
         takeaways: [
           'Spind Locker auf den Stationen und in der Ambulanz, geöffnet mit dem Dienstausweis.',
           'Das Nachtpersonal tauscht ein defektes Tablet oder einen Scanner selbst, ohne auf die Tagschicht zu warten.',
@@ -1355,7 +1354,7 @@ export const de: SiteContent = {
           { value: 'Chat', label: 'für die Anfrage' },
           { value: 'Ausweis', label: 'oder QR-Code zum Öffnen' },
         ],
-        lede: 'Dieses Unternehmen hat sein eigenes IT-Team vor Ort, und genau das war das Problem: Jede kaputte Maus, jede Dockingstation und jedes Headset landete als Ticket und Weg ins IT-Büro. Ein Spind Locker in der Lobby hat dem IT-Team diese kleinen Übergaben abgenommen.',
+        lede: 'Ein Locker in der Lobby hat dem IT-Team die kleinen Übergaben abgenommen, von der Maus bis zum Headset.',
         takeaways: [
           'Ein Spind in der Lobby der Zentrale versorgt alle 600 Mitarbeitenden.',
           'Mitarbeitende fordern Ersatz im Firmen-Chat an und öffnen das Fach mit Ausweis oder QR-Code.',
@@ -1466,7 +1465,7 @@ export const de: SiteContent = {
           { value: '1', label: 'gemeinsame Lobby' },
           { value: 'Pro Mieter', label: 'Zugang und Abrechnung' },
         ],
-        lede: 'Zehn Unternehmen teilen sich einen Campus, eine Lobby und einen Empfang, aber nicht ihre IT. Der Campus-Betreiber wollte allen einen gemeinsamen IT-Service bieten, ohne dass je ein Unternehmen die Mitarbeitenden oder Geräte eines anderen sieht.',
+        lede: 'Zehn Unternehmen teilen sich eine Lobby und einen IT-Service, und kein Unternehmen sieht je die Geräte eines anderen.',
         takeaways: [
           'Ein Spind System in der gemeinsamen Lobby versorgt zehn Mieter-Unternehmen.',
           'Jedes Unternehmen sieht nur seine eigenen Fächer, Mitarbeitenden und Geräte und wird einzeln abgerechnet.',

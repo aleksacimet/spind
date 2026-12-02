@@ -335,7 +335,6 @@ const en = {
     hubTitle: 'Every handover lands in your systems',
     readFull: 'Read full',
     lissaHref: '/integrations',
-    hubText: 'Spind connects to your sign-in, your MDM, your asset records and your service desk, so every handover updates them on its own.',
     items: [
       { key: 'lissa', title: 'LISSA Asset', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Badge, QR or PIN', text: 'Employees open drawers with their RFID badge, a QR code or a PIN.', status: 'available' as IntegrationStatus },
@@ -1269,7 +1268,7 @@ const en = {
           { value: '24/7', label: 'swaps, also on weekends' },
           { value: '1', label: 'overview of every swap' },
         ],
-        lede: 'Twelve depots, shifts around the clock and not one IT person on site: for this logistics company, a broken handheld scanner used to mean a driver without a device and a route that started late. Today a replacement waits in a drawer at every depot, and the swap takes as long as a badge tap.',
+        lede: 'A broken scanner used to stop a driver for a day, and now a replacement waits in a drawer at every depot.',
         takeaways: [
           'A replacement scanner waits in a drawer at all twelve depots, around the clock.',
           'Drivers swap a broken device themselves in minutes, without a hotline or a courier.',
@@ -1380,7 +1379,7 @@ const en = {
           { value: '24/7', label: 'access with the staff badge' },
           { value: '100%', label: 'of accesses logged' },
         ],
-        lede: 'In a hospital, a tablet that stops working is not an IT problem, it is a care problem. This hospital network put Spind lockers on its wards, so nurses and doctors get a working device at three in the morning just as fast as at noon.',
+        lede: 'Nurses and doctors on every ward get a working tablet at three in the morning as fast as at noon.',
         takeaways: [
           'Spind lockers on the wards and in the outpatient area, opened with the staff ID badge.',
           'Night staff swap a faulty tablet or scanner themselves, without waiting for the day shift.',
@@ -1491,7 +1490,7 @@ const en = {
           { value: 'Chat', label: 'to request a device' },
           { value: 'Badge', label: 'or QR code to open' },
         ],
-        lede: 'This company has its own IT team on site, and that was exactly the problem: every broken mouse, dock or headset ended up as a ticket and a walk to the IT office. A Spind locker in the lobby took those small handovers off the IT team’s desk.',
+        lede: 'A locker in the lobby took the small handovers, from mice to headsets, off the IT team’s desk.',
         takeaways: [
           'One Spind in the lobby of the head office serves all 600 employees.',
           'Employees request a replacement in the company chat and open the drawer with their badge or a QR code.',
@@ -1602,7 +1601,7 @@ const en = {
           { value: '1', label: 'shared lobby' },
           { value: 'Per tenant', label: 'access and billing' },
         ],
-        lede: 'Ten companies share one campus, one lobby and one reception, but not their IT. The campus operator wanted to offer all of them a shared IT service, without any company ever seeing another company’s people or devices.',
+        lede: 'Ten companies share one lobby and one IT service, and no company ever sees another company’s devices.',
         takeaways: [
           'One Spind system in the shared lobby serves ten tenant companies.',
           'Each company sees only its own drawers, employees and devices, and is billed on its own.',

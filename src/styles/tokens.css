@@ -228,8 +228,9 @@
   --lh-hero: calc(var(--u) * 2);
   --fs-title: calc(var(--cell) * 0.3);
   --lh-title: round(up, calc(var(--u) * 1.5), 4px);
-  --fs-subtitle: calc(var(--cell) * 0.19);
-  --lh-subtitle: var(--u);
+  /* Card titles (Heading/H4 18/24) at every width: a fluid size fell to 11.6px between 960 and 1280px, below the 16px text under it. */
+  --fs-subtitle: 18px;
+  --lh-subtitle: 24px;
   --fs-body: 16px;
   --lh-body: 1.4;   /* 140% of the font size, for all body text at every width */
   --fs-label: 12px;
@@ -259,7 +260,6 @@
     --lh-hero: calc(var(--u) * 3);
     --fs-title: calc(var(--cell) * 0.36);
     --lh-title: calc(var(--u) * 2);
-    --fs-subtitle: calc(var(--cell) * 0.2);
     --fs-body: 17px;
   }
 }
@@ -273,7 +273,6 @@
     --lh-hero: calc(var(--u) * 4);
     --fs-title: calc(var(--cell) * 0.38);
     --lh-title: calc(var(--u) * 2);
-    --fs-subtitle: calc(var(--cell) * 0.17);
     --fs-body: clamp(16px, calc(var(--cell) * 0.16), 18px);
     --fs-label: 13px;
     --header-h: calc(var(--u) * 3);

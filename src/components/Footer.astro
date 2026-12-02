@@ -77,10 +77,15 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
   .footer-navs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-gap-general-section-sm) var(--spacing-gap-general-group-lg); }
   .footer-title { color: var(--text-neutral-decorative); margin-bottom: var(--spacing-gap-general-object-md); }
   @media (min-width: 640px) { .footer-navs { grid-template-columns: repeat(2, 200px); gap: var(--spacing-gap-general-section-sm) 0; } }
-  @media (min-width: 1024px) { .footer-navs { grid-template-columns: repeat(4, 200px); } }
+  /* Four columns once there is room; each column shrinks below 200px instead of pushing the call column off. */
+  @media (min-width: 1024px) { .footer-navs { grid-template-columns: repeat(4, minmax(0, 200px)); } }
   .footer-bottom { position: relative; min-height: 100px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-text-md) var(--spacing-gap-general-object-lg); padding-block: var(--spacing-padding-container-lg);  color: var(--text-neutral-ondark); font-weight: 400; }
-  @media (min-width: 960px) {
-    .footer-grid { flex-direction: row; justify-content: space-between; }
+  /* Call column beside the links only from 1280px; below that it sits above them, so the four link columns keep 200px each. */
+  @media (min-width: 1280px) {
+    .footer-grid { flex-direction: row; justify-content: space-between; gap: var(--spacing-gap-general-group-lg); }
+    /* The call column keeps a readable width; the link columns take what is left. */
+    .footer-brand { flex: 0 0 300px; }
+    .footer-navs { flex: 0 1 800px; min-width: 0; }
   }
   /* Line above the copyright: full screen width, like every grid line. */
   .footer-bottom.full-line--top::after { top: 0; bottom: auto; }
