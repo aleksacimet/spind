@@ -249,12 +249,14 @@ const en = {
   how: {
     title: 'From request to device in 4 steps',
     intro: '',
+    /** One card per step. key: picture file public/images/how/<key>.jpg; shot: what the picture shows (placeholder text and alt). */
     steps: [
-      { role: 'Employee', title: 'Request', text: 'The employee asks in the app or in Teams, or simply walks up to the locker.' },
-      { role: 'Employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN from the app.' },
-      { role: 'Spind', title: 'Open', text: 'Spind opens the right drawer: they take the new device and leave the old one.' },
-      { role: 'IT', title: 'Tracked', text: 'Every action is logged in our application.' },
+      { key: 'request', role: 'Employee', title: 'Request', text: 'The employee asks in the app or in a chat tool like Teams, or simply walks up to the locker.', shot: 'An employee requesting a replacement laptop on their phone' },
+      { key: 'identify', role: 'Employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN from the request.', shot: 'An employee tapping a company badge on the locker' },
+      { key: 'open', role: 'Spind', title: 'Open', text: 'Spind opens the right drawer: they take the new device and leave the old one.', shot: 'An open, blue-lit drawer with a laptop inside' },
+      { key: 'tracked', role: 'IT', title: 'Tracked', text: 'Every action is logged with person, device, drawer and time, so IT sees each handover.', shot: 'IT checking the handover log on a laptop' },
     ],
+    photoPlaceholder: 'Photo to come',
     lockerLabel: 'Spind locker showing the current step: request, identify, open drawer or logged',
     /** Locker screen per step. Keep each under 18 characters. */
     screen: { request: 'New request', code: 'Badge, QR or PIN', open: 'Drawer 08 open', logged: 'Logged' },
@@ -383,6 +385,7 @@ const en = {
       { q: 'Can we prove who had which device and when?', a: 'Yes, every fill, pickup, return and swap is logged with person, device, drawer and time.' },
       { q: 'Can a service partner see our other sites?', a: 'No, a partner sees only its own sites, requests and history, and opens only the drawers of its requests.' },
       { q: 'Do we need a separate asset tool?', a: 'No, LISSA Asset is included, so every device in a drawer is an asset with its full history.' },
+      { q: 'Can we find a locker by site or serial number?', a: 'Yes, the map finds any locker by branch, location or serial number, with its live status and capacity.' },
     ],
     ctaTitle: 'See our application with your own sites',
     ctaText: 'In a short demo we walk you through requests, statuses and the activity log, with your sites and devices as the example.',
@@ -412,6 +415,8 @@ const en = {
       { q: 'Where is our data stored?', a: 'In the EU, in line with GDPR, and our information security management is ISO 27001 certified by TÜV Austria.' },
       { q: 'Can several companies share one locker?', a: 'Yes, with tenant separation each company sees only its own drawers, permissions and devices.' },
       { q: 'Who can see and open what?', a: 'Each role sees and opens only what it allows: employees the drawer meant for them, service partners the drawers of their own requests, and IT any drawer, through a request.' },
+      { q: 'What is recorded for each handover?', a: 'The person, the device and its serial number, the locker and drawer, and the date and time.' },
+      { q: 'Will you help with our security review?', a: 'Yes, we answer your security questionnaire and join the call with your security team.' },
     ],
     ctaTitle: 'Bring your security questionnaire',
     ctaText: 'Send us your questionnaire or book a short call with your security team. We walk you through the certification, the audit trail, roles and where your data is stored.',
@@ -456,12 +461,14 @@ const en = {
       { label: 'Service', title: 'Maintained for you', text: 'Our field partner maintains the lockers, and fills them unless your own IT does.' },
     ],
     faqTitle: 'Questions about the locker',
+    // TODO (Pera): confirm the monitor option (larger items) before launch.
     faq: [
-      { q: 'Which devices fit?', a: 'Phones up to an iPhone 17 Pro Max and laptops up to a MacBook Pro 16″, through drawer openings of 175 × 90 mm and 500 × 90 mm.' },
+      { q: 'Which devices fit in the drawers?', a: 'Smartphones, tablets, laptops and accessories such as headsets or scanners: small drawers open 175 × 90 mm, wide drawers 500 × 90 mm, enough for a 16″ laptop.' },
+      { q: 'Can the locker hold larger items such as monitors?', a: 'Tell us what you hand out, and we check with you which setup fits larger items such as monitors.' },
+      { q: 'How many drawers does a module have?', a: 'Lotte has 24 small drawers, Bruno 8 wide ones and Greta a mix of both, and every Spind starts with Otto, the module with the touch screen.' },
       { q: 'Can we add modules later?', a: 'Yes, every Spind starts with Otto, and you add Lotte, Bruno or Greta whenever you need more drawers.' },
+      { q: 'Can we fill and empty the locker ourselves?', a: 'Yes, your own IT team can fill and empty it for a lower price, or our field partner does it for you.' },
       { q: 'What does the locker need on site?', a: 'A spot employees pass every day, with power and network, which we check with you before delivery.' },
-      { q: 'Who installs and maintains it?', a: 'Our field partner installs and maintains Spind, and fills it too unless your own IT team does.' },
-      { q: 'Is it really open around the clock?', a: 'Access and self-pickup work 24/7, while filling and emptying run on a fixed schedule.' },
     ],
     ctaTitle: 'Plan the locker for your site',
     ctaText: 'Start with one module at one site, then add modules and sites as you need them. Tell us which devices you hand out and we suggest the first setup.',
@@ -556,10 +563,13 @@ const en = {
     used: 'Used',
     notUsed: 'Not used',
     faqTitle: 'Questions about workflows',
+    // TODO (Pera): Slack, Stackfield and WhatsApp as request channels are his ask; confirm they are offered before launch.
     faq: [
-      { q: 'Who can start a request?', a: 'Employees in the app, in Teams or with their badge at the locker, IT in our application, and in a later stage your HR system for joiners and leavers.' },
+      { q: 'Where can employees start a request?', a: 'In the app, in a chat tool such as Teams, Slack, Stackfield or WhatsApp, or with their badge at the locker, while IT starts requests in our application.' },
+      { q: 'Do employees need the app?', a: 'No, they can simply tap their badge at the locker, and Spind opens the drawer meant for them.' },
       { q: 'How long does a pickup code stay valid?', a: 'As long as IT sets for each request, and a code that runs out shows as expired in our application.' },
       { q: 'Can someone else pick up or return a device?', a: 'Yes, IT can send the code to a manager or colleague, and the log shows who opened which drawer.' },
+      { q: 'Can employees use the locker at night and on weekends?', a: 'Yes, pickup, return and swap work 24/7, while filling and emptying run on a fixed schedule so nothing runs out.' },
       { q: 'What happens when a locker runs low?', a: 'Our application shows how many devices each locker has left, so it is filled before it runs empty.' },
     ],
     ctaTitle: 'Map your handovers with us',
@@ -672,7 +682,6 @@ const en = {
     partnerCta: 'Apply as a partner',
     faqTitle: 'Integration questions',
     faq: [
-      { q: 'Is Spind ready for our security review?', a: 'Yes, our information security management is ISO 27001 certified by TÜV Austria, data stays in the EU, and we answer your questionnaire and join the call with your security team.' },
       { q: 'Do we need to replace any of our systems?', a: 'No, your MDM, service desk and identity provider stay where they are and Spind connects to them.' },
       { q: 'Our service partner has no software. Can they still work with Spind?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
       { q: 'Do we have to switch to your field service?', a: 'No, keep your own partner, use ours, or fill the lockers with your own IT team for a lower price.' },
@@ -1742,38 +1751,14 @@ const en = {
   faq: {
     title: 'FAQ',
     items: [
-      {
-        q: 'How do employees open a drawer?',
-        a: 'With their RFID company badge, or with the QR code or PIN they get when they request a device in the app or in Teams.',
-      },
-      {
-        q: 'Do employees need the app?',
-        a: 'No. They can request a device in the app, or simply walk up to the locker, tap their badge and Spind opens the right drawer.',
-      },
-      {
-        q: 'Who fills and empties the locker?',
-        a: 'Our field service partner places new devices and collects faulty ones. If your own IT team prefers to fill the lockers, the price is lower.',
-      },
-      {
-        q: 'Is it really open 24/7?',
-        a: 'Access and self-pickup work around the clock. Filling and emptying run on a fixed schedule, so nothing runs out at night.',
-      },
-      {
-        q: 'Is Spind secure?',
-        a: 'Yes. Our information security management is ISO 27001 certified by TÜV Austria, data stays in the EU and every action is logged.',
-      },
-      {
-        q: 'Which devices fit?',
-        a: 'Phones up to the size of an iPhone 17 Pro Max and laptops up to a MacBook Pro 16″ fit, with the opening sizes listed under Modules.',
-      },
-      {
-        q: 'What does it cost?',
-        a: 'Pricing depends on your sites, devices and use cases, so we put together your offer after a short call.',
-      },
-      {
-        q: 'How do we start?',
-        a: 'Start small with one module at one site and add modules and sites as you grow. We deliver, connect and set it up in 8 weeks.',
-      },
+      { q: 'What is Spind?', a: 'A smart locker for company IT: employees pick up, return and swap devices around the clock, at every site, while IT sees every handover.' },
+      { q: 'Is Spind a device shop or a vending machine?', a: 'No, you keep buying your own devices and Spind hands them over, so it is neither a shop nor a vending machine for accessories.' },
+      { q: 'Which companies is Spind made for?', a: 'Companies where devices change hands often: many sites, shift work, hybrid teams or a campus shared by several companies.' },
+      { q: 'Which handovers can Spind take over?', a: 'Faulty device swaps, loan devices, lost devices, rollouts, onboarding, offboarding returns and IT service at sites without IT staff.' },
+      { q: 'Does Spind replace our IT service desk?', a: 'No, IT still decides who gets which device, and Spind takes over the handover itself, so IT only approves and follows the request.' },
+      { q: 'How much IT time does Spind save?', a: 'That depends on how many handovers you run, and our business case calculator works it out from your own numbers in a minute.' },
+      { q: 'What does it cost?', a: 'Pricing depends on your sites, devices and use cases, so we put together your offer after a short call.' },
+      { q: 'How long until we are live?', a: 'About 8 weeks from the first workshop to the first handovers, and you can start with one module at one site.' },
     ],
   },
 

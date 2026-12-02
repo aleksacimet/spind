@@ -1,88 +1,47 @@
 ---
+/**
+ * How it works (Locker page): the four steps as four cards, two per row from 640px, built like the home "The problem"
+ * cards. Each card opens with a picture strip (5:2), then the step number, title and one line. Until a picture exists at
+ * public/images/how/<key>.jpg (request, identify, open, tracked) the strip shows the "Photo to come" placeholder with
+ * the shot it needs (PhotoSlot). Prompts for the four pictures: docs/image-prompts.md, 17-20.
+ * Information cards, not links: no hover state.
+ */
 import Section from '../Section.astro';
-import Locker3D from '../Locker3D.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import { getContent } from '../../content/site';
 const t = getContent(Astro.currentLocale);
 const h = t.how;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<!-- How it works: four tabs play on their own, 3 s each (the open tab's bottom line is the progress bar, in the yellow
-     highlight colour); a click opens a step and plays on from there. Below: the whole 3D Spind, zoomed in on its upper
-     part (the touch screen, which follows the step, and the top drawers); the rest of the locker runs out of the frame.
-     The visual has no text: the screen shows the items of each step as icons and shapes. The step text is for screen readers. -->
 <Section id="how-it-works" title={h.title} intro={h.intro}>
-  <div class="story" data-story>
-    <div class="story-tabs" role="tablist" aria-label={h.title}>
-      {h.steps.map((s, i) => (
-        <button class="story-tab" type="button" role="tab" id={`story-tab-${i}`} aria-controls="story-panel"
-          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-step={i}>
-          <span class="tab-num tabular" aria-hidden="true">{pad(i + 1)}</span>
-          <span class="tab-title">{s.title}</span>
-          <span class="tab-progress" aria-hidden="true"></span>
-        </button>
-      ))}
-    </div>
-    <div class="story-panel" id="story-panel" role="tabpanel" aria-labelledby="story-tab-0">
-      {h.steps.map((st, i) => (
-        <p class="sr-only" data-copy={i} hidden={i !== 0}>{st.role}: {st.text}</p>
-      ))}
-      <div class="story-stage">
-        <div class="story-zoom">
-          <Locker3D id="story" modules={['master']} label={h.lockerLabel} story={h.screen} storyDrawer={8} locale={Astro.currentLocale} />
+  <ol class="hw" role="list">
+    {h.steps.map((s, i) => (
+      <li class="hw-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
+        <PhotoSlot class="hw-vis" src={`/images/how/${s.key}.jpg`} alt={s.shot} label={h.photoPlaceholder} />
+        <div class="hw-body title-body">
+          <span class="hw-num tabular" aria-hidden="true">{pad(i + 1)}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
         </div>
-      </div>
-    </div>
-  </div>
+      </li>
+    ))}
+  </ol>
 </Section>
 
 <style>
-  .story { display: grid; grid-template-columns: minmax(0, 1fr); box-shadow: var(--hair) var(--hair) 0 0 var(--border-neutral-default); --step-time: 3s; --hl: var(--surface-cta-default); }
+  .hw { display: grid; gap: var(--spacing-gap-general-object-lg); margin: 0; padding: 0; list-style: none; }
+  .hw-card { display: flex; flex-direction: column; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  /* Same stage height as the problem cards; the picture fills it edge to edge. */
+  .hw-card :global(.hw-vis) { height: 220px; margin: var(--hair); }
+  .hw-body { padding: var(--card-pad-block) var(--card-inset); }
+  .hw-body h3 { margin: 0; }
+  .hw-body p { color: var(--text-neutral-subtle); }
+  .hw-num { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; color: var(--text-neutral-subtle); }
 
-  /* Tabs: one row of four, hairline frame like the other card grids. */
-  .story-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .story-tab {
-    position: relative; display: flex; align-items: center; gap: 12px;
-    min-height: 80px; padding: 0 var(--inset);
-    background: var(--surface-neutral-default); border: 0;
-    border-top: var(--hair) solid var(--border-neutral-default); border-left: var(--hair) solid var(--border-neutral-default);
-    color: var(--text-neutral-headings); text-align: left; cursor: pointer; font: inherit;
-    transition: background-color var(--dur) var(--ease);
+  @media (min-width: 640px) {
+    .hw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .story-tab:hover { background: var(--surface-action-washed); }
-  .story-tab:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--border-width-focus) var(--border-focus); }
-  .tab-num { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; color: var(--text-neutral-decorative); transition: color var(--dur) var(--ease); }
-  .tab-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 24px; transition: color var(--dur) var(--ease); }
-  .story-tab[aria-selected='true'] .tab-num, .story-tab[aria-selected='true'] .tab-title { color: var(--text-neutral-headings); }
-  .story-tab[aria-selected='true'] .tab-num { color: var(--text-neutral-body); }
-
-  /* Progress bar of the open tab, in primary blue: fills in --step-time, then main.ts opens the next step. */
-  .tab-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--surface-action-default) 20%, transparent); opacity: 0; overflow: hidden; }
-  .tab-progress::after { content: ''; position: absolute; inset: 0; background: var(--surface-action-default); transform-origin: left; }
-  .story-tab[aria-selected='true'] .tab-progress { opacity: 1; }
-  :global(.story.is-playing) .story-tab[aria-selected='true'] .tab-progress::after { animation: tab-fill var(--step-time) linear both; }
-  :global(.story.is-paused) .story-tab[aria-selected='true'] .tab-progress::after { animation-play-state: paused; }
-  @keyframes tab-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  /* Phones: the number sits above the name and the tab is tighter, so two tabs fit side by side on 320px screens
-     (long German names hyphenate, e.g. "Protokolliert"). */
-  @media (max-width: 479px) {
-    .story-tab { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 12px var(--spacing-padding-container-sm); }
-    .tab-title { font-size: 16px; line-height: 20px; hyphens: auto; overflow-wrap: break-word; max-width: 100%; }
+  @media (min-width: 960px) {
+    .hw-card :global(.hw-vis) { height: 240px; }
   }
-
-  /* Stage: grey studio surface. The locker box is much taller than the stage and pinned to its top, so the camera's
-     fixed framing shows the upper part large (screen and top drawers); the lower part runs out of the frame and fades. */
-  .story-panel { border-top: var(--hair) solid var(--border-neutral-default); }
-  /* --sh: stage height. One locker (Otto, the screen module), centred; its box is --zoom × the stage height, so the
-     upper part with the touch screen fills the frame and the rest of the locker runs out of it. */
-  .story-stage {
-    --sh: 420px; --zoom: 1.15; --shift: 0;
-    position: relative; overflow: hidden;
-    height: var(--sh);
-    background: var(--surface-neutral-stage); border-left: var(--hair) solid var(--border-neutral-default);
-  }
-  .story-zoom { position: absolute; left: 50%; top: -1%; height: calc(var(--sh) * var(--zoom)); width: calc(var(--sh) * var(--zoom) * 1.5); transform: translateX(calc(-50% + var(--sh) * var(--zoom) * var(--shift))); }
-  .story-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--surface-neutral-stage)); pointer-events: none; }
-  @media (min-width: 640px) { .story-stage { --sh: 480px; --zoom: 1.9; } }
-  @media (min-width: 960px) { .story-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .story-stage { --sh: 520px; --zoom: 2.4; } }
-  @media (min-width: 1280px) { .story-stage { --sh: 600px; } }
 </style>

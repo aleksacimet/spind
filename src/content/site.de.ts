@@ -196,11 +196,12 @@ export const de: SiteContent = {
     title: 'In 4 Schritten von der Anfrage zum Gerät',
     intro: '',
     steps: [
-      { role: 'Mitarbeitende', title: 'Anfragen', text: 'Mitarbeitende fragen in der App oder in Teams an, oder gehen einfach direkt zum Locker.' },
-      { role: 'Mitarbeitende', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN aus der App ein.' },
-      { role: 'Spind', title: 'Öffnen', text: 'Spind öffnet das richtige Fach: Sie nehmen das neue Gerät und lassen das alte da.' },
-      { role: 'IT', title: 'Protokolliert', text: 'Jede Aktion wird in unserer Anwendung protokolliert.' },
+      { key: 'request', role: 'Mitarbeitende', title: 'Anfragen', text: 'Mitarbeitende fragen in der App oder in einem Chat-Tool wie Teams an, oder gehen einfach direkt zum Locker.', shot: 'Eine Mitarbeiterin fordert am Smartphone einen Ersatz-Laptop an' },
+      { key: 'identify', role: 'Mitarbeitende', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN aus der Anfrage ein.', shot: 'Eine Mitarbeiterin hält ihren Firmenausweis an den Locker' },
+      { key: 'open', role: 'Spind', title: 'Öffnen', text: 'Spind öffnet das richtige Fach: Sie nehmen das neue Gerät und lassen das alte da.', shot: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
+      { key: 'tracked', role: 'IT', title: 'Protokolliert', text: 'Jede Aktion wird mit Person, Gerät, Fach und Uhrzeit protokolliert, so sieht die IT jede Übergabe.', shot: 'Die IT prüft das Übergabe-Protokoll am Laptop' },
     ],
+    photoPlaceholder: 'Foto folgt',
     lockerLabel: 'Spind Locker mit dem aktuellen Schritt: Anfrage, Ausweis, offenes Fach oder protokolliert',
     screen: { request: 'Neue Anfrage', code: 'Ausweis, QR, PIN', open: 'Fach 08 offen', logged: 'Protokolliert' },
     screenSub: { request: 'Defektes Gerät tauschen', code: 'Ausweis antippen oder Code scannen', open: 'Neues nehmen, altes hineinlegen', logged: 'Tausch für die IT gespeichert' },
@@ -306,6 +307,7 @@ export const de: SiteContent = {
       { q: 'Können wir belegen, wer welches Gerät wann hatte?', a: 'Ja, jede Befüllung, Abholung, Rückgabe und jeder Tausch wird mit Person, Gerät, Fach und Zeit protokolliert.' },
       { q: 'Sieht ein Servicepartner unsere anderen Standorte?', a: 'Nein, ein Partner sieht nur seine eigenen Standorte, Anfragen und Historie und öffnet nur die Fächer seiner Anfragen.' },
       { q: 'Brauchen wir ein eigenes Asset-Tool?', a: 'Nein, LISSA Asset ist enthalten, daher ist jedes Gerät im Fach ein Asset mit seiner ganzen Historie.' },
+      { q: 'Finden wir einen Locker nach Standort oder Seriennummer?', a: 'Ja, die Karte findet jeden Locker nach Niederlassung, Ort oder Seriennummer, mit Live-Status und Kapazität.' },
     ],
     ctaTitle: 'Sehen Sie unsere Anwendung mit Ihren eigenen Standorten',
     ctaText: 'In einer kurzen Demo zeigen wir Ihnen Anfragen, Status und das Aktivitätsprotokoll, mit Ihren Standorten und Geräten als Beispiel.',
@@ -333,6 +335,8 @@ export const de: SiteContent = {
       { q: 'Wo werden unsere Daten gespeichert?', a: 'In der EU, DSGVO-konform, und unser Informationssicherheits-Management ist von TÜV Austria nach ISO 27001 zertifiziert.' },
       { q: 'Können sich mehrere Unternehmen einen Locker teilen?', a: 'Ja, mit Mandantentrennung sieht jedes Unternehmen nur seine eigenen Fächer, Rechte und Geräte.' },
       { q: 'Wer sieht und öffnet was?', a: 'Jede Rolle sieht und öffnet nur, was sie darf: Mitarbeitende das für sie bestimmte Fach, Servicepartner die Fächer ihrer eigenen Anfragen und die IT jedes Fach, über eine Anfrage.' },
+      { q: 'Was wird bei jeder Übergabe festgehalten?', a: 'Die Person, das Gerät mit Seriennummer, der Locker und das Fach sowie Datum und Uhrzeit.' },
+      { q: 'Unterstützen Sie uns beim Security-Review?', a: 'Ja, wir beantworten Ihren Security-Fragebogen und sind beim Termin mit Ihrem Security-Team dabei.' },
     ],
     ctaTitle: 'Bringen Sie Ihren Sicherheitsfragebogen mit',
     ctaText: 'Schicken Sie uns Ihren Fragebogen oder buchen Sie ein kurzes Gespräch mit Ihrem Sicherheitsteam. Wir zeigen Ihnen die Zertifizierung, das Protokoll, die Rollen und wo Ihre Daten liegen.',
@@ -374,12 +378,14 @@ export const de: SiteContent = {
       { label: 'Service', title: 'Für Sie gewartet', text: 'Unser Field-Partner wartet die Locker und befüllt sie, sofern das nicht Ihre eigene IT übernimmt.' },
     ],
     faqTitle: 'Fragen zum Locker',
+    // TODO (Pera): confirm the monitor option (larger items) before launch.
     faq: [
-      { q: 'Welche Geräte passen hinein?', a: 'Smartphones bis zu einem iPhone 17 Pro Max und Laptops bis zu einem MacBook Pro 16″, durch Fachöffnungen von 175 × 90 mm und 500 × 90 mm.' },
+      { q: 'Welche Geräte passen in die Fächer?', a: 'Smartphones, Tablets, Laptops und Zubehör wie Headsets oder Scanner: kleine Fächer öffnen 175 × 90 mm, breite Fächer 500 × 90 mm, genug für einen 16″-Laptop.' },
+      { q: 'Passen auch größere Geräte wie Monitore hinein?', a: 'Sagen Sie uns, was Sie ausgeben, und wir prüfen mit Ihnen, welcher Aufbau für größere Geräte wie Monitore passt.' },
+      { q: 'Wie viele Fächer hat ein Modul?', a: 'Lotte hat 24 kleine Fächer, Bruno 8 breite und Greta eine Mischung aus beiden, und jeder Spind beginnt mit Otto, dem Modul mit dem Touchscreen.' },
       { q: 'Können wir später Module ergänzen?', a: 'Ja, jeder Spind beginnt mit Otto, und Sie ergänzen Lotte, Bruno oder Greta, sobald Sie mehr Fächer brauchen.' },
+      { q: 'Können wir den Locker selbst befüllen und leeren?', a: 'Ja, Ihr eigenes IT-Team kann ihn zu einem günstigeren Preis befüllen und leeren, oder unser Field-Partner übernimmt das für Sie.' },
       { q: 'Was braucht der Locker vor Ort?', a: 'Einen Ort, an dem Mitarbeitende täglich vorbeikommen, mit Strom und Netzwerk, was wir vor der Lieferung mit Ihnen prüfen.' },
-      { q: 'Wer installiert und wartet ihn?', a: 'Unser Field-Partner installiert und wartet Spind und befüllt ihn auch, sofern das nicht Ihr eigenes IT-Team übernimmt.' },
-      { q: 'Ist er wirklich rund um die Uhr offen?', a: 'Zugang und Selbstabholung funktionieren rund um die Uhr, Befüllen und Leeren laufen nach festem Plan.' },
     ],
     ctaTitle: 'Planen Sie den Locker für Ihren Standort',
     ctaText: 'Starten Sie mit einem Modul an einem Standort und erweitern Sie Module und Standorte nach Bedarf. Sagen Sie uns, welche Geräte Sie ausgeben, und wir schlagen den ersten Aufbau vor.',
@@ -467,10 +473,13 @@ export const de: SiteContent = {
     used: 'Genutzt',
     notUsed: 'Nicht genutzt',
     faqTitle: 'Fragen zu den Abläufen',
+    // TODO (Pera): Slack, Stackfield and WhatsApp as request channels are his ask; confirm they are offered before launch.
     faq: [
-      { q: 'Wer kann eine Anfrage starten?', a: 'Mitarbeitende in der App, in Teams oder mit ihrem Ausweis am Locker, die IT in unserer Anwendung und in einer späteren Stufe Ihr HR-System für Ein- und Austritte.' },
+      { q: 'Wo können Mitarbeitende eine Anfrage starten?', a: 'In der App, in einem Chat-Tool wie Teams, Slack, Stackfield oder WhatsApp oder mit ihrem Ausweis am Locker, die IT startet Anfragen in unserer Anwendung.' },
+      { q: 'Brauchen Mitarbeitende die App?', a: 'Nein, sie können einfach ihren Ausweis am Locker antippen, und Spind öffnet das für sie bestimmte Fach.' },
       { q: 'Wie lange gilt ein Abholcode?', a: 'So lange, wie die IT es für jede Anfrage festlegt, und ein abgelaufener Code erscheint in unserer Anwendung als abgelaufen.' },
       { q: 'Kann jemand anderes ein Gerät abholen oder zurückgeben?', a: 'Ja, die IT kann den Code an eine Führungskraft oder einen Kollegen senden, und das Protokoll zeigt, wer welches Fach geöffnet hat.' },
+      { q: 'Können Mitarbeitende den Locker nachts und am Wochenende nutzen?', a: 'Ja, Abholen, Zurückgeben und Tauschen funktionieren rund um die Uhr, Befüllen und Leeren laufen nach festem Plan, damit nichts ausgeht.' },
       { q: 'Was passiert, wenn ein Locker knapp wird?', a: 'Unsere Anwendung zeigt, wie viele Geräte jeder Locker noch hat, damit er befüllt wird, bevor er leer ist.' },
     ],
     ctaTitle: 'Skizzieren Sie Ihre Übergaben mit uns',
@@ -560,7 +569,6 @@ export const de: SiteContent = {
     partnerCta: 'Als Partner bewerben',
     faqTitle: 'Fragen zur Integration',
     faq: [
-      { q: 'Ist Spind bereit für unser Security-Review?', a: 'Ja, unser Informationssicherheits-Management ist von TÜV Austria nach ISO 27001 zertifiziert, die Daten bleiben in der EU, und wir beantworten Ihren Fragebogen und sind beim Termin mit Ihrem Security-Team dabei.' },
       { q: 'Müssen wir eines unserer Systeme ersetzen?', a: 'Nein, Ihr MDM, Service Desk und Identity Provider bleiben, wo sie sind, und Spind verbindet sich mit ihnen.' },
       { q: 'Unser Servicepartner hat keine Software. Kann er trotzdem mit Spind arbeiten?', a: 'Ja, er erhält eine Rolle und öffnet die Fächer jeder Anfrage mit Ausweis, QR-Code oder PIN, ein Smartphone genügt.' },
       { q: 'Müssen wir zu Ihrem Field Service wechseln?', a: 'Nein, behalten Sie Ihren eigenen Partner, nutzen Sie unseren, oder befüllen Sie die Locker mit Ihrer IT zu einem günstigeren Preis.' },
@@ -1604,38 +1612,14 @@ export const de: SiteContent = {
   faq: {
     title: 'FAQ',
     items: [
-      {
-        q: 'Wie öffnen Mitarbeitende ein Fach?',
-        a: 'Mit ihrem RFID-Firmenausweis oder mit dem QR-Code oder der PIN, die sie bei der Anfrage in der App oder in Teams erhalten.',
-      },
-      {
-        q: 'Brauchen Mitarbeitende die App?',
-        a: 'Nein. Sie können ein Gerät in der App anfragen oder einfach zum Locker gehen, den Ausweis antippen, und Spind öffnet das richtige Fach.',
-      },
-      {
-        q: 'Wer befüllt und leert den Locker?',
-        a: 'Unser Field-Service-Partner legt neue Geräte ein und holt defekte ab. Wenn Ihr IT-Team die Locker lieber selbst befüllt, wird der Preis günstiger.',
-      },
-      {
-        q: 'Ist er wirklich rund um die Uhr offen?',
-        a: 'Zugang und Selbstabholung funktionieren rund um die Uhr. Befüllen und Leeren laufen nach festem Plan, damit nachts nichts ausgeht.',
-      },
-      {
-        q: 'Ist Spind sicher?',
-        a: 'Ja. Unser Informationssicherheits-Management ist von TÜV Austria nach ISO 27001 zertifiziert, die Daten bleiben in der EU und jede Aktion wird protokolliert.',
-      },
-      {
-        q: 'Welche Geräte passen hinein?',
-        a: 'Smartphones bis zur Größe eines iPhone 17 Pro Max und Laptops bis zu einem MacBook Pro 16″, die Öffnungsmaße finden Sie unter Module.',
-      },
-      {
-        q: 'Was kostet es?',
-        a: 'Der Preis hängt von Ihren Standorten, Geräten und Anwendungsfällen ab, daher erstellen wir Ihr Angebot nach einem kurzen Gespräch.',
-      },
-      {
-        q: 'Wie fangen wir an?',
-        a: 'Starten Sie klein mit einem Modul an einem Standort und erweitern Sie Module und Standorte nach Bedarf. Wir liefern, verbinden und richten alles in 8 Wochen ein.',
-      },
+      { q: 'Was ist Spind?', a: 'Ein smarter Locker für die Unternehmens-IT: Mitarbeitende holen, geben zurück und tauschen Geräte rund um die Uhr an jedem Standort, und die IT sieht jede Übergabe.' },
+      { q: 'Ist Spind ein Geräteshop oder ein Automat?', a: 'Nein, Sie kaufen Ihre Geräte weiterhin selbst und Spind übergibt sie, es ist also weder ein Shop noch ein Automat für Zubehör.' },
+      { q: 'Für welche Unternehmen ist Spind gemacht?', a: 'Für Unternehmen, in denen Geräte oft den Besitzer wechseln: viele Standorte, Schichtarbeit, hybride Teams oder ein Campus, den sich mehrere Firmen teilen.' },
+      { q: 'Welche Übergaben kann Spind übernehmen?', a: 'Tausch defekter Geräte, Leihgeräte, verlorene Geräte, Rollouts, Onboarding, Rückgaben beim Offboarding und IT-Service an Standorten ohne IT-Personal.' },
+      { q: 'Ersetzt Spind unseren IT-Service-Desk?', a: 'Nein, die IT entscheidet weiterhin, wer welches Gerät bekommt, und Spind übernimmt die Übergabe selbst, die IT gibt die Anfrage nur frei und verfolgt sie.' },
+      { q: 'Wie viel IT-Zeit spart Spind?', a: 'Das hängt davon ab, wie viele Übergaben Sie haben, und unser Business-Case-Rechner ermittelt es in einer Minute aus Ihren eigenen Zahlen.' },
+      { q: 'Was kostet es?', a: 'Der Preis hängt von Ihren Standorten, Geräten und Anwendungsfällen ab, daher erstellen wir Ihr Angebot nach einem kurzen Gespräch.' },
+      { q: 'Wie lange dauert es bis zum Start?', a: 'Etwa 8 Wochen vom ersten Workshop bis zu den ersten Übergaben, und Sie können mit einem Modul an einem Standort beginnen.' },
     ],
   },
 
