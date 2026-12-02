@@ -1851,73 +1851,72 @@ const en = {
       title: 'Impressum',
       description: 'Legal notice for the Spind website.',
       intro: [
-        'Information according to § 5 of the German Digital Services Act (DDG).',
+        'Information pursuant to § 5 of the German Digital Services Act (DDG) and the Serbian Law on Electronic Commerce.',
       ],
       sections: [
         {
           heading: 'Provider',
           body: [
-            '[Company name]',
-            '[Street and number]',
-            '[Postcode and city]',
-            '[Country]',
+            'Cimet Software d.o.o.',
+            'Trg slobode 2',
+            '21000 Novi Sad',
+            'Serbia',
           ]
         },
         {
           heading: 'Represented by',
           body: [
-            '[Managing director(s)]',
+            'Pera Jovicki, CEO',
           ]
         },
         {
           heading: 'Contact',
           body: [
-            'Phone: [phone number]',
-            'Email: [email address]',
+            'Phone: +381 60 6001642',
+            'Email: hello@cimet.rs',
           ]
         },
         {
           heading: 'Register entry',
           body: [
-            'Registered in the commercial register.',
-            'Register court: [register court]',
-            'Register number: [register number]',
+            'Registered with the Serbian Business Registers Agency (Agencija za privredne registre, APR).',
+            'Company registration number (matični broj): 20632879',
           ]
         },
         {
-          heading: 'VAT ID',
+          heading: 'Tax ID',
           body: [
-            'VAT identification number according to § 27a of the German VAT Act: [VAT ID]',
+            'Tax identification number (PIB): 106567957',
           ]
         },
         {
           heading: 'Responsible for content',
           body: [
-            'Responsible for content according to § 18 (2) of the German Interstate Media Treaty (MStV): [name], [address as above]',
+            'Dario Savanović, address as above',
           ]
         },
         {
-          heading: 'EU dispute resolution',
+          heading: 'Consumer dispute resolution',
           body: [
-            'We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.',
+            'Our offering is aimed exclusively at businesses. We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.',
           ]
         },
         {
           heading: 'Liability for content',
           body: [
-            'We create the content of this website with great care. However, we cannot guarantee that it is correct, complete or up to date. As a service provider we are responsible for our own content on these pages under general law. We are not obliged to monitor third-party information that is transmitted or stored, or to look for circumstances that indicate illegal activity. Obligations to remove or block the use of information under general law remain unaffected. Liability in this respect only begins from the moment we become aware of a specific infringement. As soon as we become aware of such infringements, we will remove the content immediately.',
+            'We create the content of this website with great care, but we cannot guarantee that it is correct, complete or up to date. As a service provider we are responsible for our own content on these pages under general law. We are not obliged to monitor third-party information that is transmitted or stored, or to look for circumstances that indicate illegal activity. Obligations to remove or block information under general law remain unaffected; liability in this respect only begins once we become aware of a specific infringement. As soon as we do, we will remove the content immediately.',
           ]
         },
         {
           heading: 'Liability for links',
           body: [
-            'This website contains links to external websites over whose content we have no control. We therefore cannot accept any liability for this external content. The respective provider or operator of the linked pages is always responsible for their content. The linked pages were checked for possible legal violations at the time of linking; no illegal content was recognisable at that time. Permanent monitoring of linked pages is not reasonable without concrete evidence of an infringement. If we become aware of any infringements, we will remove such links immediately.',
+            'This website contains links to external websites whose content we do not control, so we cannot accept liability for it. The provider or operator of each linked page is responsible for its content. We checked the linked pages for possible legal violations when we added the links and found no illegal content at that time. Permanent monitoring of linked pages is not reasonable without concrete evidence of an infringement. If we become aware of an infringement, we will remove the link immediately.',
           ]
         },
         {
           heading: 'Copyright',
           body: [
-            'The content and works on these pages created by the site operator are subject to copyright law. Reproduction, editing, distribution and any kind of use beyond the limits of copyright law require the written consent of the respective author or creator. Where content on this site was not created by the operator, the copyrights of third parties are respected and such content is marked as such. Should you nevertheless become aware of a copyright infringement, please let us know. As soon as we become aware of infringements, we will remove such content immediately.',
+            'The content and works on this website created by Cimet Software d.o.o. are protected by copyright. Reproduction, editing, distribution and any use beyond the limits of copyright law require our prior written consent. Where content was not created by us, the copyrights of third parties are respected and such content is marked as such. If you nevertheless notice a copyright infringement, please let us know and we will remove the content immediately.',
           ]
         },
       ]
@@ -1927,32 +1926,35 @@ const en = {
       description: 'Privacy policy for the Spind website.',
       intro: [
         'This privacy policy explains what personal data we process when you visit this website or contact us, why we do so and what rights you have. Personal data is any information that relates to an identified or identifiable person.',
+        'We process personal data in accordance with the Serbian Law on Personal Data Protection (Zakon o zaštiti podataka o ličnosti, "ZZPL", Official Gazette of the Republic of Serbia No. 87/2018) and, where it applies to us, the EU General Data Protection Regulation (GDPR). Where this policy refers to an article of the GDPR, the corresponding provision of the ZZPL also applies.',
       ],
       sections: [
         {
           heading: 'Controller',
           body: [
             'The controller responsible for data processing on this website is:',
-            '[Company name], [street and number], [postcode and city], [country]',
-            'Email: [email address], Phone: [phone number]',
+            'Cimet Software d.o.o., Trg slobode 2, 21000 Novi Sad, Serbia',
+            'Represented by: Pera Jovicki, CEO',
+            'Email: hello@cimet.rs, Phone: +381 60 6001642',
           ]
         },
         {
-          heading: 'Data protection officer',
+          heading: 'Data protection contact',
           body: [
-            'You can reach our data protection officer at: [email address of the data protection officer]',
+            'For any questions about data protection, or to exercise your rights, you can contact us at compliance@cimet.rs.',
           ]
         },
         {
           heading: 'Hosting and server log files',
           body: [
-            'This website is hosted by an external service provider (hoster). When you visit the website, the hoster automatically collects information that your browser transmits, such as the IP address, date and time of the request, the page requested, the referrer URL, browser type and version, and operating system. This data is technically required to deliver the website and to ensure its stability and security. The legal basis is Art. 6 (1) (f) GDPR; our legitimate interest lies in the secure and reliable operation of the website. We have concluded a data processing agreement with the hoster. Log data is deleted as soon as it is no longer needed for these purposes.',
+            'This website is hosted on Cloudflare Pages, a service of Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. When you visit the website, Cloudflare automatically collects information that your browser transmits, such as the IP address, date and time of the request, the page requested, the referrer URL, browser type and version, and operating system. This data is technically required to deliver the website and to protect it against attacks and misuse. The legal basis is Art. 6 (1) (f) GDPR; our legitimate interest lies in the secure and reliable operation of the website. We have concluded a data processing agreement with Cloudflare. Cloudflare is certified under the EU-U.S. Data Privacy Framework, and transfers to the USA are additionally covered by standard contractual clauses. Log data is deleted as soon as it is no longer needed for these purposes.',
           ]
         },
         {
           heading: 'Contact form and email',
           body: [
-            'If you contact us via the contact form, the partner form or by email, we process the data you provide (such as name, company, email address, phone number and your message) to handle your enquiry and any follow-up questions. The legal basis is Art. 6 (1) (b) GDPR where your enquiry relates to a contract or pre-contractual measures, and otherwise Art. 6 (1) (f) GDPR, based on our legitimate interest in responding to enquiries. Form submissions may be transmitted via a form service provider acting on our behalf. We delete the data once your enquiry has been fully handled, unless statutory retention obligations require us to keep it longer.',
+            'If you contact us via the contact form, the partner form or by email, we process the data you provide (such as name, company, email address, website and your message) to handle your enquiry and any follow-up questions. The legal basis is Art. 6 (1) (b) GDPR where your enquiry relates to a contract or pre-contractual measures, and otherwise Art. 6 (1) (f) GDPR, based on our legitimate interest in responding to enquiries.',
+            'The forms on this website do not transmit your data to us or to any third party directly. When you submit a form, your own email program opens with a prepared message addressed to us, which you then send yourself. Your data therefore reaches us only as an email. Emails are processed in Microsoft 365, which we use for email and internal communication. Providing your data is voluntary, but without it we cannot answer your enquiry. We delete the data once your enquiry has been fully handled, unless statutory retention obligations require us to keep it longer.',
           ]
         },
         {
@@ -1968,16 +1970,23 @@ const en = {
           ]
         },
         {
-          heading: 'Recipients and transfers to third countries',
+          heading: 'Recipients and transfers outside the EEA',
           body: [
-            'We only pass on personal data to service providers who support us in operating this website and handling enquiries, and only to the extent necessary. Where a provider processes data outside the European Economic Area, we ensure an adequate level of data protection, for example through an adequacy decision of the European Commission or standard contractual clauses.',
+            'Cimet Software d.o.o. is based in Serbia, so personal data you send us is processed in Serbia. Serbia is not part of the European Economic Area; its data protection law, the ZZPL, is closely modelled on the GDPR.',
+            'We only pass on personal data to service providers who support us in operating this website and handling enquiries (hosting and email), and only to the extent necessary. They process the data on our behalf under data processing agreements. Where a provider processes data outside Serbia or the EEA, we ensure an adequate level of protection, for example through an adequacy decision or standard contractual clauses. We do not sell personal data.',
+          ]
+        },
+        {
+          heading: 'Automated decision-making',
+          body: [
+            'We do not use automated decision-making or profiling.',
           ]
         },
         {
           heading: 'Your rights',
           body: [
             'You have the right to access the personal data we hold about you, to have it corrected or erased, to restrict its processing, to data portability and to object to processing based on Art. 6 (1) (f) GDPR. Where processing is based on your consent, you can withdraw it at any time with effect for the future. To exercise your rights, simply contact us using the details above.',
-            'You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU member state of your residence, place of work or the place of the alleged infringement.',
+            'You also have the right to lodge a complaint with a data protection supervisory authority. In Serbia, this is the Commissioner for Information of Public Importance and Personal Data Protection (Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti), Bulevar kralja Aleksandra 15, 11000 Belgrade, www.poverenik.rs. If you are located in the EU, you can also contact the supervisory authority in the member state of your residence, place of work or the place of the alleged infringement.',
           ]
         },
         {
@@ -1989,7 +1998,7 @@ const en = {
         {
           heading: 'Changes to this policy',
           body: [
-            'We may update this privacy policy when our website or the legal requirements change. The version published on this page applies. Last updated: [date].',
+            'We may update this privacy policy when our website or the legal requirements change. The version published on this page applies. Last updated: 2 December 2026.',
           ]
         },
       ]

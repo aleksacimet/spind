@@ -1711,73 +1711,72 @@ export const de: SiteContent = {
       title: 'Impressum',
       description: 'Impressum der Spind Website.',
       intro: [
-        'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).',
+        'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und dem serbischen Gesetz über den elektronischen Handel.',
       ],
       sections: [
         {
           heading: 'Anbieter',
           body: [
-            '[Firmenname]',
-            '[Straße und Hausnummer]',
-            '[PLZ und Ort]',
-            '[Land]',
+            'Cimet Software d.o.o.',
+            'Trg slobode 2',
+            '21000 Novi Sad',
+            'Serbien',
           ]
         },
         {
           heading: 'Vertreten durch',
           body: [
-            '[Geschäftsführung]',
+            'Pera Jovicki, CEO',
           ]
         },
         {
           heading: 'Kontakt',
           body: [
-            'Telefon: [Telefonnummer]',
-            'E-Mail: [E-Mail-Adresse]',
+            'Telefon: +381 60 6001642',
+            'E-Mail: hello@cimet.rs',
           ]
         },
         {
           heading: 'Registereintrag',
           body: [
-            'Eintragung im Handelsregister.',
-            'Registergericht: [Registergericht]',
-            'Registernummer: [Registernummer]',
+            'Eingetragen bei der serbischen Agentur für Wirtschaftsregister (Agencija za privredne registre, APR).',
+            'Registernummer (matični broj): 20632879',
           ]
         },
         {
-          heading: 'Umsatzsteuer-ID',
+          heading: 'Steuernummer',
           body: [
-            'Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: [USt-IdNr.]',
+            'Steueridentifikationsnummer (PIB): 106567957',
           ]
         },
         {
           heading: 'Verantwortlich für den Inhalt',
           body: [
-            'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: [Name], [Anschrift wie oben]',
+            'Dario Savanović, Anschrift wie oben',
           ]
         },
         {
           heading: 'Verbraucherstreitbeilegung',
           body: [
-            'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+            'Unser Angebot richtet sich ausschließlich an Unternehmen. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
           ]
         },
         {
           heading: 'Haftung für Inhalte',
           body: [
-            'Die Inhalte dieser Website erstellen wir mit größter Sorgfalt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.',
+            'Wir erstellen die Inhalte dieser Website mit großer Sorgfalt, können aber nicht garantieren, dass sie richtig, vollständig und aktuell sind. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben unberührt; eine diesbezügliche Haftung beginnt jedoch erst ab dem Zeitpunkt, zu dem wir von einer konkreten Rechtsverletzung Kenntnis erlangen. Sobald das der Fall ist, entfernen wir die Inhalte umgehend.',
           ]
         },
         {
           heading: 'Haftung für Links',
           body: [
-            'Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren zu diesem Zeitpunkt nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.',
+            'Diese Website enthält Links zu externen Websites, auf deren Inhalte wir keinen Einfluss haben, daher können wir dafür keine Haftung übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Wir haben die verlinkten Seiten beim Setzen der Links auf mögliche Rechtsverstöße geprüft und dabei keine rechtswidrigen Inhalte festgestellt. Eine permanente Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte für eine Rechtsverletzung nicht zumutbar. Wenn wir von einer Rechtsverletzung erfahren, entfernen wir den Link umgehend.',
           ]
         },
         {
           heading: 'Urheberrecht',
           body: [
-            'Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Soweit Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet und entsprechend gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Inhalte umgehend.',
+            'Die von Cimet Software d.o.o. erstellten Inhalte und Werke auf dieser Website unterliegen dem Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen unserer vorherigen schriftlichen Zustimmung. Soweit Inhalte nicht von uns erstellt wurden, werden die Urheberrechte Dritter beachtet und solche Inhalte als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen Hinweis; wir entfernen die Inhalte dann umgehend.',
           ]
         },
       ]
@@ -1786,39 +1785,42 @@ export const de: SiteContent = {
       title: 'Datenschutz',
       description: 'Datenschutzerklärung der Spind Website.',
       intro: [
-        'Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns kontaktieren, zu welchem Zweck wir dies tun und welche Rechte Sie haben. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare Person beziehen.',
+        'Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns kontaktieren, warum wir das tun und welche Rechte Sie haben. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare Person beziehen.',
+        'Wir verarbeiten personenbezogene Daten gemäß dem serbischen Gesetz zum Schutz personenbezogener Daten (Zakon o zaštiti podataka o ličnosti, „ZZPL“, Amtsblatt der Republik Serbien Nr. 87/2018) und, soweit sie auf uns anwendbar ist, der EU-Datenschutz-Grundverordnung (DSGVO). Wo diese Erklärung auf einen Artikel der DSGVO verweist, gilt auch die entsprechende Bestimmung des ZZPL.',
       ],
       sections: [
         {
           heading: 'Verantwortlicher',
           body: [
             'Verantwortlich für die Datenverarbeitung auf dieser Website ist:',
-            '[Firmenname], [Straße und Hausnummer], [PLZ und Ort], [Land]',
-            'E-Mail: [E-Mail-Adresse], Telefon: [Telefonnummer]',
+            'Cimet Software d.o.o., Trg slobode 2, 21000 Novi Sad, Serbien',
+            'Vertreten durch: Pera Jovicki, CEO',
+            'E-Mail: hello@cimet.rs, Telefon: +381 60 6001642',
           ]
         },
         {
-          heading: 'Datenschutzbeauftragter',
+          heading: 'Kontakt für Datenschutz',
           body: [
-            'Unseren Datenschutzbeauftragten erreichen Sie unter: [E-Mail-Adresse des Datenschutzbeauftragten]',
+            'Bei Fragen zum Datenschutz oder um Ihre Rechte auszuüben, erreichen Sie uns unter compliance@cimet.rs.',
           ]
         },
         {
           heading: 'Hosting und Server-Logfiles',
           body: [
-            'Diese Website wird bei einem externen Dienstleister (Hoster) gehostet. Beim Besuch der Website erfasst der Hoster automatisch Informationen, die Ihr Browser übermittelt, etwa IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, Referrer-URL, Browsertyp und -version sowie Betriebssystem. Diese Daten sind technisch erforderlich, um die Website auszuliefern und ihre Stabilität und Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website. Mit dem Hoster haben wir einen Vertrag zur Auftragsverarbeitung geschlossen. Logdaten werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind.',
+            'Diese Website wird bei Cloudflare Pages gehostet, einem Dienst der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Beim Besuch der Website erfasst Cloudflare automatisch Informationen, die Ihr Browser übermittelt, etwa IP-Adresse, Datum und Uhrzeit der Anfrage, die aufgerufene Seite, die Referrer-URL, Browsertyp und -version sowie das Betriebssystem. Diese Daten sind technisch erforderlich, um die Website auszuliefern und sie vor Angriffen und Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website. Wir haben mit Cloudflare einen Auftragsverarbeitungsvertrag geschlossen. Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert, Übermittlungen in die USA sind zusätzlich durch Standardvertragsklauseln abgesichert. Logdaten werden gelöscht, sobald sie für diese Zwecke nicht mehr benötigt werden.',
           ]
         },
         {
           heading: 'Kontaktformular und E-Mail',
           body: [
-            'Wenn Sie uns über das Kontaktformular, das Partnerformular oder per E-Mail kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (etwa Name, Unternehmen, E-Mail-Adresse, Telefonnummer und Ihre Nachricht), um Ihre Anfrage und mögliche Anschlussfragen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres berechtigten Interesses an der Beantwortung von Anfragen. Formulareingaben können über einen in unserem Auftrag tätigen Formulardienst übermittelt werden. Wir löschen die Daten, sobald Ihre Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.',
+            'Wenn Sie uns über das Kontaktformular, das Partnerformular oder per E-Mail kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (etwa Name, Unternehmen, E-Mail-Adresse, Website und Ihre Nachricht), um Ihre Anfrage und etwaige Rückfragen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und ansonsten Art. 6 Abs. 1 lit. f DSGVO, gestützt auf unser berechtigtes Interesse an der Beantwortung von Anfragen.',
+            'Die Formulare auf dieser Website übermitteln Ihre Daten weder direkt an uns noch an Dritte. Wenn Sie ein Formular absenden, öffnet sich Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht an uns, die Sie dann selbst versenden. Ihre Daten erreichen uns daher nur als E-Mail. E-Mails werden in Microsoft 365 verarbeitet, das wir für E-Mail und interne Kommunikation nutzen. Die Angabe Ihrer Daten ist freiwillig, ohne sie können wir Ihre Anfrage jedoch nicht beantworten. Wir löschen die Daten, sobald Ihre Anfrage vollständig bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten eine längere Speicherung erfordern.',
           ]
         },
         {
           heading: 'Cookies und Tracking',
           body: [
-            'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Schriften werden auf unserem eigenen Server gehostet, sodass beim Laden einer Seite keine Verbindung zu externen Schriftanbietern aufgebaut wird.',
+            'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Schriften werden auf unserem eigenen Server gehostet, sodass beim Laden einer Seite keine Verbindung zu externen Schriftanbietern hergestellt wird.',
           ]
         },
         {
@@ -1828,28 +1830,35 @@ export const de: SiteContent = {
           ]
         },
         {
-          heading: 'Empfänger und Übermittlung in Drittländer',
+          heading: 'Empfänger und Übermittlungen außerhalb des EWR',
           body: [
-            'Wir geben personenbezogene Daten nur an Dienstleister weiter, die uns beim Betrieb dieser Website und bei der Bearbeitung von Anfragen unterstützen, und nur im erforderlichen Umfang. Verarbeitet ein Dienstleister Daten außerhalb des Europäischen Wirtschaftsraums, stellen wir ein angemessenes Datenschutzniveau sicher, etwa durch einen Angemessenheitsbeschluss der Europäischen Kommission oder Standardvertragsklauseln.',
+            'Cimet Software d.o.o. hat ihren Sitz in Serbien, daher werden personenbezogene Daten, die Sie uns senden, in Serbien verarbeitet. Serbien ist nicht Teil des Europäischen Wirtschaftsraums; sein Datenschutzrecht, das ZZPL, ist eng an die DSGVO angelehnt.',
+            'Wir geben personenbezogene Daten nur an Dienstleister weiter, die uns beim Betrieb dieser Website und bei der Bearbeitung von Anfragen unterstützen (Hosting und E-Mail), und nur im erforderlichen Umfang. Sie verarbeiten die Daten in unserem Auftrag auf Grundlage von Auftragsverarbeitungsverträgen. Verarbeitet ein Anbieter Daten außerhalb Serbiens oder des EWR, stellen wir ein angemessenes Schutzniveau sicher, etwa durch einen Angemessenheitsbeschluss oder Standardvertragsklauseln. Wir verkaufen keine personenbezogenen Daten.',
+          ]
+        },
+        {
+          heading: 'Automatisierte Entscheidungsfindung',
+          body: [
+            'Wir setzen keine automatisierte Entscheidungsfindung und kein Profiling ein.',
           ]
         },
         {
           heading: 'Ihre Rechte',
           body: [
-            'Sie haben das Recht auf Auskunft über die bei uns gespeicherten personenbezogenen Daten, auf Berichtigung oder Löschung, auf Einschränkung der Verarbeitung, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Beruht eine Verarbeitung auf Ihrer Einwilligung, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Zur Ausübung Ihrer Rechte genügt eine Nachricht an die oben genannten Kontaktdaten.',
-            'Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem EU-Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.',
+            'Sie haben das Recht auf Auskunft über die personenbezogenen Daten, die wir über Sie gespeichert haben, auf Berichtigung oder Löschung, auf Einschränkung der Verarbeitung, auf Datenübertragbarkeit und auf Widerspruch gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Beruht eine Verarbeitung auf Ihrer Einwilligung, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Um Ihre Rechte auszuüben, kontaktieren Sie uns einfach über die oben genannten Angaben.',
+            'Sie haben außerdem das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. In Serbien ist dies der Beauftragte für Informationen von öffentlicher Bedeutung und den Schutz personenbezogener Daten (Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti), Bulevar kralja Aleksandra 15, 11000 Belgrad, www.poverenik.rs. Wenn Sie sich in der EU befinden, können Sie sich auch an die Aufsichtsbehörde des Mitgliedstaats Ihres Wohnorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes wenden.',
           ]
         },
         {
-          heading: 'SSL/TLS-Verschlüsselung',
+          heading: 'SSL-/TLS-Verschlüsselung',
           body: [
-            'Aus Sicherheitsgründen nutzt diese Website eine SSL/TLS-Verschlüsselung, um die Übertragung von Inhalten wie Ihren Anfragen an uns zu schützen. Eine verschlüsselte Verbindung erkennen Sie am Schloss-Symbol in Ihrem Browser und daran, dass die Adresse mit https:// beginnt.',
+            'Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung, um die Übertragung von Inhalten wie Anfragen, die Sie an uns senden, zu schützen. Eine verschlüsselte Verbindung erkennen Sie am Schloss-Symbol in Ihrem Browser und daran, dass die Adresse mit https:// beginnt.',
           ]
         },
         {
-          heading: 'Änderungen dieser Datenschutzerklärung',
+          heading: 'Änderungen dieser Erklärung',
           body: [
-            'Wir passen diese Datenschutzerklärung an, wenn sich unsere Website oder die rechtlichen Vorgaben ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung. Stand: [Datum].',
+            'Wir können diese Datenschutzerklärung anpassen, wenn sich unsere Website oder die rechtlichen Anforderungen ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung. Stand: 2. Dezember 2026.',
           ]
         },
       ]
