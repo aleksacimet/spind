@@ -4,7 +4,7 @@ Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, 
 
 **After generating:** save as JPG at the path given (or hand the files over in any size, PNG or JPG, and they get converted and placed). The site picks a file up automatically at that path on the next deploy; until then the placeholder stays.
 
-**Status (2026-12-02):** 11 of 12 placed. Still to generate: the four home "The problem" pictures (**13–16**, `public/images/problem/`). The four Locker page "How it works" pictures (**17–20**) were placed on 2026-12-02. The home Resources section was removed on 2026-12-01, so the Resources group (**7–12**) is no longer shown anywhere and needs nothing more.
+**Status (2026-12-02):** 11 of 12 placed. Still to generate: the four home "The problem" pictures (**13–16**, `public/images/problem/`). The four Locker page "How it works" pictures (**17–20**) were placed on 2026-12-02. To generate: the seven use case pictures (**21–27**, `public/images/use-cases/`). The home Resources section was removed on 2026-12-01, so the Resources group (**7–12**) is no longer shown anywhere and needs nothing more.
 
 **Tips**
 - Generate 3–4 variants per prompt and pick the one where the locker looks most like the description (white, no handles, screen on the first module, blue light only on the open drawer).
@@ -370,4 +370,135 @@ Composition: camera behind and to the side of his shoulder, 35-50 mm look, so th
 Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
 
 Do not include: readable text, dates or logos (on the screen, keyboard, cup or clothes); notes, stickers or labels on any device; watermarks or AI sparkle marks; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+---
+
+## Use case pictures (seven, replace the clay renders)
+
+Shown wherever a use case appears: the use case cards (home Use cases, More use cases, case studies), the Use cases menu and the five-actions table. Today these show small 3D clay renders (`<slug>-400.webp`, `-800.webp`); a photo at the path below replaces the render automatically.
+
+| Files | Size to generate | How the site shows it |
+|---|---|---|
+| `public/images/use-cases/{faulty-device-swap,temporary-device,lost-device,eou-rollout,onboarding,offboarding,multi-site}.jpg` | 4:3, 2000 × 1500 | Whole at 4:3 on stacked cards; cropped to about a square or an upright strip on side-by-side cards and in the menu. Keep the subject in the middle 50 % of the width. |
+
+Shared look: the same shoot as the Locker page and How it works photos (white locker, bright office, soft daylight, one blue accent). Each picture has **one subject in sharp focus** and nothing else that competes with it: no people's faces, ordinary devices, nothing stuck on them. Generate all seven in one session with the same model, using `public/images/how/open.jpg` as a style reference where the model supports it.
+
+### 21. Faulty device swap → `public/images/use-cases/faulty-device-swap.jpg`
+Card: *A broken laptop shouldn't cost a working day*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: a broken laptop is swapped for a working one at the locker, the same day. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: One wide locker drawer, pulled out about 25 cm and glowing soft blue from inside (#2E8EFF). In it lies a new, closed, ordinary silver laptop, in sharp focus. A hand is just placing a second laptop, closed, on top of the locker next to the drawer: the old one going back. Only the hand and forearm are visible, in a navy sleeve. The locker is matte white / very light grey with softly rounded edges and no handles; drawers are separated by fine soft grey gaps, each with a tiny light strip in its lower right corner.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 22. Temporary devices → `public/images/use-cases/temporary-device.jpg`
+Card: *Lend a device for exactly as long as it is needed*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: a loan device is borrowed and returned to the locker when the project ends. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: A hand slides an ordinary tablet in a plain grey cover back into a small open locker drawer that glows soft blue from inside (#2E8EFF). The tablet and the drawer are in sharp focus, the hand and navy sleeve slightly softer. The locker is matte white / very light grey with softly rounded edges and no handles; drawers are separated by fine soft grey gaps, each with a tiny light strip in its lower right corner.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 23. Lost device → `public/images/use-cases/lost-device.jpg`
+Card: *A lost phone shouldn't stop anyone for days*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: a lost phone is blocked and a replacement waits in the nearest locker. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: A small locker drawer, open and glowing soft blue from inside (#2E8EFF). In it lies one new, ordinary modern smartphone, screen up and lit, showing a simple white padlock shape on a dark navy screen (no text). The phone is in sharp focus and is the only device in the picture. The locker is matte white / very light grey with softly rounded edges and no handles; drawers are separated by fine soft grey gaps, each with a tiny light strip in its lower right corner.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 24. EOU rollout → `public/images/use-cases/eou-rollout.jpg`
+Card: *Roll out new devices without a single appointment*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: hundreds of old laptops are replaced by new ones in a planned refresh. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: A clean row of identical new, closed, ordinary silver laptops standing upright in a simple white charging rack, seen at a slight angle so the row runs into the depth of the frame. The nearest laptop is in sharp focus with a thin soft blue light line along its edge (#2E8EFF); the others fade softly out of focus.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 25. Onboarding → `public/images/use-cases/onboarding.jpg`
+Card: *New hires have a working laptop from minute one*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: a new employee's starter kit is ready in the locker before day one. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: A neat starter kit seen from slightly above on a matte white surface: a closed ordinary silver laptop, an ordinary smartphone with a dark screen and a pair of white over-ear headphones, arranged with even gaps. A plain white company ID card with a dark blue lanyard lies beside them. Soft blue light (#2E8EFF) glows faintly from the edge of the surface, as if it were the floor of an open locker drawer. All objects sharp, the background soft.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 26. Offboarding return → `public/images/use-cases/offboarding.jpg`
+Card: *Get every device back when people leave*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: a leaving employee drops all their devices into a locker drawer, at any hour. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: A hand drops a plain white company ID card with a dark blue lanyard into a wide open locker drawer that glows soft blue from inside (#2E8EFF). A closed, ordinary silver laptop and a smartphone already lie in the drawer. The card and the drawer are in sharp focus, the hand and navy sleeve slightly softer. The locker is matte white / very light grey with softly rounded edges and no handles; drawers are separated by fine soft grey gaps, each with a tiny light strip in its lower right corner.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+```
+
+### 27. Multi-site IT → `public/images/use-cases/multi-site.jpg`
+Card: *The same IT service at every site*
+
+```
+Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
+
+Context (so you understand the scene): this picture illustrates a use case on a B2B website for a smart device locker used by company IT: branches, plants and warehouses without IT staff get the same service through a locker. It must read in one second, even small: one clear subject, nothing complicated.
+
+Subject: One smart device locker standing alone near the entrance of a bright, clean warehouse branch: a waist-high row of two cabinets, the first with a black glass touch screen in its upper part, a round badge reader with a thin glowing blue ring to the left of the screen. The locker is matte white / very light grey with softly rounded edges and no handles; drawers are separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. Behind it, out of focus, tall white shelving, a roller door with daylight and a forklift far away. The locker is in sharp focus and is the only thing that reads clearly.
+
+Composition: 4:3, the subject sharp and in the centre, filling about half of the frame; everything else soft and out of focus. The site also shows this picture cropped to a square and to a narrow upright strip, so keep the subject inside the middle 50 % of the width.
+
+Look: clean, techy product photography for a European B2B technology company, the same series as the site's photos of a white smart locker in a bright office. Bright, airy, soft daylight, cool neutral palette (white, light grey, pale ice blue) with one soft blue light accent (#2E8EFF). Calm and minimal, lots of clean empty space. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
