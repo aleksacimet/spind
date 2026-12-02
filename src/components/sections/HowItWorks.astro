@@ -29,8 +29,9 @@ const h = t.how;
 <style>
   .hw { display: grid; gap: var(--spacing-gap-general-object-lg); margin: 0; padding: 0; list-style: none; }
   .hw-card { display: flex; flex-direction: column; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
-  /* 4:3, the same shape as the generated pictures, so nothing is cropped. */
-  .hw-card :global(.hw-vis) { aspect-ratio: 4 / 3; margin: var(--hair); }
+  /* Picture box two thirds of the old 4:3 height (2:1); the photo fills it with object-fit cover, so it is cropped
+     top and bottom, never squeezed. The subjects sit in the middle of every step photo. */
+  .hw-card :global(.hw-vis) { aspect-ratio: 2 / 1; margin: var(--hair); }
   .hw-body { padding: var(--card-pad-block) var(--card-inset); }
   .hw-body h3 { margin: 0; }
   .hw-body p { color: var(--text-neutral-subtle); }

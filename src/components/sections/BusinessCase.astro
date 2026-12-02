@@ -1,6 +1,6 @@
 ---
 import { lp, numberLocale } from '../../i18n';
-import Device3D from '../Device3D.astro';
+import DrawerHead from '../DrawerHead.astro';
 import { getContent } from '../../content/site';
 const { locale, page = false } = Astro.props as { locale?: string; page?: boolean };
 const t = getContent(locale ?? Astro.currentLocale);
@@ -17,17 +17,18 @@ const withSpind = hoursSpind * v.hourlyCost;
 const saved = hoursSaved * v.hourlyCost;
 const h = (n: number) => Math.round(n).toLocaleString(numberLocale(Astro.currentLocale));
 ---
-<!-- Like Cora's business case calculator: visitors put in their own numbers, nothing is claimed for them. -->
+<!-- Business case calculator: visitors put in their own numbers, nothing is claimed for them. On the page: hints, the
+     cost rows and the note; on the home page (page=false) the simple version: four sliders, the saving and the button. -->
 <section id="business-case" class:list={['section bc glow-band on-accent', { 'glow-band--page': page }]} data-hero aria-labelledby="bc-title" data-section="business-case">
   <div class="space-glow" aria-hidden="true"></div>
   <div class="container">
+  {!page && <DrawerHead label={t.sectionLabels['business-case']} />}
   <div class:list={['bc-top', { 'bc-top--page': page }]}>
   <header class="bc-head" data-reveal>
     {page && <p class="bc-label">{t.sectionLabels['business-case']}</p>}
     {page ? <h1 id="bc-title" data-split>{b.title}</h1> : <h2 id="bc-title" data-split>{b.title}</h2>}
     <p class="intro">{b.intro}</p>
   </header>
-  {page && <div class="bc-stage"><Device3D kind="business-case" label={b.title} surface="dark" /></div>}
   </div>
   <form class="calc" data-calc onsubmit="return false" aria-label={b.title}>
     <fieldset class="calc-inputs tile glow-panel" data-reveal="drawer">
@@ -40,8 +41,8 @@ const h = (n: number) => Math.round(n).toLocaleString(numberLocale(Astro.current
               <label for={`bc-${k}`}>{f.label}</label>
               <output class="val tabular" for={`bc-${k}`} data-out={k}>{f.value}</output>
             </div>
-            <input type="range" id={`bc-${k}`} name={k} min={f.min} max={f.max} step={f.step} value={f.value} aria-describedby={`bc-${k}-hint`} style={`--p:${((f.value - f.min) / (f.max - f.min)) * 100}%`} />
-            <p class="hint" id={`bc-${k}-hint`}>{f.hint}</p>
+            <input type="range" id={`bc-${k}`} name={k} min={f.min} max={f.max} step={f.step} value={f.value} aria-describedby={page ? `bc-${k}-hint` : undefined} style={`--p:${((f.value - f.min) / (f.max - f.min)) * 100}%`} />
+            {page && <p class="hint" id={`bc-${k}-hint`}>{f.hint}</p>}
           </div>
         );
       })}
@@ -51,17 +52,17 @@ const h = (n: number) => Math.round(n).toLocaleString(numberLocale(Astro.current
 
     <div class="calc-result tile glow-panel" data-reveal="drawer" style="--d:120ms" aria-live="polite">
       <p class="label res-label">{b.resultTitle}</p>
-      <dl class="rows">
+      {page && <dl class="rows">
         <div><dt>{b.today}</dt><dd class="tabular"><span data-res="today">{h(today)}</span> {b.currency}</dd></div>
         <div><dt>{b.withSpind}<span class="dt-hint">{b.withSpindHint}</span></dt><dd class="tabular"><span data-res="with">{h(withSpind)}</span> {b.currency}</dd></div>
         <div><dt>{b.handovers}</dt><dd class="tabular"><span data-res="handovers">{h(handovers)}</span></dd></div>
-      </dl>
+      </dl>}
       <div class="big title-body">
         <p class="big-label">{b.difference}</p>
         <p class="big-num tabular"><span data-res="saved">{h(saved)}</span> <span class="cur">{b.currency}</span></p>
         <p class="big-sub"><span class="tabular" data-res="hours">{h(hoursSaved)}</span> {b.positive}</p>
       </div>
-      <p class="note">{b.note}</p>
+      {page && <p class="note">{b.note}</p>}
       <a class="btn btn--cta" href={lp(Astro.currentLocale, '/contact')}>{b.cta}<span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </form>
@@ -110,17 +111,15 @@ const h = (n: number) => Math.round(n).toLocaleString(numberLocale(Astro.current
 
   /* Dark band, same look as the contact form section. */
   .bc { padding-block: var(--spacing-padding-section-xl); }
+  /* Home: the label strip sits at the top like every section head, the title under it. */
+  .bc:not(.glow-band--page) { padding-top: 0; }
+  .bc:not(.glow-band--page) .bc-head { padding-top: var(--head-pad); }
   .bc.glow-band--page { padding-top: var(--hero-top); }
-  .bc-stage { width: 100%; max-width: 320px; aspect-ratio: 7 / 5; margin-bottom: var(--spacing-gap-general-group-md); }
   /* Yellow overline, same as the other page heroes (TemplateHero). */
   .bc-label { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--surface-cta-default); }
-  @media (min-width: 960px) {
-    .bc-top--page { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-section-md); }
-    /* Page: title, intro and the 3D model on one compact row, so the calculator starts on the first screen. */
-    .bc-top--page { margin-bottom: var(--spacing-gap-general-group-lg); }
-    .bc-top--page .bc-head, .bc-top--page .bc-stage { margin-bottom: 0; }
-  }
-  @media (min-width: 1280px) { .bc-stage { max-width: 400px; } }
+  /* Page: label, title and intro only (no visual), so the calculator starts on the first screen. */
+  .bc-top--page { margin-bottom: var(--spacing-gap-general-group-lg); }
+  .bc-top--page .bc-head { margin-bottom: 0; }
   .bc-head { display: grid; gap: var(--spacing-gap-text-md); margin-bottom: var(--spacing-gap-general-section-sm); max-width: 640px; }
   .bc-head h1, .bc-head h2 { color: var(--text-neutral-onsurface); }
   .bc-head h1 { font-size: var(--fs-page); line-height: var(--lh-page); letter-spacing: -0.03em; }

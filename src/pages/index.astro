@@ -6,6 +6,7 @@ import Problem from '../components/sections/Problem.astro';
 import UseCases from '../components/sections/UseCases.astro';
 import Integrations from '../components/sections/Integrations.astro';
 import Clients from '../components/sections/Clients.astro';
+import BusinessCase from '../components/sections/BusinessCase.astro';
 import Pricing from '../components/sections/Pricing.astro';
 import Faq from '../components/sections/Faq.astro';
 import GoLive from '../components/sections/GoLive.astro';
@@ -20,6 +21,7 @@ const locale = Astro.currentLocale ?? 'en';
   <Integrations locale={locale} />
   {flags.showClients && <Clients locale={locale} />}
   <Quotes locale={locale} />
+  <BusinessCase locale={locale} />
   <Pricing locale={locale} />
   <GoLive locale={locale} />
   <Faq locale={locale} />

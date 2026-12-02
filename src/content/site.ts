@@ -37,7 +37,7 @@ export const contact = {
 };
 
 /** Status of an integration, from Pera's integration proposal (Nov 2026). */
-export type IntegrationStatus = 'available' | 'request' | 'pilot';
+export type IntegrationStatus = 'available' | 'request';
 
 const en = {
   meta: {
@@ -91,20 +91,20 @@ const en = {
         label: 'Use cases',
         columns: [
           {
+            title: 'People and sites',
+            items: [
+              { label: 'Onboarding', text: 'Day one starts at the locker', href: '/use-cases/onboarding' },
+              { label: 'Offboarding return', text: 'Return equipment any time', href: '/use-cases/offboarding' },
+              { label: 'Multi-site IT', text: 'One process for every branch', href: '/use-cases/multi-site' },
+            ],
+          },
+          {
             title: 'Device lifecycle',
             items: [
               { label: 'Faulty device swap', text: 'Take the new one, leave the old', href: '/use-cases/faulty-device-swap' },
               { label: 'Temporary devices', text: 'A loan device for a project', href: '/use-cases/temporary-device' },
               { label: 'Lost device', text: 'A replacement on the same day', href: '/use-cases/lost-device' },
               { label: 'EOU rollout', text: 'Old device in, new device out', href: '/use-cases/eou-rollout' },
-            ],
-          },
-          {
-            title: 'People and sites',
-            items: [
-              { label: 'Onboarding', text: 'Day one starts at the locker', href: '/use-cases/onboarding' },
-              { label: 'Offboarding return', text: 'Return equipment any time', href: '/use-cases/offboarding' },
-              { label: 'Multi-site IT', text: 'One process for every branch', href: '/use-cases/multi-site' },
             ],
           },
         ],
@@ -325,7 +325,7 @@ const en = {
   },
 
   /** Status pills on integration cards. */
-  status: { available: 'Available', request: 'On request', pilot: 'Pilot' } as Record<IntegrationStatus, string>,
+  status: { available: 'Available', request: 'On request' } as Record<IntegrationStatus, string>,
 
   // Home page integrations. Statuses follow Pera's integration proposal (Nov 2026).
   // TODO (Pera): every "request" entry was marked "to be confirmed"; confirm it before launch or remove it.
@@ -395,6 +395,7 @@ const en = {
   /** Security page (/security): copy-only hero, the security band, questions, next step. Linked from the Product menu. */
   securityPage: {
     label: 'Security',
+    visualLabel: 'A security shield in the Spind colours',
     meta: 'Spind security: ISO 27001 certified information security management, a full audit trail, roles and permissions, tenant separation and data in the EU.',
     title: 'Every handover secured, logged and in the EU',
     intro: 'ISO 27001 certified, every handover logged, and each role and company sees only what is theirs.',
@@ -426,7 +427,7 @@ const en = {
   /** The locker itself, technically: modules, what is on board, what the site needs. Modular: start with one module and grow. */
   lockerPage: {
     label: 'Locker',
-    title: 'Build your own Spind, one module at a time',
+    title: 'Build your own Spind, just the way you like it',
     intro: 'Start with one module and add more as you grow, all 850 mm high, for phones, laptops and accessories.',
     meta: 'The modular Spind locker: start with one module and grow. Otto holds the screen, Lotte has 24 small drawers, Bruno 8 wide drawers and Greta both, all 850 mm high.',
     primary: 'Book a call',
@@ -442,10 +443,10 @@ const en = {
     ],
     siteTitle: 'What your site needs',
     site: [
-      { label: 'Space', title: 'A spot people pass every day', text: 'Room for the modules you choose, all 850 mm high.' },
-      { label: 'Connection', title: 'Power and network', text: 'We check both with you at the chosen spot before the delivery date.' },
-      { label: 'Installation', title: 'Installed for you', text: 'Our field partner installs Spind and runs the first handovers with you.' },
-      { label: 'Service', title: 'Maintained for you', text: 'Our field partner maintains the lockers, and fills them unless your own IT does.' },
+      { key: 'space', label: 'Space', title: 'A spot people pass every day', text: 'Room for the modules you choose, all 850 mm high.' },
+      { key: 'connection', label: 'Connection', title: 'Power and network', text: 'We check both with you at the chosen spot before the delivery date.' },
+      { key: 'installation', label: 'Installation', title: 'Installed for you', text: 'Our field partner installs Spind and runs the first handovers with you.' },
+      { key: 'maintenance', label: 'Service', title: 'Maintained for you', text: 'Our field partner maintains the lockers, and fills them unless your own IT does.' },
     ],
     faqTitle: 'Questions about the locker',
     // TODO (Pera): confirm the monitor option (larger items) before launch.
@@ -481,7 +482,7 @@ const en = {
         items: [
           { icon: 'app', label: 'In the app', who: 'Employee' },
           { icon: 'teams', label: 'In a chat app', who: '' },
-          { icon: 'access', label: 'At the locker, with a badge tap', who: 'Employee' },
+          { icon: 'access', label: 'With a badge tap', who: 'Employee' },
           { icon: 'lissa', label: 'In our application', who: 'IT' },
           { icon: 'hr', label: 'From your HR system', who: '' },
         ],
@@ -570,7 +571,7 @@ const en = {
    * - services: people and companies who physically handle devices at the locker (field service, couriers,
    *   suppliers, repair, your own IT). They need no software of their own: see levels (badge or code, our
    *   application, system to system). REST API and webhooks are the third level, not a headline feature.
-   * Statuses from Pera's integration proposal (Nov 2026): available, request (to be confirmed) or pilot (proposal).
+   * Statuses from Pera's integration proposal (Nov 2026): available or request (On request; to be confirmed, the proposals included).
    * TODO (Pera): confirm every "request" entry, the partner levels and the service partner types before launch.
    */
   integrationsPage: {
@@ -617,16 +618,17 @@ const en = {
     sites: ['Headquarters', 'Branch offices', 'Warehouses'],
     /** Systems are shown by rollout stage (stages below): what works from day one, then what follows. */
     systemsTitle: 'Systems we connect, in three stages',
+    systemsHead: { system: 'System', examples: 'Examples', text: 'What it does', status: 'Status' },
     /** Software only. "short" is the name on the diagram chips. "stage" is the rollout stage it belongs to. */
     systems: [
       { key: 'lissa', stage: 1, title: 'LISSA Asset', short: 'LISSA Asset', examples: 'Included: asset management', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', stage: 1, title: 'Badges and access', short: 'Badges', examples: 'Your RFID badges, QR code or PIN', text: 'Employees open drawers with the badge they already carry, or with a QR code or PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', stage: 1, title: 'MDM and endpoints', short: 'MDM', examples: 'e.g. Microsoft Intune, Jamf', text: 'Devices are enrolled and secured through your MDM before and after the drawer.', status: 'available' as IntegrationStatus },
-      { key: 'sso', stage: 2, title: 'Identity and SSO', short: 'Identity and SSO', examples: 'e.g. Microsoft Entra ID, Okta', text: 'Access with the corporate identity, permissions per employee.', status: 'pilot' as IntegrationStatus },
-      { key: 'hr', stage: 2, title: 'HR systems', short: 'HR system', examples: 'e.g. SAP SuccessFactors, Workday', text: 'Joiners and leavers set locker permissions automatically.', status: 'pilot' as IntegrationStatus },
+      { key: 'sso', stage: 2, title: 'Identity and SSO', short: 'Identity and SSO', examples: 'e.g. Microsoft Entra ID, Okta', text: 'Access with the corporate identity, permissions per employee.', status: 'request' as IntegrationStatus },
+      { key: 'hr', stage: 2, title: 'HR systems', short: 'HR system', examples: 'e.g. SAP SuccessFactors, Workday', text: 'Joiners and leavers set locker permissions automatically.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', stage: 2, title: 'ITSM and service desk', short: 'Service desk', examples: 'e.g. ServiceNow', text: 'Informed without a ticket, with CMDB sync instead of double maintenance.', status: 'request' as IntegrationStatus },
       { key: 'teams', stage: 3, title: 'Chat apps', short: 'Chat apps', examples: 'LISSA agent', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
-      { key: 'ai', stage: 3, title: 'AI assistants', short: 'AI assistants', examples: 'MCP server', text: 'Assistants trigger actions, like a replacement for drawer 4.', status: 'pilot' as IntegrationStatus },
+      { key: 'ai', stage: 3, title: 'AI assistants', short: 'AI assistants', examples: 'MCP server', text: 'Assistants trigger actions, like a replacement for drawer 4.', status: 'request' as IntegrationStatus },
     ],
     /** Rollout stages from Pera's integration proposal: the head tile of each row of systems. */
     stages: [
@@ -650,7 +652,7 @@ const en = {
       { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling partner', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.', photo: 'A technician taking a faulty laptop out of a drawer and into a crate' },
       { key: 'filling', title: 'Your own IT and site staff', short: 'Your IT', examples: 'Filling model', text: 'Fill and empty the lockers yourselves for a lower price, with the same requests and log.', photo: 'An IT colleague filling the locker with a tablet in hand' },
     ],
-    levelsTitle: 'Every partner can work with Spind, with or without software',
+    levelsTitle: 'Every partner can work with Spind',
     levels: [
       { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, the partner opens exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
       { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.',  },
@@ -893,7 +895,7 @@ const en = {
       {
         slug: 'lost-device',
         title: 'Lost device',
-        heroTitle: 'A lost phone shouldn’t stop anyone for days',
+        heroTitle: 'A lost phone shouldn’t stop business for days',
         intro: 'When a device is lost, IT blocks it through the MDM and the employee collects a replacement from the locker the same day.',
         facts: {
           who: 'Anyone who loses a phone or laptop',
@@ -1016,7 +1018,7 @@ const en = {
       {
         slug: 'onboarding',
         title: 'Onboarding',
-        heroTitle: 'New hires have a working laptop from minute one',
+        heroTitle: 'New hires have a working device from minute one',
         intro: 'IT prepares the starter kit in advance, and new hires collect it from the locker at their own site, even when IT isn’t there.',
         facts: {
           who: 'New hires and internal moves',

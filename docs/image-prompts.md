@@ -322,6 +322,7 @@ Do not include: readable text, app names or logos anywhere (on the phone, laptop
 ```
 
 ### 18. Identify → `public/images/how/identify.jpg`
+_Regenerate (2026-12-02): the current photo shows a curved locker. The prompt below now asks for a straight, box-shaped cabinet._
 Card text: *Identify — They tap their RFID badge, or scan the QR code or enter the PIN from the request*
 
 ```
@@ -329,13 +330,13 @@ Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
 
 Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 2 of 4: at the locker, the employee proves who she is by tapping her company badge. The picture must show "one tap and the locker knows me".
 
-Subject: the same employee (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) stands at a smart device locker in a bright office and holds a plain white plastic ID card flat against its round badge reader. The locker is a waist-high cabinet (about 90 cm) with a matte white / very light grey finish, softly rounded edges and no handles. In its upper part sits a black glass touch screen; a round badge reader with a thin glowing blue ring is to the left of the screen, a small round camera lens to the right. Below, a grid of drawers with fine soft grey gaps, each with a tiny light strip in its lower right corner. The ring glows a little brighter as the card touches it. The screen shows simple abstract shapes on dark navy (a rounded tile and a thin progress bar), no text.
+Subject: the same employee (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) stands at a smart device locker in a bright office and holds a plain white plastic ID card flat against its round badge reader. The locker is a waist-high, box-shaped cabinet (about 90 cm) with a matte white / very light grey finish: a flat front, straight vertical sides and a flat top, only the corners slightly rounded (small radius, like furniture), never a curved, bulging or capsule-shaped body; no handles. In its upper part sits a black glass touch screen; a round badge reader with a thin glowing blue ring is to the left of the screen, a small round camera lens to the right. Below, a grid of drawers with fine soft grey gaps, each with a tiny light strip in its lower right corner. The ring glows a little brighter as the card touches it. The screen shows simple abstract shapes on dark navy (a rounded tile and a thin progress bar), no text.
 
 Composition: camera at chest height, three-quarter view from the left, 50 mm look. Hand, card, reader and screen are the subject in the middle of the frame; show her from the shoulders down or in profile. A little soft, out-of-focus office around them. Shallow depth of field.
 
 Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
 
-Do not include: any readable text, letters, numbers or logos (the ID card shows only a blank photo square and two grey bars); brand names; watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands or fingers; cartoon, 3D render or illustration styles.
+Do not include: any readable text, letters, numbers or logos (the ID card shows only a blank photo square and two grey bars); brand names; watermarks or AI sparkle marks; handles or keypads on the locker; a curved, rounded or bulging locker body; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
 ### 19. Open → `public/images/how/open.jpg`

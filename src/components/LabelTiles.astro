@@ -6,19 +6,24 @@
  * span: desktop columns per tile (4 = three in a row, 3 = four in a row).
  */
 import StatusPill from './StatusPill.astro';
-import { integrationIcons, ICON_VIEWBOX } from '../content/icons';
+import { integrationIcons, siteIcons, ICON_VIEWBOX } from '../content/icons';
 import type { IntegrationStatus } from '../content/site';
 interface Item { label: string; title: string; text: string; key?: string; note?: string; chips?: string[]; status?: IntegrationStatus }
-interface Props { items: Item[]; accentFirst?: boolean; span?: number }
-const { items, accentFirst = false, span = 4 } = Astro.props;
+interface Props { items: Item[]; accentFirst?: boolean; span?: number; /** Icon tile instead of the overline label (Locker "What your site needs"). */ iconOnly?: boolean }
+const { items, accentFirst = false, span = 4, iconOnly = false } = Astro.props;
+const iconOf = (k?: string) => (k ? integrationIcons[k] ?? siteIcons[k] : undefined);
 ---
 <ol class="tiles lt" role="list" style={`--lt-span:${span}`}>
   {items.map((it, i) => (
     <li class:list={['tile', 'lt-tile', { 'tile--accent': accentFirst && i === 0 }]} data-reveal="drawer" style={`--d:${i * 90}ms`}>
-      <div class="lt-top">
-        <p class="overline lt-label">{it.label}</p>
-        {it.key && <svg class="line-icon lt-icon" viewBox={ICON_VIEWBOX} width="24" height="24" aria-hidden="true"><path d={integrationIcons[it.key]} /></svg>}
-      </div>
+      {iconOnly ? (
+        <span class="lt-icon-box" aria-hidden="true"><svg class="line-icon" viewBox={ICON_VIEWBOX} width="24" height="24"><path d={iconOf(it.key)} /></svg></span>
+      ) : (
+        <div class="lt-top">
+          <p class="overline lt-label">{it.label}</p>
+          {it.key && <svg class="line-icon lt-icon" viewBox={ICON_VIEWBOX} width="24" height="24" aria-hidden="true"><path d={iconOf(it.key)} /></svg>}
+        </div>
+      )}
       <div class="title-body"><h3>{it.title}</h3><p>{it.text}</p></div>
       {it.chips && it.chips.length > 0 && <ul class="lt-chips" role="list">{it.chips.map((c) => <li>{c}</li>)}</ul>}
       {(it.note || it.status) && (
@@ -38,6 +43,9 @@ const { items, accentFirst = false, span = 4 } = Astro.props;
   .lt-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-general-object-md); }
   .lt-label { color: var(--text-action-default) !important; }
   .lt-icon { color: var(--icon-action-strong); flex: none; }
+  /* Icon tile, same as the integration tiles: 48px washed blue square, blue icon. */
+  .lt-icon-box { display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface-action-washed); }
+  .lt-icon-box svg { color: var(--icon-action-strong); }
   .tile--accent .lt-label { color: var(--text-neutral-onsurface) !important; }
   .tile--accent .lt-icon { color: var(--icon-neutral-onsurface); }
   .lt-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-text-md); }

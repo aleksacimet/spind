@@ -50,20 +50,20 @@ export const de: SiteContent = {
         label: 'Anwendungsfälle',
         columns: [
           {
+            title: 'Menschen und Standorte',
+            items: [
+              { label: 'Onboarding', text: 'Der erste Tag beginnt am Locker', href: '/use-cases/onboarding' },
+              { label: 'Offboarding-Rückgabe', text: 'Rückgabe jederzeit möglich', href: '/use-cases/offboarding' },
+              { label: 'IT an vielen Standorten', text: 'Ein Prozess für jede Filiale', href: '/use-cases/multi-site' },
+            ],
+          },
+          {
             title: 'Geräte-Lebenszyklus',
             items: [
               { label: 'Defektes Gerät tauschen', text: 'Neues nehmen, altes abgeben', href: '/use-cases/faulty-device-swap' },
               { label: 'Leihgeräte', text: 'Ein Gerät auf Zeit, z. B. für Projekte', href: '/use-cases/temporary-device' },
               { label: 'Verlorenes Gerät', text: 'Ersatz noch am selben Tag', href: '/use-cases/lost-device' },
               { label: 'EOU-Rollout', text: 'Altgerät rein, Neugerät raus', href: '/use-cases/eou-rollout' },
-            ],
-          },
-          {
-            title: 'Menschen und Standorte',
-            items: [
-              { label: 'Onboarding', text: 'Der erste Tag beginnt am Locker', href: '/use-cases/onboarding' },
-              { label: 'Offboarding-Rückgabe', text: 'Rückgabe jederzeit möglich', href: '/use-cases/offboarding' },
-              { label: 'IT an vielen Standorten', text: 'Ein Prozess für jede Filiale', href: '/use-cases/multi-site' },
             ],
           },
         ],
@@ -260,7 +260,7 @@ export const de: SiteContent = {
     },
   },
 
-  status: { available: 'Verfügbar', request: 'Auf Anfrage', pilot: 'Pilot' } as Record<IntegrationStatus, string>,
+  status: { available: 'Verfügbar', request: 'Auf Anfrage' } as Record<IntegrationStatus, string>,
 
   integrations: {
     title: 'Verbunden mit den Tools, die Sie schon nutzen',
@@ -316,6 +316,7 @@ export const de: SiteContent = {
 
   securityPage: {
     label: 'Sicherheit',
+    visualLabel: 'Ein Sicherheitsschild in den Spind-Farben',
     meta: 'Sicherheit bei Spind: nach ISO 27001 zertifiziertes Informationssicherheits-Management, lückenloses Protokoll, Rollen und Rechte, Mandantentrennung und Daten in der EU.',
     title: 'Jede Übergabe gesichert, protokolliert und in der EU',
     intro: 'ISO 27001 zertifiziert, jede Übergabe protokolliert, und jede Rolle und jedes Unternehmen sieht nur, was ihm gehört.',
@@ -345,7 +346,7 @@ export const de: SiteContent = {
 
   lockerPage: {
     label: 'Locker',
-    title: 'Bauen Sie Ihren eigenen Spind, Modul für Modul',
+    title: 'Bauen Sie Ihren Spind, genau so, wie Sie ihn brauchen',
     intro: 'Starten Sie mit einem Modul und erweitern Sie nach Bedarf, alle 850 mm hoch, für Smartphones, Laptops und Zubehör.',
     meta: 'Der modulare Spind Locker: mit einem Modul starten und mitwachsen. Otto trägt den Bildschirm, Lotte hat 24 kleine Fächer, Bruno 8 breite Fächer und Greta beides, alle 850 mm hoch.',
     primary: 'Termin buchen',
@@ -360,10 +361,10 @@ export const de: SiteContent = {
     ],
     siteTitle: 'Was Ihr Standort braucht',
     site: [
-      { label: 'Platz', title: 'Ein Ort, an dem täglich alle vorbeikommen', text: 'Platz für die Module Ihrer Wahl, alle 850 mm hoch.' },
-      { label: 'Anschluss', title: 'Strom und Netzwerk', text: 'Beides prüfen wir mit Ihnen am gewählten Ort vor dem Liefertermin.' },
-      { label: 'Aufbau', title: 'Für Sie installiert', text: 'Unser Field-Partner installiert Spind und führt die ersten Übergaben mit Ihnen durch.' },
-      { label: 'Service', title: 'Für Sie gewartet', text: 'Unser Field-Partner wartet die Locker und befüllt sie, sofern das nicht Ihre eigene IT übernimmt.' },
+      { key: 'space', label: 'Platz', title: 'Ein Ort, an dem täglich alle vorbeikommen', text: 'Platz für die Module Ihrer Wahl, alle 850 mm hoch.' },
+      { key: 'connection', label: 'Anschluss', title: 'Strom und Netzwerk', text: 'Beides prüfen wir mit Ihnen am gewählten Ort vor dem Liefertermin.' },
+      { key: 'installation', label: 'Aufbau', title: 'Für Sie installiert', text: 'Unser Field-Partner installiert Spind und führt die ersten Übergaben mit Ihnen durch.' },
+      { key: 'maintenance', label: 'Service', title: 'Für Sie gewartet', text: 'Unser Field-Partner wartet die Locker und befüllt sie, sofern das nicht Ihre eigene IT übernimmt.' },
     ],
     faqTitle: 'Fragen zum Locker',
     // TODO (Pera): confirm the monitor option (larger items) before launch.
@@ -394,7 +395,7 @@ export const de: SiteContent = {
         items: [
           { icon: 'app', label: 'In der App', who: 'Mitarbeitende' },
           { icon: 'teams', label: 'In einer Chat-App', who: '' },
-          { icon: 'access', label: 'Am Locker, per Ausweis', who: 'Mitarbeitende' },
+          { icon: 'access', label: 'Per Ausweis', who: 'Mitarbeitende' },
           { icon: 'lissa', label: 'In unserer Anwendung', who: 'IT' },
           { icon: 'hr', label: 'Aus Ihrem HR-System', who: '' },
         ],
@@ -512,15 +513,16 @@ export const de: SiteContent = {
     mapRightText: 'Mitarbeitende öffnen Fächer mit Ausweis, QR-Code oder PIN.',
     sites: ['Zentrale', 'Filialen', 'Lager'],
     systemsTitle: 'Systeme, die wir anbinden, in drei Stufen',
+    systemsHead: { system: 'System', examples: 'Beispiele', text: 'Was es tut', status: 'Status' },
     systems: [
       { key: 'lissa', stage: 1, title: 'LISSA Asset', short: 'LISSA Asset', examples: 'Inklusive: Asset-Management', text: 'Jedes Gerät im Fach ist ein Asset mit seiner ganzen Historie.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', stage: 1, title: 'Ausweise und Zugang', short: 'Ausweise', examples: 'Ihre RFID-Ausweise, QR-Code oder PIN', text: 'Mitarbeitende öffnen Fächer mit dem Ausweis, den sie ohnehin dabeihaben, oder mit QR-Code oder PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', stage: 1, title: 'MDM und Endpoints', short: 'MDM', examples: 'z. B. Microsoft Intune, Jamf', text: 'Geräte werden vor und nach dem Fach über Ihr MDM registriert und abgesichert.', status: 'available' as IntegrationStatus },
-      { key: 'sso', stage: 2, title: 'Identität und SSO', short: 'Identität und SSO', examples: 'z. B. Microsoft Entra ID, Okta', text: 'Zugang mit der Unternehmensidentität, Rechte pro Person.', status: 'pilot' as IntegrationStatus },
-      { key: 'hr', stage: 2, title: 'HR-Systeme', short: 'HR-System', examples: 'z. B. SAP SuccessFactors, Workday', text: 'Ein- und Austritte steuern die Locker-Rechte automatisch.', status: 'pilot' as IntegrationStatus },
+      { key: 'sso', stage: 2, title: 'Identität und SSO', short: 'Identität und SSO', examples: 'z. B. Microsoft Entra ID, Okta', text: 'Zugang mit der Unternehmensidentität, Rechte pro Person.', status: 'request' as IntegrationStatus },
+      { key: 'hr', stage: 2, title: 'HR-Systeme', short: 'HR-System', examples: 'z. B. SAP SuccessFactors, Workday', text: 'Ein- und Austritte steuern die Locker-Rechte automatisch.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', stage: 2, title: 'ITSM und Service Desk', short: 'Service Desk', examples: 'z. B. ServiceNow', text: 'Informiert ohne Ticket, CMDB-Abgleich statt doppelter Pflege.', status: 'request' as IntegrationStatus },
       { key: 'teams', stage: 3, title: 'Chat-Apps', short: 'Chat-Apps', examples: 'LISSA Agent', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
-      { key: 'ai', stage: 3, title: 'KI-Assistenten', short: 'KI-Assistenten', examples: 'MCP-Server', text: 'Assistenten lösen Aktionen aus, etwa Ersatz für Fach 4.', status: 'pilot' as IntegrationStatus },
+      { key: 'ai', stage: 3, title: 'KI-Assistenten', short: 'KI-Assistenten', examples: 'MCP-Server', text: 'Assistenten lösen Aktionen aus, etwa Ersatz für Fach 4.', status: 'request' as IntegrationStatus },
     ],
     stages: [
       { label: 'Stufe 1', title: 'Ab dem ersten Tag', text: 'Asset-Daten, Ausweiszugang und Ihr MDM funktionieren, sobald der erste Locker läuft.' },
@@ -538,7 +540,7 @@ export const de: SiteContent = {
       { key: 'repair', title: 'Reparatur und Aufbereitung', short: 'Reparatur', examples: 'z. B. Ihr Reparatur- oder Recyclingpartner', text: 'Holen defekte und ausgemusterte Geräte ab, löschen sie und bringen sie zurück in den Pool.', photo: 'Ein Techniker nimmt einen defekten Laptop aus dem Fach und legt ihn in eine Kiste' },
       { key: 'filling', title: 'Ihre IT und Ihr Standortpersonal', short: 'Ihre IT', examples: 'Befüllung', text: 'Befüllen und leeren Sie die Locker selbst zu einem günstigeren Preis, mit denselben Anfragen und demselben Protokoll.', photo: 'Eine IT-Kollegin befüllt den Locker, Tablet in der Hand' },
     ],
-    levelsTitle: 'Jeder Partner kann mit Spind arbeiten, mit oder ohne Software',
+    levelsTitle: 'Jeder Partner kann mit Spind arbeiten',
     levels: [
       { key: 'access', label: 'Stufe 1', title: 'Ein Ausweis oder ein Code', text: 'Die IT legt eine Befüll- oder Abholanfrage an, der Partner öffnet genau diese Fächer mit Ausweis, QR-Code oder PIN, und jeder Schritt wird protokolliert.',  },
       { key: 'lissa', label: 'Stufe 2', title: 'Ein Login für unsere Anwendung', text: 'Der Partner meldet sich an und sieht nur seine eigenen Standorte, Anfragen und Historie, sonst nichts.',  },
@@ -767,7 +769,7 @@ export const de: SiteContent = {
       {
         slug: 'lost-device',
         title: 'Verlorenes Gerät',
-        heroTitle: 'Ein verlorenes Smartphone darf niemanden tagelang ausbremsen',
+        heroTitle: 'Ein verlorenes Smartphone darf das Geschäft nicht tagelang ausbremsen',
         intro: 'Geht ein Gerät verloren, sperrt die IT es über das MDM, und die Person holt noch am selben Tag Ersatz aus dem Locker.',
         facts: {
           who: 'Alle, die ein Smartphone oder Laptop verlieren',
@@ -890,7 +892,7 @@ export const de: SiteContent = {
       {
         slug: 'onboarding',
         title: 'Onboarding',
-        heroTitle: 'Neue Mitarbeitende haben ab der ersten Minute einen Laptop',
+        heroTitle: 'Neue Mitarbeitende haben ab der ersten Minute ein funktionierendes Gerät',
         intro: 'Die IT bereitet das Starterpaket vor, und neue Mitarbeitende holen es am Locker an ihrem eigenen Standort ab, auch wenn die IT nicht da ist.',
         facts: {
           who: 'Neue Mitarbeitende und interne Wechsel',

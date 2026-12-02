@@ -25,7 +25,8 @@ const current = t.nav.languages.find((l) => l.code === locale) ?? t.nav.language
 // Each language links to the same page in that language (not to its home page).
 const langHref = (code: string) => switchPath(Astro.url.pathname, asLocale(code));
 // On the contact page the visitor is already where every "Book a call" leads, so those buttons are hidden.
-const onContact = /\/contact\/?$/.test(Astro.url.pathname);
+// Same on the business case page: the calculator has its own call button.
+const onContact = /\/(contact|business-case)\/?$/.test(Astro.url.pathname);
 ---
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
   <div class="nav-overlay" aria-hidden="true"></div>

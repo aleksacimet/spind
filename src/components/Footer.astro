@@ -14,7 +14,8 @@ const groups = t.nav.groups.map((g) => ({
   items: g.columns.flatMap((c) => c.items).filter((it, i, all) => all.findIndex((o) => o.href === it.href) === i),
 }));
 // On the contact page the visitor is already where every "Book a call" leads, so those buttons are hidden.
-const onContact = /\/contact\/?$/.test(Astro.url.pathname);
+// Same on the business case page: the calculator has its own call button.
+const onContact = /\/(contact|business-case)\/?$/.test(Astro.url.pathname);
 ---
 <footer class="site-footer" data-hero>
   <div class="space-glow" aria-hidden="true"></div>

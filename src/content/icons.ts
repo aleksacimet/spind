@@ -207,6 +207,9 @@ export const hardwareIcons: Record<string, string> = {
 };
 
 /** Any icon by key, for components that mix sets (integration, handover and hardware icons). */
+/** Locker page "What your site needs": space, power and network, installation, maintenance. */
+export const siteIcons: Record<string, string> = { space: M.dresser, connection: M.power, installation: M.build, maintenance: M.autorenew };
+
 export const anyIcon = (k: string) => integrationIcons[k] ?? handoverIcons[k] ?? hardwareIcons[k] ?? '';
 
 /** Platform feature cards. */

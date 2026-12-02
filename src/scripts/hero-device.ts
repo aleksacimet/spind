@@ -5,12 +5,13 @@
  * floor pings, floor arrows, dials, moving dots), so the pages read as one visual language:
  *
  * - lost-device: a phone dropped screen up in lost mode (padlock, map, call button), blue location pings around it.
- * - faulty-device-swap: an open laptop with a broken screen (warning), two blue swap arrows circling it on the floor.
+ * - faulty-device-swap: the faulty laptop (broken screen) and the ready replacement in front of a closed Otto, blue swap arrows between.
  * - temporary-device: an open laptop with a loan timer on screen, a blue dial of ticks on the floor filling up.
  * - eou-rollout: a stack of closed old laptops, blue dots running to a new open laptop with a check.
- * - onboarding: a starter kit (open laptop with a welcome screen and a phone beside it), soft pings.
+ * - onboarding: a starter kit (open laptop with a welcome screen and a phone beside it) before a closed Otto, soft pings.
  * - offboarding: a closed laptop with a phone on top being wiped, blue rings drawing in (coming back).
  * - multi-site: four mini Spind lockers on the floor linked by blue dotted routes, each pinging in turn.
+ * - security: a clay shield with a blue check floating over the floor, blue rings pulsing out.
  *
  * Screens are text-free: shapes and line icons only, like the How it works screens.
  * - Mouse over the stage: the scene turns a little toward the pointer and springs back (same exception to the
@@ -26,6 +27,7 @@ import {
   DirectionalLight,
   ExtrudeGeometry,
   Group,
+  LatheGeometry,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
@@ -42,10 +44,12 @@ import {
   Shape,
   ShapeGeometry,
   ShadowMaterial,
+  SphereGeometry,
   SpotLight,
   SRGBColorSpace,
   TorusGeometry,
   TubeGeometry,
+  Vector2,
   Vector3,
   WebGLRenderer,
   type BufferGeometry,
@@ -1089,20 +1093,104 @@ export function buildMagnifier(M: Mats) {
   g.add(cap);
   return g;
 }
+/**
+ * Over-ear headphones standing on their cups: a smooth flattened headband with a soft cushion under it, sliders, a
+ * thin satin yoke fork around each oval cup, cushions facing in. About 0.9 tall and 0.9 wide (scale ~0.7 next to a
+ * 0.7 laptop for real proportions).
+ */
 export function buildHeadset(M: Mats) {
   const g = new Group();
-  const band = mesh(new TorusGeometry(0.3, 0.035, 20, 64, Math.PI), M.clay);
-  band.position.y = 0.12;
-  g.add(band);
+  const CX = 0.38; // cup centre, either side
+  const CR = 0.185; // cup radius (front to back)
+  const OVAL = 1.12; // cups are a little taller than wide
+  const CY = CR * OVAL; // the cups rest on the floor
+  const YOKE_RZ = CR + 0.03;
+  const YOKE_RY = CR * OVAL + 0.03;
+  const BAND_Y = CY + YOKE_RY + 0.07; // where the band ends meet the sliders
+  const BAND_H = 0.36;
+  // Cup shell: a lathe profile (rounded rim), axis along local y = outward.
+  const shellGeo = new LatheGeometry(
+    [
+      new Vector2(0, 0.046),
+      new Vector2(0.1, 0.045),
+      new Vector2(0.15, 0.04),
+      new Vector2(0.175, 0.028),
+      new Vector2(CR, 0.008),
+      new Vector2(CR, -0.03),
+      new Vector2(CR - 0.012, -0.042),
+      new Vector2(0, -0.042),
+    ],
+    64
+  );
+  const cushionGeo = new TorusGeometry(CR - 0.045, 0.042, 20, 72);
+  const plateGeo = new CircleGeometry(0.11, 48);
+  const fabricGeo = new CircleGeometry(CR - 0.07, 48);
   for (const side of [-1, 1]) {
-    const cup = mesh(new CylinderGeometry(0.12, 0.12, 0.08, 40), M.clay);
-    cup.rotation.z = Math.PI / 2;
-    cup.position.set(side * 0.3, 0.12, 0);
+    const cup = new Group();
+    cup.position.set(side * CX, CY, 0);
+    cup.rotation.z = -side * (Math.PI / 2); // local +y points away from the head
+    cup.scale.x = OVAL; // local x is world vertical
     g.add(cup);
-    const pad = mesh(new CylinderGeometry(0.1, 0.1, 0.03, 40), M.groove);
-    pad.rotation.z = Math.PI / 2;
-    pad.position.set(side * 0.255, 0.12, 0);
-    g.add(pad);
+    cup.add(mesh(shellGeo, M.clay));
+    const plate = mesh(plateGeo, M.frame, false);
+    plate.rotation.x = -Math.PI / 2;
+    plate.position.y = 0.0465;
+    cup.add(plate);
+    const cushion = mesh(cushionGeo, M.oldClay);
+    cushion.rotation.x = Math.PI / 2;
+    cushion.scale.z = 0.85;
+    cushion.position.y = -0.068;
+    cup.add(cushion);
+    const fabric = mesh(fabricGeo, M.groove, false);
+    fabric.rotation.x = Math.PI / 2;
+    fabric.position.y = -0.05;
+    cup.add(fabric);
+    // Yoke: a slim satin fork over the cup, pivots front and back, a stem up into the slider.
+    const fork: Vector3[] = [];
+    for (let i = 0; i <= 24; i++) {
+      const a = MathUtils.lerp(-0.12, Math.PI + 0.12, i / 24);
+      fork.push(new Vector3(side * CX, CY + Math.sin(a) * YOKE_RY, Math.cos(a) * YOKE_RZ));
+    }
+    g.add(mesh(new TubeGeometry(new CatmullRomCurve3(fork), 64, 0.014, 12, false), M.frame));
+    for (const z of [-1, 1]) {
+      const pivot = mesh(new CylinderGeometry(0.024, 0.024, 0.03, 24), M.frame);
+      pivot.rotation.x = Math.PI / 2;
+      pivot.position.set(side * CX, CY, z * (YOKE_RZ - 0.005));
+      g.add(pivot);
+    }
+    for (const a of [-0.12, Math.PI + 0.12]) {
+      const end = mesh(new SphereGeometry(0.014, 12, 8), M.frame);
+      end.position.set(side * CX, CY + Math.sin(a) * YOKE_RY, Math.cos(a) * YOKE_RZ);
+      g.add(end);
+    }
+    const stem = mesh(new CylinderGeometry(0.014, 0.014, 0.06, 16), M.frame);
+    stem.position.set(side * CX, CY + YOKE_RY + 0.03, 0);
+    g.add(stem);
+    const slider = mesh(new RoundedBoxGeometry(0.06, 0.1, 0.092, 3, 0.022), M.clay);
+    slider.position.set(side * CX, BAND_Y + 0.03, 0);
+    g.add(slider);
+  }
+  // Headband: a flattened tube along a half ellipse, ends tucked into the sliders; a soft cushion under its crown.
+  const arc = (a: number, b: number, t0: number, t1: number) => {
+    const pts: Vector3[] = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = MathUtils.lerp(t0, t1, i / 40);
+      pts.push(new Vector3(Math.cos(t) * a, BAND_Y + Math.sin(t) * b, 0));
+    }
+    return new CatmullRomCurve3(pts);
+  };
+  const band = mesh(new TubeGeometry(arc(CX, BAND_H, 0.02, Math.PI - 0.02), 160, 0.026, 16, false), M.clay);
+  band.scale.z = 1.75;
+  g.add(band);
+  const padCurve = arc(CX - 0.036, BAND_H - 0.036, 0.3 * Math.PI, 0.7 * Math.PI);
+  const pad = mesh(new TubeGeometry(padCurve, 80, 0.022, 14, false), M.oldClay);
+  pad.scale.z = 1.5;
+  g.add(pad);
+  for (const p of [padCurve.getPoint(0), padCurve.getPoint(1)]) {
+    const cap = mesh(new SphereGeometry(0.022, 14, 10), M.oldClay);
+    cap.position.copy(p);
+    cap.scale.z = 1.5;
+    g.add(cap);
   }
   return g;
 }
@@ -1202,36 +1290,37 @@ export function lockerAt(modules: ModuleKey[], k: number, open?: number, screenD
   return L;
 }
 
-/** Swap: the faulty laptop in front, Otto behind with the laptop drawer out and the replacement in it. */
+/**
+ * Swap: Otto stands closed behind; in front, the faulty laptop (broken screen, left) and the ready replacement (right),
+ * a pair of blue swap arrows turning slowly on the floor between them. No drawer opens.
+ */
 function sceneFaulty(M: Mats): Built {
   const root = new Group();
-  const K = 2.5;
-  const L = lockerAt(['master'], K, OTTO_LAPTOP);
-  L.root.position.set(-0.6, 0, -0.7);
-  L.root.rotation.y = 0.32;
-  const lap = buildLaptop(M, { screen: screens.faulty() });
-  lap.scale.setScalar(0.82);
-  lap.position.set(0.68, 0, 0.55);
-  lap.rotation.y = -0.42;
-  root.add(L.root, lap, floorSpot(3.6, 0.4));
-  // Two-way flow between drawer and laptop, and a small pair of swap arrows turning on the floor between them.
-  const out = runner(root, floorCurve([-0.3, 0.05], [0.45, 0.35], 0.2), { dots: 3, trail: 14, period: 2.4 });
-  const back = runner(root, floorCurve([0.35, 0.55], [-0.45, 0.25], 0.2), { dots: 3, trail: 14, period: 2.4 });
+  const L = lockerAt(['master'], 2.5);
+  L.root.position.set(-0.15, 0, -1.25);
+  L.root.rotation.y = 0.12;
+  const bad = buildLaptop(M, { screen: screens.faulty() });
+  bad.scale.setScalar(0.66);
+  bad.position.set(-0.82, 0, 0.5);
+  bad.rotation.y = 0.32;
+  const good = buildLaptop(M, { screen: screens.ready() });
+  good.scale.setScalar(0.66);
+  good.position.set(0.82, 0, 0.5);
+  good.rotation.y = -0.32;
+  root.add(L.root, bad, good, floorSpot(3.6, 0.4));
   const arrows = new Group();
-  for (const a of [0, Math.PI]) arrows.add(flat(new Mesh(arcArrow(0.2, 0.024, a + 0.35, a + Math.PI - 0.5), blueMat(0.95)), 0.0014, -1));
-  arrows.position.set(0, 0, 0.32);
+  for (const a of [0, Math.PI]) arrows.add(flat(new Mesh(arcArrow(0.32, 0.034, a + 0.35, a + Math.PI - 0.5), blueMat(0.95)), 0.0014, -1));
+  arrows.position.set(0, 0, 0.75);
   root.add(arrows);
   return {
     root,
     span: (a) => Math.max(2.7, 3.7 / a),
-    lookY: 0.9,
+    lookY: 0.85,
     elev: 16,
-    restY: -0.12,
+    restY: -0.05,
     maxX: 0.04,
     keyTarget: [0, 0.9, 0],
     tick: (t, r) => {
-      out(t, r);
-      back(t, r);
       arrows.rotation.y = r ? 0.3 : -t * 0.6;
     },
   };
@@ -1327,21 +1416,24 @@ function sceneRollout(M: Mats): Built {
   };
 }
 
-/** Onboarding: the kit waits in Otto's laptop drawer; the new hire's phone shows the QR code and PIN sent before day one. */
+/**
+ * Onboarding: the starter kit in front of a closed Otto (no drawer opens): the open laptop with the welcome screen and,
+ * beside it, the new hire's phone with the QR code and PIN sent before day one. Kept clear of the locker so nothing cuts in.
+ */
 function sceneOnboarding(M: Mats): Built {
   const root = new Group();
-  const L = lockerAt(['master'], 2.5, OTTO_LAPTOP);
-  L.root.position.set(-0.72, 0, -0.75);
-  L.root.rotation.y = 0.3;
+  const L = lockerAt(['master'], 2.5);
+  L.root.position.set(-0.75, 0, -1.2);
+  L.root.rotation.y = 0.22;
   const lap = buildLaptop(M, { screen: screens.welcome() });
   lap.scale.setScalar(0.78);
-  lap.position.set(0.42, 0, 0.32);
-  lap.rotation.y = -0.38;
-  const phone = lyingPhone(M, screens.qr(), -0.45, 0.5);
-  phone.position.set(1.18, 0, 0.92);
+  lap.position.set(0.5, 0, 0.42);
+  lap.rotation.y = -0.34;
+  const phone = lyingPhone(M, screens.qr(), 0.35, 0.5);
+  phone.position.set(-0.7, 0, 0.82);
   root.add(L.root, lap, phone, floorSpot(3.4, 0.42));
-  const ping = pings(root, { r0: 0.35, r1: 0.7, x: 1.18, z: 0.92, strength: 0.7, period: 2.8, count: 2 });
-  const run = runner(root, floorCurve([-0.4, 0.05], [0.95, 0.75], 0.25), { dots: 3, trail: 18 });
+  const ping = pings(root, { r0: 0.35, r1: 0.7, x: -0.7, z: 0.82, strength: 0.7, period: 2.8, count: 2 });
+  const run = runner(root, floorCurve([-0.65, -0.35], [-0.7, 0.45], -0.2), { dots: 3, trail: 14 });
   return {
     root,
     span: (a) => Math.max(2.7, 3.8 / a),
@@ -1376,8 +1468,9 @@ function sceneOffboarding(M: Mats): Built {
   phone.rotation.y = 0.25;
   phone.position.set(0.05, 0, 0.04);
   const headset = buildHeadset(M);
-  headset.position.set(0.95, 0, -0.05);
-  headset.rotation.y = -0.6;
+  headset.scale.setScalar(0.7);
+  headset.position.set(1.0, 0, -0.05);
+  headset.rotation.y = -0.5;
   const charger = buildCharger(M);
   charger.position.set(-0.85, 0, 0.15);
   charger.rotation.y = 0.5;
@@ -1630,7 +1723,72 @@ function sceneCustomers(M: Mats): Built {
   return { root, span: (a) => Math.max(1.5, 3.5 / a), lookY: 0.4, elev: 22, restY: 0, maxX: 0.04, keyTarget: [0, 0.4, 0], tick: (t, r) => ticks.forEach((f) => f(t, r)) };
 }
 
+/* ---------- Security: a clay shield with a blue check ---------- */
+function shieldShape(s = 1) {
+  const p = (x: number, y: number) => [x * s, y * s] as const;
+  const sh = new Shape();
+  sh.moveTo(...p(-0.55, 0.5));
+  sh.quadraticCurveTo(...p(-0.26, 0.54), ...p(0, 0.68));
+  sh.quadraticCurveTo(...p(0.26, 0.54), ...p(0.55, 0.5));
+  sh.lineTo(...p(0.55, 0.06));
+  sh.bezierCurveTo(...p(0.55, -0.34), ...p(0.26, -0.56), ...p(0, -0.7));
+  sh.bezierCurveTo(...p(-0.26, -0.56), ...p(-0.55, -0.34), ...p(-0.55, 0.06));
+  sh.closePath();
+  return sh;
+}
+export function buildShield(M: Mats) {
+  const g = new Group();
+  const body = new ExtrudeGeometry(shieldShape(), { depth: 0.12, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 10, curveSegments: 64 });
+  body.translate(0, 0, -0.06);
+  g.add(mesh(body, M.clay));
+  // A raised inner panel: a soft step around the face, no outline.
+  const panel = new ExtrudeGeometry(shieldShape(0.8), { depth: 0.01, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 6, curveSegments: 64 });
+  panel.translate(0, 0, 0.12);
+  g.add(mesh(panel, M.clay));
+  // The blue check, slightly proud of the panel and lit from within.
+  const blue = new MeshStandardMaterial({ color: BLUE, emissive: BLUE, emissiveIntensity: 0.6, roughness: 0.4, toneMapped: false });
+  const pts = [[-0.22, 0.02], [-0.12, -0.08], [-0.05, -0.15], [0.1, 0.03], [0.25, 0.21]].map(([x, y]) => new Vector3(x * 1.15, y * 1.15 - 0.01, 0));
+  const z = 0.19;
+  const check = mesh(new TubeGeometry(new CatmullRomCurve3(pts, false, 'centripetal'), 96, 0.048, 16, false), blue, false);
+  check.position.z = z;
+  g.add(check);
+  for (const p of [pts[0], pts[pts.length - 1]]) {
+    const cap = mesh(new SphereGeometry(0.048, 16, 12), blue, false);
+    cap.position.set(p.x, p.y, z);
+    g.add(cap);
+  }
+  return g;
+}
+
+/** Security: one clay shield with a blue check floating over the floor, blue rings pulsing calmly out beneath it. */
+function sceneSecurity(M: Mats): Built {
+  const root = new Group();
+  const H = 1.5; // shield height incl. bevel
+  const F = 0.3; // float gap
+  const shield = buildShield(M);
+  const rig = new Group();
+  rig.position.y = F + H / 2;
+  rig.add(shield);
+  const ring = flat(new Mesh(new RingGeometry(0.5, 0.515, 96), blueMat(0.45)), 0.0012, -1);
+  root.add(rig, ring, floorSpot(1.6, 0.6));
+  const ping = pings(root, { r0: 0.55, r1: 1.45, period: 3.6 });
+  return {
+    root,
+    span: (a) => Math.max(H + F + 0.4, 2.8 / a),
+    lookY: (F + H) / 2 + 0.05,
+    elev: 11,
+    restY: -0.28,
+    maxX: MAX_X,
+    keyTarget: [0, F + H / 2, 0],
+    tick: (t, reduce, ambient) => {
+      shield.position.y = ambient ? Math.sin(t * 1.1) * 0.035 : 0;
+      ping(t, reduce);
+    },
+  };
+}
+
 const SCENES: Record<string, (M: Mats, pose: string) => Built> = {
+  security: sceneSecurity,
   'business-case': sceneBusinessCase,
   contact: sceneContact,
   customers: sceneCustomers,

@@ -4,7 +4,8 @@
  * Top lane: your systems (software) exchange data with our application. Bottom lane: your partners (people) work at
  * the Spind lockers with a badge, a code or a login. Between the two: our application runs the lockers at every site.
  * Chips run the full width of their card; the chip lists and the locker sites stretch to fill the card's height.
- * Dashed connection lines with a slow flow (ambient, not on hover), their labels in the heading colour.
+ * Dashed connection lines with a slow flow (ambient, not on hover), no labels: the only overlines are Systems,
+ * Services and Spind lockers.
  * Desktop: 3 columns (lane, connection, target) × 2 rows. Below 960px: one column, top to bottom.
  */
 import Section from '../Section.astro';
@@ -21,7 +22,7 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
   <div class="map" data-reveal>
     {P.mapLanes.map((l) => (
       <div class:list={['lane', `lane--${l.key}`]}>
-        <p class="overline lane-label">{l.label}<span aria-hidden="true"> · </span><span class="lane-kind">{l.kind}</span></p>
+        <p class="overline lane-label">{l.label}</p>
         <div class="title-body">
           <h3>{l.title}</h3>
           <p>{l.text}</p>
@@ -34,8 +35,8 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
       </div>
     ))}
 
-    <div class="link link--data" aria-hidden="true"><span class="link-label">{P.mapData}</span><span class="link-line"></span></div>
-    <div class="link link--access" aria-hidden="true"><span class="link-label">{P.mapAccess}</span><span class="link-line"></span></div>
+    <div class="link link--data" aria-hidden="true"><span class="link-line"></span></div>
+    <div class="link link--access" aria-hidden="true"><span class="link-line"></span></div>
 
     <div class="hub glow-band on-accent" data-hero>
       <div class="space-glow" aria-hidden="true"></div>
@@ -44,7 +45,7 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
       <p class="hub-text">{P.mapHubText}</p>
     </div>
 
-    <div class="link link--run" aria-hidden="true"><span class="link-line"></span><span class="link-label">{P.mapRun}</span></div>
+    <div class="link link--run" aria-hidden="true"><span class="link-line"></span></div>
 
     <div class="lockers">
       <p class="overline lane-label">{P.mapRight}</p>
@@ -81,7 +82,6 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
   .lane h3 { margin: 0; }
   .lane p:not(.overline) { color: var(--text-neutral-subtle); }
   .lane-label { color: var(--text-action-default); }
-  .lane-kind { color: var(--text-neutral-subtle); }
   /* Chips and sites: full-width rows that share out the card's remaining height. */
   .chips, .sites { flex: 1; display: grid; grid-auto-rows: minmax(48px, 1fr); gap: var(--spacing-gap-text-md); }
   .chip { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); min-height: 48px; padding: 0 var(--spacing-padding-container-xs); background: var(--surface-neutral-page); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--text-neutral-headings); }
@@ -105,7 +105,6 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
   /* Connections: a 3px dashed line in the action blue with its label. Vertical in one column, horizontal on desktop. */
   .link { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-gap-text-md); padding: var(--spacing-padding-container-xs) 0; }
   .link-line { width: 3px; height: 48px; background: repeating-linear-gradient(180deg, var(--border-action-default) 0 10px, transparent 10px 18px); background-size: 3px 18px; }
-  .link-label { font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-headings); text-align: center; }
   @media (prefers-reduced-motion: no-preference) {
     .link-line { animation: flow-y 1.2s linear infinite; }
   }
@@ -129,7 +128,6 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
     .link--data .link-line, .link--access .link-line { width: 100%; height: 3px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 10px, transparent 10px 18px); background-size: 18px 3px; }
     .link--run { flex-direction: row; justify-content: center; padding: 0; }
     .link--run .link-line { height: 100%; min-height: 72px; }
-    .link--run .link-label { text-align: left; }
     .hub { min-height: 0; }
   }
   @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {

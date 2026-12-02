@@ -1,8 +1,8 @@
 ---
 /**
- * Integrations "Systems we connect, in three stages": three separate cards side by side (stacked below 960px).
- * Each card: the stage title and one line, then that stage's systems as a ruled list (icon or logo, then name,
- * examples and status pill stacked). No track line and no "Stage 1/2/3" labels; the order of the cards is the order of the stages.
+ * Integrations "Systems we connect, in three stages": one table. Each stage is a group (a header row with the stage
+ * title and one line), then its systems as rows: system (icon or logo + name), examples, what it does, status.
+ * Below 960px every system row stacks into a small card (the column names show as labels).
  * "Your system is not listed?" is its own dark band after this section (CtaBand on the page). Information only.
  */
 import Section from '../Section.astro';
@@ -13,58 +13,73 @@ import { brandLogo, CHAT_KEY } from '../../content/brand';
 import ChatApps from '../ChatApps.astro';
 import LissaMark from '../LissaMark.astro';
 const P = getContent(Astro.currentLocale).integrationsPage;
+const H = P.systemsHead;
 const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filter((s) => s.stage === i + 1) }));
 ---
 <Section id="systems" title={P.systemsTitle}>
-  <ol class="rm" role="list">
-    {rows.map((row, r) => (
-      <li class="rm-card" data-reveal="drawer" style={`--d:${r * 90}ms`}>
-        <div class="rm-head">
-          <h3>{row.title}</h3>
-          <p class="rm-text">{row.text}</p>
-        </div>
-        <ul class="rm-list" role="list">
+  <div class="st-wrap" data-reveal="drawer">
+    <table class="st">
+      <thead>
+        <tr><th scope="col">{H.system}</th><th scope="col">{H.examples}</th><th scope="col">{H.text}</th><th scope="col">{H.status}</th></tr>
+      </thead>
+      {rows.map((row) => (
+        <tbody>
+          <tr class="st-stage">
+            <th scope="rowgroup" colspan="4"><span class="st-stage-t">{row.title}</span><span class="st-stage-x">{row.text}</span></th>
+          </tr>
           {row.systems.map((s) => (
-            <li class="rm-sys">
-              {'logo' in s && s.logo
-                ? <span class="rm-lissa"><LissaMark /></span>
-                : <span class="rm-ic" aria-hidden="true">{s.key === CHAT_KEY ? <ChatApps class="brand-logo" size={20} /> : brandLogo(s.key) ? <img class="brand-logo" src={brandLogo(s.key)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={anyIcon(s.key)} /></svg>}</span>}
-              <span class="rm-txt">
-                <span class="rm-name">{s.title}</span>
-                <span class="rm-ex">{s.examples}</span>
-                <StatusPill status={s.status} class="rm-pill" />
-              </span>
-            </li>
+            <tr class="st-row">
+              <th scope="row" class="st-sys">
+                {'logo' in s && s.logo
+                  ? <span class="rm-lissa"><LissaMark /></span>
+                  : <span class="rm-ic" aria-hidden="true">{s.key === CHAT_KEY ? <ChatApps class="brand-logo" size={20} /> : brandLogo(s.key) ? <img class="brand-logo" src={brandLogo(s.key)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={anyIcon(s.key)} /></svg>}</span>}
+                <span class="st-name">{s.title}</span>
+              </th>
+              <td class="st-ex" data-label={H.examples}>{s.examples}</td>
+              <td class="st-text" data-label={H.text}>{s.text}</td>
+              <td class="st-status"><StatusPill status={s.status} /></td>
+            </tr>
           ))}
-        </ul>
-      </li>
-    ))}
-  </ol>
+        </tbody>
+      ))}
+    </table>
+  </div>
 </Section>
 
 <style>
-  /* Three separate white cards with their own hairline frame, a gap between them. */
-  .rm { display: grid; gap: var(--spacing-gap-general-object-lg); }
-  .rm-card { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
-  .rm-head { display: grid; gap: var(--spacing-gap-text-sm); }
-  .rm-head h3 { margin: 0; }
-  .rm-text { color: var(--text-neutral-subtle); }
-
-  /* Systems: a ruled list, one line each. */
-  .rm-list { display: grid; }
-  .rm-sys { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; column-gap: var(--spacing-gap-text-lg); padding: var(--spacing-gap-text-lg) 0; box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
-  .rm-ic { display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
+  .st-wrap { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
+  .st { width: 100%; border-collapse: collapse; text-align: left; }
+  .st thead { display: none; }
+  .st th, .st td { font-weight: 400; vertical-align: middle; }
+  /* Stage header row: title and one line, on the page grey so each group reads as a block. */
+  .st-stage th { padding: var(--spacing-padding-container-sm) var(--card-inset); background: var(--surface-neutral-page, #F1F4F7); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .st-stage-t { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-headings); }
+  .st-stage-x { display: block; color: var(--text-neutral-subtle); }
+  /* Phones: each system is a small stacked block. */
+  .st-row { display: grid; gap: var(--spacing-gap-text-md); padding: var(--spacing-padding-container-sm) var(--card-inset); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+  .st-row > * { display: block; padding: 0; }
+  .st-sys { display: flex !important; align-items: center; gap: var(--spacing-gap-text-lg); }
+  .st-name { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
+  .st-ex { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); }
+  .st-text { color: var(--text-neutral-body); }
+  .rm-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface-action-washed); }
   .rm-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
   /* LISSA Asset: the logomark only (no wordmark), the size of the other icon squares. */
   .rm-lissa :global(.lissa-mark) { width: 36px; height: 36px; }
   .rm-lissa :global(.lissa-mark svg) { width: 16px; height: 21px; }
-  .rm-txt { display: grid; gap: 2px; min-width: 0; }
-  .rm-name { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-neutral-headings); }
-  .rm-ex { font-size: 14px; line-height: 20px; color: var(--text-neutral-subtle); }
-  .rm-sys :global(.rm-pill) { justify-self: start; margin-top: var(--spacing-gap-text-sm); height: 24px; padding: 0 10px; font-size: 11px; }
-  .rm-sys :global(.rm-pill .pill-dot) { width: 6px; height: 6px; }
 
   @media (min-width: 960px) {
-    .rm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .st thead { display: table-header-group; }
+    .st thead th { padding: var(--spacing-padding-container-xs) var(--card-inset); font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+    .st-row { display: table-row; padding: 0; }
+    .st-row > * { display: table-cell; padding: var(--spacing-padding-container-xs) var(--card-inset); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); }
+    .st-sys { display: table-cell !important; width: 26%; }
+    .st-sys > * { vertical-align: middle; }
+    .st-sys .st-name { margin-left: var(--spacing-gap-text-lg); }
+    .st-sys > .rm-ic, .st-sys > .rm-lissa { display: inline-grid; }
+    .st-ex { width: 22%; }
+    .st-status { width: 1%; white-space: nowrap; }
+    .st-stage-t, .st-stage-x { display: inline; }
+    .st-stage-t { margin-right: var(--spacing-gap-text-lg); }
   }
 </style>

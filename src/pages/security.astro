@@ -1,7 +1,7 @@
 ---
 /**
  * Security: its own page, linked from the Product menu and from the Platform page's "Companies on a shared site" role.
- * Copy-only hero, the security band (moved here from the Platform page), security questions, next step, more of the
+ * Hero with a 3D security shield, the security band (moved here from the Platform page), security questions, next step, more of the
  * product.
  */
 import Base from '../layouts/Base.astro';
@@ -15,7 +15,7 @@ const locale = Astro.currentLocale ?? 'en';
 const P = getContent(locale).securityPage;
 ---
 <Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
-  <TemplateHero id="security-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} visual={false} />
+  <TemplateHero id="security-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} device="security" visualLabel={P.visualLabel} />
   <SecurityBand title={P.securityTitle} items={P.security} />
   <Faq locale={locale} id="security-faq" title={P.faqTitle} items={P.faq} />
   <CtaBand id="sec-cta" title={P.ctaTitle} text={P.ctaText} cta={P.cta} />

@@ -1,7 +1,7 @@
 ---
 /**
  * Integrations "We are looking for partners worldwide" (Pera, 2026-11-27): Spind builds a partner ecosystem so clients
- * can get device as a service at every site, worldwide. The six partner types as cards (icon tile, number, name, one
+ * can get device as a service at every site, worldwide. The six partner types as cards (icon tile, name, one
  * line), three per row on desktop, two on tablets, one on phones; under them a dark band with one line and the yellow
  * apply button (to the application form on /partners). Only the button is clickable, so only the button has a hover.
  */
@@ -21,7 +21,6 @@ const icons = ['filling', 'hr', 'service', 'supplier', 'shield', 'logistics'];
         <li class="pc-type" data-reveal="drawer" style={`--d:${i * 60}ms`}>
           <div class="pc-top">
             <span class="pc-ic" aria-hidden="true"><svg viewBox={ICON_VIEWBOX} width="24" height="24"><path d={anyIcon(icons[i] ?? 'partners')} /></svg></span>
-            <span class="pc-n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           </div>
           <div class="title-body">
             <h3 class="pc-name">{p.title}</h3>
@@ -45,7 +44,6 @@ const icons = ['filling', 'hr', 'service', 'supplier', 'shield', 'logistics'];
   .pc-top { display: flex; align-items: center; justify-content: space-between; }
   .pc-ic { display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface-action-washed); }
   .pc-ic svg { fill: currentColor; stroke: none; color: var(--icon-action-strong); }
-  .pc-n { font-family: var(--font-mono); font-size: 13px; line-height: 16px; color: var(--text-neutral-subtle); }
   .pc-name { margin: 0; font-size: 18px; line-height: 24px; }
   .pc-text { color: var(--text-neutral-body); }
 

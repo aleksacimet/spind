@@ -3,7 +3,7 @@
  * Workflows "Five actions cover every use case": a table with the five actions as columns. Each column head holds the
  * action's name, who does it (blue overline) and what it does, so the body is a clean grid: the seven use cases (each a
  * link to its page) against the five actions. A straight-cornered check on a washed blue cell marks where an action is
- * used, a short dash where not.
+ * used, a short slash where not.
  * Phones: the five actions as a list (name, who, what it does), then one card per use case with its actions as chips.
  * Hover: only the use case links (the only clickable thing here) turn blue. Rows have no hover.
  */
@@ -70,7 +70,8 @@ const cases = t.solutions.items;
   .mx-text { font-family: var(--font-body); font-weight: 400; font-size: 15px; line-height: var(--lh-body); color: var(--text-neutral-subtle); }
   /* Check: straight strokes, square ends and a sharp corner (no rounding). */
   .mx-cell :global(.mx-check) { display: grid; margin: 0 auto; }
-  .mx-dash { display: block; margin: 0 auto; width: 12px; height: var(--hair); background: var(--border-neutral-strong); }
+  /* Not used: a short slash (/), not a dash. */
+  .mx-dash { display: block; margin: 0 auto; width: 16px; height: var(--hair); background: var(--border-neutral-strong); transform: rotate(-60deg); }
 
   /* Definitions list (below 960px). */
   .mx-defs { display: grid; }

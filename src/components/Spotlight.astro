@@ -9,12 +9,12 @@
  */
 import PhotoSlot from './PhotoSlot.astro';
 import { lp } from '../i18n';
-import { ICON_VIEWBOX } from '../content/icons';
+import { ICON_VIEWBOX, miscIcons } from '../content/icons';
 export interface SpotlightSlide {
   label: string;
   statement: string;
   line?: { icon: string; text: string };
-  pair: { label: string; value: string }[];
+  pair?: { label: string; value: string }[];
   link?: { label: string; href: string };
   photo: { src: string; alt: string };
 }
@@ -35,12 +35,14 @@ const many = slides.length > 1;
               <span>{s.line.text}</span>
             </p>
           )}
-          <dl class="sp-pair">
-            {s.pair.map((p) => (
-              <div class="sp-cell"><dt>{p.label}</dt><dd>{p.value}</dd></div>
-            ))}
-          </dl>
-          {s.link && <a class="sp-link" href={lp(Astro.currentLocale, s.link.href)}>{s.link.label}</a>}
+          {s.pair && s.pair.length > 0 && (
+            <dl class="sp-pair">
+              {s.pair.map((p) => (
+                <div class="sp-cell"><dt>{p.label}</dt><dd>{p.value}</dd></div>
+              ))}
+            </dl>
+          )}
+          {s.link && <a class="sp-link" href={lp(Astro.currentLocale, s.link.href)}><span class="sp-link-t">{s.link.label}</span><svg class="sp-link-arrow" viewBox={ICON_VIEWBOX} width="20" height="20" aria-hidden="true"><path d={miscIcons.arrowOutward} /></svg></a>}
         </div>
         <PhotoSlot class="sp-photo" src={s.photo.src} alt={s.photo.alt} label={placeholder} />
       </article>
@@ -99,8 +101,11 @@ const many = slides.length > 1;
   .sp-cell + .sp-cell { padding-left: var(--spacing-gap-general-object-lg); box-shadow: inset var(--hair) 0 0 var(--border-neutral-default); }
   .sp-cell dt { font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
   .sp-cell dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px; color: var(--text-action-default); }
-  .sp-link { font-family: var(--font-button); font-weight: 600; color: var(--text-neutral-headings); text-decoration: underline; text-decoration-color: var(--signal, var(--surface-action-default)); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color var(--dur-fast) var(--ease); }
-  .sp-link:hover, .sp-link:focus-visible { color: var(--text-action-default); }
+  /* Blue link with an arrow to the top right, at the bottom of the card; underlined only on hover or focus. */
+  .sp-link { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; font-family: var(--font-button); font-weight: 600; color: var(--text-action-default); text-decoration: none; }
+  .sp-link-t { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: var(--hair); text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast) var(--ease); }
+  .sp-link:is(:hover, :focus-visible) .sp-link-t { text-decoration-color: currentColor; }
+  .sp-link-arrow { flex: none; fill: currentColor; stroke: none; }
   .sp-card :global(.sp-photo) { min-height: 240px; }
 
   /* Controls: dots on the left, square arrows on the right. */

@@ -30,4 +30,6 @@ const resolved = items.map((it) => {
 
 <style>
   .conn { grid-auto-rows: auto; }
+  /* Cards as tall as their content: the same padding above and below, no empty space under the text. */
+  @media (min-width: 960px) { .conn :global(.it-tile) { min-height: 0; } }
 </style>

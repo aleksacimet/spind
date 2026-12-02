@@ -41,8 +41,9 @@ const S = getContent(Astro.currentLocale).solutions;
   .log-copy, .log-stage { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
   .log-copy { display: flex; flex-direction: column; justify-content: space-between; gap: var(--spacing-gap-general-group-lg); }
   .log-text { font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--text-neutral-body) !important; max-width: 44ch; }
-  .log-fields .overline { color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-text-lg); }
-  .log-fields ul { display: grid; gap: var(--spacing-gap-text-md); }
+  .log-fields .overline { color: var(--text-neutral-subtle); margin-bottom: var(--spacing-gap-general-object-md); }
+  /* 16px between items, the same rhythm as the story "In short" list and the Workflows step lists. */
+  .log-fields ul { display: grid; gap: var(--spacing-gap-general-object-md); }
   .log-fields li { display: flex; align-items: center; gap: var(--spacing-gap-text-lg); font-family: var(--font-display); font-weight: 600; color: var(--text-neutral-headings); }
 
   /* The log window: a white card on a grey stage (Ice/100, a step lighter than the How it works stage), like a panel in our application. */
