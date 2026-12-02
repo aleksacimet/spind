@@ -5,7 +5,8 @@ import Section from '../Section.astro';
 import LissaMark from '../LissaMark.astro';
 import { getContent } from '../../content/site';
 import { integrationIcons, ICON_VIEWBOX } from '../../content/icons';
-import { brandLogo } from '../../content/brand';
+import { brandLogo, CHAT_KEY } from '../../content/brand';
+import ChatApps from '../ChatApps.astro';
 const t = getContent(Astro.currentLocale);
 const n = t.integrations;
 /** The six systems around Spind in the dark card: three on each side, each joined to the mark by a soft curve. */
@@ -58,7 +59,7 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
       ) : (
         <li class="tile intg-item" data-reveal="drawer" style={`--d:${120 + i * 90}ms`}>
           <div class="intg-top">
-            <span class="intg-icon" aria-hidden="true">{brandLogo(it.key) ? <img class="brand-logo" src={brandLogo(it.key)} alt="" width="24" height="24" loading="lazy" /> : <svg class="line-icon" viewBox={ICON_VIEWBOX} width="24" height="24"><path d={integrationIcons[it.key]} /></svg>}</span>
+            <span class="intg-icon" aria-hidden="true">{it.key === CHAT_KEY ? <ChatApps class="brand-logo" size={24} /> : brandLogo(it.key) ? <img class="brand-logo" src={brandLogo(it.key)} alt="" width="24" height="24" loading="lazy" /> : <svg class="line-icon" viewBox={ICON_VIEWBOX} width="24" height="24"><path d={integrationIcons[it.key]} /></svg>}</span>
             <StatusPill status={it.status} class="avail" />
           </div>
           <div class="title-body">

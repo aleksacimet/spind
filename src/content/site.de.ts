@@ -197,7 +197,7 @@ export const de: SiteContent = {
     title: 'In 4 Schritten von der Anfrage zum Gerät',
     intro: '',
     steps: [
-      { key: 'request', role: 'Mitarbeitende', title: 'Anfragen', text: 'Mitarbeitende fragen in der App oder in einem Chat-Tool wie Teams an, oder gehen einfach direkt zum Locker.', shot: 'Eine Mitarbeiterin fordert am Smartphone einen Ersatz-Laptop an' },
+      { key: 'request', role: 'Mitarbeitende', title: 'Anfragen', text: 'Mitarbeitende fragen in der App oder im Firmen-Chat an, oder gehen einfach direkt zum Locker.', shot: 'Eine Mitarbeiterin fordert am Smartphone einen Ersatz-Laptop an' },
       { key: 'identify', role: 'Mitarbeitende', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN aus der Anfrage ein.', shot: 'Eine Mitarbeiterin hält ihren Firmenausweis an den Locker' },
       { key: 'open', role: 'Spind', title: 'Öffnen', text: 'Spind öffnet das richtige Fach: Sie nehmen das neue Gerät und lassen das alte da.', shot: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
       { key: 'tracked', role: 'IT', title: 'Protokolliert', text: 'Jede Aktion wird mit Person, Gerät, Fach und Uhrzeit protokolliert, so sieht die IT jede Übergabe.', shot: 'Die IT prüft das Übergabe-Protokoll am Laptop' },
@@ -274,7 +274,7 @@ export const de: SiteContent = {
       { key: 'access', title: 'Ausweis, QR oder PIN', text: 'Mitarbeitende öffnen Fächer mit RFID-Ausweis, QR-Code oder PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', title: 'Endpoint-Management', text: 'Geräte werden über Ihr MDM registriert und abgesichert.', status: 'available' as IntegrationStatus },
       { key: 'service', title: 'Field Service', text: 'Unser Partner holt defekte Geräte ab und legt neue ein.', status: 'available' as IntegrationStatus },
-      { key: 'teams', title: 'Microsoft Teams', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
+      { key: 'teams', title: 'Chat-Apps', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', title: 'Ihr Service Desk', text: 'Informiert ohne Ticket, mit CMDB-Abgleich.', status: 'request' as IntegrationStatus },
     ],
     note: 'Sie brauchen ein bestimmtes System? Wir binden es in der Connect-Phase Ihrer Einführung an.',
@@ -298,7 +298,7 @@ export const de: SiteContent = {
     rolesNext: 'Nächste Rolle',
     photoPlaceholder: 'Foto folgt',
     roles: [
-      { key: 'roles', title: 'Mitarbeitende', examples: 'Ausweis, QR-Code oder PIN', text: 'Fragen ein Gerät in der App, in Teams oder am Locker an und öffnen nur das Fach, das für sie bestimmt ist.', sees: 'Ihre eigenen Anfragen', opens: 'Nur das Fach, das für sie bestimmt ist', link: { label: 'So läuft eine Abholung', href: '/locker#how-it-works' }, photo: 'Eine Mitarbeiterin holt einen Laptop aus einem offenen, blau beleuchteten Fach', img: '/images/roles/employee.jpg' },
+      { key: 'roles', title: 'Mitarbeitende', examples: 'Ausweis, QR-Code oder PIN', text: 'Fragen ein Gerät in der App, in ihrer Chat-App oder am Locker an und öffnen nur das Fach, das für sie bestimmt ist.', sees: 'Ihre eigenen Anfragen', opens: 'Nur das Fach, das für sie bestimmt ist', link: { label: 'So läuft eine Abholung', href: '/locker#how-it-works' }, photo: 'Eine Mitarbeiterin holt einen Laptop aus einem offenen, blau beleuchteten Fach', img: '/images/roles/employee.jpg' },
       { key: 'lissa', title: 'IT-Team', examples: 'Unsere Anwendung', text: 'Legt Anfragen an, bestimmt, wie lange Codes gelten, und verfolgt jeden Locker, Standort und jede Übergabe.', sees: 'Jeden Locker, Standort und jede Übergabe', opens: 'Jedes Fach, über eine Anfrage', link: { label: 'Was die IT sieht', href: '#features' }, photo: 'Eine IT-Kollegin prüft den Locker mit dem Tablet', img: '/images/partners/filling.jpg' },
       { key: 'partner', title: 'Servicepartner', examples: 'Ausweis, Code oder Login', text: 'Sehen nur ihre eigenen Standorte, Anfragen und Historie und öffnen nur die Fächer ihrer Anfragen.', sees: 'Ihre eigenen Standorte, Anfragen und Historie', opens: 'Nur die Fächer ihrer Anfragen', link: { label: 'So erhalten Partner Zugang', href: '/integrations#levels' }, photo: 'Eine Servicepartnerin öffnet ein Fach mit ihrem Ausweis', img: '/images/partners/partner.jpg' },
       { key: 'tenant', title: 'Unternehmen an einem gemeinsamen Standort', examples: 'Mandantentrennung', text: 'Jedes Unternehmen sieht nur seine eigenen Fächer, Rechte und Geräte, auch in einer gemeinsamen Lobby.', sees: 'Nur die Fächer und Geräte des eigenen Unternehmens', opens: 'Nur die eigenen Fächer, in einer gemeinsamen Lobby', link: { label: 'Sicherheit und Mandantentrennung', href: '/security' }, photo: 'Mitarbeitende zweier Unternehmen nutzen einen Locker in einer gemeinsamen Lobby', img: '/images/roles/tenant.jpg' },
@@ -384,7 +384,7 @@ export const de: SiteContent = {
     label: 'Abläufe',
     title: 'Fünf Aktionen tragen jede Übergabe',
     intro: 'Mitarbeitende holen ab, geben zurück und tauschen, IT und Partner befüllen und leeren, und jede Aktion ist eine Anfrage mit Code, Fach und Protokolleintrag.',
-    meta: 'So laufen Übergaben mit Spind: Anfragen aus der App, aus Teams, am Locker oder durch die IT, Zugang per Ausweis, QR oder PIN, fünf Aktionen und ein lückenloses Protokoll für jeden Anwendungsfall.',
+    meta: 'So laufen Übergaben mit Spind: Anfragen aus der App, aus Chat-Apps, am Locker oder durch die IT, Zugang per Ausweis, QR oder PIN, fünf Aktionen und ein lückenloses Protokoll für jeden Anwendungsfall.',
     primary: 'Termin buchen',
     secondary: 'Business Case berechnen',
     anatomyTitle: 'Jede Übergabe läuft durch dieselben vier Schritte',
@@ -394,7 +394,7 @@ export const de: SiteContent = {
         title: 'Beginnt dort, wo die Menschen schon sind',
         items: [
           { icon: 'app', label: 'In der App', who: 'Mitarbeitende' },
-          { icon: 'teams', label: 'In Microsoft Teams', who: '' },
+          { icon: 'teams', label: 'In einer Chat-App', who: '' },
           { icon: 'access', label: 'Am Locker, per Ausweis', who: 'Mitarbeitende' },
           { icon: 'lissa', label: 'In unserer Anwendung', who: 'IT' },
           { icon: 'hr', label: 'Aus Ihrem HR-System', who: '' },
@@ -462,9 +462,9 @@ export const de: SiteContent = {
     used: 'Genutzt',
     notUsed: 'Nicht genutzt',
     faqTitle: 'Fragen zu den Abläufen',
-    // TODO (Pera): Slack, Stackfield and WhatsApp as request channels are his ask; confirm they are offered before launch.
+    // TODO (Pera): the chat logos rotate Teams, Slack, Stackfield and WhatsApp (his ask); confirm all four are offered before launch.
     faq: [
-      { q: 'Wo können Mitarbeitende eine Anfrage starten?', a: 'In der App, in einem Chat-Tool wie Teams, Slack, Stackfield oder WhatsApp oder mit ihrem Ausweis am Locker, die IT startet Anfragen in unserer Anwendung.' },
+      { q: 'Wo können Mitarbeitende eine Anfrage starten?', a: 'In der App, in der Chat-App, die sie ohnehin nutzen, oder mit ihrem Ausweis am Locker, die IT startet Anfragen in unserer Anwendung.' },
       { q: 'Brauchen Mitarbeitende die App?', a: 'Nein, sie können einfach ihren Ausweis am Locker antippen, und Spind öffnet das für sie bestimmte Fach.' },
       { q: 'Wie lange gilt ein Abholcode?', a: 'So lange, wie die IT es für jede Anfrage festlegt, und ein abgelaufener Code erscheint in unserer Anwendung als abgelaufen.' },
       { q: 'Kann jemand anderes ein Gerät abholen oder zurückgeben?', a: 'Ja, die IT kann den Code an eine Führungskraft oder einen Kollegen senden, und das Protokoll zeigt, wer welches Fach geöffnet hat.' },
@@ -520,13 +520,13 @@ export const de: SiteContent = {
       { key: 'sso', stage: 2, title: 'Identität und SSO', short: 'Identität und SSO', examples: 'z. B. Microsoft Entra ID, Okta', text: 'Zugang mit der Unternehmensidentität, Rechte pro Person.', status: 'pilot' as IntegrationStatus },
       { key: 'hr', stage: 2, title: 'HR-Systeme', short: 'HR-System', examples: 'z. B. SAP SuccessFactors, Workday', text: 'Ein- und Austritte steuern die Locker-Rechte automatisch.', status: 'pilot' as IntegrationStatus },
       { key: 'servicedesk', stage: 2, title: 'ITSM und Service Desk', short: 'Service Desk', examples: 'z. B. ServiceNow', text: 'Informiert ohne Ticket, CMDB-Abgleich statt doppelter Pflege.', status: 'request' as IntegrationStatus },
-      { key: 'teams', stage: 3, title: 'Microsoft Teams', short: 'Microsoft Teams', examples: 'LISSA Agent', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
+      { key: 'teams', stage: 3, title: 'Chat-Apps', short: 'Chat-Apps', examples: 'LISSA Agent', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
       { key: 'ai', stage: 3, title: 'KI-Assistenten', short: 'KI-Assistenten', examples: 'MCP-Server', text: 'Assistenten lösen Aktionen aus, etwa Ersatz für Fach 4.', status: 'pilot' as IntegrationStatus },
     ],
     stages: [
       { label: 'Stufe 1', title: 'Ab dem ersten Tag', text: 'Asset-Daten, Ausweiszugang und Ihr MDM funktionieren, sobald der erste Locker läuft.' },
       { label: 'Stufe 2', title: 'Gesteuert aus Ihren Systemen', text: 'Identität, HR und Ihr Service Desk setzen Rechte und Anfragen automatisch.' },
-      { label: 'Stufe 3', title: 'Dort, wo Mitarbeitende arbeiten', text: 'Teams und KI-Assistenten starten Anfragen per Chat oder Sprache.' },
+      { label: 'Stufe 3', title: 'Dort, wo Mitarbeitende arbeiten', text: 'Chat-Apps und KI-Assistenten starten Anfragen per Chat oder Sprache.' },
     ],
     notListed: { label: 'Weitere Systeme', title: 'Ihr System fehlt?', text: 'Sehr wahrscheinlich binden wir es trotzdem über unsere REST API oder Webhooks an, und wir prüfen das im ersten Workshop.', cta: 'Integrationsteam fragen' },
     servicesTitle: 'Partner, die an Ihren Lockern arbeiten',
@@ -773,7 +773,7 @@ export const de: SiteContent = {
         facts: {
           who: 'Alle, die ein Smartphone oder Laptop verlieren',
           devices: 'Smartphones, Laptops und Tablets',
-          start: 'Einer Verlustmeldung in der App oder in Teams',
+          start: 'Einer Verlustmeldung in der App oder im Chat',
           where: 'Der Locker, der der Person am nächsten ist',
         },
         situation: {
@@ -786,7 +786,7 @@ export const de: SiteContent = {
           ],
         },
         steps: [
-          { role: 'employee', title: 'Melden', text: 'Mitarbeitende melden den Verlust in der App, in Teams oder am Locker.' },
+          { role: 'employee', title: 'Melden', text: 'Mitarbeitende melden den Verlust in der App, in einer Chat-App oder am Locker.' },
           { role: 'it', title: 'Sperren', text: 'Die IT sperrt das verlorene Gerät mit einem Schritt über das MDM.' },
           { role: 'employee', title: 'Abholen', text: 'Ein Ersatzgerät wartet im Fach und öffnet sich mit dem eigenen Ausweis.' },
           { role: 'spind', title: 'Protokolliert', text: 'Verlust und Ersatz werden mit Person und Gerät protokolliert.' },
@@ -1352,13 +1352,13 @@ export const de: SiteContent = {
         summary: 'Ein mittelständisches Unternehmen mit 600 Mitarbeitenden holt Zubehör jetzt selbst aus dem Locker.',
         metrics: [
           { value: '600', label: 'Mitarbeitende versorgt' },
-          { value: 'Teams', label: 'für die Anfrage' },
+          { value: 'Chat', label: 'für die Anfrage' },
           { value: 'Ausweis', label: 'oder QR-Code zum Öffnen' },
         ],
         lede: 'Dieses Unternehmen hat sein eigenes IT-Team vor Ort, und genau das war das Problem: Jede kaputte Maus, jede Dockingstation und jedes Headset landete als Ticket und Weg ins IT-Büro. Ein Spind Locker in der Lobby hat dem IT-Team diese kleinen Übergaben abgenommen.',
         takeaways: [
           'Ein Spind in der Lobby der Zentrale versorgt alle 600 Mitarbeitenden.',
-          'Mitarbeitende fordern Ersatz in Teams an und öffnen das Fach mit Ausweis oder QR-Code.',
+          'Mitarbeitende fordern Ersatz im Firmen-Chat an und öffnen das Fach mit Ausweis oder QR-Code.',
           'Das IT-Team arbeitet an Projekten, statt Headsets auszugeben.',
         ],
         about: {
@@ -1384,7 +1384,7 @@ export const de: SiteContent = {
         needs: {
           title: 'Übergaben ohne IT-Büro',
           items: [
-            { title: 'Anfragen, wo gearbeitet wird', text: 'Mitarbeitende nutzen Teams den ganzen Tag, also soll die Anfrage dort beginnen.' },
+            { title: 'Anfragen, wo gearbeitet wird', text: 'Mitarbeitende sind den ganzen Tag im Firmen-Chat, also soll die Anfrage dort beginnen.' },
             { title: 'Abholen ohne Termin', text: 'Der Ersatz ist bereit, wenn die Person es ist, auch vor und nach den Bürozeiten.' },
             { title: 'Geräte sofort einsatzbereit', text: 'Laptops werden über das MDM registriert und funktionieren, sobald sie aus dem Fach kommen.' },
             { title: 'Weniger Tipparbeit für die IT', text: 'Jede Übergabe aktualisiert die Asset-Daten ohne manuellen Schritt.' },
@@ -1394,7 +1394,7 @@ export const de: SiteContent = {
           title: 'Ein Locker in der Lobby',
           text: [
             'Ein Spind Locker steht in der Lobby der Zentrale, neben dem Empfang und den Aufzügen, wo alle Mitarbeitenden auf dem Weg hinein vorbeikommen. Er hat kleine Fächer für Zubehör und breite Fächer für Laptops und Dockingstationen.',
-            'Wer Ersatz braucht, fordert ihn in Teams an und bekommt im selben Chat einen Abholcode. Am Locker öffnet die Person das Fach mit Firmenausweis oder QR-Code, nimmt den Ersatz und legt das defekte Gerät zurück.',
+            'Wer Ersatz braucht, fordert ihn im Firmen-Chat an und bekommt im selben Chat einen Abholcode. Am Locker öffnet die Person das Fach mit Firmenausweis oder QR-Code, nimmt den Ersatz und legt das defekte Gerät zurück.',
             'Das Licht am Fach zeigt der IT, welches Gerät getauscht werden muss. Das IT-Team hält Ersatzzubehör in den Fächern bereit, so braucht ein Tausch meist nicht mehr als einen Ausweis-Tap.',
           ],
           setup: [
@@ -1402,7 +1402,7 @@ export const de: SiteContent = {
             { label: 'Module', value: 'Otto mit dem Bildschirm, Greta mit kleinen und breiten Fächern' },
             { label: 'Zugang', value: 'Firmenausweis oder QR-Code' },
             { label: 'Befüllen und Leeren', value: 'Das eigene IT-Team' },
-            { label: 'Verbunden mit', value: 'Microsoft Teams, MDM und LISSA Asset' },
+            { label: 'Verbunden mit', value: 'Firmen-Chat, MDM und LISSA Asset' },
           ],
         },
         moment: {
@@ -1410,7 +1410,7 @@ export const de: SiteContent = {
           text: 'Ein Headset fällt kurz vor einem frühen Kunden-Call aus, lange bevor das IT-Team im Büro ist.',
           locker: 'Zentrale · Lobby',
           entries: [
-            { time: 'Mo 07:41', event: 'Tausch in Teams angefordert', detail: 'Mitarbeiterin, Vertrieb · Headset' },
+            { time: 'Mo 07:41', event: 'Tausch im Chat angefordert', detail: 'Mitarbeiterin, Vertrieb · Headset' },
             { time: 'Mo 07:46', event: 'Fach 11 geöffnet', detail: 'QR-Code' },
             { time: 'Mo 07:46', event: 'Ersatz entnommen', detail: 'Headset · zugewiesen' },
             { time: 'Mo 07:47', event: 'Defektes Headset zurück', detail: 'Zur Reparatur markiert' },
@@ -1422,20 +1422,20 @@ export const de: SiteContent = {
           text: 'Mit einem Locker an einem Standort kam das Unternehmen in acht Wochen vom ersten Workshop zur ersten Übergabe.',
           phases: [
             { when: 'Woche 1', title: 'Planen', text: 'Das IT-Team listete die Geräte und das Zubehör auf, die am häufigsten den Besitzer wechseln, und wählte den Platz in der Lobby.' },
-            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit Teams, den Firmenausweisen, dem MDM und den Asset-Daten verbunden.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit dem Firmen-Chat, den Firmenausweisen, dem MDM und den Asset-Daten verbunden.' },
             { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute den Locker, und die IT legte fest, welche Fächer Ersatzzubehör halten und welche für Anfragen frei bleiben.' },
-            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte den Locker, und ein kurzer Beitrag in Teams zeigte allen Mitarbeitenden, wie es funktioniert.' },
+            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte den Locker, und ein kurzer Beitrag im Firmen-Chat zeigte allen Mitarbeitenden, wie es funktioniert.' },
           ],
         },
         results: {
           title: 'Selbstbedienung, auch vor neun',
           text: [
             'Ein kaputtes Headset heißt nicht mehr Ticket und Weg ins IT-Büro. Mitarbeitende tauschen es auf dem Weg hinein in der Lobby, in der Zeit, in der sie auf den Aufzug warten.',
-            'Die Anfrage läuft über Teams, der Abholcode kommt im selben Chat, und Laptops kommen über das MDM registriert aus dem Fach. Die Abholung funktioniert auch früh morgens und abends, wenn die IT nicht vor Ort ist.',
+            'Die Anfrage läuft über den Firmen-Chat, der Abholcode kommt im selben Chat, und Laptops kommen über das MDM registriert aus dem Fach. Die Abholung funktioniert auch früh morgens und abends, wenn die IT nicht vor Ort ist.',
             'Das IT-Team befüllt die Fächer zu festen Zeiten und arbeitet sonst ohne Unterbrechungen. Jede Übergabe steht im Protokoll, und die Asset-Daten aktualisieren sich selbst.',
           ],
           compare: [
-            ['Ein Ticket für jedes kaputte Zubehör', 'Eine Anfrage in Teams oder nur ein Ausweis-Tap'],
+            ['Ein Ticket für jedes kaputte Zubehör', 'Eine Anfrage im Chat oder nur ein Ausweis-Tap'],
             ['Ein Weg ins IT-Büro, manchmal zweimal', 'Ein Fach in der Lobby, auf dem Weg hinein'],
             ['Nur zu den Bürozeiten der IT', 'Auch früh morgens und abends'],
             ['Übergaben unterbrechen die IT den ganzen Tag', 'Die IT befüllt die Fächer zu festen Zeiten'],

@@ -9,7 +9,8 @@
 import LissaLogo from './LissaLogo.astro';
 import StatusPill from './StatusPill.astro';
 import { anyIcon, ICON_VIEWBOX } from '../content/icons';
-import { brandLogo } from '../content/brand';
+import { brandLogo, CHAT_KEY } from '../content/brand';
+import ChatApps from './ChatApps.astro';
 import type { IntegrationStatus } from '../content/site';
 interface Props {
   icon: string;
@@ -28,7 +29,7 @@ const { icon, title, examples, text, status, logo = false, delay = 0, class: cla
   <div class="it-top">
     {logo
       ? <LissaLogo />
-      : <span class="ic-box" aria-hidden="true">{brandLogo(icon) ? <img class="brand-logo" src={brandLogo(icon)} alt="" width="24" height="24" loading="lazy" /> : <svg class="line-icon" viewBox={ICON_VIEWBOX} width="24" height="24"><path d={anyIcon(icon)} /></svg>}</span>}
+      : <span class="ic-box" aria-hidden="true">{icon === CHAT_KEY ? <ChatApps class="brand-logo" size={24} /> : brandLogo(icon) ? <img class="brand-logo" src={brandLogo(icon)} alt="" width="24" height="24" loading="lazy" /> : <svg class="line-icon" viewBox={ICON_VIEWBOX} width="24" height="24"><path d={anyIcon(icon)} /></svg>}</span>}
     {status && <StatusPill status={status} class="tile-pill" />}
   </div>
   <div class="title-body">

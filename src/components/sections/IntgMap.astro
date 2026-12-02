@@ -10,7 +10,8 @@
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import { integrationIcons, ICON_VIEWBOX } from '../../content/icons';
-import { brandLogo } from '../../content/brand';
+import { brandLogo, CHAT_KEY } from '../../content/brand';
+import ChatApps from '../ChatApps.astro';
 import LissaMark from '../LissaMark.astro';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const all = [...P.systems, ...P.services];
@@ -27,7 +28,7 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
         </div>
         <ul role="list" class="chips">
           {l.chips.map((c, i) => (
-            <li class="chip" style={`--k:${i}`}>{brandLogo(c) ? <img class="brand-logo" src={brandLogo(c)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="18" height="18" aria-hidden="true"><path d={integrationIcons[c]} /></svg>}{short(c)}</li>
+            <li class="chip" style={`--k:${i}`}>{c === CHAT_KEY ? <ChatApps class="brand-logo" size={20} /> : brandLogo(c) ? <img class="brand-logo" src={brandLogo(c)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="18" height="18" aria-hidden="true"><path d={integrationIcons[c]} /></svg>}{short(c)}</li>
           ))}
         </ul>
       </div>

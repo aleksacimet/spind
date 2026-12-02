@@ -7,7 +7,8 @@
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import { anyIcon, ICON_VIEWBOX } from '../../content/icons';
-import { brandLogo } from '../../content/brand';
+import { brandLogo, CHAT_KEY } from '../../content/brand';
+import ChatApps from '../ChatApps.astro';
 import Check from '../Check.astro';
 const W = getContent(Astro.currentLocale).workflowsPage;
 ---
@@ -23,7 +24,7 @@ const W = getContent(Astro.currentLocale).workflowsPage;
         <ul class="hs-list" role="list">
           {s.items.map((it) => (
             <li class="hs-item">
-              {it.icon === 'check' ? <Check size={36} /> : <span class="hs-ic" aria-hidden="true">{brandLogo(it.icon) ? <img class="brand-logo" src={brandLogo(it.icon)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={anyIcon(it.icon)} /></svg>}</span>}
+              {it.icon === 'check' ? <Check size={36} /> : <span class="hs-ic" aria-hidden="true">{it.icon === CHAT_KEY ? <ChatApps class="brand-logo" size={20} /> : brandLogo(it.icon) ? <img class="brand-logo" src={brandLogo(it.icon)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={anyIcon(it.icon)} /></svg>}</span>}
               <span class="hs-txt">
                 <span class="hs-label">{it.label}</span>
                 {'who' in it && it.who && <span class="hs-who">{it.who}</span>}

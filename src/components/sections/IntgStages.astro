@@ -9,7 +9,8 @@ import Section from '../Section.astro';
 import StatusPill from '../StatusPill.astro';
 import { getContent } from '../../content/site';
 import { anyIcon, ICON_VIEWBOX } from '../../content/icons';
-import { brandLogo } from '../../content/brand';
+import { brandLogo, CHAT_KEY } from '../../content/brand';
+import ChatApps from '../ChatApps.astro';
 import LissaMark from '../LissaMark.astro';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filter((s) => s.stage === i + 1) }));
@@ -27,7 +28,7 @@ const rows = P.stages.map((st, i) => ({ ...st, n: i + 1, systems: P.systems.filt
             <li class="rm-sys">
               {'logo' in s && s.logo
                 ? <span class="rm-lissa"><LissaMark /></span>
-                : <span class="rm-ic" aria-hidden="true">{brandLogo(s.key) ? <img class="brand-logo" src={brandLogo(s.key)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={anyIcon(s.key)} /></svg>}</span>}
+                : <span class="rm-ic" aria-hidden="true">{s.key === CHAT_KEY ? <ChatApps class="brand-logo" size={20} /> : brandLogo(s.key) ? <img class="brand-logo" src={brandLogo(s.key)} alt="" width="20" height="20" loading="lazy" /> : <svg viewBox={ICON_VIEWBOX} width="20" height="20"><path d={anyIcon(s.key)} /></svg>}</span>}
               <span class="rm-txt">
                 <span class="rm-name">{s.title}</span>
                 <span class="rm-ex">{s.examples}</span>

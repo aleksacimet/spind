@@ -252,7 +252,7 @@ const en = {
     intro: '',
     /** One card per step. key: picture file public/images/how/<key>.jpg; shot: what the picture shows (placeholder text and alt). */
     steps: [
-      { key: 'request', role: 'Employee', title: 'Request', text: 'The employee asks in the app or in a chat tool like Teams, or simply walks up to the locker.', shot: 'An employee requesting a replacement laptop on their phone' },
+      { key: 'request', role: 'Employee', title: 'Request', text: 'The employee asks in the app or in their work chat, or simply walks up to the locker.', shot: 'An employee requesting a replacement laptop on their phone' },
       { key: 'identify', role: 'Employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN from the request.', shot: 'An employee tapping a company badge on the locker' },
       { key: 'open', role: 'Spind', title: 'Open', text: 'Spind opens the right drawer: they take the new device and leave the old one.', shot: 'An open, blue-lit drawer with a laptop inside' },
       { key: 'tracked', role: 'IT', title: 'Tracked', text: 'Every action is logged with person, device, drawer and time, so IT sees each handover.', shot: 'IT checking the handover log on a laptop' },
@@ -341,7 +341,7 @@ const en = {
       { key: 'access', title: 'Badge, QR or PIN', text: 'Employees open drawers with their RFID badge, a QR code or a PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', title: 'Endpoint management', text: 'Devices are enrolled and secured through your MDM.', status: 'available' as IntegrationStatus },
       { key: 'service', title: 'Field service', text: 'Our partner collects faulty devices and places new ones.', status: 'available' as IntegrationStatus },
-      { key: 'teams', title: 'Microsoft Teams', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
+      { key: 'teams', title: 'Chat apps', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', title: 'Your service desk', text: 'Kept informed without a ticket, with CMDB sync.', status: 'request' as IntegrationStatus },
     ],
     note: 'Need a specific system? We connect it during the Connect phase of your rollout.',
@@ -375,7 +375,7 @@ const en = {
     rolesNext: 'Next role',
     photoPlaceholder: 'Photo to come',
     roles: [
-      { key: 'roles', title: 'Employees', examples: 'Badge, QR code or PIN', text: 'Request a device in the app, in Teams or at the locker, and open only the drawer meant for them.', sees: 'Their own requests', opens: 'Only the drawer meant for them', link: { label: 'How a pickup works', href: '/locker#how-it-works' }, photo: 'An employee picking up a laptop from an open, blue-lit drawer', img: '/images/roles/employee.jpg' },
+      { key: 'roles', title: 'Employees', examples: 'Badge, QR code or PIN', text: 'Request a device in the app, in their chat app or at the locker, and open only the drawer meant for them.', sees: 'Their own requests', opens: 'Only the drawer meant for them', link: { label: 'How a pickup works', href: '/locker#how-it-works' }, photo: 'An employee picking up a laptop from an open, blue-lit drawer', img: '/images/roles/employee.jpg' },
       { key: 'lissa', title: 'IT team', examples: 'Our application', text: 'Creates requests, sets how long codes stay valid and follows every locker, site and handover.', sees: 'Every locker, site and handover', opens: 'Any drawer, through a request', link: { label: 'What IT sees', href: '#features' }, photo: 'An IT colleague with a tablet checking the locker', img: '/images/partners/filling.jpg' },
       { key: 'partner', title: 'Service partners', examples: 'Badge, code or login', text: 'See only their own sites, requests and history, and open only the drawers of their requests.', sees: 'Their own sites, requests and history', opens: 'Only the drawers of their requests', link: { label: 'How partners get access', href: '/integrations#levels' }, photo: 'A service partner opening a drawer with a badge', img: '/images/partners/partner.jpg' },
       // TODO (Pera): tenant separation is the core of the campus case; confirm it explicitly before launch.
@@ -470,7 +470,7 @@ const en = {
     label: 'Workflows',
     title: 'Five actions run every handover',
     intro: 'Employees pick up, return and swap, IT and partners fill and empty, and each action is a request with a code, a drawer and a record.',
-    meta: 'How Spind handovers work: requests from the app, Teams, the locker or IT, badge, QR or PIN access, five actions and a full record, for every use case.',
+    meta: 'How Spind handovers work: requests from the app, chat apps, the locker or IT, badge, QR or PIN access, five actions and a full record, for every use case.',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
     anatomyTitle: 'Every handover runs through the same four steps',
@@ -481,7 +481,7 @@ const en = {
         title: 'Starts where people already are',
         items: [
           { icon: 'app', label: 'In the app', who: 'Employee' },
-          { icon: 'teams', label: 'In Microsoft Teams', who: '' },
+          { icon: 'teams', label: 'In a chat app', who: '' },
           { icon: 'access', label: 'At the locker, with a badge tap', who: 'Employee' },
           { icon: 'lissa', label: 'In our application', who: 'IT' },
           { icon: 'hr', label: 'From your HR system', who: '' },
@@ -551,9 +551,9 @@ const en = {
     used: 'Used',
     notUsed: 'Not used',
     faqTitle: 'Questions about workflows',
-    // TODO (Pera): Slack, Stackfield and WhatsApp as request channels are his ask; confirm they are offered before launch.
+    // TODO (Pera): the chat logos rotate Teams, Slack, Stackfield and WhatsApp (his ask); confirm all four are offered before launch.
     faq: [
-      { q: 'Where can employees start a request?', a: 'In the app, in a chat tool such as Teams, Slack, Stackfield or WhatsApp, or with their badge at the locker, while IT starts requests in our application.' },
+      { q: 'Where can employees start a request?', a: 'In the app, in the chat app they already use, or with their badge at the locker, while IT starts requests in our application.' },
       { q: 'Do employees need the app?', a: 'No, they can simply tap their badge at the locker, and Spind opens the drawer meant for them.' },
       { q: 'How long does a pickup code stay valid?', a: 'As long as IT sets for each request, and a code that runs out shows as expired in our application.' },
       { q: 'Can someone else pick up or return a device?', a: 'Yes, IT can send the code to a manager or colleague, and the log shows who opened which drawer.' },
@@ -567,7 +567,7 @@ const en = {
 
   /**
    * Integrations page. Two kinds of integration, kept apart on purpose:
-   * - systems: software that exchanges data with our application (MDM, ITSM, identity, HR, Teams, AI, badges).
+   * - systems: software that exchanges data with our application (MDM, ITSM, identity, HR, chat apps, AI, badges).
    * - services: people and companies who physically handle devices at the locker (field service, couriers,
    *   suppliers, repair, your own IT). They need no software of their own: see levels (badge or code, our
    *   application, system to system). REST API and webhooks are the third level, not a headline feature.
@@ -626,14 +626,14 @@ const en = {
       { key: 'sso', stage: 2, title: 'Identity and SSO', short: 'Identity and SSO', examples: 'e.g. Microsoft Entra ID, Okta', text: 'Access with the corporate identity, permissions per employee.', status: 'pilot' as IntegrationStatus },
       { key: 'hr', stage: 2, title: 'HR systems', short: 'HR system', examples: 'e.g. SAP SuccessFactors, Workday', text: 'Joiners and leavers set locker permissions automatically.', status: 'pilot' as IntegrationStatus },
       { key: 'servicedesk', stage: 2, title: 'ITSM and service desk', short: 'Service desk', examples: 'e.g. ServiceNow', text: 'Informed without a ticket, with CMDB sync instead of double maintenance.', status: 'request' as IntegrationStatus },
-      { key: 'teams', stage: 3, title: 'Microsoft Teams', short: 'Microsoft Teams', examples: 'LISSA agent', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
+      { key: 'teams', stage: 3, title: 'Chat apps', short: 'Chat apps', examples: 'LISSA agent', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
       { key: 'ai', stage: 3, title: 'AI assistants', short: 'AI assistants', examples: 'MCP server', text: 'Assistants trigger actions, like a replacement for drawer 4.', status: 'pilot' as IntegrationStatus },
     ],
     /** Rollout stages from Pera's integration proposal: the head tile of each row of systems. */
     stages: [
       { label: 'Stage 1', title: 'Ready from day one', text: 'Asset records, badge access and your MDM work as soon as the first locker is live.' },
       { label: 'Stage 2', title: 'Run from your own systems', text: 'Identity, HR and your service desk set permissions and requests automatically.' },
-      { label: 'Stage 3', title: 'Where employees already work', text: 'Teams and AI assistants start requests by chat or voice.' },
+      { label: 'Stage 3', title: 'Where employees already work', text: 'Chat apps and AI assistants start requests by chat or voice.' },
     ],
     /** Small dark band after the stages. */
     notListed: { label: 'Other systems', title: 'Your system is not listed?', text: 'Most likely we can still connect it through our REST API or webhooks, and we check it in the first workshop.', cta: 'Ask our integration team' },
@@ -899,7 +899,7 @@ const en = {
         facts: {
           who: 'Anyone who loses a phone or laptop',
           devices: 'Phones, laptops and tablets',
-          start: 'A loss report in the app or Teams',
+          start: 'A loss report in the app or in chat',
           where: 'The locker closest to the employee',
         },
         situation: {
@@ -912,7 +912,7 @@ const en = {
           ],
         },
         steps: [
-          { role: 'employee', title: 'Report', text: 'The employee reports the loss in the app, in Teams or at the locker.' },
+          { role: 'employee', title: 'Report', text: 'The employee reports the loss in the app, in a chat app or at the locker.' },
           { role: 'it', title: 'Block', text: 'IT blocks the lost device through the MDM in one step.' },
           { role: 'employee', title: 'Pick up', text: 'A replacement waits in a drawer and opens with the employee’s badge.' },
           { role: 'spind', title: 'Logged', text: 'The loss and the replacement are logged against the person and the device.' },
@@ -1488,13 +1488,13 @@ const en = {
         summary: 'A mid-sized company with 600 employees now collects accessories from a locker themselves.',
         metrics: [
           { value: '600', label: 'employees served' },
-          { value: 'Teams', label: 'to request a device' },
+          { value: 'Chat', label: 'to request a device' },
           { value: 'Badge', label: 'or QR code to open' },
         ],
         lede: 'This company has its own IT team on site, and that was exactly the problem: every broken mouse, dock or headset ended up as a ticket and a walk to the IT office. A Spind locker in the lobby took those small handovers off the IT team’s desk.',
         takeaways: [
           'One Spind in the lobby of the head office serves all 600 employees.',
-          'Employees request a replacement in Teams and open the drawer with their badge or a QR code.',
+          'Employees request a replacement in the company chat and open the drawer with their badge or a QR code.',
           'The IT team spends its time on projects instead of handing out headsets.',
         ],
         about: {
@@ -1520,7 +1520,7 @@ const en = {
         needs: {
           title: 'Handovers without the IT office',
           items: [
-            { title: 'Request where people work', text: 'Employees use Teams all day, so the request should start there.' },
+            { title: 'Request where people work', text: 'Employees spend the day in the company chat, so the request should start there.' },
             { title: 'Pick up without an appointment', text: 'The replacement is ready when the employee is, also before and after office hours.' },
             { title: 'Devices ready to use', text: 'Laptops are enrolled through the MDM, so they work as soon as they leave the drawer.' },
             { title: 'Less typing for IT', text: 'Every handover updates the asset records without a manual step.' },
@@ -1530,7 +1530,7 @@ const en = {
           title: 'One locker in the lobby',
           text: [
             'A Spind locker stands in the lobby of the head office, next to the reception and the lifts, where every employee passes on the way in. It has small drawers for accessories and wide drawers for laptops and docking stations.',
-            'An employee who needs a replacement asks for it in Teams and gets a pickup code in the same chat. At the locker, they open the drawer with their company badge or the QR code, take the replacement and put the faulty device back in.',
+            'An employee who needs a replacement asks for it in the company chat and gets a pickup code in the same chat. At the locker, they open the drawer with their company badge or the QR code, take the replacement and put the faulty device back in.',
             'The light on the drawer shows IT which device needs swapping. The IT team keeps spare accessories ready in the drawers, so most swaps need nothing more than a badge tap.',
           ],
           setup: [
@@ -1538,7 +1538,7 @@ const en = {
             { label: 'Modules', value: 'Otto with the screen, Greta with small and wide drawers' },
             { label: 'Access', value: 'Company badge or QR code' },
             { label: 'Fills and empties', value: 'The company’s own IT team' },
-            { label: 'Connected to', value: 'Microsoft Teams, MDM and LISSA Asset' },
+            { label: 'Connected to', value: 'Company chat, MDM and LISSA Asset' },
           ],
         },
         moment: {
@@ -1546,7 +1546,7 @@ const en = {
           text: 'A headset stops working just before an early client call, long before the IT team is in the office.',
           locker: 'Head office · Lobby',
           entries: [
-            { time: 'Mon 07:41', event: 'Swap requested in Teams', detail: 'Employee, Sales · Headset' },
+            { time: 'Mon 07:41', event: 'Swap requested in chat', detail: 'Employee, Sales · Headset' },
             { time: 'Mon 07:46', event: 'Drawer 11 opened', detail: 'QR code' },
             { time: 'Mon 07:46', event: 'Replacement taken', detail: 'Headset · assigned' },
             { time: 'Mon 07:47', event: 'Faulty headset returned', detail: 'Marked for repair' },
@@ -1558,20 +1558,20 @@ const en = {
           text: 'With one locker at one site, the company went from the first workshop to the first handover in eight weeks.',
           phases: [
             { when: 'Week 1', title: 'Plan', text: 'The IT team listed the devices and accessories that change hands most often and chose the spot in the lobby.' },
-            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to Teams, the company badges, the MDM and the asset records.' },
+            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to the company chat, the company badges, the MDM and the asset records.' },
             { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker, and IT decided which drawers hold spare accessories and which stay free for requests.' },
-            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed the locker, and a short post in Teams showed every employee how it works.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed the locker, and a short post in the company chat showed every employee how it works.' },
           ],
         },
         results: {
           title: 'Self-service, also before nine',
           text: [
             'A broken headset no longer means a ticket and a walk to the IT office. Employees swap it in the lobby on their way in, in the time it takes to wait for the lift.',
-            'The request runs through Teams, the pickup code arrives in the same chat, and laptops come out of the drawer enrolled through the MDM. Pickup also works early in the morning and in the evening, when IT is not on site.',
+            'The request runs through the company chat, the pickup code arrives in the same chat, and laptops come out of the drawer enrolled through the MDM. Pickup also works early in the morning and in the evening, when IT is not on site.',
             'The IT team fills the drawers at set times and otherwise works without interruptions. Every handover is in the log, and the asset records update themselves.',
           ],
           compare: [
-            ['A ticket for every broken accessory', 'A request in Teams or just a badge tap'],
+            ['A ticket for every broken accessory', 'A request in chat or just a badge tap'],
             ['A walk to the IT office, sometimes twice', 'A drawer in the lobby, on the way in'],
             ['Only during IT office hours', 'Early in the morning and in the evening too'],
             ['Handovers interrupt the IT team all day', 'IT fills the drawers at set times'],

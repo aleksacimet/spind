@@ -1,0 +1,37 @@
+---
+/**
+ * The chat apps icon: one logo at a time, sliding up to the next (Teams, Slack, Stackfield, WhatsApp), so the
+ * integration reads as "the chat app you already use" rather than one product. Uses the logos that exist in
+ * public/images/logos/ (brand.ts, chatLogos); with one logo it simply stands still. Decorative (aria-hidden): the label
+ * next to it says "Chat apps". Reduced motion: the first logo, no sliding.
+ */
+import { chatLogos } from '../content/brand';
+interface Props { size?: number; class?: string }
+const { size = 24, class: className = '' } = Astro.props;
+const logos = chatLogos();
+const n = logos.length;
+// Each logo holds, then slides up in the last 18% of its slot; the track repeats the first logo at the end for a seamless loop.
+const name = `chat-roll-${n}`;
+const frames = Array.from({ length: n }, (_, k) => {
+  const start = (k / n) * 100, end = ((k + 1) / n) * 100, hold = start + (end - start) * 0.82;
+  const y = (i: number) => `translateY(${(-i * 100) / (n + 1)}%)`;
+  return `${start.toFixed(2)}%,${hold.toFixed(2)}%{transform:${y(k)}}${end.toFixed(2)}%{transform:${y(k + 1)}}`;
+}).join('');
+const css = n > 1 ? `@keyframes ${name}{${frames}}` : '';
+const track = n > 1 ? [...logos, logos[0]] : logos;
+---
+{n > 0 && (
+  <span class:list={['chat-apps', className]} style={`--s:${size}px;--t:${n * 2.2}s;--anim:${n > 1 ? name : 'none'}`} aria-hidden="true">
+    <span class="chat-track">
+      {track.map((src) => <img src={src} alt="" width={size} height={size} loading="lazy" />)}
+    </span>
+  </span>
+)}
+{css && <style set:html={css} is:inline></style>}
+
+<style>
+  .chat-apps { display: inline-block; flex: none; width: var(--s); height: var(--s); overflow: hidden; vertical-align: middle; }
+  .chat-track { display: flex; flex-direction: column; animation: var(--anim) var(--t) cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .chat-track img { display: block; width: var(--s); height: var(--s); object-fit: contain; }
+  @media (prefers-reduced-motion: reduce) { .chat-track { animation: none; } }
+</style>
