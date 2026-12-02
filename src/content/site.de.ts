@@ -41,7 +41,8 @@ export const de: SiteContent = {
           title: 'Spind in Aktion',
           text: 'Ein kurzer Film einer echten Abholung, von der Anfrage bis zum offenen Fach.',
           cta: 'Video ansehen',
-          href: '/video',
+          // Opens the film in an overlay (VideoModal), there is no video page.
+          href: '#video',
         },
       },
       {
@@ -343,18 +344,6 @@ export const de: SiteContent = {
     cta: 'Termin buchen',
   },
 
-  videoPage: {
-    label: 'Video',
-    meta: 'Spind in Aktion: ein kurzer Film einer echten Abholung, von der Anfrage bis zum offenen Fach.',
-    title: 'Spind in Aktion',
-    intro: 'Ein kurzer Film einer echten Abholung, von der Anfrage bis zum offenen Fach.',
-    primary: 'Termin buchen',
-    secondary: 'Business Case berechnen',
-    playerTitle: 'Eine echte Abholung, von Anfang bis Ende',
-    ctaTitle: 'Sehen Sie es mit Ihren eigenen Standorten',
-    ctaText: 'In einer kurzen Demo zeigen wir Ihnen eine Abholung, mit Ihren Standorten und Geräten als Beispiel.',
-    cta: 'Demo buchen',
-  },
   lockerPage: {
     label: 'Locker',
     title: 'Bauen Sie Ihren eigenen Spind, Modul für Modul',
@@ -1606,6 +1595,7 @@ export const de: SiteContent = {
     src: '',
     poster: '/images/video-poster.jpg',
     play: 'Spind Video abspielen',
+    close: 'Video schließen',
     placeholder: '',
   },
 

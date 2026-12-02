@@ -1,0 +1,102 @@
+---
+/**
+ * The Spind film, in an overlay on every page (there is no /video page). Any link to "#video" opens it: the Product
+ * menu card and the home hero's secondary button. Without JS those links lead to the home page with #video, and the
+ * home page opens the overlay from the hash (so do the old /video URLs, redirected to /#video in public/_redirects).
+ * A native <dialog>: the page behind is dimmed (::backdrop), Esc, the close button or a click outside the player
+ * closes it, and closing pauses the film. Until a video URL is set in site.ts (video.src) it shows the poster with the
+ * play button (mock player).
+ */
+import { getContent } from '../content/site';
+const t = getContent(Astro.currentLocale);
+const v = t.video;
+---
+<dialog class="vm" id="video-modal" aria-label={v.title} data-video-modal>
+  <div class="vm-frame">
+    <button class="vm-close" type="button" aria-label={v.close} data-video-close>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="player">
+      {v.src ? (
+        <video controls preload="none" playsinline poster={v.poster || undefined} aria-label={v.title}>
+          <source src={v.src} type="video/mp4" />
+        </video>
+      ) : (
+        <div class="placeholder">
+          {v.poster && <img class="poster" src={v.poster} alt="" width="1920" height="1080" loading="lazy" decoding="async" />}
+          <button class="play" type="button" aria-label={v.play} disabled>
+            <svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><path d="M64 48 40 64.02V31.98Z" /></svg>
+          </button>
+          {v.placeholder && <p class="label">{v.placeholder}</p>}
+        </div>
+      )}
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-video-modal]');
+  if (dlg) {
+    const film = dlg.querySelector('video');
+    const open = () => {
+      if (dlg.open) return;
+      dlg.showModal();
+      film?.play().catch(() => {});
+    };
+    // Any link to #video (also "/#video" from other pages, which keeps working without JS).
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href$="#video"]');
+      if (!a) return;
+      e.preventDefault();
+      (document.activeElement as HTMLElement | null)?.blur();
+      open();
+    });
+    dlg.querySelector('[data-video-close]')?.addEventListener('click', () => dlg.close());
+    // A click on the dimmed area (the dialog box itself, outside the frame) closes it.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      film?.pause();
+      if (location.hash === '#video') history.replaceState(null, '', location.pathname + location.search);
+    });
+    if (location.hash === '#video') open();
+  }
+</script>
+
+<style>
+  /* The dialog fills the screen; its own background is the click-to-close area, the backdrop dims the page. */
+  .vm { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--spacing-padding-container-sm); border: 0; background: transparent; display: none; place-items: center; }
+  .vm[open] { display: grid; }
+  .vm::backdrop { background: color-mix(in srgb, var(--ice-1000) 85%, transparent); }
+  .vm[open], .vm[open]::backdrop { animation: vm-in 200ms var(--ease-out); }
+  @keyframes vm-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .vm[open], .vm[open]::backdrop { animation: none; } }
+
+  /* 16:9 player, as large as the screen allows, with the close button above its top right corner. */
+  .vm-frame { position: relative; width: min(1200px, 100%, (100dvh - 128px) * 16 / 9); }
+  .vm-close {
+    position: absolute; right: 0; bottom: calc(100% + 12px);
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 0; background: color-mix(in srgb, var(--neutral-white) 12%, transparent); color: var(--neutral-white); cursor: pointer;
+    transition: background-color var(--dur) var(--ease);
+  }
+  .vm-close:hover { background: color-mix(in srgb, var(--neutral-white) 24%, transparent); }
+  .vm-close svg { fill: none; stroke: currentColor; stroke-width: 2; }
+
+  .player { position: relative; aspect-ratio: 16 / 9; background: var(--surface-neutral-dark); overflow: hidden; }
+  .player video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* The render sits under a dark ice wash so the yellow play button carries the frame. */
+  .placeholder::before { content: ''; position: absolute; inset: 0; z-index: 1; background: color-mix(in srgb, var(--ice-1000) 72%, transparent); }
+  .placeholder > :not(.poster) { position: relative; z-index: 2; }
+  .placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-gap-general-object-md); }
+  .play {
+    padding: 0; display: grid; place-items: center; width: 128px; height: 128px;
+    border: 0; border-radius: var(--scale-max); cursor: pointer;
+    background: var(--surface-cta-default); color: var(--icon-cta-default);
+    transition: box-shadow var(--dur) var(--ease);
+  }
+  .play svg { fill: currentColor; }
+  .player:hover .play { box-shadow: 0 0 32px color-mix(in srgb, var(--surface-cta-default) 45%, transparent); }
+  @media (max-width: 639px) { .play { width: 88px; height: 88px; } }
+  .placeholder .label { color: var(--text-neutral-decorative); }
+</style>

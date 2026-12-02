@@ -7,3 +7,6 @@
 /customers/klinikum-musterstadt /customers/hospital-network 301
 /customers/beispiel-energie /customers 301
 /customers/beispiel-versicherung /customers 301
+# Dec 2026: no video page anymore; the film opens in an overlay on the home page.
+/video /#video 301
+/de/video /de/#video 301

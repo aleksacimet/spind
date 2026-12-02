@@ -82,7 +82,8 @@ const en = {
           title: 'See Spind in action',
           text: 'A short film of a real pickup, from the request to the open drawer.',
           cta: 'Watch the video',
-          href: '/video',
+          // Opens the film in an overlay (VideoModal), there is no video page.
+          href: '#video',
         },
       },
       {
@@ -423,19 +424,6 @@ const en = {
     cta: 'Book a call',
   },
 
-  /** Video page (/video): the film of a real pickup. Linked from the Product menu card and the home hero. */
-  videoPage: {
-    label: 'Video',
-    meta: 'Watch Spind in action: a short film of a real pickup, from the request to the open drawer.',
-    title: 'See Spind in action',
-    intro: 'A short film of a real pickup, from the request to the open drawer.',
-    primary: 'Book a call',
-    secondary: 'Calculate your business case',
-    playerTitle: 'A real pickup, start to finish',
-    ctaTitle: 'See it with your own sites',
-    ctaText: 'In a short demo we walk you through a pickup with your sites and devices as the example.',
-    cta: 'Book a demo',
-  },
   /** The locker itself, technically: modules, what is on board, what the site needs. Modular: start with one module and grow. */
   lockerPage: {
     label: 'Locker',
@@ -1745,6 +1733,7 @@ const en = {
     src: '',
     poster: '/images/video-poster.jpg',
     play: 'Play the Spind video',
+    close: 'Close video',
     placeholder: '',
   },
 
