@@ -259,7 +259,7 @@ if (motionOK() && 'IntersectionObserver' in window) {
 /* ---------- Dark surfaces: the glow follows the mouse (lockers have no hover effect) ---------- */
 if (motionOK() && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.querySelectorAll<HTMLElement>('[data-hero]').forEach((hero) => {
-    const space = hero.matches('.space, .glow-band, .site-footer') ? hero : hero.querySelector<HTMLElement>('.space');
+    const space = hero.matches('.space, .glow-band, .site-footer, .dd-feature') ? hero : hero.querySelector<HTMLElement>('.space');
     if (!space) return;
     let frame = 0;
     hero.addEventListener('pointermove', (e) => {

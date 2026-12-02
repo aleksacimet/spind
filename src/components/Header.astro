@@ -66,7 +66,8 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
                 ))}
                 <div class="dd-col dd-col--feature">
                   <p class="dd-title"><span class="sq" aria-hidden="true"></span>{g.feature.label}</p>
-                  <div class="dd-feature" data-surface="dark">
+                  <div class="dd-feature" data-surface="dark" data-hero>
+                  <div class="space-glow" aria-hidden="true"></div>
                   <div class="title-body">
                     <p class="dd-feature-title">{g.feature.title}</p>
                     <p class="dd-feature-text">{g.feature.text}</p>
@@ -325,7 +326,10 @@ const onContact = /\/contact\/?$/.test(Astro.url.pathname);
     min-height: 220px;
     color: var(--text-neutral-onsurface);
     background: var(--ice-1100);
+    position: relative; isolation: isolate; overflow: hidden;
   }
+  /* Same mouse-following blue glow as the hero and footer (main.ts, [data-hero]), sized to the card. */
+  .dd-feature .space-glow { width: 140%; }
   .dd-feature-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-neutral-onsurface); }
   .dd-feature-text { font-size: 16px; line-height: var(--lh-body); color: var(--text-neutral-ondark); }
   .dd-feature .btn { margin-top: var(--spacing-gap-text-md); align-self: stretch; width: 100%; justify-content: center; } /* full card width */
