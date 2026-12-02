@@ -110,7 +110,7 @@ const en = {
         ],
         feature: {
           label: 'Business case',
-          title: 'See how much IT time Spind saves',
+          title: 'See how much time and money Spind saves',
           text: 'Put in your own numbers and see the hours your IT team gets back.',
           cta: 'Open the calculator',
           href: '/business-case',
@@ -145,7 +145,7 @@ const en = {
 
   hero: {
     title: 'Devices available 24/7, without bothering the IT desk',
-    intro: 'Employees request a device in the app or simply tap their badge at the locker, Spind opens the right drawer, and IT sees every handover.',
+    intro: 'Employees tap their badge or ask in the app, Spind opens the right drawer, and IT sees every handover.',
     primary: 'Book a call',
     secondary: 'See how it works',
     lockerLabel: 'Front view of a Spind locker with a master module and drawers, one drawer open',
@@ -169,8 +169,8 @@ const en = {
     title: 'Device handovers don\u2019t fit how companies work today',
     intro: '',
     cards: [
-      { icon: 'waste', title: 'Talent waste', text: 'Senior people spend hours on handovers instead of working' },
-      { icon: 'hybrid', title: 'Hybrid work', text: 'Employees are rarely on site when IT staff is' },
+      { icon: 'waste', title: 'Expert time lost', text: 'Skilled IT staff spend hours handing out devices instead of doing real IT work' },
+      { icon: 'hybrid', title: 'Hybrid work', text: 'Employees and IT are rarely in the office at the same time' },
       { icon: 'sites', title: 'Many sites', text: 'Every branch expects the same service, but few have IT staff' },
       { icon: 'offhours', title: 'Off-hours', text: 'Devices break at 6 am and on weekends, not 9 to 5' },
     ],
@@ -267,7 +267,7 @@ const en = {
   },
 
   modules: {
-    title: 'Built with respect to industry standards',
+    title: 'Four modules, one locker that grows with you',
     intro: '',
     labels: { master: 'Otto', s24: 'Lotte', n8: 'Bruno', m124: 'Greta' },
     height: '850 MM',
@@ -344,7 +344,7 @@ const en = {
       { key: 'teams', title: 'Chat apps', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', title: 'Your service desk', text: 'Kept informed without a ticket, with CMDB sync.', status: 'request' as IntegrationStatus },
     ],
-    note: 'Need a specific system? We connect it during the Connect phase of your rollout.',
+    note: 'Need another system? We connect it in week 2 of your rollout',
     more: 'See all integrations',
   },
 
@@ -361,7 +361,7 @@ const en = {
   platformPage: {
     label: 'Platform',
     title: 'Every locker, request and device in one application',
-    intro: 'IT creates requests, follows every handover and sees the stock of every locker, in the application that runs behind every Spind.',
+    intro: 'IT creates requests, follows every handover and sees the stock of every locker, all in one application.',
     meta: 'Our application for every Spind locker: live status, capacity, requests, code expiry, activity log, maps, roles and enterprise security.',
     primary: 'Book a demo',
     secondary: 'Calculate your business case',
@@ -389,7 +389,7 @@ const en = {
       { q: 'Can we find a locker by site or serial number?', a: 'Yes, the map finds any locker by branch, location or serial number, with its live status and capacity.' },
     ],
     ctaTitle: 'See our application with your own sites',
-    ctaText: 'In a short demo we walk you through requests, statuses and the activity log, with your sites and devices as the example.',
+    ctaText: 'A short demo of requests, statuses and the activity log, with your own sites and devices as the example.',
     cta: 'Book a demo',
   },
 
@@ -398,7 +398,7 @@ const en = {
     label: 'Security',
     meta: 'Spind security: ISO 27001 certified information security management, a full audit trail, roles and permissions, tenant separation and data in the EU.',
     title: 'Every handover secured, logged and in the EU',
-    intro: 'Our information security management is ISO 27001 certified, every fill, pickup, return and swap is logged, and each role and each company sees only what is theirs.',
+    intro: 'ISO 27001 certified, every handover logged, and each role and company sees only what is theirs.',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
     securityTitle: 'Built for enterprise security reviews',
@@ -420,7 +420,7 @@ const en = {
       { q: 'Will you help with our security review?', a: 'Yes, we answer your security questionnaire and join the call with your security team.' },
     ],
     ctaTitle: 'Bring your security questionnaire',
-    ctaText: 'Send us your questionnaire or book a short call with your security team. We walk you through the certification, the audit trail, roles and where your data is stored.',
+    ctaText: 'Send us your questionnaire or book a call, and we walk your security team through certification, audit trail, roles and data location.',
     cta: 'Book a call',
   },
 
@@ -428,7 +428,7 @@ const en = {
   lockerPage: {
     label: 'Locker',
     title: 'Build your own Spind, one module at a time',
-    intro: 'Start with one module and add more as you grow: Otto, Lotte, Bruno and Greta are 850 mm high and combine into one locker for phones, laptops and accessories.',
+    intro: 'Start with one module and add more as you grow, all 850 mm high, for phones, laptops and accessories.',
     meta: 'The modular Spind locker: start with one module and grow. Otto holds the screen, Lotte has 24 small drawers, Bruno 8 wide drawers and Greta both, all 850 mm high.',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
@@ -459,7 +459,7 @@ const en = {
       { q: 'What does the locker need on site?', a: 'A spot employees pass every day, with power and network, which we check with you before delivery.' },
     ],
     ctaTitle: 'Plan the locker for your site',
-    ctaText: 'Start with one module at one site, then add modules and sites as you need them. Tell us which devices you hand out and we suggest the first setup.',
+    ctaText: 'Tell us which devices you hand out, and we suggest a first setup you can grow module by module, site by site.',
     cta: 'Book a call',
   },
   /**
@@ -469,7 +469,7 @@ const en = {
   workflowsPage: {
     label: 'Workflows',
     title: 'Five actions run every handover',
-    intro: 'Employees pick up, return and swap, IT and partners fill and empty, and each action is a request with a code, a drawer and a record.',
+    intro: 'Employees pick up, return and swap, IT and partners fill and empty, and every action leaves a record.',
     meta: 'How Spind handovers work: requests from the app, chat apps, the locker or IT, badge, QR or PIN access, five actions and a full record, for every use case.',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
@@ -578,7 +578,7 @@ const en = {
     meta: 'How Spind connects to your systems, from MDM and ITSM to identity and HR, and works with the partners who handle your devices.',
     label: 'Integrations',
     title: 'Spind works with your systems and your partners',
-    intro: 'Your software shares data with our application, and the people who handle your devices, from field service to couriers, get their own access to the lockers, with or without software of their own.',
+    intro: 'Your software shares data with our application, and every partner who handles your devices gets their own access to the lockers.',
     primary: 'Talk to our integration team',
     secondary: 'Calculate your business case',
     /** Small blue line on integration tiles on the use case pages. */
@@ -636,7 +636,7 @@ const en = {
       { label: 'Stage 3', title: 'Where employees already work', text: 'Chat apps and AI assistants start requests by chat or voice.' },
     ],
     /** Small dark band after the stages. */
-    notListed: { label: 'Other systems', title: 'Your system is not listed?', text: 'Most likely we can still connect it through our REST API or webhooks, and we check it in the first workshop.', cta: 'Ask our integration team' },
+    notListed: { label: 'Other systems', title: 'Your system is not listed?', text: 'We can most likely connect it through our REST API or webhooks, and we check it in the first workshop.', cta: 'Ask our integration team' },
     servicesTitle: 'Partners who work at your lockers',
     photoPlaceholder: 'Photo to come',
     /**
@@ -666,19 +666,19 @@ const en = {
       { title: 'Erase partner', text: 'Wipes returned devices with certified data erasure.' },
       { title: 'Logistics partner', text: 'Moves devices between suppliers, sites and lockers.' },
     ],
-    partnerBand: 'One of these is your business? Tell us about it in a short form.',
+    partnerBand: 'Run one of these businesses? Tell us about it in a short form',
     partnerCta: 'Apply as a partner',
     faqTitle: 'Integration questions',
     faq: [
       { q: 'Do we need to replace any of our systems?', a: 'No, your MDM, service desk and identity provider stay where they are and Spind connects to them.' },
-      { q: 'Our service partner has no software. Can they still work with Spind?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
+      { q: 'Can a service partner without software work with Spind?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
       { q: 'Do we have to switch to your field service?', a: 'No, keep your own partner, use ours, or fill the lockers with your own IT team for a lower price.' },
       { q: 'Who builds the integration?', a: 'We do, together with your IT team: the basics in week 2 of the rollout, identity, HR and ITSM in a second stage.' },
-      { q: 'Our system is not on the list. Can you still connect it?', a: 'Most likely yes, through the REST API or webhooks. We check it in the first workshop.' },
+      { q: 'Can you connect a system that is not on the list?', a: 'Most likely yes, through our REST API or webhooks, and we check it in the first workshop.' },
       { q: 'Can one integration serve all our sites?', a: 'Yes, the connection runs through our application, so every new locker and site uses it from day one.' },
     ],
     ctaTitle: 'Map your partner systems with us',
-    ctaText: 'Bring your system list and the partners who handle your devices to a short call. We show you where Spind plugs in and what the first site needs.',
+    ctaText: 'Bring your system list and your partners to a short call, and we show you where Spind plugs in.',
     cta: 'Book a call',
   },
 
@@ -706,8 +706,8 @@ const en = {
   },
 
   businessCase: {
-    title: 'See how much money Spind saves',
-    intro: 'Enter your sites, handovers and the hourly cost of your IT staff to see your monthly savings, based on your figures rather than ours.',
+    title: 'See how much time and money Spind saves',
+    intro: 'Enter your sites, handovers and IT hourly cost, and see your monthly savings based on your own figures.',
     inputsTitle: 'Your numbers',
     inputs: {
       lockers: { label: 'Lockers', hint: 'One Spind per site', min: 1, max: 50, step: 1, value: 1 },
@@ -726,7 +726,7 @@ const en = {
     positive: 'IT hours back for real IT work',
     hoursUnit: 'h',
     currency: '€',
-    note: 'Estimate from your inputs, your offer is tailored to your sites and devices after a short call.',
+    note: 'An estimate from your inputs, with an offer tailored to your sites and devices after a short call.',
     cta: 'Check it with us',
   },
 
@@ -772,7 +772,7 @@ const en = {
         slug: 'faulty-device-swap',
         title: 'Faulty device swap',
         heroTitle: 'A broken laptop shouldn’t cost a working day',
-        intro: 'Employees request a swap in the app or simply tap their badge at the locker, take the replacement and leave the faulty device in the drawer, the same day and without waiting for IT.',
+        intro: 'Employees tap their badge, take the replacement and leave the faulty device in the drawer, the same day and without waiting for IT.',
         facts: {
           who: 'Every employee whose device fails',
           devices: 'Laptops, phones, headsets and scanners',
@@ -834,7 +834,7 @@ const en = {
         slug: 'temporary-device',
         title: 'Temporary devices',
         heroTitle: 'Lend a device for exactly as long as it is needed',
-        intro: 'Employees borrow a laptop or phone for a project, a trip or the time a repair takes, collect it from the locker and bring it back when the loan ends.',
+        intro: 'Employees borrow a laptop or phone for a project, trip or repair, and bring it back to the locker when the loan ends.',
         facts: {
           who: 'Projects, trips, trainings and repairs',
           devices: 'Laptops, phones, tablets and headsets',
@@ -956,7 +956,7 @@ const en = {
         slug: 'eou-rollout',
         title: 'EOU rollout',
         heroTitle: 'Roll out new devices without a single appointment',
-        intro: 'Employees return their end-of-use device and collect the new one in the same visit, whenever it suits them, while IT loads the lockers only once.',
+        intro: 'Employees hand in the old device and take the new one in one visit, whenever it suits them.',
         facts: {
           who: 'Refresh cycles and system upgrades',
           devices: 'Laptops and phones, hundreds at a time',
@@ -1079,7 +1079,7 @@ const en = {
         slug: 'offboarding',
         title: 'Offboarding return',
         heroTitle: 'Get every device back when people leave',
-        intro: 'Leavers return laptops, phones and accessories to a drawer on their last day, even after hours, and every return is logged against their name.',
+        intro: 'Leavers return their devices to a drawer on their last day, at any hour, and every return is logged.',
         facts: {
           who: 'Leavers, contractors and internal moves',
           devices: 'Laptops, phones, tablets and accessories',
@@ -1140,7 +1140,7 @@ const en = {
         slug: 'multi-site',
         title: 'Multi-site IT',
         heroTitle: 'The same IT service at every site',
-        intro: 'A Spind at each branch gives every employee the same pickup, return and swap, and our partner network services every locker.',
+        intro: 'A Spind at each site gives every employee the same service, and our partner network looks after every locker.',
         facts: {
           who: 'Branches, plants, warehouses and campuses',
           devices: 'Every device your sites hand out',
@@ -1205,7 +1205,7 @@ const en = {
     heroTitle: 'How enterprise IT teams run handovers with Spind',
     intro: 'Four typical setups, from one office lobby to a shared campus, described by industry and size.',
     exampleBadge: 'Example',
-    exampleNote: 'Anonymized sample cases: they show typical setups. Figures and quotes follow only with the customer’s written approval.',
+    exampleNote: 'Anonymized sample cases of typical setups, with real figures and quotes only after written customer approval.',
     all: 'All',
     filterLabel: 'Filter by industry',
     countOne: 'story',
@@ -1709,7 +1709,7 @@ const en = {
 
   pricing: {
     title: 'Pricing that fits your setup',
-    text: 'Every Spind is priced for your sites, devices and use cases, and filling the lockers yourself lowers the price, so we put together your offer after a short call.',
+    text: 'Every Spind is priced for your sites, devices and use cases, and filling the lockers yourself lowers the price.',
     cta: 'Book a call',
   },
 
@@ -1741,7 +1741,7 @@ const en = {
     title: 'FAQ',
     items: [
       { q: 'What is Spind?', a: 'A smart locker for company IT: employees pick up, return and swap devices around the clock, at every site, while IT sees every handover.' },
-      { q: 'Is Spind a device shop or a vending machine?', a: 'No, you keep buying your own devices and Spind hands them over, so it is neither a shop nor a vending machine for accessories.' },
+      { q: 'Is Spind a device shop or a vending machine?', a: 'No, you buy your own devices and Spind hands them over to your people.' },
       { q: 'Which companies is Spind made for?', a: 'Companies where devices change hands often: many sites, shift work, hybrid teams or a campus shared by several companies.' },
       { q: 'Which handovers can Spind take over?', a: 'Faulty device swaps, loan devices, lost devices, rollouts, onboarding, offboarding returns and IT service at sites without IT staff.' },
       { q: 'Does Spind replace our IT service desk?', a: 'No, IT still decides who gets which device, and Spind takes over the handover itself, so IT only approves and follows the request.' },
@@ -1753,7 +1753,7 @@ const en = {
 
   contact: {
     title: 'Plan your first Spind site in one call',
-    intro: 'Show us your sites and devices, and in 30 minutes we will show you how Spind fits and what a pilot needs.',
+    intro: 'Show us your sites and devices, and in 30 minutes we show you how Spind fits and what a pilot needs.',
     form: {
       name: 'Full name',
       company: 'Company',
@@ -1791,7 +1791,7 @@ const en = {
     label: 'Partner programme',
     meta: 'Become a Spind partner: field service, reseller, service, staging, erase and logistics partners worldwide, for device as a service at every client site.',
     title: 'Become a Spind partner, wherever you work',
-    intro: 'Our clients run sites in many countries. Together with partners like you, we hand over, prepare, wipe and move their devices at every one of them.',
+    intro: 'Our clients run sites in many countries, and with partners like you we hand over, prepare, wipe and move their devices at every one of them.',
     typesTitle: 'Who we are looking for',
     nextTitle: 'What happens next',
     next: ['We read every application and reply within a week.', 'In a short call we check where and how we can work together.', 'If your system has an API, we look at connecting it to ours.'],
@@ -1817,7 +1817,7 @@ const en = {
         message: 'Your team size, certifications, the systems you use, anything that helps us understand your work.',
       },
       sending: 'Sending',
-      success: 'Thank you, your application is on its way. We reply within a week.',
+      success: 'Thank you, your application is on its way and we reply within a week.',
       failure: 'Something went wrong, please email us directly.',
       mailtoNote: 'Your email app will open with the application filled in.',
       errors: {
