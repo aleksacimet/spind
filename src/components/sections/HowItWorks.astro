@@ -1,7 +1,7 @@
 ---
 /**
  * How it works (Locker page): the four steps as four cards, two per row from 640px, built like the home "The problem"
- * cards. Each card opens with a picture strip (5:2), then the title and one line. Until a picture exists at
+ * cards. Each card opens with a 4:3 picture, shown whole, then the title and one line. Until a picture exists at
  * public/images/how/<key>.jpg (request, identify, open, tracked) the strip shows the "Photo to come" placeholder with
  * the shot it needs (PhotoSlot). Prompts for the four pictures: docs/image-prompts.md, 17-20.
  * Information cards, not links: no hover state.
@@ -29,16 +29,13 @@ const h = t.how;
 <style>
   .hw { display: grid; gap: var(--spacing-gap-general-object-lg); margin: 0; padding: 0; list-style: none; }
   .hw-card { display: flex; flex-direction: column; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
-  /* Same stage height as the problem cards; the picture fills it edge to edge. */
-  .hw-card :global(.hw-vis) { height: 220px; margin: var(--hair); }
+  /* 4:3, the same shape as the generated pictures, so nothing is cropped. */
+  .hw-card :global(.hw-vis) { aspect-ratio: 4 / 3; margin: var(--hair); }
   .hw-body { padding: var(--card-pad-block) var(--card-inset); }
   .hw-body h3 { margin: 0; }
   .hw-body p { color: var(--text-neutral-subtle); }
 
   @media (min-width: 640px) {
     .hw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 960px) {
-    .hw-card :global(.hw-vis) { height: 240px; }
   }
 </style>

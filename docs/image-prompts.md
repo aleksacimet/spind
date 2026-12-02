@@ -296,44 +296,44 @@ Do not include: any readable text, letters, numbers, clocks with readable faces,
 
 ## Locker page — "How it works" (four step pictures)
 
-Section title: *From request to device in 4 steps*. Four cards, two per row, built like the home "The problem" cards: a wide picture strip on top, then the title and one line. Until a file exists at the path below, the strip shows the "Photo to come" placeholder with the shot it needs.
+Section title: *From request to device in 4 steps*. Four cards, two per row: a picture on top, then the title and one line. Until a file exists at the path below, the picture area shows the "Photo to come" placeholder with the shot it needs.
 
 | Files | Size to generate | How the site shows it |
 |---|---|---|
-| `public/images/how/{request,identify,open,tracked}.jpg` | 5:2, 2400 × 960 | Fills the strip edge to edge: about 600 × 240 px on desktop, about 340 × 220 px on phones (sides cropped). Keep the subject in the middle 55 % of the width; nothing important near the edges. |
+| `public/images/how/{request,identify,open,tracked}.jpg` | 4:3, 2000 × 1500 | Shown whole at 4:3 at the top of the card (about 600 × 450 px on desktop, the full card width on phones). Keep a little air around the subject. |
 
-Shared look: the same photoshoot as the Locker page photos already on the site (`locker/screen.jpg`, `badge.jpg`, `qr.jpg`): the same white locker, bright white office, soft daylight, blue accents. The four strips are one story told by one employee, so use the same person (woman, around 30, navy blazer over a light top, dark blue lanyard) in 17–19. Generate them in one session with the same model, and use the existing `badge.jpg` as a style reference image where the model supports it.
+Shared look: the same photoshoot as the Locker page photos already on the site (`locker/screen.jpg`, `badge.jpg`, `qr.jpg`): the same white locker, bright white office, soft daylight, blue accents. The four pictures are one story told by one employee, so use the same person (woman, around 30, navy blazer over a light top, dark blue lanyard) in 17–19. Generate them in one session with the same model, and use the existing `badge.jpg` as a style reference image where the model supports it. Devices are ordinary everyday devices: a normal modern smartphone and a normal silver laptop, nothing stuck on them.
 
 ### 17. Request → `public/images/how/request.jpg`
 Card text: *Request — The employee asks in the app or in a chat tool like Teams, or simply walks up to the locker*
 
 ```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
 
-Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 1 of 4: an employee whose laptop just broke asks for a replacement on her phone, in a chat app or the company app. The picture must show "asking for a device takes ten seconds, from where I am".
+Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 1 of 4: an employee whose laptop just stopped working asks for a replacement on her phone, in a chat app. The picture must show "asking for a device takes ten seconds, from where I am".
 
-Subject: an employee (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) sits at a bright desk in a modern office. In front of her a closed, plain silver-white laptop with a small dark sticky note on the lid suggests it is broken. She holds a plain modern smartphone (no logo, thin dark bezel) in one hand and taps the screen with her thumb. The phone screen shows a simple chat layout built from shapes only: two rounded message bubbles, one white and one blue (#2E8EFF), and a small rounded button, no readable text. Her expression is calm and relaxed, a slight smile.
+Subject: an employee (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) sits at a bright desk in a modern office. In front of her stands her normal silver laptop, open, its screen dark (switched off). She holds an ordinary modern smartphone in one hand, the kind everyone uses, and types a message with her thumb. The phone shows a normal-looking chat conversation with a few message bubbles; the text is far too small to read. Her expression is calm and relaxed, a slight smile.
 
-Composition: camera slightly above desk height, 50 mm look, three-quarter view from her right so the phone screen is visible but small. The person, phone and laptop sit inside the middle 55 % of the width; the left and right edges are only soft, out-of-focus office (white walls, windows, a plant) that can be cropped away. Shallow depth of field.
+Composition: camera slightly above desk height, 50 mm look, three-quarter view from her right so the phone is clearly visible in her hand. The person, phone and laptop are the clear subject in the middle of the frame, with a little soft office around them (white walls, a window, a plant). Shallow depth of field.
 
-Look: clean editorial photography for a European B2B technology company, the same series as the close-up photos of a white smart locker in a bright office. Bright, airy, soft natural daylight from a large window, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
 
-Do not include: any readable text, letters, numbers, app names or logos (on the phone, laptop, sticky note or clothes); brand names on devices; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
+Do not include: readable text, app names or logos anywhere (on the phone, laptop or clothes); notes, stickers or labels on any device; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
 ### 18. Identify → `public/images/how/identify.jpg`
 Card text: *Identify — They tap their RFID badge, or scan the QR code or enter the PIN from the request*
 
 ```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
 
 Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 2 of 4: at the locker, the employee proves who she is by tapping her company badge. The picture must show "one tap and the locker knows me".
 
-Subject: the same employee (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) stands at a smart device locker in a bright office and holds a plain white plastic ID card flat against its round badge reader. The locker is a waist-high cabinet (about 90 cm) with a matte white / very light grey finish, softly rounded edges and no handles. In its upper part sits a black glass touch screen; the round badge reader with a thin glowing blue ring is to the left of the screen, a small round camera lens to the right. Below, a grid of small drawers with fine soft grey gaps, each with a tiny light strip in its lower right corner. The ring glows a little brighter as the card touches it. The screen shows simple abstract shapes on dark navy (a rounded tile and a thin progress bar), no text.
+Subject: the same employee (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) stands at a smart device locker in a bright office and holds a plain white plastic ID card flat against its round badge reader. The locker is a waist-high cabinet (about 90 cm) with a matte white / very light grey finish, softly rounded edges and no handles. In its upper part sits a black glass touch screen; a round badge reader with a thin glowing blue ring is to the left of the screen, a small round camera lens to the right. Below, a grid of drawers with fine soft grey gaps, each with a tiny light strip in its lower right corner. The ring glows a little brighter as the card touches it. The screen shows simple abstract shapes on dark navy (a rounded tile and a thin progress bar), no text.
 
-Composition: camera at chest height, three-quarter view from the left, 50 mm look. Hand, card, reader and screen sit in the middle 55 % of the width; show her from the shoulders down or in profile, so the card and reader are the subject. The left and right edges are only soft, out-of-focus office that can be cropped away. Shallow depth of field.
+Composition: camera at chest height, three-quarter view from the left, 50 mm look. Hand, card, reader and screen are the subject in the middle of the frame; show her from the shoulders down or in profile. A little soft, out-of-focus office around them. Shallow depth of field.
 
-Look: clean editorial photography for a European B2B technology company, the same series as the existing close-up photos of this white locker. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
 
 Do not include: any readable text, letters, numbers or logos (the ID card shows only a blank photo square and two grey bars); brand names; watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
@@ -342,32 +342,32 @@ Do not include: any readable text, letters, numbers or logos (the ID card shows 
 Card text: *Open — Spind opens the right drawer: they take the new device and leave the old one*
 
 ```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
 
-Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 3 of 4: the locker opens exactly one drawer, the employee takes the new laptop out and puts the broken one in. The picture must show "the right drawer is open, swap done in seconds".
+Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 3 of 4: the locker opens exactly one drawer, the employee takes the new laptop out and puts the old one in. The picture must show "the right drawer is open, swap done in seconds".
 
-Subject: a smart device locker in a bright office: a row of cabinets with a matte white / very light grey finish, softly rounded edges and no handles, drawers separated by fine soft grey gaps. One wide drawer is pulled out about 25 cm and glows soft blue from inside (#2E8EFF); the small light strip on its front glows blue too. All other drawers are closed. The same employee (navy blazer sleeve, dark blue lanyard visible at the edge) lifts a closed, plain silver-white laptop out of the open drawer with one hand while holding her old laptop, also closed, in the other, ready to put it in. Only her hands, forearms and part of the torso are in the frame. The blue light softly reflects on the laptop lid.
+Subject: a smart device locker in a bright office: a row of cabinets with a matte white / very light grey finish, softly rounded edges and no handles, drawers separated by fine soft grey gaps. One wide drawer is pulled out about 25 cm and glows soft blue from inside (#2E8EFF); the small light strip on its front glows blue too. All other drawers are closed. The same employee (navy blazer sleeve, dark blue lanyard visible) lifts a normal silver laptop, closed, out of the open drawer with one hand while holding her old laptop, also closed, in the other, ready to put it in. Her hands, forearms and part of the torso are in the frame. The blue light softly reflects on the laptop lid.
 
-Composition: three-quarter view from the left at drawer height, 50 mm look; the open drawer and the hands sit in the middle 55 % of the width; neighbouring closed drawers lead the eye toward it; the left and right edges are only locker fronts and soft office that can be cropped away. Shallow depth of field.
+Composition: three-quarter view from the left at drawer height, 50 mm look; the open drawer and the hands are the subject in the middle of the frame; neighbouring closed drawers lead the eye toward it. Shallow depth of field.
 
-Look: clean editorial photography for a European B2B technology company, the same series as the existing close-up photos of this white locker. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour. No harsh shadows, no warm orange cast.
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour. No harsh shadows, no warm orange cast.
 
-Do not include: any readable text, letters, numbers or logos (a small, barely visible light grey wordmark on the cabinet is fine but must not be readable); brand names on the laptops; watermarks or AI sparkle marks; handles or keypads; distorted hands or fingers; cartoon, 3D render or illustration styles.
+Do not include: any readable text, letters, numbers or logos (a small, barely visible light grey wordmark on the cabinet is fine but must not be readable); notes, stickers or labels on the laptops; watermarks or AI sparkle marks; handles or keypads; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
 ### 20. Tracked → `public/images/how/tracked.jpg`
 Card text: *Tracked — Every action is logged with person, device, drawer and time, so IT sees each handover*
 
 ```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
+Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
 
 Context (so you understand the scene): this picture sits at the top of a small card on a B2B website for a smart device locker used by company IT. The card is step 4 of 4: the swap the employee just made appears in the IT team's application, with person, device, drawer and time, without IT doing anything. The picture must show "IT sees it, without being there".
 
-Subject: an IT manager (man, around 40, smart casual, plain grey knit, no logos) sits at a clean desk in a bright IT office and glances at a large monitor with a relaxed, satisfied look, a coffee cup beside the keyboard. The monitor shows a simple light application screen built from shapes only: a list of rows, each with a small round avatar, a small laptop icon, a short grey bar and a small blue pill (#2E8EFF); the top row is freshly highlighted in pale blue. Nobody else is around; the person is not touching any device.
+Subject: an IT manager (man, around 40, smart casual, plain grey knit, no logos) sits at a clean desk in a bright IT office and looks at a normal laptop or a large monitor with a relaxed, satisfied look, a coffee cup beside the keyboard. The screen shows a normal-looking light business application: a list of rows with small avatars, device icons and small blue status labels (#2E8EFF), the top row freshly highlighted in pale blue; the text is too small to read. Nobody else is around.
 
-Composition: camera behind and to the side of his shoulder, 35-50 mm look, so the monitor and his profile both read. Monitor and person sit inside the middle 55 % of the width; the left and right edges are only soft, out-of-focus office (white walls, window, plant) that can be cropped away. Shallow depth of field, the monitor sharp.
+Composition: camera behind and to the side of his shoulder, 35-50 mm look, so the screen and his profile both read; they are the subject in the middle of the frame, with a little soft office around them (white walls, window, plant). Shallow depth of field, the screen sharp.
 
-Look: clean editorial photography for a European B2B technology company, the same series as the other bright office photos. Soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
 
-Do not include: any readable text, letters, numbers, dates or logos (on the screen, keyboard, cup or clothes); brand names on devices; real software interfaces; watermarks or AI sparkle marks; distorted hands or faces; cartoon, 3D render or illustration styles.
+Do not include: readable text, dates or logos (on the screen, keyboard, cup or clothes); notes, stickers or labels on any device; watermarks or AI sparkle marks; distorted hands or faces; cartoon, 3D render or illustration styles.
 ```
