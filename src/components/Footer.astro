@@ -2,6 +2,7 @@
 import { getContent } from '../content/site';
 import { href } from '../content/links';
 import Logo from './Logo.astro';
+import LogoMark from './LogoMark.astro';
 
 interface Props { base?: string; locale?: string }
 const { base = '', locale = 'en' } = Astro.props;
@@ -23,7 +24,7 @@ const onContact = /\/(contact|business-case)\/?$/.test(Astro.url.pathname);
   <Logo height={459} title="" class="footer-s" />
   <div class="container footer-grid">
     <div class="footer-brand">
-      <Logo height={48} class="mark" />
+      <LogoMark height={111} class="mark" />
       <div class="footer-call">
         <div class="title-body">
           <p class="footer-call-title">{t.footer.callTitle}</p>
@@ -59,12 +60,12 @@ const onContact = /\/(contact|business-case)\/?$/.test(Astro.url.pathname);
 </footer>
 
 <style>
-  /* Dark ink footer: the SPIND logotype in white, light links, a large faint logotype (Ink Muted at 10%) in the background. */
+  /* Dark ink footer: the blue SPIND logomark, light links, a large faint logotype (Ink Muted at 10%) in the background. */
   .site-footer { position: relative; isolation: isolate; overflow: hidden; border-top: var(--hair) solid var(--line); background: var(--surface-neutral-darkest); color: var(--text-neutral-ondark); padding-top: var(--spacing-padding-section-xl); font-size: 16px; line-height: var(--lh-body); }
   /* The large logotype sits 124px from the top at the container edge, cut off by the bottom and the right side. */
   .site-footer :global(.footer-s) { position: absolute; left: calc((100% - var(--container)) / 2); top: 124px; width: 1100px; height: auto; color: var(--icon-neutral-subtle); opacity: 0.1; pointer-events: none; }
   .footer-grid { position: relative; display: flex; flex-direction: column; gap: var(--spacing-gap-general-section-md); padding-bottom: var(--spacing-padding-section-xl); }
-  .footer-brand :global(.mark) { display: block; width: 115px; height: 48px; color: var(--icon-neutral-onsurface); }
+  .footer-brand :global(.mark) { display: block; width: 100px; height: 111px; }
   .footer-brand { display: grid; align-content: start; gap: var(--spacing-gap-general-object-lg); max-width: 360px; }
   .footer-call { display: grid; justify-items: start; gap: var(--spacing-gap-general-object-md); }
   .footer-call .title-body p { color: var(--text-neutral-ondark); }

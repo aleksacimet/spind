@@ -17,6 +17,7 @@ _Nothing waiting. Add new Figma changes here._
 
 - **Name in capitals:** the product is written SPIND everywhere (English and German copy, page titles, metadata, the web app manifest).
 - **Logotype, not the logomark:** the logotype from the pitch deck (Spind Pitch Deck (Light), node 123:38: the open frame with SPIND) replaces the yellow S mark. Footer: white logotype 115×48 instead of the yellow S tile; the large faint background shape is now the logotype (1100px wide, Ink Muted at 10%, cut off at the bottom and the right side). Home integrations dark card: a yellow logotype (96×40) in the middle instead of the S tile, with the lines ending at its sides. Favicon and app icons keep the S mark, because the logotype does not read at 16px.
+- **Blue logomark in the footer and the integrations card** (follow-up the same day): the footer brand mark and the mark in the middle of the home integrations dark card are the S logomark on a Signal blue tile with a white S (component LogoMark, footer 100×111, card 47×52, lines end at its sides again). The large faint logotype behind the footer stays.
 - **Shorter Use cases menu labels** (header and footer): Offboarding, Multi-site, Faulty device, Rollout (DE: Offboarding, Mehrere Standorte, Defektes Gerät, Rollout). Pages and cards keep their full titles.
 
 ## Built in code only, Figma still to update (2026-12-02, page review round)
