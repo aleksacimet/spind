@@ -36,7 +36,7 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
             <svg x={nd.x - 11} y={nd.y - 11} width="22" height="22" viewBox={ICON_VIEWBOX}><path d={integrationIcons[nd.key]} /></svg>
           </g>
         ))}
-        <LogoMark class="net-mark" x={176} y={74} height={52} title="" />
+        <LogoMark class="net-mark" x={176} y={74} height={52} title="" tone="yellow" />
       </svg>
       <a class="btn btn--cta hub-btn" href={lp(Astro.currentLocale, '/integrations')}>{n.more}<span class="arrow" aria-hidden="true">→</span></a>
     </div>
@@ -77,7 +77,7 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
   .hub h3 { color: var(--text-neutral-onsurface); }
   .hub p { color: var(--text-neutral-ondark); max-width: 360px; }
   .hub-btn { align-self: stretch; justify-content: center; margin-top: auto; } /* full card width, at the bottom */
-  /* Connecting visual: hairline curves, dark nodes with white icons, the blue SPIND logomark in the middle. */
+  /* Connecting visual: hairline curves, dark nodes with white icons, the yellow SPIND logomark in the middle. */
   .hub-net { display: block; width: 100%; height: auto; max-width: 440px; margin: var(--spacing-gap-general-object-md) auto 0; overflow: visible; }
   .net-line { fill: none; stroke: color-mix(in srgb, var(--neutral-white) 18%, transparent); stroke-width: 1; }
   .net-flow { fill: none; stroke: var(--surface-cta-default); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 6 154; stroke-dashoffset: 0; opacity: 0; }
