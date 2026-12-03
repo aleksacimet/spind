@@ -322,7 +322,7 @@ Do not include: readable text, app names or logos anywhere (on the phone, laptop
 ```
 
 ### 18. Identify → `public/images/how/identify.jpg`
-_Regenerate (2026-12-02): the current photo shows a curved locker. The prompt below now asks for a straight, box-shaped cabinet._
+_Regenerated 2026-12-03 with this prompt (Figma AI, gpt-image-2.5-flare): box-shaped locker, subject in the vertical middle for the 2:1 crop._
 Card text: *Identify — They tap their RFID badge, or scan the QR code or enter the PIN from the request*
 
 ```
