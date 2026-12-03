@@ -1,5 +1,5 @@
 /**
- * Spind locker in real 3D (three.js). Used by Locker3D.astro: home hero, template page heroes, How it works.
+ * SPIND locker in real 3D (three.js). Used by Locker3D.astro: home hero, template page heroes, How it works.
  * Look: modern clay render. One matte light material, soft light and soft shadows, gaps are soft grooves (no dark
  * outlines), and a few techno accents that light up blue: drawer light strips, the reader ring, the screen.
  * Modules stand left to right as listed in data-modules: Otto (master: touch screen, readers, a small grey logo,
@@ -135,7 +135,7 @@ function contactShadow(w: number, d: number, pad: number) {
   return { tex: texture(c, false), w: tw, d: td };
 }
 
-/** The Spind logo in one flat colour on transparent. */
+/** The SPIND logo in one flat colour on transparent. */
 function logoCanvas(color: string, w: number) {
   const h = Math.round((w * LOGO_H) / LOGO_W);
   const [c, ctx] = makeCanvas(w, h);

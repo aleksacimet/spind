@@ -195,7 +195,7 @@ function stillOffboarding(M: Mats): Still {
   return { root, target: [-0.02, 0.6, 0.05], elev: 24, span: 3.8, key: [0, 0.5, 0], tick: (t, r) => run(t, r) };
 }
 
-/** Multi-site IT: three branches, each with its own Spind, linked by blue routes, pinging. */
+/** Multi-site IT: three branches, each with its own SPIND, linked by blue routes, pinging. */
 function stillMultiSite(): Still {
   const root = new Group();
   const sites: [number, number, Parameters<typeof buildLocker>[0]['modules']][] = [

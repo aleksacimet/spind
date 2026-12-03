@@ -198,7 +198,7 @@ export const handoverIcons: Record<string, string> = {
   validity: M.timer,
 };
 
-/** Locker page: what every Spind has on board. */
+/** Locker page: what every SPIND has on board. */
 export const hardwareIcons: Record<string, string> = {
   screen: M.tablet_android,
   badge: M.contactless,

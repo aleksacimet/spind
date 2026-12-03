@@ -1,4 +1,4 @@
-// Spind wordmark from logoWordmark.svg (viewBox 0 0 472 197): frame and SPIND lettering.
+// SPIND wordmark from logoWordmark.svg (viewBox 0 0 472 197): frame and SPIND lettering.
 export const LOGO_W = 472;
 export const LOGO_H = 197;
 export const LOGO_VIEWBOX = `0 0 ${LOGO_W} ${LOGO_H}`;

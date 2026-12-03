@@ -1,5 +1,5 @@
 /**
- * The use case hero objects in real 3D (three.js), same look as the Spind lockers (hero-locker.ts): modern clay render,
+ * The use case hero objects in real 3D (three.js), same look as the SPIND lockers (hero-locker.ts): modern clay render,
  * matte white material, soft studio light, no dark outlines, blue techno accents on the floor, CTA yellow only on screens.
  * Used by Device3D.astro; each use case gets its own little scene, built from the same parts (phone, laptop, mini locker,
  * floor pings, floor arrows, dials, moving dots), so the pages read as one visual language:
@@ -10,7 +10,7 @@
  * - eou-rollout: a stack of closed old laptops, blue dots running to a new open laptop with a check.
  * - onboarding: a starter kit (open laptop with a welcome screen and a phone beside it) before a closed Otto, soft pings.
  * - offboarding: a closed laptop with a phone on top being wiped, blue rings drawing in (coming back).
- * - multi-site: four mini Spind lockers on the floor linked by blue dotted routes, each pinging in turn.
+ * - multi-site: four mini SPIND lockers on the floor linked by blue dotted routes, each pinging in turn.
  * - security: a clay shield with a blue check floating over the floor, blue rings pulsing out.
  *
  * Screens are text-free: shapes and line icons only, like the How it works screens.
@@ -948,7 +948,7 @@ export function buildLaptop(M: Mats, o: { screen?: Texture; open?: boolean; angl
     }
   } else {
     hinge.rotation.x = Math.PI / 2;
-    // Small grey Spind logo on the closed lid, quiet, like on the lockers.
+    // Small grey SPIND logo on the closed lid, quiet, like on the lockers.
     const lw = 0.22;
     const logo = new Mesh(new PlaneGeometry(lw, (lw * LOGO_H) / LOGO_W), M.logo);
     logo.position.set(0, LH / 2, -LL - 0.006 - 0.0008);
@@ -1282,7 +1282,7 @@ function sceneLost(M: Mats, pose: string): Built {
 /** Shared framing for the open-laptop scenes. */
 const lapFrame = { span: (a: number) => Math.max(1.75, 2.55 / a), lookY: 0.36, elev: 30, restY: -0.42, maxX: 0.05 };
 
-/** A Spind locker in scene units (k units per metre), with drawer `open` (index) out and lit. */
+/** A SPIND locker in scene units (k units per metre), with drawer `open` (index) out and lit. */
 export function lockerAt(modules: ModuleKey[], k: number, open?: number, screenDrawer?: number) {
   const L = buildLocker({ modules, screenDrawer: screenDrawer ?? (open !== undefined ? open + 1 : null), yellow: true });
   L.root.scale.setScalar(k);
@@ -1497,7 +1497,7 @@ function sceneOffboarding(M: Mats): Built {
   };
 }
 
-/** Four branches, each with its own real Spind, linked by the partner network. Real metres. */
+/** Four branches, each with its own real SPIND, linked by the partner network. Real metres. */
 function sceneMultiSite(): Built {
   const root = new Group();
   const sites: [number, number, ModuleKey[]][] = [
@@ -1631,7 +1631,7 @@ function sceneIntegrations(M: Mats): Built {
 }
 
 /**
- * Business case: IT desk time per month as clay bars on a slab, today (tall) next to with Spind (short, blue capped),
+ * Business case: IT desk time per month as clay bars on a slab, today (tall) next to with SPIND (short, blue capped),
  * growing in on a loop; Otto stands beside them. Real metres.
  */
 function sceneBusinessCase(M: Mats): Built {
@@ -1694,7 +1694,7 @@ function sceneContact(M: Mats): Built {
   return { root, span: (a) => Math.max(1.75, 2.75 / a), lookY: 0.02, elev: 50, restY: 0, tick: (t, r) => ping(t, r) };
 }
 
-/** Case studies: three customers in different industries, each site on its own clay plinth with its Spind. */
+/** Case studies: three customers in different industries, each site on its own clay plinth with its SPIND. */
 function sceneCustomers(M: Mats): Built {
   const root = new Group();
   const sites: [number, number, ModuleKey[], string, number][] = [

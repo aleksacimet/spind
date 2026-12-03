@@ -6,7 +6,7 @@ import { lp } from '../i18n';
 const t = getContent(Astro.currentLocale);
 const page = t.legal.impressum;
 ---
-<Base title={`${page.title} | Spind`} description={page.description}>
+<Base title={`${page.title} | SPIND`} description={page.description}>
   <LegalPage title={page.title} backLabel={t.legal.back} backHref={lp(Astro.currentLocale, '/')}>
     {page.intro.map((p) => <p>{p}</p>)}
     {page.sections.map((s) => (

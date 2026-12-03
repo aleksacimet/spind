@@ -41,12 +41,12 @@ export type IntegrationStatus = 'available' | 'request';
 
 const en = {
   meta: {
-    /** Home page title: the brand name only. Other pages read "Page | Spind". */
-    title: 'Spind',
+    /** Home page title: the brand name only. Other pages read "Page | SPIND". */
+    title: 'SPIND',
     description:
-      'Spind is the smart locker for enterprise IT: employees pick up, return and swap devices around the clock, at every site, while IT sees every handover.',
-    ogAlt: 'Spind, the smart locker for enterprise IT',
-    homeLabel: 'Spind, home',
+      'SPIND is the smart locker for enterprise IT: employees pick up, return and swap devices around the clock, at every site, while IT sees every handover.',
+    ogAlt: 'SPIND, the smart locker for enterprise IT',
+    homeLabel: 'SPIND, home',
   },
 
   nav: {
@@ -63,7 +63,7 @@ const en = {
             title: 'Product',
             items: [
               { label: 'Modules and sizes', text: 'Start with one, grow as you go', href: '/locker', icon: 'modules' },
-              { label: 'Become a partner', text: 'Work with Spind in your region', href: '/partners', icon: 'partners' },
+              { label: 'Become a partner', text: 'Work with SPIND in your region', href: '/partners', icon: 'partners' },
             ],
           },
           {
@@ -79,7 +79,7 @@ const en = {
         ],
         feature: {
           label: 'Video',
-          title: 'See Spind in action',
+          title: 'See SPIND in action',
           text: 'A short film of a real pickup, from the request to the open drawer.',
           cta: 'Watch the video',
           // Opens the film in an overlay (VideoModal), there is no video page.
@@ -94,23 +94,23 @@ const en = {
             title: 'People and sites',
             items: [
               { label: 'Onboarding', text: 'Day one starts at the locker', href: '/use-cases/onboarding' },
-              { label: 'Offboarding return', text: 'Return equipment any time', href: '/use-cases/offboarding' },
-              { label: 'Multi-site IT', text: 'One process for every branch', href: '/use-cases/multi-site' },
+              { label: 'Offboarding', text: 'Return equipment any time', href: '/use-cases/offboarding' },
+              { label: 'Multi-site', text: 'One process for every branch', href: '/use-cases/multi-site' },
             ],
           },
           {
             title: 'Device lifecycle',
             items: [
-              { label: 'Faulty device swap', text: 'Take the new one, leave the old', href: '/use-cases/faulty-device-swap' },
+              { label: 'Faulty device', text: 'Take the new one, leave the old', href: '/use-cases/faulty-device-swap' },
               { label: 'Temporary devices', text: 'A loan device for a project', href: '/use-cases/temporary-device' },
               { label: 'Lost device', text: 'A replacement on the same day', href: '/use-cases/lost-device' },
-              { label: 'EOU rollout', text: 'Old device in, new device out', href: '/use-cases/eou-rollout' },
+              { label: 'Rollout', text: 'Old device in, new device out', href: '/use-cases/eou-rollout' },
             ],
           },
         ],
         feature: {
           label: 'Business case',
-          title: 'See how much time and money Spind saves',
+          title: 'See how much time and money SPIND saves',
           text: 'Put in your own numbers and see the hours your IT team gets back.',
           cta: 'Open the calculator',
           href: '/business-case',
@@ -120,12 +120,12 @@ const en = {
     /** Plain links after the menus. Pricing was removed from the navigation (round 8). */
     links: [] as { id: string; label: string; href: string }[],
     // Customer stories are linked from the quotes section when there are stories to show (showStories).
-    customers: { label: 'Customer stories', text: 'How IT teams use Spind', href: '/customers' },
+    customers: { label: 'Customer stories', text: 'How IT teams use SPIND', href: '/customers' },
     caseStudies: {
       label: 'Case studies',
       feature: {
         label: 'All stories',
-        title: 'How IT teams run handovers with Spind',
+        title: 'How IT teams run handovers with SPIND',
         text: 'Every customer story in one place, filtered by industry.',
         cta: 'See all stories',
         href: '/customers',
@@ -145,10 +145,10 @@ const en = {
 
   hero: {
     title: 'Devices available 24/7, without bothering the IT desk',
-    intro: 'Employees tap their badge or ask in the app, Spind opens the right drawer, and IT sees every handover.',
+    intro: 'Employees tap their badge or ask in the app, SPIND opens the right drawer, and IT sees every handover.',
     primary: 'Book a call',
     secondary: 'See how it works',
-    lockerLabel: 'Front view of a Spind locker with a master module and drawers, one drawer open',
+    lockerLabel: 'Front view of a SPIND locker with a master module and drawers, one drawer open',
     /** Text on the touch screen of the 3D locker in the hero. {n} is the drawer number. Keep it short. */
     screen: {
       idleTitle: 'Pick up a device',
@@ -206,7 +206,7 @@ const en = {
     'how-it-works': 'How it works',
     modules: 'Modules and sizes',
     workflows: 'Use cases',
-    compare: 'Today vs Spind',
+    compare: 'Today vs SPIND',
     platform: 'Platform',
     integrations: 'Integrations',
     clients: 'Clients',
@@ -254,11 +254,11 @@ const en = {
     steps: [
       { key: 'request', role: 'Employee', title: 'Request', text: 'The employee asks in the app or in their work chat, or simply walks up to the locker.', shot: 'An employee requesting a replacement laptop on their phone' },
       { key: 'identify', role: 'Employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN from the request.', shot: 'An employee tapping a company badge on the locker' },
-      { key: 'open', role: 'Spind', title: 'Open', text: 'Spind opens the right drawer: they take the new device and leave the old one.', shot: 'An open, blue-lit drawer with a laptop inside' },
+      { key: 'open', role: 'SPIND', title: 'Open', text: 'SPIND opens the right drawer: they take the new device and leave the old one.', shot: 'An open, blue-lit drawer with a laptop inside' },
       { key: 'tracked', role: 'IT', title: 'Tracked', text: 'Every action is logged with person, device, drawer and time, so IT sees each handover.', shot: 'IT checking the handover log on a laptop' },
     ],
     photoPlaceholder: 'Photo to come',
-    lockerLabel: 'Spind locker showing the current step: request, identify, open drawer or logged',
+    lockerLabel: 'SPIND locker showing the current step: request, identify, open drawer or logged',
     /** Locker screen per step. Keep each under 18 characters. */
     screen: { request: 'New request', code: 'Badge, QR or PIN', open: 'Drawer 08 open', logged: 'Logged' },
     /** Smaller line under the title on the screen, per step. */
@@ -271,7 +271,7 @@ const en = {
     intro: '',
     labels: { master: 'Otto', s24: 'Lotte', n8: 'Bruno', m124: 'Greta' },
     height: '850 MM',
-    lockerLabel: 'Spind modules side by side: Otto, Lotte, Bruno and Greta, 850 mm high',
+    lockerLabel: 'SPIND modules side by side: Otto, Lotte, Bruno and Greta, 850 mm high',
     fitTitle: 'Drawer size example',
     fit: [
       // Two reference devices: the largest common phone and laptop sizes.
@@ -283,12 +283,12 @@ const en = {
     fitHint: 'Hover a drawer to see what fits in it',
   },
 
-  /** "Today vs Spind" comparison (Compare.astro, Workflows page). */
+  /** "Today vs SPIND" comparison (Compare.astro, Workflows page). */
   workflows: {
-    compareTitle: 'What changes with Spind',
+    compareTitle: 'What changes with SPIND',
     today: 'Today',
     withLead: 'With',
-    withBrand: 'Spind',
+    withBrand: 'SPIND',
     compare: [
       ['Write a ticket', 'Request in the app, or tap your badge at the locker'],
       ['Wait for an appointment', 'Pick up any time, 24/7'],
@@ -361,7 +361,7 @@ const en = {
     label: 'Platform',
     title: 'Every locker, request and device in one application',
     intro: 'IT creates requests, follows every handover and sees the stock of every locker, all in one application.',
-    meta: 'Our application for every Spind locker: live status, capacity, requests, code expiry, activity log, maps, roles and enterprise security.',
+    meta: 'Our application for every SPIND locker: live status, capacity, requests, code expiry, activity log, maps, roles and enterprise security.',
     primary: 'Book a demo',
     secondary: 'Calculate your business case',
     featuresTitle: 'What IT sees in our application',
@@ -395,8 +395,8 @@ const en = {
   /** Security page (/security): copy-only hero, the security band, questions, next step. Linked from the Product menu. */
   securityPage: {
     label: 'Security',
-    visualLabel: 'A security shield in the Spind colours',
-    meta: 'Spind security: ISO 27001 certified information security management, a full audit trail, roles and permissions, tenant separation and data in the EU.',
+    visualLabel: 'A security shield in the SPIND colours',
+    meta: 'SPIND security: ISO 27001 certified information security management, a full audit trail, roles and permissions, tenant separation and data in the EU.',
     title: 'Every handover secured, logged and in the EU',
     intro: 'ISO 27001 certified, every handover logged, and each role and company sees only what is theirs.',
     primary: 'Book a call',
@@ -427,13 +427,13 @@ const en = {
   /** The locker itself, technically: modules, what is on board, what the site needs. Modular: start with one module and grow. */
   lockerPage: {
     label: 'Locker',
-    title: 'Build your own Spind, just the way you like it',
+    title: 'Build your own SPIND, just the way you like it',
     intro: 'Start with one module and add more as you grow, all 850 mm high, for phones, laptops and accessories.',
-    meta: 'The modular Spind locker: start with one module and grow. Otto holds the screen, Lotte has 24 small drawers, Bruno 8 wide drawers and Greta both, all 850 mm high.',
+    meta: 'The modular SPIND locker: start with one module and grow. Otto holds the screen, Lotte has 24 small drawers, Bruno 8 wide drawers and Greta both, all 850 mm high.',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
-    visualLabel: 'Spind locker with the Otto screen module and Lotte drawer module',
-    hardwareTitle: 'What every Spind has on board',
+    visualLabel: 'SPIND locker with the Otto screen module and Lotte drawer module',
+    hardwareTitle: 'What every SPIND has on board',
     /** Shown in place of a photo until public/images/locker/<key>.jpg exists. */
     photoPlaceholder: 'Photo to come',
     hardware: [
@@ -445,7 +445,7 @@ const en = {
     site: [
       { key: 'space', label: 'Space', title: 'A spot people pass every day', text: 'Room for the modules you choose, all 850 mm high.' },
       { key: 'connection', label: 'Connection', title: 'Power and network', text: 'We check both with you at the chosen spot before the delivery date.' },
-      { key: 'installation', label: 'Installation', title: 'Installed for you', text: 'Our field partner installs Spind and runs the first handovers with you.' },
+      { key: 'installation', label: 'Installation', title: 'Installed for you', text: 'Our field partner installs SPIND and runs the first handovers with you.' },
       { key: 'maintenance', label: 'Service', title: 'Maintained for you', text: 'Our field partner maintains the lockers, and fills them unless your own IT does.' },
     ],
     faqTitle: 'Questions about the locker',
@@ -453,8 +453,8 @@ const en = {
     faq: [
       { q: 'Which devices fit in the drawers?', a: 'Smartphones, tablets, laptops and accessories such as headsets or scanners: small drawers open 175 × 90 mm, wide drawers 500 × 90 mm, enough for a 16″ laptop.' },
       { q: 'Can the locker hold larger items such as monitors?', a: 'Tell us what you hand out, and we check with you which setup fits larger items such as monitors.' },
-      { q: 'How many drawers does a module have?', a: 'Lotte has 24 small drawers, Bruno 8 wide ones and Greta a mix of both, and every Spind starts with Otto, the module with the touch screen.' },
-      { q: 'Can we add modules later?', a: 'Yes, every Spind starts with Otto, and you add Lotte, Bruno or Greta whenever you need more drawers.' },
+      { q: 'How many drawers does a module have?', a: 'Lotte has 24 small drawers, Bruno 8 wide ones and Greta a mix of both, and every SPIND starts with Otto, the module with the touch screen.' },
+      { q: 'Can we add modules later?', a: 'Yes, every SPIND starts with Otto, and you add Lotte, Bruno or Greta whenever you need more drawers.' },
       { q: 'Can we fill and empty the locker ourselves?', a: 'Yes, your own IT team can fill and empty it for a lower price, or our field partner does it for you.' },
       { q: 'What does the locker need on site?', a: 'A spot employees pass every day, with power and network, which we check with you before delivery.' },
     ],
@@ -470,7 +470,7 @@ const en = {
     label: 'Workflows',
     title: 'Five actions run every handover',
     intro: 'Employees pick up, return and swap, IT and partners fill and empty, and every action leaves a record.',
-    meta: 'How Spind handovers work: requests from the app, chat apps, the locker or IT, badge, QR or PIN access, five actions and a full record, for every use case.',
+    meta: 'How SPIND handovers work: requests from the app, chat apps, the locker or IT, badge, QR or PIN access, five actions and a full record, for every use case.',
     primary: 'Book a call',
     secondary: 'Calculate your business case',
     anatomyTitle: 'Every handover runs through the same four steps',
@@ -554,7 +554,7 @@ const en = {
     // TODO (Pera): the chat logos rotate Teams, Slack, Stackfield and WhatsApp (his ask); confirm all four are offered before launch.
     faq: [
       { q: 'Where can employees start a request?', a: 'In the app, in the chat app they already use, or with their badge at the locker, while IT starts requests in our application.' },
-      { q: 'Do employees need the app?', a: 'No, they can simply tap their badge at the locker, and Spind opens the drawer meant for them.' },
+      { q: 'Do employees need the app?', a: 'No, they can simply tap their badge at the locker, and SPIND opens the drawer meant for them.' },
       { q: 'How long does a pickup code stay valid?', a: 'As long as IT sets for each request, and a code that runs out shows as expired in our application.' },
       { q: 'Can someone else pick up or return a device?', a: 'Yes, IT can send the code to a manager or colleague, and the log shows who opened which drawer.' },
       { q: 'Can employees use the locker at night and on weekends?', a: 'Yes, pickup, return and swap work 24/7, while filling and emptying run on a fixed schedule so nothing runs out.' },
@@ -575,9 +575,9 @@ const en = {
    * TODO (Pera): confirm every "request" entry, the partner levels and the service partner types before launch.
    */
   integrationsPage: {
-    meta: 'How Spind connects to your systems, from MDM and ITSM to identity and HR, and works with the partners who handle your devices.',
+    meta: 'How SPIND connects to your systems, from MDM and ITSM to identity and HR, and works with the partners who handle your devices.',
     label: 'Integrations',
-    title: 'Spind works with your systems and your partners',
+    title: 'SPIND works with your systems and your partners',
     intro: 'Your software shares data with our application, and every partner who handles your devices gets their own access to the lockers.',
     primary: 'Talk to our integration team',
     secondary: 'Calculate your business case',
@@ -613,7 +613,7 @@ const en = {
     mapRun: 'Requests, roles and log',
     mapHub: 'Our application',
     mapHubText: 'Asset records, requests, roles and the full audit trail',
-    mapRight: 'Spind lockers',
+    mapRight: 'SPIND lockers',
     mapRightText: 'Employees open drawers with a badge, QR code or PIN.',
     sites: ['Headquarters', 'Branch offices', 'Warehouses'],
     /** Systems are shown by rollout stage (stages below): what works from day one, then what follows. */
@@ -645,14 +645,14 @@ const en = {
      * "photo" describes the shot for the placeholder; drop the real photo in public/images/partners/<key>.jpg.
      */
     services: [
-      { key: 'service', title: 'Spind field service', short: 'Our field service', examples: 'Our partner network', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.', photo: 'Our technician loading new laptops into Spind drawers' },
+      { key: 'service', title: 'SPIND field service', short: 'Our field service', examples: 'Our partner network', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.', photo: 'Our technician loading new laptops into SPIND drawers' },
       { key: 'partner', title: 'Your service partner', short: 'Your service partner', examples: 'e.g. your IT field service company', text: 'Keeps working for you, now at the locker with its own role, so your contracts stay as they are.', photo: 'A service partner technician opening a drawer with a badge' },
       { key: 'logistics', title: 'Logistics and couriers', short: 'Couriers', examples: 'e.g. your parcel or courier service', text: 'Deliver devices straight into a drawer and pick up returns, without a stop at reception.', photo: 'A courier bringing a trolley of boxed devices to the locker' },
       { key: 'supplier', title: 'Suppliers and staging', short: 'Suppliers', examples: 'e.g. your device supplier or leasing partner', text: 'Load staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.', photo: 'A supplier loading staged laptops from a trolley into a drawer' },
       { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling partner', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.', photo: 'A technician taking a faulty laptop out of a drawer and into a crate' },
       { key: 'filling', title: 'Your own IT and site staff', short: 'Your IT', examples: 'Filling model', text: 'Fill and empty the lockers yourselves for a lower price, with the same requests and log.', photo: 'An IT colleague filling the locker with a tablet in hand' },
     ],
-    levelsTitle: 'Every partner can work with Spind',
+    levelsTitle: 'Every partner can work with SPIND',
     levels: [
       { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, the partner opens exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
       { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.',  },
@@ -661,7 +661,7 @@ const en = {
     partnerTitle: 'We are looking for partners worldwide',
     partnerTypes: [
       { title: 'Field service partner', text: 'Fills, empties and maintains the lockers on site.' },
-      { title: 'Reseller', text: 'Offers Spind to its own clients and supports them locally.' },
+      { title: 'Reseller', text: 'Offers SPIND to its own clients and supports them locally.' },
       { title: 'Service partner', text: 'Handles IT services for our clients\u2019 devices on site.' },
       { title: 'Staging partner', text: 'Prepares devices so they arrive ready to use.' },
       { title: 'Erase partner', text: 'Wipes returned devices with certified data erasure.' },
@@ -671,15 +671,15 @@ const en = {
     partnerCta: 'Apply as a partner',
     faqTitle: 'Integration questions',
     faq: [
-      { q: 'Do we need to replace any of our systems?', a: 'No, your MDM, service desk and identity provider stay where they are and Spind connects to them.' },
-      { q: 'Can a service partner without software work with Spind?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
+      { q: 'Do we need to replace any of our systems?', a: 'No, your MDM, service desk and identity provider stay where they are and SPIND connects to them.' },
+      { q: 'Can a service partner without software work with SPIND?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
       { q: 'Do we have to switch to your field service?', a: 'No, keep your own partner, use ours, or fill the lockers with your own IT team for a lower price.' },
       { q: 'Who builds the integration?', a: 'We do, together with your IT team: the basics in week 2 of the rollout, identity, HR and ITSM in a second stage.' },
       { q: 'Can you connect a system that is not on the list?', a: 'Most likely yes, through our REST API or webhooks, and we check it in the first workshop.' },
       { q: 'Can one integration serve all our sites?', a: 'Yes, the connection runs through our application, so every new locker and site uses it from day one.' },
     ],
     ctaTitle: 'Map your partner systems with us',
-    ctaText: 'Bring your system list and your partners to a short call, and we show you where Spind plugs in.',
+    ctaText: 'Bring your system list and your partners to a short call, and we show you where SPIND plugs in.',
     cta: 'Book a call',
   },
 
@@ -689,7 +689,7 @@ const en = {
     lifecycleTitle: 'Supports the full device lifecycle',
     lifecycle: [
       { title: 'Pool', text: 'New devices in stock' },
-      { title: 'Spind', text: 'Loaded by our field partner' },
+      { title: 'SPIND', text: 'Loaded by our field partner' },
       { title: 'Employee', text: 'Picked up with badge, QR or PIN' },
       { title: 'Return', text: 'Faulty device returned' },
       { title: 'Refurbish', text: 'Wiped, back to the pool' },
@@ -707,20 +707,20 @@ const en = {
   },
 
   businessCase: {
-    title: 'See how much time and money Spind saves',
+    title: 'See how much time and money SPIND saves',
     intro: 'Enter your sites, handovers and IT hourly cost, and see your monthly savings based on your own figures.',
     inputsTitle: 'Your numbers',
     inputs: {
-      lockers: { label: 'Lockers', hint: 'One Spind per site', min: 1, max: 50, step: 1, value: 1 },
+      lockers: { label: 'Lockers', hint: 'One SPIND per site', min: 1, max: 50, step: 1, value: 1 },
       handovers: { label: 'Handovers per locker per month', hint: 'Pickups, returns and swaps', min: 5, max: 300, step: 5, value: 40 },
       minutesToday: { label: 'IT minutes per handover today', hint: 'Booking, waiting, walking and paperwork', min: 5, max: 120, step: 5, value: 30 },
       hourlyCost: { label: 'IT staff cost per hour (€)', hint: 'Starting hourly rate of an IT professional', min: 20, max: 150, step: 5, value: 45 },
     },
-    /** IT minutes per handover with Spind (approving and following the request). Fixed, not a slider. */
+    /** IT minutes per handover with SPIND (approving and following the request). Fixed, not a slider. */
     minutesSpind: 10,
     resultTitle: 'Per month',
     today: 'IT cost today',
-    withSpind: 'IT cost with Spind',
+    withSpind: 'IT cost with SPIND',
     withSpindHint: '10 IT minutes per handover',
     handovers: 'Handovers per month',
     difference: 'Saved every month',
@@ -748,15 +748,15 @@ const en = {
     /** Who pays for the problem (pain cards). */
     who: { employee: 'Employee', it: 'IT team', company: 'Company' } as Record<string, string>,
     /** Who does a step (How it works). */
-    roles: { employee: 'Employee', it: 'IT', spind: 'Spind', partner: 'Partner' } as Record<string, string>,
+    roles: { employee: 'Employee', it: 'IT', spind: 'SPIND', partner: 'Partner' } as Record<string, string>,
     flowTitle: 'Our framework',
     logHead: 'Activity log',
     logFieldsLabel: 'Recorded every time',
     logFields: ['Person', 'Device and serial number', 'Locker and drawer', 'Date and time'],
-    benefitsTitle: 'What changes with Spind',
-    /** "What changes": the two sides of every row, today (red cross) and with Spind (green check). */
+    benefitsTitle: 'What changes with SPIND',
+    /** "What changes": the two sides of every row, today (red cross) and with SPIND (green check). */
     benefitsToday: 'Today',
-    benefitsSpind: 'With Spind',
+    benefitsSpind: 'With SPIND',
     connectsTitle: 'What it connects to',
     connectsLink: 'See all integrations',
     faqTitle: 'Questions about this use case',
@@ -767,7 +767,7 @@ const en = {
       title: 'Plan this use case with Pera',
       text: 'In a short call we map your sites, devices and partners, and show how it runs at your lockers.',
     },
-    visualLabel: 'with a Spind locker',
+    visualLabel: 'with a SPIND locker',
     items: [
       {
         slug: 'faulty-device-swap',
@@ -778,7 +778,7 @@ const en = {
           who: 'Every employee whose device fails',
           devices: 'Laptops, phones, headsets and scanners',
           start: 'A request in the app or a badge tap',
-          where: 'Every site with a Spind, 24/7',
+          where: 'Every site with a SPIND, 24/7',
         },
         situation: {
           title: 'One broken laptop, two lost days',
@@ -792,7 +792,7 @@ const en = {
         steps: [
           { role: 'employee', title: 'Report', text: 'The employee reports the fault in the app, or walks straight up to the locker.' },
           { role: 'employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN.' },
-          { role: 'spind', title: 'Swap', text: 'Spind opens the right drawer: they take the replacement and leave the broken device.' },
+          { role: 'spind', title: 'Swap', text: 'SPIND opens the right drawer: they take the replacement and leave the broken device.' },
           { role: 'partner', title: 'Collect', text: 'Our field service partner collects the faulty device and puts in a new replacement.' },
         ],
         log: {
@@ -840,7 +840,7 @@ const en = {
           who: 'Projects, trips, trainings and repairs',
           devices: 'Laptops, phones, tablets and headsets',
           start: 'A loan request with an end date',
-          where: 'Every site with a Spind, 24/7',
+          where: 'Every site with a SPIND, 24/7',
         },
         situation: {
           title: 'Loan devices disappear into spreadsheets',
@@ -1085,7 +1085,7 @@ const en = {
           who: 'Leavers, contractors and internal moves',
           devices: 'Laptops, phones, tablets and accessories',
           start: 'A return request from IT',
-          where: 'Any site with a Spind, also after hours',
+          where: 'Any site with a SPIND, also after hours',
         },
         situation: {
           title: 'Leavers take their time, and sometimes the laptop',
@@ -1141,11 +1141,11 @@ const en = {
         slug: 'multi-site',
         title: 'Multi-site IT',
         heroTitle: 'The same IT service at every site',
-        intro: 'A Spind at each site gives every employee the same service, and our partner network looks after every locker.',
+        intro: 'A SPIND at each site gives every employee the same service, and our partner network looks after every locker.',
         facts: {
           who: 'Branches, plants, warehouses and campuses',
           devices: 'Every device your sites hand out',
-          start: 'One Spind at each site that needs one',
+          start: 'One SPIND at each site that needs one',
           where: 'All sites in one view',
         },
         situation: {
@@ -1158,7 +1158,7 @@ const en = {
           ],
         },
         steps: [
-          { role: 'spind', title: 'Place', text: 'A Spind is installed at each site that needs one.' },
+          { role: 'spind', title: 'Place', text: 'A SPIND is installed at each site that needs one.' },
           { role: 'it', title: 'Connect', text: 'Every locker appears on the map in our application.' },
           { role: 'partner', title: 'Service', text: 'Our field partner fills, collects and maintains the lockers.' },
           { role: 'it', title: 'Oversee', text: 'IT sees live status and capacity for every site in one place.' },
@@ -1195,7 +1195,7 @@ const en = {
         ],
         cta: {
           title: 'Map your sites with us',
-          text: 'Bring your list of sites, and we show you where a Spind pays off first.',
+          text: 'Bring your list of sites, and we show you where a SPIND pays off first.',
         },
       },
     ],
@@ -1203,7 +1203,7 @@ const en = {
 
   customers: {
     title: 'Customer stories',
-    heroTitle: 'How enterprise IT teams run handovers with Spind',
+    heroTitle: 'How enterprise IT teams run handovers with SPIND',
     intro: 'Four typical setups, from one office lobby to a shared campus, described by industry and size.',
     exampleBadge: 'Example',
     exampleNote: 'Anonymized sample cases of typical setups, with real figures and quotes only after written customer approval.',
@@ -1236,10 +1236,10 @@ const en = {
     takeaways: 'In short',
     setupLabel: 'Setup at a glance',
     before: 'Before',
-    after: 'With Spind',
+    after: 'With SPIND',
     more: 'More stories',
     ctaTitle: 'Write the next story with us',
-    ctaText: 'Start with one Spind at one site and see the results within weeks.',
+    ctaText: 'Start with one SPIND at one site and see the results within weeks.',
     ctaButton: 'Plan a pilot',
     back: 'All customer stories',
   },
@@ -1307,14 +1307,14 @@ const en = {
           ],
         },
         solution: {
-          title: 'A Spind at every depot',
+          title: 'A SPIND at every depot',
           text: [
-            'Every depot now has a Spind locker next to the dispatch office, on the way from the staff entrance to the loading bays. Each locker holds spare scanners and handhelds in small drawers, charged and ready to use.',
-            'When a scanner fails, the driver taps their company badge at the locker. Spind opens a drawer with a ready replacement, the driver takes it and puts the broken device into the next drawer. The swap is recorded with the person, both serial numbers and the time.',
+            'Every depot now has a SPIND locker next to the dispatch office, on the way from the staff entrance to the loading bays. Each locker holds spare scanners and handhelds in small drawers, charged and ready to use.',
+            'When a scanner fails, the driver taps their company badge at the locker. SPIND opens a drawer with a ready replacement, the driver takes it and puts the broken device into the next drawer. The swap is recorded with the person, both serial numbers and the time.',
             'The light on the drawer shows our field service partner which drawers need attention. On a fixed round, the partner collects the broken devices for repair and fills the drawers again, so a replacement is always waiting.',
           ],
           setup: [
-            { label: 'Lockers', value: 'One Spind per depot, 12 in total' },
+            { label: 'Lockers', value: 'One SPIND per depot, 12 in total' },
             { label: 'Modules', value: 'Otto with the screen, Lotte with 24 small drawers' },
             { label: 'Access', value: 'Company badge, QR code as a backup' },
             { label: 'Fills and empties', value: 'Our field service partner, on a fixed round' },
@@ -1337,8 +1337,8 @@ const en = {
           text: 'The company started with a pilot at two depots and took the other ten live once the process ran.',
           phases: [
             { when: 'Week 1', title: 'Plan', text: 'In one workshop, IT, dispatch and our team mapped the depots, the devices and the right spot for each locker.' },
-            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to the badge system, the MDM and the asset records, so every swap updates who has which device.' },
-            { when: 'Weeks 3–6', title: 'Pilot', text: 'Two depots ran with Spind, and dispatchers showed the swap to every shift at the morning briefing.' },
+            { when: 'Week 2', title: 'Connect', text: 'SPIND was linked to the badge system, the MDM and the asset records, so every swap updates who has which device.' },
+            { when: 'Weeks 3–6', title: 'Pilot', text: 'Two depots ran with SPIND, and dispatchers showed the swap to every shift at the morning briefing.' },
             { when: 'Weeks 7–8', title: 'Roll out', text: 'Our field partner installed the other lockers, and every depot started with the same setup.' },
           ],
         },
@@ -1360,7 +1360,7 @@ const en = {
         voice: { text: 'I tap my badge, take the new scanner and I’m on the road, nobody has to call anyone.', role: 'Driver, logistics company' },
         next: {
           title: 'Day one and the busy season',
-          text: 'The company now plans to hand out scanners to new drivers through Spind on their first day, and to use spare drawers for loan devices during the busy weeks before Christmas.',
+          text: 'The company now plans to hand out scanners to new drivers through SPIND on their first day, and to use spare drawers for loan devices during the busy weeks before Christmas.',
         },
       },
       {
@@ -1383,7 +1383,7 @@ const en = {
         ],
         lede: 'Nurses and doctors on every ward get a working tablet at three in the morning as fast as at noon.',
         takeaways: [
-          'Spind lockers on the wards and in the outpatient area, opened with the staff ID badge.',
+          'SPIND lockers on the wards and in the outpatient area, opened with the staff ID badge.',
           'Night staff swap a faulty tablet or scanner themselves, without waiting for the day shift.',
           'Every access is logged, so it is always clear who had which device and when.',
         ],
@@ -1420,7 +1420,7 @@ const en = {
         solution: {
           title: 'Lockers on the wards, filled by day',
           text: [
-            'Spind lockers stand on the wards and in the outpatient area, close to the nursing stations. Staff open them with their staff ID badge, so Spind knows who they are and which drawers they may open.',
+            'SPIND lockers stand on the wards and in the outpatient area, close to the nursing stations. Staff open them with their staff ID badge, so SPIND knows who they are and which drawers they may open.',
             'At night, a nurse whose tablet fails takes a ready replacement from the locker and puts the faulty one into a drawer. In the morning, hospital IT sees the swap in our application, collects the faulty device and fills the drawer during the day shift at a fixed time, so nothing runs out at night.',
             'Temporary devices for extra beds, training or visiting staff come from the same lockers. IT sets the end date, the borrower gets a reminder before it, and the device goes back into a drawer.',
           ],
@@ -1448,7 +1448,7 @@ const en = {
           text: 'The hospital network started on one ward with many night shifts and added the other wards and the outpatient area step by step.',
           phases: [
             { when: 'Week 1', title: 'Plan', text: 'IT, nursing management and data protection agreed where the lockers stand and who may open which drawers.' },
-            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to the staff ID badges, the MDM and the asset records.' },
+            { when: 'Week 2', title: 'Connect', text: 'SPIND was linked to the staff ID badges, the MDM and the asset records.' },
             { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the lockers, IT set up the drawers and ward leads showed the swap to every shift.' },
             { when: 'Weeks 7–8', title: 'Go live', text: 'The first ward went live, and the next wards followed once the night shifts were used to it.' },
           ],
@@ -1471,7 +1471,7 @@ const en = {
         voice: { text: 'I don’t have to wake anyone or wait for the morning, I take a new tablet and I’m back on the ward.', role: 'Nurse, night shift' },
         next: {
           title: 'Devices for new staff',
-          text: 'The hospital network now plans to hand out devices to new staff through Spind on their first day, so starting work no longer depends on IT office hours.',
+          text: 'The hospital network now plans to hand out devices to new staff through SPIND on their first day, so starting work no longer depends on IT office hours.',
         },
       },
       {
@@ -1494,7 +1494,7 @@ const en = {
         ],
         lede: 'A locker in the lobby took the small handovers, from mice to headsets, off the IT team’s desk.',
         takeaways: [
-          'One Spind in the lobby of the head office serves all 600 employees.',
+          'One SPIND in the lobby of the head office serves all 600 employees.',
           'Employees request a replacement in the company chat and open the drawer with their badge or a QR code.',
           'The IT team spends its time on projects instead of handing out headsets.',
         ],
@@ -1530,12 +1530,12 @@ const en = {
         solution: {
           title: 'One locker in the lobby',
           text: [
-            'A Spind locker stands in the lobby of the head office, next to the reception and the lifts, where every employee passes on the way in. It has small drawers for accessories and wide drawers for laptops and docking stations.',
+            'A SPIND locker stands in the lobby of the head office, next to the reception and the lifts, where every employee passes on the way in. It has small drawers for accessories and wide drawers for laptops and docking stations.',
             'An employee who needs a replacement asks for it in the company chat and gets a pickup code in the same chat. At the locker, they open the drawer with their company badge or the QR code, take the replacement and put the faulty device back in.',
             'The light on the drawer shows IT which device needs swapping. The IT team keeps spare accessories ready in the drawers, so most swaps need nothing more than a badge tap.',
           ],
           setup: [
-            { label: 'Lockers', value: 'One Spind in the lobby of the head office' },
+            { label: 'Lockers', value: 'One SPIND in the lobby of the head office' },
             { label: 'Modules', value: 'Otto with the screen, Greta with small and wide drawers' },
             { label: 'Access', value: 'Company badge or QR code' },
             { label: 'Fills and empties', value: 'The company’s own IT team' },
@@ -1559,7 +1559,7 @@ const en = {
           text: 'With one locker at one site, the company went from the first workshop to the first handover in eight weeks.',
           phases: [
             { when: 'Week 1', title: 'Plan', text: 'The IT team listed the devices and accessories that change hands most often and chose the spot in the lobby.' },
-            { when: 'Week 2', title: 'Connect', text: 'Spind was linked to the company chat, the company badges, the MDM and the asset records.' },
+            { when: 'Week 2', title: 'Connect', text: 'SPIND was linked to the company chat, the company badges, the MDM and the asset records.' },
             { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker, and IT decided which drawers hold spare accessories and which stay free for requests.' },
             { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed the locker, and a short post in the company chat showed every employee how it works.' },
           ],
@@ -1605,7 +1605,7 @@ const en = {
         ],
         lede: 'Ten companies share one lobby and one IT service, and no company ever sees another company’s devices.',
         takeaways: [
-          'One Spind system in the shared lobby serves ten tenant companies.',
+          'One SPIND system in the shared lobby serves ten tenant companies.',
           'Each company sees only its own drawers, employees and devices, and is billed on its own.',
           'Employees open their drawers with their own company badge or a QR code, around the clock.',
         ],
@@ -1639,14 +1639,14 @@ const en = {
           ],
         },
         solution: {
-          title: 'One Spind, ten tenants',
+          title: 'One SPIND, ten tenants',
           text: [
-            'One Spind system stands in the campus lobby with tenant-separated access. Each company gets its own drawers and its own space in our application, with its own roles and rules, and its IT team sees only its own employees, devices and log.',
-            'Employees check in with their own company badge or a QR code, and Spind opens only the drawers their company has assigned to them. New employees collect their laptop on the first day, others swap a faulty device or return their equipment when they leave.',
+            'One SPIND system stands in the campus lobby with tenant-separated access. Each company gets its own drawers and its own space in our application, with its own roles and rules, and its IT team sees only its own employees, devices and log.',
+            'Employees check in with their own company badge or a QR code, and SPIND opens only the drawers their company has assigned to them. New employees collect their laptop on the first day, others swap a faulty device or return their equipment when they leave.',
             'The campus operator provides the infrastructure and fills the lockers on a fixed schedule with the devices the tenants’ IT teams and suppliers deliver. Billing runs per tenant, so every company pays for what it uses.',
           ],
           setup: [
-            { label: 'Lockers', value: 'One Spind system in the shared lobby' },
+            { label: 'Lockers', value: 'One SPIND system in the shared lobby' },
             { label: 'Modules', value: 'Otto with the screen, Lotte, Bruno and Greta' },
             { label: 'Access', value: 'Each company’s own badge or a QR code' },
             { label: 'Fills and empties', value: 'The campus operator, on a fixed schedule' },
@@ -1669,9 +1669,9 @@ const en = {
           text: 'The operator started with the three tenants that asked first and opened the system to every company on the campus after that.',
           phases: [
             { when: 'Week 1', title: 'Plan', text: 'The operator and the first tenants agreed on roles, drawer sizes, filling times and billing.' },
-            { when: 'Week 2', title: 'Connect', text: 'Spind was set up with one space per tenant and linked to each company’s badges.' },
+            { when: 'Week 2', title: 'Connect', text: 'SPIND was set up with one space per tenant and linked to each company’s badges.' },
             { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker system, and each tenant’s IT team set its own rules and drawers.' },
-            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed Spind in the lobby, and the first tenants handed over devices through it.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed SPIND in the lobby, and the first tenants handed over devices through it.' },
           ],
         },
         results: {
@@ -1710,7 +1710,7 @@ const en = {
 
   pricing: {
     title: 'Pricing that fits your setup',
-    text: 'Every Spind is priced for your sites, devices and use cases, and filling the lockers yourself lowers the price.',
+    text: 'Every SPIND is priced for your sites, devices and use cases, and filling the lockers yourself lowers the price.',
     cta: 'Book a call',
   },
 
@@ -1721,19 +1721,19 @@ const en = {
     intro: '',
     phases: [
       { label: 'Week 1', from: 1, to: 1, title: 'Plan', text: 'We map your sites, devices and handover flows in one workshop.' },
-      { label: 'Week 2', from: 2, to: 2, title: 'Connect', text: 'We link Spind to your sign-in, your MDM and your asset records.' },
+      { label: 'Week 2', from: 2, to: 2, title: 'Connect', text: 'We link SPIND to your sign-in, your MDM and your asset records.' },
       { label: 'Weeks 3–6', from: 3, to: 6, title: 'Prepare', text: 'We build your locker, set up the drawers and train your team.' },
-      { label: 'Weeks 7–8', from: 7, to: 8, title: 'Go live', text: 'Our field partner installs Spind and runs the first handovers with you.' },
+      { label: 'Weeks 7–8', from: 7, to: 8, title: 'Go live', text: 'Our field partner installs SPIND and runs the first handovers with you.' },
     ],
   },
 
   video: {
-    title: 'See Spind in action',
+    title: 'See SPIND in action',
     intro: '',
     /** Paste the video file URL (mp4) and a poster image here once the film is ready. Empty shows the placeholder. */
     src: '',
     poster: '/images/video-poster.jpg',
-    play: 'Play the Spind video',
+    play: 'Play the SPIND video',
     close: 'Close video',
     placeholder: '',
   },
@@ -1741,20 +1741,20 @@ const en = {
   faq: {
     title: 'FAQ',
     items: [
-      { q: 'What is Spind?', a: 'A smart locker for company IT: employees pick up, return and swap devices around the clock, at every site, while IT sees every handover.' },
-      { q: 'Is Spind a device shop or a vending machine?', a: 'No, you buy your own devices and Spind hands them over to your people.' },
-      { q: 'Which companies is Spind made for?', a: 'Companies where devices change hands often: many sites, shift work, hybrid teams or a campus shared by several companies.' },
-      { q: 'Which handovers can Spind take over?', a: 'Faulty device swaps, loan devices, lost devices, rollouts, onboarding, offboarding returns and IT service at sites without IT staff.' },
-      { q: 'Does Spind replace our IT service desk?', a: 'No, IT still decides who gets which device, and Spind takes over the handover itself, so IT only approves and follows the request.' },
-      { q: 'How much IT time does Spind save?', a: 'That depends on how many handovers you run, and our business case calculator works it out from your own numbers in a minute.' },
+      { q: 'What is SPIND?', a: 'A smart locker for company IT: employees pick up, return and swap devices around the clock, at every site, while IT sees every handover.' },
+      { q: 'Is SPIND a device shop or a vending machine?', a: 'No, you buy your own devices and SPIND hands them over to your people.' },
+      { q: 'Which companies is SPIND made for?', a: 'Companies where devices change hands often: many sites, shift work, hybrid teams or a campus shared by several companies.' },
+      { q: 'Which handovers can SPIND take over?', a: 'Faulty device swaps, loan devices, lost devices, rollouts, onboarding, offboarding returns and IT service at sites without IT staff.' },
+      { q: 'Does SPIND replace our IT service desk?', a: 'No, IT still decides who gets which device, and SPIND takes over the handover itself, so IT only approves and follows the request.' },
+      { q: 'How much IT time does SPIND save?', a: 'That depends on how many handovers you run, and our business case calculator works it out from your own numbers in a minute.' },
       { q: 'What does it cost?', a: 'Pricing depends on your sites, devices and use cases, so we put together your offer after a short call.' },
       { q: 'How long until we are live?', a: 'About 8 weeks from the first workshop to the first handovers, and you can start with one module at one site.' },
     ],
   },
 
   contact: {
-    title: 'Plan your first Spind site in one call',
-    intro: 'Show us your sites and devices, and in 30 minutes we show you how Spind fits and what a pilot needs.',
+    title: 'Plan your first SPIND site in one call',
+    intro: 'Show us your sites and devices, and in 30 minutes we show you how SPIND fits and what a pilot needs.',
     form: {
       name: 'Full name',
       company: 'Company',
@@ -1783,15 +1783,15 @@ const en = {
         sites: 'Please enter a whole number of 1 or more.',
         summary: 'Please check the highlighted fields.',
       },
-      subject: 'Spind call request',
+      subject: 'SPIND call request',
     },
   },
 
   /** Partner application page (/partners), from Pera's request of 2026-11-27: partners worldwide apply to work with us. */
   partnerPage: {
     label: 'Partner programme',
-    meta: 'Become a Spind partner: field service, reseller, service, staging, erase and logistics partners worldwide, for device as a service at every client site.',
-    title: 'Become a Spind partner, wherever you work',
+    meta: 'Become a SPIND partner: field service, reseller, service, staging, erase and logistics partners worldwide, for device as a service at every client site.',
+    title: 'Become a SPIND partner, wherever you work',
     intro: 'Our clients run sites in many countries, and with partners like you we hand over, prepare, wipe and move their devices at every one of them.',
     typesTitle: 'Who we are looking for',
     nextTitle: 'What happens next',
@@ -1827,18 +1827,18 @@ const en = {
         types: 'Please choose at least one.',
         summary: 'Please check the highlighted fields.',
       },
-      subject: 'Spind partner application',
+      subject: 'SPIND partner application',
     },
   },
 
   footer: {
-    callTitle: 'Plan your Spind with us',
+    callTitle: 'Plan your SPIND with us',
     callText: 'A 30-minute call: your sites, your use cases and what a pilot would look like.',
     callCta: 'Book a call',
-    byline: 'Spind',
+    byline: 'SPIND',
     impressum: 'Impressum',
     privacy: 'Privacy',
-    rightsOwner: 'Spind',
+    rightsOwner: 'SPIND',
     rights: 'All rights reserved.',
     copyright: 'Copyright',
     legalNav: 'Legal',
@@ -1850,7 +1850,7 @@ const en = {
   legal: {
     impressum: {
       title: 'Impressum',
-      description: 'Legal notice for the Spind website.',
+      description: 'Legal notice for the SPIND website.',
       intro: [
         'Information pursuant to § 5 of the German Digital Services Act (DDG) and the Serbian Law on Electronic Commerce.',
       ],
@@ -1924,7 +1924,7 @@ const en = {
     },
     privacy: {
       title: 'Privacy',
-      description: 'Privacy policy for the Spind website.',
+      description: 'Privacy policy for the SPIND website.',
       intro: [
         'This privacy policy explains what personal data we process when you visit this website or contact us, why we do so and what rights you have. Personal data is any information that relates to an identified or identifiable person.',
         'We process personal data in accordance with the Serbian Law on Personal Data Protection (Zakon o zaštiti podataka o ličnosti, "ZZPL", Official Gazette of the Republic of Serbia No. 87/2018) and, where it applies to us, the EU General Data Protection Regulation (GDPR). Where this policy refers to an article of the GDPR, the corresponding provision of the ZZPL also applies.',

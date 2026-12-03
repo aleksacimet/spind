@@ -5,10 +5,10 @@ interface Props {
   /** Visual height in px. Width follows the aspect ratio (472 x 197). */
   height?: number;
   class?: string;
-  /** Accessible name. Pass "" when visible text next to it already says Spind. */
+  /** Accessible name. Pass "" when visible text next to it already says SPIND. */
   title?: string;
 }
-const { height = 40, class: className = '', title = 'Spind' } = Astro.props;
+const { height = 40, class: className = '', title = 'SPIND' } = Astro.props;
 const width = Math.round((height * LOGO_W) / LOGO_H);
 ---
 <svg

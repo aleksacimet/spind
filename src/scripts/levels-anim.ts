@@ -1,5 +1,5 @@
 /**
- * Integrations "Every partner can work with Spind": each level's illustration plays a short story in a loop
+ * Integrations "Every partner can work with SPIND": each level's illustration plays a short story in a loop
  * (see sections/IntgLevels.astro for the stories; engine, visibility rules and fallbacks in stories.ts).
  */
 import { type Story, fadeToFirst, playStories, replay, roll, setRoll } from './stories';

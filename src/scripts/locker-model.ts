@@ -1,5 +1,5 @@
 /**
- * A static Spind locker model for the 3D scenes in hero-device.ts (use case and product page heroes).
+ * A static SPIND locker model for the 3D scenes in hero-device.ts (use case and product page heroes).
  * Same build and look as the interactive hero locker (hero-locker.ts): clay cabinets on a recessed plinth, lighter
  * drawer fronts with soft grooves, fine light strips, Otto's black glass screen with the badge reader (blue ring) and
  * QR camera, a small grey logo. Dimensions are real metres (a module is 600 wide, 910 tall, 500 deep).

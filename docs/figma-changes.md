@@ -13,6 +13,50 @@ When a batch is built, move it from To build to Built and note the date.
 
 _Nothing waiting. Add new Figma changes here._
 
+## Built in code only, Figma still to update (2026-12-03, Pera's review)
+
+- **Name in capitals:** the product is written SPIND everywhere (English and German copy, page titles, metadata, the web app manifest).
+- **Logotype, not the logomark:** the logotype from the pitch deck (Spind Pitch Deck (Light), node 123:38: the open frame with SPIND) replaces the yellow S mark. Footer: white logotype 115×48 instead of the yellow S tile; the large faint background shape is now the logotype (1100px wide, Ink Muted at 10%, cut off at the bottom and the right side). Home integrations dark card: a yellow logotype (96×40) in the middle instead of the S tile, with the lines ending at its sides. Favicon and app icons keep the S mark, because the logotype does not read at 16px.
+- **Shorter Use cases menu labels** (header and footer): Offboarding, Multi-site, Faulty device, Rollout (DE: Offboarding, Mehrere Standorte, Defektes Gerät, Rollout). Pages and cards keep their full titles.
+
+## Built in code only, Figma still to update (2026-12-02, page review round)
+
+- **Header menus** open on click only (hover turns the trigger blue); a second click, a click outside, Escape or tabbing out closes them.
+- **Use cases menu**: People and sites column first, Device lifecycle second (footer follows).
+- **Home**: integrations dark card without the "Need another system?" note (button at the bottom); quote cards sign with the position only ("Head of IT"); new **Business case** section after the quotes: label strip, title, intro, the four sliders without hints, the saving and the button (no cost rows, no note).
+- **Business case page**: no 3D visual (label, title, intro, calculator); no Book a call in the header or the footer there.
+- **Locker**: hero title "Build your own Spind, just the way you like it"; How it works picture boxes 2:1 (two thirds of the old 4:3 height, photo cropped, not squeezed); What your site needs: 48px washed icon tiles (space, power, build, maintenance) instead of the overlines. Identify photo to regenerate (prompt 18 updated: box-shaped locker, not curved).
+- **Platform roles**: no Sees / Opens pair; the link is blue with an arrow to the top right, underlined on hover.
+- **Workflows**: no role overlines under the options; "With a badge tap"; unused cells in the actions table show a slash.
+- **Integrations**: map overlines only Systems, Services, Spind lockers (connection labels removed); systems by stage as one table (System, Examples, What it does, Status; a grey header row per stage); "Pilot" status gone site-wide, those systems are On request; partner levels title "Every partner can work with Spind"; partner type cards without numbers.
+- **Security**: 3D clay shield with a blue check in the hero; no grid line between the hero and the dark security band.
+- **Use cases**: Onboarding hero "…a working device…", Lost device hero "…stop business for days"; activity log "Recorded every time" and Workflows step lists 16px between items; What it connects to cards as tall as their content (equal padding).
+- **3D heroes**: Onboarding and Faulty device swap show a closed Otto (no drawer opens), devices in front; Offboarding headphones rebuilt as realistic over-ear headphones.
+
+## Built in code only, Figma still to update (2026-12-02, design polish)
+
+- **Card titles (Heading/H4) are 18/24 at every width.** The size was fluid and dropped to 11.6px between 960 and 1280px (and ~13px on small phones), below the 16px text under it. Affects every h3: use case cards, pain cards, framework steps, benefits, FAQ questions, module names.
+- **Footer**: below 1280px the call block (mark, "Plan your Spind with us", button) sits above the four link columns; from 1280px it stands beside them at 300px, link columns up to 200px each.
+- **FAQ**: heading column is up to 400px but never more than a third of the row, so the questions keep their width at 1024px.
+- **Business case page hero**: yellow overline BUSINESS CASE, title, then the intro line; 3D model smaller (320px, 400px from 1280px) and the gap to the calculator reduced so it starts on the first screen.
+- **Go live timeline (desktop)**: no week ruler; four equal columns, one per phase, each with a blue mono week label (WEEK 1, WEEK 2, WEEKS 3–6, WEEKS 7–8), the phase name and its text, always visible. Hover still thickens the phase's stretch of the track and turns the name blue.
+- **Locker, Drawer size example**: with nothing hovered, the small drawer is drawn (the tile was empty before); the hint stays under the drawing. Sizes never break across lines.
+- **Home integrations dark card**: the long sentence under "Every handover lands in your systems" is removed (copy `integrations.hubText` deleted).
+- **Customer stories**: the lede is one sentence per story (English and German).
+
+## Built in code only, Figma still to update (2026-12-02)
+
+### Copy polish, English and German
+
+Shorter, one-sentence intros and calls to action across the site (site.ts / site.de.ts). Headings changed:
+
+- Home Problem card **Talent waste → Expert time lost** ("Skilled IT staff spend hours handing out devices instead of doing real IT work"); Hybrid work card: "Employees and IT are rarely in the office at the same time".
+- Locker page modules heading **Built with respect to industry standards → Four modules, one locker that grows with you**.
+- Business case page and menu card: **See how much time and money Spind saves** (both used to differ).
+- Integrations FAQ questions are now one sentence each.
+
+Intros rewritten (one sentence, no second full stop): home hero, Platform, Security, Locker, Workflows, Integrations, all seven use case heroes, Business case, Partners. CTA band texts shortened on Platform, Security, Locker and Integrations. Pricing text, customer example note and the integrations "not listed" note tightened.
+
 ## Built in code only, Figma still to update (2026-12-01)
 
 ### Customer stories become long reads
@@ -749,4 +793,11 @@ Everything below was built. Website-only details:
   - **One stage colour behind screen mockups**: new token `--surface-neutral-stage` (Ice 100, #DAE1E9) used behind the Platform application view (was Ice 75, now a bit darker), the home How it works story (was Ice 200), the integration partners view (was Ice 200), the use case and customer story activity logs and the Locker feature rows (already Ice 100). The home problem cards keep their lighter stage.
 - 2026-12-01 · Built in code (EN and DE): card backgrounds a step darker, from two tokens used on every page. `--surface-neutral-stage` (halfway between Ice 100 and Ice 200, about #CED6E0; was Ice 100) behind screen mockups (Platform application view, How it works story, integration partners, activity logs), photo slots, Locker feature rows and use case renders (render gradient now Ice 100 in the middle to the stage colour). New `--surface-neutral-showcase` (Ice 100) behind the small card showcases: home problem cards (were Ice 50) and integration levels cards (were Ice 200, now the same as the problem cards). Figma still to update.
 - 2026-12-01 · Built in code: home problem "Many sites" map: roads are single 1px grey lines (Ice 300), no white road with a grey edge. Figma still to update.
+- 2026-12-02 · Figma Slides pitch deck (deck PIkiyb1oUNabfN3BELRcVI) restyled in the website design system, 17 → 20 slides.
+  - **System**: Ice canvas #EEF2F6 or dark Ice 1000 #161A21; hairline rails at x 120 / 1800 and hairlines at y 96 / 984 (Ice 400 at 30 %, white at 10 % on dark); overline strip on every slide (12px square, Signal blue on light, yellow on dark, Geist Mono SemiBold 20 caps 8 %); footer "Spind · Self-service device lockers for enterprise IT" and page number in Geist Mono 16. Titles Space Grotesk Bold 72/80 (−2 %), body Hanken Grotesk 28/40 Ice 600, labels Geist Mono SemiBold caps. Cards white, square corners, 1px Ice 400 30 % stroke; stages Ice 100; icons Material Symbols outlined in washed blue tiles; green check and red cross squares; yellow only on dark.
+  - **Content from the website**: cover uses the home hero ("Devices available 24/7, without bothering the IT desk", dark band behind the locker); problem title and four cards; typical handover times on the "do the maths" slide; modules named Otto, Lotte, Bruno, Greta; How it works steps Request, Identify, Open, Tracked; use cases with the six 3D renders (EOU rollout, Faulty device swap, Temporary devices, Onboarding, Offboarding return, Multi-site IT); Today vs Spind copy; Platform items; rollout "live in 8 weeks" with a week bar.
+  - **New slides**: 13 Integrations (three stages with status pills), 14 Security (dark, six items), 17 Business case (calculator defaults: 1 locker, 40 handovers, 30 → 10 min, €45/h → €600 saved per month, 13 h back).
+  - Kept from the old deck: locker drawings, BVG and Wiener Stadtwerke logos and names, €590 price, photos (hands, technician, orange locker), contact. Contact slide is dark with Pera's photo and a yellow "Book a call".
+- 2026-12-02 · Pitch deck anonymised like the site. Customers (16): BVG and Wiener Stadtwerke logos hidden (kept in the file, renamed "(hidden, anonymised)"), no names or cities; each card shows the employee figure large on the Ice 100 stage ("19,500+" / "17,000+ employees"), overline "Enterprise client", "Public transport operator" / "Municipal utility". Pricing (18): the €590 figure and VAT line are gone; title "Pricing that fits your setup" with the site's line, the included list stays, yellow label "Your offer after a short call".
+- 2026-12-02 · Built in code (EN and DE): How it works (the four-step locker story) removed from the home page and moved to the Locker page, right after the hero. Home order now: hero, Problem, Use cases, Integrations, stories, Pricing, Go live, FAQ. The Platform "How a pickup works" link goes to /locker#how-it-works. Figma still to update.
 - 2026-12-02 · Built in code (EN and DE): the Business case feature card in the Use cases menu gets the same mouse-following blue glow as the hero and footer (dark at rest, glow fades in on hover and follows the cursor), sized to the card (140 % of its width). Figma still to update.

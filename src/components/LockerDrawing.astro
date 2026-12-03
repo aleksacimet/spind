@@ -1,7 +1,7 @@
 ---
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logo-path';
 /**
- * Front view of the Spind locker, drawn as SVG so it can animate.
+ * Front view of the SPIND locker, drawn as SVG so it can animate.
  * Geometry is locked to the page grid: every module is 2 cells wide, the locker is 3 cells tall.
  * Modules: master (screen, then 3 x 3 small and 1 wide), s24 (3 x 8), n8 (8 wide), m124 (3 x 4 small, then 4 wide).
  */
@@ -135,7 +135,7 @@ const accentDrawer = all.find((d) => d.accent);
             <rect class="scanline" x={sx} y={sy} width={sw} height="2" />
             {!screen && (
               <g class="idle">
-                <text x={sx + 10} y={sy + 20} class="scr-t">Spind</text>
+                <text x={sx + 10} y={sy + 20} class="scr-t">SPIND</text>
                 <rect class="scr-bar" x={sx + 10} y={sy + 30} width="70" height="4" rx="2" />
                 <rect class="scr-bar scr-bar--dim" x={sx + 10} y={sy + 39} width="46" height="4" rx="2" />
                 <rect class="scr-cursor" x={sx + 10} y={sy + sh - 26} width="48" height="14" rx="3" />
@@ -178,7 +178,7 @@ const accentDrawer = all.find((d) => d.accent);
             <circle class="reader-lens" cx={m.ox + MW - 20} cy={cy} r="4.5" />
           </g>
           <rect class="slot" x={m.ox + 70} y={sy + sh + 14} width="60" height="3" rx="1.5" />
-          {/* Spind logo on Otto's frame between the slot and the drawers: small and light grey, there but quiet. */}
+          {/* SPIND logo on Otto's frame between the slot and the drawers: small and light grey, there but quiet. */}
           <svg class="brand-logo" x={m.ox + PAD + 2} y="132" width="28" height="12" viewBox={LOGO_VIEWBOX} aria-hidden="true">
             {LOGO_PATHS.map((p) => <path d={p.d} fill-rule={p.evenodd ? 'evenodd' : undefined} clip-rule={p.evenodd ? 'evenodd' : undefined} />)}
           </svg>

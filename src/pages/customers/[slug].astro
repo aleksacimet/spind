@@ -3,7 +3,7 @@
  * Customer story: a long read. Dark hero (industry and reading time, headline, summary) with the three figures, then
  * the story beside a sticky "On this page" list that follows the reader:
  * lede → in short (three takeaways) → the company → the starting point (and who paid for it) → what they needed →
- * the setup (with the quote) → step by step (activity log) → the rollout → results (before and with Spind, a second
+ * the setup (with the quote) → step by step (activity log) → the rollout → results (before and with SPIND, a second
  * voice) → what's next → example note. Then the next step and more stories.
  * Anonymized: no logos, company names or names of people. While flags.exampleProof is on, every story is an example.
  */
@@ -53,7 +53,7 @@ const allText = [
 ].join(' ');
 const readMin = Math.max(1, Math.round(allText.split(/\s+/).length / 200));
 ---
-<Base title={`${s.company} | ${c.title} | Spind`} description={s.summary} darkHero>
+<Base title={`${s.company} | ${c.title} | SPIND`} description={s.summary} darkHero>
   <article>
     <!-- One dark surface for the hero and the top half of the metric cards, so the mouse glow runs across both
          without a seam. The dark part (and the glow) stops in the middle of the first row of cards. -->
@@ -345,7 +345,7 @@ const readMin = Math.max(1, Math.round(allText.split(/\s+/).length / 200));
   .rollout li:last-child .ro-mark::after { display: none; }
   .rollout .title-body { grid-column: 2; }
 
-  /* Before and with Spind: light "before" half crossed out, dark "with Spind" half. */
+  /* Before and with SPIND: light "before" half crossed out, dark "with SPIND" half. */
   .ba-head { display: none; }
   .ba-rows { display: grid; gap: var(--spacing-gap-general-object-md); }
   .ba-rows li { display: grid; }

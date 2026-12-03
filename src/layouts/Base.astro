@@ -49,9 +49,9 @@ const alternates = locales.map((l) => ({ lang: l, href: new URL(switchPath(Astro
 const orgLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'Spind',
+  name: 'SPIND',
   description: t.meta.description,
-  brand: { '@type': 'Brand', name: 'Spind' },
+  brand: { '@type': 'Brand', name: 'SPIND' },
   url: new URL(locale === 'de' ? '/de/' : '/', Astro.site).href,
   image: ogImage.href,
 });
@@ -82,7 +82,7 @@ const base = home ? '' : locale === 'en' ? '/' : `/${locale}/`;
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Spind" />
+    <meta property="og:site_name" content="SPIND" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

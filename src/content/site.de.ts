@@ -6,11 +6,11 @@ import type { SiteContent, IntegrationStatus } from './site';
 
 export const de: SiteContent = {
   meta: {
-    title: 'Spind',
+    title: 'SPIND',
     description:
-      'Spind ist der Smart Locker für die Unternehmens-IT: Mitarbeitende holen, tauschen und geben Geräte rund um die Uhr an jedem Standort ab, und die IT sieht jede Übergabe.',
-    ogAlt: 'Spind, der Smart Locker für die Unternehmens-IT',
-    homeLabel: 'Spind, Startseite',
+      'SPIND ist der Smart Locker für die Unternehmens-IT: Mitarbeitende holen, tauschen und geben Geräte rund um die Uhr an jedem Standort ab, und die IT sieht jede Übergabe.',
+    ogAlt: 'SPIND, der Smart Locker für die Unternehmens-IT',
+    homeLabel: 'SPIND, Startseite',
   },
 
   nav: {
@@ -23,7 +23,7 @@ export const de: SiteContent = {
             title: 'Produkt',
             items: [
               { label: 'Module und Größen', text: 'Klein starten, mitwachsen', href: '/locker', icon: 'modules' },
-              { label: 'Partner werden', text: 'Mit Spind in Ihrer Region arbeiten', href: '/partners', icon: 'partners' },
+              { label: 'Partner werden', text: 'Mit SPIND in Ihrer Region arbeiten', href: '/partners', icon: 'partners' },
             ],
           },
           {
@@ -38,7 +38,7 @@ export const de: SiteContent = {
         ],
         feature: {
           label: 'Video',
-          title: 'Spind in Aktion',
+          title: 'SPIND in Aktion',
           text: 'Ein kurzer Film einer echten Abholung, von der Anfrage bis zum offenen Fach.',
           cta: 'Video ansehen',
           // Opens the film in an overlay (VideoModal), there is no video page.
@@ -53,23 +53,23 @@ export const de: SiteContent = {
             title: 'Menschen und Standorte',
             items: [
               { label: 'Onboarding', text: 'Der erste Tag beginnt am Locker', href: '/use-cases/onboarding' },
-              { label: 'Offboarding-Rückgabe', text: 'Rückgabe jederzeit möglich', href: '/use-cases/offboarding' },
-              { label: 'IT an vielen Standorten', text: 'Ein Prozess für jede Filiale', href: '/use-cases/multi-site' },
+              { label: 'Offboarding', text: 'Rückgabe jederzeit möglich', href: '/use-cases/offboarding' },
+              { label: 'Mehrere Standorte', text: 'Ein Prozess für jede Filiale', href: '/use-cases/multi-site' },
             ],
           },
           {
             title: 'Geräte-Lebenszyklus',
             items: [
-              { label: 'Defektes Gerät tauschen', text: 'Neues nehmen, altes abgeben', href: '/use-cases/faulty-device-swap' },
+              { label: 'Defektes Gerät', text: 'Neues nehmen, altes abgeben', href: '/use-cases/faulty-device-swap' },
               { label: 'Leihgeräte', text: 'Ein Gerät auf Zeit, z. B. für Projekte', href: '/use-cases/temporary-device' },
               { label: 'Verlorenes Gerät', text: 'Ersatz noch am selben Tag', href: '/use-cases/lost-device' },
-              { label: 'EOU-Rollout', text: 'Altgerät rein, Neugerät raus', href: '/use-cases/eou-rollout' },
+              { label: 'Rollout', text: 'Altgerät rein, Neugerät raus', href: '/use-cases/eou-rollout' },
             ],
           },
         ],
         feature: {
           label: 'Business Case',
-          title: 'Wie viel Zeit und Geld Spind spart',
+          title: 'Wie viel Zeit und Geld SPIND spart',
           text: 'Geben Sie Ihre eigenen Zahlen ein und sehen Sie, wie viele Stunden Ihr IT-Team zurückgewinnt.',
           cta: 'Zum Rechner',
           href: '/business-case',
@@ -77,12 +77,12 @@ export const de: SiteContent = {
       },
     ],
     links: [] as { id: string; label: string; href: string }[],
-    customers: { label: 'Kundengeschichten', text: 'Wie IT-Teams Spind nutzen', href: '/customers' },
+    customers: { label: 'Kundengeschichten', text: 'Wie IT-Teams SPIND nutzen', href: '/customers' },
     caseStudies: {
       label: 'Fallstudien',
       feature: {
         label: 'Alle Geschichten',
-        title: 'Wie IT-Teams Übergaben mit Spind abwickeln',
+        title: 'Wie IT-Teams Übergaben mit SPIND abwickeln',
         text: 'Alle Kundengeschichten an einem Ort, nach Branche gefiltert.',
         cta: 'Alle Geschichten',
         href: '/customers',
@@ -101,10 +101,10 @@ export const de: SiteContent = {
 
   hero: {
     title: 'Geräte rund um die Uhr verfügbar, ohne den IT-Support zu belasten',
-    intro: 'Mitarbeitende halten ihren Ausweis an den Locker oder fragen in der App, Spind öffnet das richtige Fach, und die IT sieht jede Übergabe.',
+    intro: 'Mitarbeitende halten ihren Ausweis an den Locker oder fragen in der App, SPIND öffnet das richtige Fach, und die IT sieht jede Übergabe.',
     primary: 'Termin buchen',
     secondary: 'So funktioniert es',
-    lockerLabel: 'Vorderansicht eines Spind Lockers mit Master-Modul und Fächern, ein Fach ist offen',
+    lockerLabel: 'Vorderansicht eines SPIND Lockers mit Master-Modul und Fächern, ein Fach ist offen',
     screen: {
       idleTitle: 'Gerät abholen',
       idleText: 'Ausweis antippen',
@@ -152,7 +152,7 @@ export const de: SiteContent = {
     'how-it-works': 'So funktioniert es',
     modules: 'Module und Größen',
     workflows: 'Anwendungsfälle',
-    compare: 'Heute vs Spind',
+    compare: 'Heute vs SPIND',
     platform: 'Plattform',
     integrations: 'Integrationen',
     clients: 'Kunden',
@@ -199,11 +199,11 @@ export const de: SiteContent = {
     steps: [
       { key: 'request', role: 'Mitarbeitende', title: 'Anfragen', text: 'Mitarbeitende fragen in der App oder im Firmen-Chat an, oder gehen einfach direkt zum Locker.', shot: 'Eine Mitarbeiterin fordert am Smartphone einen Ersatz-Laptop an' },
       { key: 'identify', role: 'Mitarbeitende', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN aus der Anfrage ein.', shot: 'Eine Mitarbeiterin hält ihren Firmenausweis an den Locker' },
-      { key: 'open', role: 'Spind', title: 'Öffnen', text: 'Spind öffnet das richtige Fach: Sie nehmen das neue Gerät und lassen das alte da.', shot: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
+      { key: 'open', role: 'SPIND', title: 'Öffnen', text: 'SPIND öffnet das richtige Fach: Sie nehmen das neue Gerät und lassen das alte da.', shot: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
       { key: 'tracked', role: 'IT', title: 'Protokolliert', text: 'Jede Aktion wird mit Person, Gerät, Fach und Uhrzeit protokolliert, so sieht die IT jede Übergabe.', shot: 'Die IT prüft das Übergabe-Protokoll am Laptop' },
     ],
     photoPlaceholder: 'Foto folgt',
-    lockerLabel: 'Spind Locker mit dem aktuellen Schritt: Anfrage, Ausweis, offenes Fach oder protokolliert',
+    lockerLabel: 'SPIND Locker mit dem aktuellen Schritt: Anfrage, Ausweis, offenes Fach oder protokolliert',
     screen: { request: 'Neue Anfrage', code: 'Ausweis, QR, PIN', open: 'Fach 08 offen', logged: 'Protokolliert' },
     screenSub: { request: 'Defektes Gerät tauschen', code: 'Ausweis antippen oder Code scannen', open: 'Neues nehmen, altes hineinlegen', logged: 'Tausch für die IT gespeichert' },
     drawerLabel: 'Fach',
@@ -214,7 +214,7 @@ export const de: SiteContent = {
     intro: '',
     labels: { master: 'Otto', s24: 'Lotte', n8: 'Bruno', m124: 'Greta' },
     height: '850 MM',
-    lockerLabel: 'Spind Module nebeneinander: Otto, Lotte, Bruno und Greta, 850 mm hoch',
+    lockerLabel: 'SPIND Module nebeneinander: Otto, Lotte, Bruno und Greta, 850 mm hoch',
     fitTitle: 'Beispiel Fachgröße',
     fit: [
       { device: 'iPhone 17 Pro Max', size: '163 × 78 × 9', opening: '175 × 90', result: '12 mm Luft', drawer: 'small', draw: { w: 175, h: 90, dw: 163, dh: 9 } },
@@ -225,10 +225,10 @@ export const de: SiteContent = {
   },
 
   workflows: {
-    compareTitle: 'Was sich mit Spind ändert',
+    compareTitle: 'Was sich mit SPIND ändert',
     today: 'Heute',
     withLead: 'Mit',
-    withBrand: 'Spind',
+    withBrand: 'SPIND',
     compare: [
       ['Ticket schreiben', 'In der App anfragen oder Ausweis am Locker antippen'],
       ['Auf einen Termin warten', 'Jederzeit abholen, rund um die Uhr'],
@@ -286,7 +286,7 @@ export const de: SiteContent = {
     label: 'Plattform',
     title: 'Jeder Locker, jede Anfrage und jedes Gerät in einer Anwendung',
     intro: 'Die IT legt Anfragen an, verfolgt jede Übergabe und sieht den Bestand jedes Lockers, alles in einer Anwendung.',
-    meta: 'Unsere Anwendung für jeden Spind Locker: Live-Status, Kapazität, Anfragen, Code-Gültigkeit, Aktivitätsprotokoll, Karten, Rollen und Sicherheit für Unternehmen.',
+    meta: 'Unsere Anwendung für jeden SPIND Locker: Live-Status, Kapazität, Anfragen, Code-Gültigkeit, Aktivitätsprotokoll, Karten, Rollen und Sicherheit für Unternehmen.',
     primary: 'Demo buchen',
     secondary: 'Business Case berechnen',
     featuresTitle: 'Was die IT in unserer Anwendung sieht',
@@ -316,8 +316,8 @@ export const de: SiteContent = {
 
   securityPage: {
     label: 'Sicherheit',
-    visualLabel: 'Ein Sicherheitsschild in den Spind-Farben',
-    meta: 'Sicherheit bei Spind: nach ISO 27001 zertifiziertes Informationssicherheits-Management, lückenloses Protokoll, Rollen und Rechte, Mandantentrennung und Daten in der EU.',
+    visualLabel: 'Ein Sicherheitsschild in den SPIND-Farben',
+    meta: 'Sicherheit bei SPIND: nach ISO 27001 zertifiziertes Informationssicherheits-Management, lückenloses Protokoll, Rollen und Rechte, Mandantentrennung und Daten in der EU.',
     title: 'Jede Übergabe gesichert, protokolliert und in der EU',
     intro: 'ISO 27001 zertifiziert, jede Übergabe protokolliert, und jede Rolle und jedes Unternehmen sieht nur, was ihm gehört.',
     primary: 'Termin buchen',
@@ -346,13 +346,13 @@ export const de: SiteContent = {
 
   lockerPage: {
     label: 'Locker',
-    title: 'Bauen Sie Ihren Spind, genau so, wie Sie ihn brauchen',
+    title: 'Bauen Sie Ihren SPIND, genau so, wie Sie ihn brauchen',
     intro: 'Starten Sie mit einem Modul und erweitern Sie nach Bedarf, alle 850 mm hoch, für Smartphones, Laptops und Zubehör.',
-    meta: 'Der modulare Spind Locker: mit einem Modul starten und mitwachsen. Otto trägt den Bildschirm, Lotte hat 24 kleine Fächer, Bruno 8 breite Fächer und Greta beides, alle 850 mm hoch.',
+    meta: 'Der modulare SPIND Locker: mit einem Modul starten und mitwachsen. Otto trägt den Bildschirm, Lotte hat 24 kleine Fächer, Bruno 8 breite Fächer und Greta beides, alle 850 mm hoch.',
     primary: 'Termin buchen',
     secondary: 'Business Case berechnen',
-    visualLabel: 'Spind Locker mit dem Bildschirmmodul Otto und dem Fachmodul Lotte',
-    hardwareTitle: 'Was jeder Spind an Bord hat',
+    visualLabel: 'SPIND Locker mit dem Bildschirmmodul Otto und dem Fachmodul Lotte',
+    hardwareTitle: 'Was jeder SPIND an Bord hat',
     photoPlaceholder: 'Foto folgt',
     hardware: [
       { key: 'screen', title: 'Touchscreen', examples: 'Am Modul Otto', text: 'Führt Schritt für Schritt durch jede Abholung, Rückgabe und jeden Tausch und nimmt die PIN entgegen, wenn kein Ausweis dabei ist.', photo: 'Nahaufnahme des Touchscreens an Otto während einer Abholung' },
@@ -363,7 +363,7 @@ export const de: SiteContent = {
     site: [
       { key: 'space', label: 'Platz', title: 'Ein Ort, an dem täglich alle vorbeikommen', text: 'Platz für die Module Ihrer Wahl, alle 850 mm hoch.' },
       { key: 'connection', label: 'Anschluss', title: 'Strom und Netzwerk', text: 'Beides prüfen wir mit Ihnen am gewählten Ort vor dem Liefertermin.' },
-      { key: 'installation', label: 'Aufbau', title: 'Für Sie installiert', text: 'Unser Field-Partner installiert Spind und führt die ersten Übergaben mit Ihnen durch.' },
+      { key: 'installation', label: 'Aufbau', title: 'Für Sie installiert', text: 'Unser Field-Partner installiert SPIND und führt die ersten Übergaben mit Ihnen durch.' },
       { key: 'maintenance', label: 'Service', title: 'Für Sie gewartet', text: 'Unser Field-Partner wartet die Locker und befüllt sie, sofern das nicht Ihre eigene IT übernimmt.' },
     ],
     faqTitle: 'Fragen zum Locker',
@@ -371,8 +371,8 @@ export const de: SiteContent = {
     faq: [
       { q: 'Welche Geräte passen in die Fächer?', a: 'Smartphones, Tablets, Laptops und Zubehör wie Headsets oder Scanner: kleine Fächer öffnen 175 × 90 mm, breite Fächer 500 × 90 mm, genug für einen 16″-Laptop.' },
       { q: 'Passen auch größere Geräte wie Monitore hinein?', a: 'Sagen Sie uns, was Sie ausgeben, und wir prüfen mit Ihnen, welcher Aufbau für größere Geräte wie Monitore passt.' },
-      { q: 'Wie viele Fächer hat ein Modul?', a: 'Lotte hat 24 kleine Fächer, Bruno 8 breite und Greta eine Mischung aus beiden, und jeder Spind beginnt mit Otto, dem Modul mit dem Touchscreen.' },
-      { q: 'Können wir später Module ergänzen?', a: 'Ja, jeder Spind beginnt mit Otto, und Sie ergänzen Lotte, Bruno oder Greta, sobald Sie mehr Fächer brauchen.' },
+      { q: 'Wie viele Fächer hat ein Modul?', a: 'Lotte hat 24 kleine Fächer, Bruno 8 breite und Greta eine Mischung aus beiden, und jeder SPIND beginnt mit Otto, dem Modul mit dem Touchscreen.' },
+      { q: 'Können wir später Module ergänzen?', a: 'Ja, jeder SPIND beginnt mit Otto, und Sie ergänzen Lotte, Bruno oder Greta, sobald Sie mehr Fächer brauchen.' },
       { q: 'Können wir den Locker selbst befüllen und leeren?', a: 'Ja, Ihr eigenes IT-Team kann ihn zu einem günstigeren Preis befüllen und leeren, oder unser Field-Partner übernimmt das für Sie.' },
       { q: 'Was braucht der Locker vor Ort?', a: 'Einen Ort, an dem Mitarbeitende täglich vorbeikommen, mit Strom und Netzwerk, was wir vor der Lieferung mit Ihnen prüfen.' },
     ],
@@ -384,7 +384,7 @@ export const de: SiteContent = {
     label: 'Abläufe',
     title: 'Fünf Aktionen tragen jede Übergabe',
     intro: 'Mitarbeitende holen ab, geben zurück und tauschen, IT und Partner befüllen und leeren, und jede Aktion wird protokolliert.',
-    meta: 'So laufen Übergaben mit Spind: Anfragen aus der App, aus Chat-Apps, am Locker oder durch die IT, Zugang per Ausweis, QR oder PIN, fünf Aktionen und ein lückenloses Protokoll für jeden Anwendungsfall.',
+    meta: 'So laufen Übergaben mit SPIND: Anfragen aus der App, aus Chat-Apps, am Locker oder durch die IT, Zugang per Ausweis, QR oder PIN, fünf Aktionen und ein lückenloses Protokoll für jeden Anwendungsfall.',
     primary: 'Termin buchen',
     secondary: 'Business Case berechnen',
     anatomyTitle: 'Jede Übergabe läuft durch dieselben vier Schritte',
@@ -465,7 +465,7 @@ export const de: SiteContent = {
     // TODO (Pera): the chat logos rotate Teams, Slack, Stackfield and WhatsApp (his ask); confirm all four are offered before launch.
     faq: [
       { q: 'Wo können Mitarbeitende eine Anfrage starten?', a: 'In der App, in der Chat-App, die sie ohnehin nutzen, oder mit ihrem Ausweis am Locker, die IT startet Anfragen in unserer Anwendung.' },
-      { q: 'Brauchen Mitarbeitende die App?', a: 'Nein, sie können einfach ihren Ausweis am Locker antippen, und Spind öffnet das für sie bestimmte Fach.' },
+      { q: 'Brauchen Mitarbeitende die App?', a: 'Nein, sie können einfach ihren Ausweis am Locker antippen, und SPIND öffnet das für sie bestimmte Fach.' },
       { q: 'Wie lange gilt ein Abholcode?', a: 'So lange, wie die IT es für jede Anfrage festlegt, und ein abgelaufener Code erscheint in unserer Anwendung als abgelaufen.' },
       { q: 'Kann jemand anderes ein Gerät abholen oder zurückgeben?', a: 'Ja, die IT kann den Code an eine Führungskraft oder einen Kollegen senden, und das Protokoll zeigt, wer welches Fach geöffnet hat.' },
       { q: 'Können Mitarbeitende den Locker nachts und am Wochenende nutzen?', a: 'Ja, Abholen, Zurückgeben und Tauschen funktionieren rund um die Uhr, Befüllen und Leeren laufen nach festem Plan, damit nichts ausgeht.' },
@@ -477,9 +477,9 @@ export const de: SiteContent = {
   },
 
   integrationsPage: {
-    meta: 'Wie Spind sich mit Ihren Systemen verbindet, von MDM und ITSM bis Identität und HR, und mit den Partnern arbeitet, die Ihre Geräte bewegen.',
+    meta: 'Wie SPIND sich mit Ihren Systemen verbindet, von MDM und ITSM bis Identität und HR, und mit den Partnern arbeitet, die Ihre Geräte bewegen.',
     label: 'Integrationen',
-    title: 'Spind arbeitet mit Ihren Systemen und Ihren Partnern',
+    title: 'SPIND arbeitet mit Ihren Systemen und Ihren Partnern',
     intro: 'Ihre Software tauscht Daten mit unserer Anwendung aus, und jeder Partner, der Ihre Geräte bewegt, erhält eigenen Zugang zu den Lockern.',
     primary: 'Integration besprechen',
     secondary: 'Business Case berechnen',
@@ -509,7 +509,7 @@ export const de: SiteContent = {
     mapRun: 'Anfragen, Rollen und Protokoll',
     mapHub: 'Unsere Anwendung',
     mapHubText: 'Asset-Daten, Anfragen, Rollen und das vollständige Protokoll',
-    mapRight: 'Spind Locker',
+    mapRight: 'SPIND Locker',
     mapRightText: 'Mitarbeitende öffnen Fächer mit Ausweis, QR-Code oder PIN.',
     sites: ['Zentrale', 'Filialen', 'Lager'],
     systemsTitle: 'Systeme, die wir anbinden, in drei Stufen',
@@ -533,14 +533,14 @@ export const de: SiteContent = {
     servicesTitle: 'Partner, die an Ihren Lockern arbeiten',
     photoPlaceholder: 'Foto folgt',
     services: [
-      { key: 'service', title: 'Spind Field Service', short: 'Unser Field Service', examples: 'Unser Partnernetz', text: 'Befüllt die Fächer, holt defekte und zurückgegebene Geräte ab und wartet die Locker.', photo: 'Unser Techniker legt neue Laptops in die Spind-Fächer' },
+      { key: 'service', title: 'SPIND Field Service', short: 'Unser Field Service', examples: 'Unser Partnernetz', text: 'Befüllt die Fächer, holt defekte und zurückgegebene Geräte ab und wartet die Locker.', photo: 'Unser Techniker legt neue Laptops in die SPIND-Fächer' },
       { key: 'partner', title: 'Ihr Servicepartner', short: 'Ihr Servicepartner', examples: 'z. B. Ihr IT-Field-Service-Dienstleister', text: 'Arbeitet weiter für Sie, jetzt am Locker mit eigener Rolle, und Ihre Verträge bleiben, wie sie sind.', photo: 'Ein Techniker des Servicepartners öffnet ein Fach mit dem Ausweis' },
       { key: 'logistics', title: 'Logistik und Kuriere', short: 'Kuriere', examples: 'z. B. Ihr Paket- oder Kurierdienst', text: 'Liefern Geräte direkt ins Fach und holen Rückgaben ab, ohne Umweg über den Empfang.', photo: 'Ein Kurier bringt einen Wagen mit verpackten Geräten zum Locker' },
       { key: 'supplier', title: 'Lieferanten und Staging', short: 'Lieferanten', examples: 'z. B. Ihr Gerätelieferant oder Leasingpartner', text: 'Legen vorbereitete, einsatzbereite Geräte in die Fächer, ohne Umweg über die Zentrale.', photo: 'Ein Lieferant legt vorbereitete Laptops vom Wagen in ein Fach' },
       { key: 'repair', title: 'Reparatur und Aufbereitung', short: 'Reparatur', examples: 'z. B. Ihr Reparatur- oder Recyclingpartner', text: 'Holen defekte und ausgemusterte Geräte ab, löschen sie und bringen sie zurück in den Pool.', photo: 'Ein Techniker nimmt einen defekten Laptop aus dem Fach und legt ihn in eine Kiste' },
       { key: 'filling', title: 'Ihre IT und Ihr Standortpersonal', short: 'Ihre IT', examples: 'Befüllung', text: 'Befüllen und leeren Sie die Locker selbst zu einem günstigeren Preis, mit denselben Anfragen und demselben Protokoll.', photo: 'Eine IT-Kollegin befüllt den Locker, Tablet in der Hand' },
     ],
-    levelsTitle: 'Jeder Partner kann mit Spind arbeiten',
+    levelsTitle: 'Jeder Partner kann mit SPIND arbeiten',
     levels: [
       { key: 'access', label: 'Stufe 1', title: 'Ein Ausweis oder ein Code', text: 'Die IT legt eine Befüll- oder Abholanfrage an, der Partner öffnet genau diese Fächer mit Ausweis, QR-Code oder PIN, und jeder Schritt wird protokolliert.',  },
       { key: 'lissa', label: 'Stufe 2', title: 'Ein Login für unsere Anwendung', text: 'Der Partner meldet sich an und sieht nur seine eigenen Standorte, Anfragen und Historie, sonst nichts.',  },
@@ -549,7 +549,7 @@ export const de: SiteContent = {
     partnerTitle: 'Wir suchen Partner weltweit',
     partnerTypes: [
       { title: 'Field-Service-Partner', text: 'Befüllt, leert und wartet die Locker vor Ort.' },
-      { title: 'Reseller', text: 'Bietet Spind den eigenen Kunden an und betreut sie vor Ort.' },
+      { title: 'Reseller', text: 'Bietet SPIND den eigenen Kunden an und betreut sie vor Ort.' },
       { title: 'Service-Partner', text: 'Übernimmt IT-Services für die Geräte unserer Kunden vor Ort.' },
       { title: 'Staging-Partner', text: 'Bereitet Geräte vor, damit sie einsatzbereit ankommen.' },
       { title: 'Lösch-Partner', text: 'Löscht zurückgegebene Geräte mit zertifizierter Datenlöschung.' },
@@ -559,15 +559,15 @@ export const de: SiteContent = {
     partnerCta: 'Als Partner bewerben',
     faqTitle: 'Fragen zur Integration',
     faq: [
-      { q: 'Müssen wir eines unserer Systeme ersetzen?', a: 'Nein, Ihr MDM, Service Desk und Identity Provider bleiben, wo sie sind, und Spind verbindet sich mit ihnen.' },
-      { q: 'Kann ein Servicepartner ohne eigene Software mit Spind arbeiten?', a: 'Ja, er erhält eine Rolle und öffnet die Fächer jeder Anfrage mit Ausweis, QR-Code oder PIN, ein Smartphone genügt.' },
+      { q: 'Müssen wir eines unserer Systeme ersetzen?', a: 'Nein, Ihr MDM, Service Desk und Identity Provider bleiben, wo sie sind, und SPIND verbindet sich mit ihnen.' },
+      { q: 'Kann ein Servicepartner ohne eigene Software mit SPIND arbeiten?', a: 'Ja, er erhält eine Rolle und öffnet die Fächer jeder Anfrage mit Ausweis, QR-Code oder PIN, ein Smartphone genügt.' },
       { q: 'Müssen wir zu Ihrem Field Service wechseln?', a: 'Nein, behalten Sie Ihren eigenen Partner, nutzen Sie unseren, oder befüllen Sie die Locker mit Ihrer IT zu einem günstigeren Preis.' },
       { q: 'Wer baut die Integration?', a: 'Wir, gemeinsam mit Ihrem IT-Team: die Grundlagen in Woche 2 der Einführung, Identität, HR und ITSM in einer zweiten Stufe.' },
       { q: 'Können Sie auch ein System anbinden, das nicht auf der Liste steht?', a: 'Sehr wahrscheinlich ja, über unsere REST API oder Webhooks, und wir prüfen das im ersten Workshop.' },
       { q: 'Kann eine Integration alle unsere Standorte bedienen?', a: 'Ja, die Verbindung läuft über unsere Anwendung, daher nutzt jeder neue Locker und Standort sie vom ersten Tag an.' },
     ],
     ctaTitle: 'Skizzieren Sie Ihre Partnersysteme mit uns',
-    ctaText: 'Bringen Sie Ihre Systemliste und Ihre Partner zu einem kurzen Termin mit, und wir zeigen, wo Spind andockt.',
+    ctaText: 'Bringen Sie Ihre Systemliste und Ihre Partner zu einem kurzen Termin mit, und wir zeigen, wo SPIND andockt.',
     cta: 'Termin buchen',
   },
 
@@ -577,7 +577,7 @@ export const de: SiteContent = {
     lifecycleTitle: 'Unterstützt den gesamten Geräte-Lebenszyklus',
     lifecycle: [
       { title: 'Pool', text: 'Neue Geräte auf Lager' },
-      { title: 'Spind', text: 'Befüllt von unserem Field-Partner' },
+      { title: 'SPIND', text: 'Befüllt von unserem Field-Partner' },
       { title: 'Mitarbeitende', text: 'Abgeholt mit Ausweis, QR oder PIN' },
       { title: 'Rückgabe', text: 'Defektes Gerät zurückgegeben' },
       { title: 'Aufbereitung', text: 'Gelöscht, zurück in den Pool' },
@@ -594,11 +594,11 @@ export const de: SiteContent = {
   },
 
   businessCase: {
-    title: 'Wie viel Zeit und Geld Spind spart',
+    title: 'Wie viel Zeit und Geld SPIND spart',
     intro: 'Geben Sie Standorte, Übergaben und IT-Stundenkosten ein und sehen Sie Ihre monatliche Ersparnis mit Ihren eigenen Zahlen.',
     inputsTitle: 'Ihre Zahlen',
     inputs: {
-      lockers: { label: 'Locker', hint: 'Ein Spind pro Standort', min: 1, max: 50, step: 1, value: 1 },
+      lockers: { label: 'Locker', hint: 'Ein SPIND pro Standort', min: 1, max: 50, step: 1, value: 1 },
       handovers: { label: 'Übergaben pro Locker und Monat', hint: 'Abholungen, Rückgaben und Tausch', min: 5, max: 300, step: 5, value: 40 },
       minutesToday: { label: 'IT-Minuten pro Übergabe heute', hint: 'Termin, Warten, Wege und Papierkram', min: 5, max: 120, step: 5, value: 30 },
       hourlyCost: { label: 'IT-Kosten pro Stunde (€)', hint: 'Einstiegs-Stundensatz einer IT-Fachkraft', min: 20, max: 150, step: 5, value: 45 },
@@ -606,7 +606,7 @@ export const de: SiteContent = {
     minutesSpind: 10,
     resultTitle: 'Pro Monat',
     today: 'IT-Kosten heute',
-    withSpind: 'IT-Kosten mit Spind',
+    withSpind: 'IT-Kosten mit SPIND',
     withSpindHint: '10 IT-Minuten pro Übergabe',
     handovers: 'Übergaben pro Monat',
     difference: 'Ersparnis pro Monat',
@@ -624,14 +624,14 @@ export const de: SiteContent = {
     facts: { who: 'Für', devices: 'Geräte', start: 'Startet mit', where: 'Wo' },
     sceneLabel: 'Ein typischer Tag heute',
     who: { employee: 'Mitarbeitende', it: 'IT-Team', company: 'Unternehmen' } as Record<string, string>,
-    roles: { employee: 'Mitarbeitende', it: 'IT', spind: 'Spind', partner: 'Partner' } as Record<string, string>,
+    roles: { employee: 'Mitarbeitende', it: 'IT', spind: 'SPIND', partner: 'Partner' } as Record<string, string>,
     flowTitle: 'Unser Framework',
     logHead: 'Aktivitätsprotokoll',
     logFieldsLabel: 'Jedes Mal erfasst',
     logFields: ['Person', 'Gerät und Seriennummer', 'Locker und Fach', 'Datum und Uhrzeit'],
-    benefitsTitle: 'Was sich mit Spind ändert',
+    benefitsTitle: 'Was sich mit SPIND ändert',
     benefitsToday: 'Heute',
-    benefitsSpind: 'Mit Spind',
+    benefitsSpind: 'Mit SPIND',
     connectsTitle: 'Womit es verbunden ist',
     connectsLink: 'Alle Integrationen',
     faqTitle: 'Fragen zu diesem Anwendungsfall',
@@ -641,7 +641,7 @@ export const de: SiteContent = {
       title: 'Planen Sie diesen Anwendungsfall mit Pera',
       text: 'In einem kurzen Gespräch skizzieren wir Ihre Standorte, Geräte und Partner und zeigen, wie es an Ihren Lockern läuft.',
     },
-    visualLabel: 'mit einem Spind Locker',
+    visualLabel: 'mit einem SPIND Locker',
     items: [
       {
         slug: 'faulty-device-swap',
@@ -652,7 +652,7 @@ export const de: SiteContent = {
           who: 'Alle, deren Gerät ausfällt',
           devices: 'Laptops, Smartphones, Headsets und Scanner',
           start: 'Einer Anfrage in der App oder dem Ausweis',
-          where: 'An jedem Standort mit Spind, rund um die Uhr',
+          where: 'An jedem Standort mit SPIND, rund um die Uhr',
         },
         situation: {
           title: 'Ein kaputter Laptop, zwei verlorene Tage',
@@ -666,7 +666,7 @@ export const de: SiteContent = {
         steps: [
           { role: 'employee', title: 'Melden', text: 'Mitarbeitende melden den Defekt in der App oder gehen direkt zum Locker.' },
           { role: 'employee', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN ein.' },
-          { role: 'spind', title: 'Tauschen', text: 'Spind öffnet das richtige Fach: Sie nehmen das Ersatzgerät und lassen das defekte da.' },
+          { role: 'spind', title: 'Tauschen', text: 'SPIND öffnet das richtige Fach: Sie nehmen das Ersatzgerät und lassen das defekte da.' },
           { role: 'partner', title: 'Abholen', text: 'Unser Field-Service-Partner holt das defekte Gerät ab und legt neuen Ersatz ein.' },
         ],
         log: {
@@ -714,7 +714,7 @@ export const de: SiteContent = {
           who: 'Projekte, Reisen, Schulungen und Reparaturen',
           devices: 'Laptops, Smartphones, Tablets und Headsets',
           start: 'Einer Leihanfrage mit Enddatum',
-          where: 'An jedem Standort mit Spind, rund um die Uhr',
+          where: 'An jedem Standort mit SPIND, rund um die Uhr',
         },
         situation: {
           title: 'Leihgeräte verschwinden in Tabellen',
@@ -959,7 +959,7 @@ export const de: SiteContent = {
           who: 'Ausscheidende, Externe und interne Wechsel',
           devices: 'Laptops, Smartphones, Tablets und Zubehör',
           start: 'Einer Rückgabeanfrage der IT',
-          where: 'An jedem Standort mit Spind, auch nach Feierabend',
+          where: 'An jedem Standort mit SPIND, auch nach Feierabend',
         },
         situation: {
           title: 'Ausscheidende lassen sich Zeit, manchmal auch mit dem Laptop',
@@ -1015,11 +1015,11 @@ export const de: SiteContent = {
         slug: 'multi-site',
         title: 'IT an vielen Standorten',
         heroTitle: 'Derselbe IT-Service an jedem Standort',
-        intro: 'Ein Spind an jedem Standort bietet allen Mitarbeitenden denselben Service, und unser Partnernetz betreut jeden Locker.',
+        intro: 'Ein SPIND an jedem Standort bietet allen Mitarbeitenden denselben Service, und unser Partnernetz betreut jeden Locker.',
         facts: {
           who: 'Filialen, Werke, Lager und Campus',
           devices: 'Jedes Gerät, das Ihre Standorte ausgeben',
-          start: 'Einem Spind an jedem Standort, der einen braucht',
+          start: 'Einem SPIND an jedem Standort, der einen braucht',
           where: 'Alle Standorte in einer Ansicht',
         },
         situation: {
@@ -1032,7 +1032,7 @@ export const de: SiteContent = {
           ],
         },
         steps: [
-          { role: 'spind', title: 'Aufstellen', text: 'An jedem Standort, der einen braucht, wird ein Spind installiert.' },
+          { role: 'spind', title: 'Aufstellen', text: 'An jedem Standort, der einen braucht, wird ein SPIND installiert.' },
           { role: 'it', title: 'Verbinden', text: 'Jeder Locker erscheint auf der Karte in unserer Anwendung.' },
           { role: 'partner', title: 'Betreuen', text: 'Unser Field-Partner befüllt, leert und wartet die Locker.' },
           { role: 'it', title: 'Überblicken', text: 'Die IT sieht Live-Status und Kapazität aller Standorte an einem Ort.' },
@@ -1069,7 +1069,7 @@ export const de: SiteContent = {
         ],
         cta: {
           title: 'Skizzieren Sie Ihre Standorte mit uns',
-          text: 'Bringen Sie Ihre Standortliste mit, und wir zeigen, wo sich ein Spind zuerst lohnt.',
+          text: 'Bringen Sie Ihre Standortliste mit, und wir zeigen, wo sich ein SPIND zuerst lohnt.',
         },
       },
     ],
@@ -1077,7 +1077,7 @@ export const de: SiteContent = {
 
   customers: {
     title: 'Kundengeschichten',
-    heroTitle: 'Wie IT-Teams in Großunternehmen Übergaben mit Spind abwickeln',
+    heroTitle: 'Wie IT-Teams in Großunternehmen Übergaben mit SPIND abwickeln',
     intro: 'Vier typische Setups, von einer Büro-Lobby bis zum gemeinsamen Campus, beschrieben nach Branche und Größe.',
     exampleBadge: 'Beispiel',
     exampleNote: 'Anonymisierte Beispielfälle typischer Setups, echte Zahlen und Zitate nur mit schriftlicher Freigabe der Kunden.',
@@ -1106,10 +1106,10 @@ export const de: SiteContent = {
     takeaways: 'Kurz gesagt',
     setupLabel: 'Setup auf einen Blick',
     before: 'Vorher',
-    after: 'Mit Spind',
+    after: 'Mit SPIND',
     more: 'Weitere Geschichten',
     ctaTitle: 'Schreiben Sie die nächste Geschichte mit uns',
-    ctaText: 'Starten Sie mit einem Spind an einem Standort und sehen Sie die Ergebnisse in wenigen Wochen.',
+    ctaText: 'Starten Sie mit einem SPIND an einem Standort und sehen Sie die Ergebnisse in wenigen Wochen.',
     ctaButton: 'Pilot planen',
     back: 'Alle Kundengeschichten',
   },
@@ -1171,14 +1171,14 @@ export const de: SiteContent = {
           ],
         },
         solution: {
-          title: 'Ein Spind in jedem Depot',
+          title: 'Ein SPIND in jedem Depot',
           text: [
-            'Jedes Depot hat jetzt einen Spind Locker neben dem Dispositionsbüro, auf dem Weg vom Personaleingang zu den Laderampen. Jeder Locker hält Ersatzscanner und Handhelds in kleinen Fächern bereit, geladen und einsatzfähig.',
-            'Fällt ein Scanner aus, tippt der Fahrer seinen Firmenausweis am Locker an. Spind öffnet ein Fach mit einem bereiten Ersatz, der Fahrer nimmt ihn und legt das defekte Gerät ins nächste Fach. Der Tausch wird mit Person, beiden Seriennummern und Uhrzeit protokolliert.',
+            'Jedes Depot hat jetzt einen SPIND Locker neben dem Dispositionsbüro, auf dem Weg vom Personaleingang zu den Laderampen. Jeder Locker hält Ersatzscanner und Handhelds in kleinen Fächern bereit, geladen und einsatzfähig.',
+            'Fällt ein Scanner aus, tippt der Fahrer seinen Firmenausweis am Locker an. SPIND öffnet ein Fach mit einem bereiten Ersatz, der Fahrer nimmt ihn und legt das defekte Gerät ins nächste Fach. Der Tausch wird mit Person, beiden Seriennummern und Uhrzeit protokolliert.',
             'Das Licht am Fach zeigt unserem Field-Service-Partner, welche Fächer Aufmerksamkeit brauchen. Auf einer festen Runde holt der Partner die defekten Geräte zur Reparatur ab und füllt die Fächer wieder auf, so wartet immer ein Ersatz.',
           ],
           setup: [
-            { label: 'Locker', value: 'Ein Spind pro Depot, 12 insgesamt' },
+            { label: 'Locker', value: 'Ein SPIND pro Depot, 12 insgesamt' },
             { label: 'Module', value: 'Otto mit dem Bildschirm, Lotte mit 24 kleinen Fächern' },
             { label: 'Zugang', value: 'Firmenausweis, QR-Code als Reserve' },
             { label: 'Befüllen und Leeren', value: 'Unser Field-Service-Partner, auf einer festen Runde' },
@@ -1201,8 +1201,8 @@ export const de: SiteContent = {
           text: 'Das Unternehmen startete mit einem Pilot in zwei Depots und nahm die anderen zehn in Betrieb, sobald der Ablauf lief.',
           phases: [
             { when: 'Woche 1', title: 'Planen', text: 'In einem Workshop haben IT, Disposition und unser Team die Depots, die Geräte und den richtigen Platz für jeden Locker erfasst.' },
-            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit dem Ausweissystem, dem MDM und den Asset-Daten verbunden, so aktualisiert jeder Tausch, wer welches Gerät hat.' },
-            { when: 'Wochen 3–6', title: 'Pilot', text: 'Zwei Depots liefen mit Spind, und die Disponenten zeigten den Tausch jeder Schicht in der Morgenbesprechung.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'SPIND wurde mit dem Ausweissystem, dem MDM und den Asset-Daten verbunden, so aktualisiert jeder Tausch, wer welches Gerät hat.' },
+            { when: 'Wochen 3–6', title: 'Pilot', text: 'Zwei Depots liefen mit SPIND, und die Disponenten zeigten den Tausch jeder Schicht in der Morgenbesprechung.' },
             { when: 'Wochen 7–8', title: 'Ausrollen', text: 'Unser Field-Partner installierte die übrigen Locker, und jedes Depot startete mit demselben Setup.' },
           ],
         },
@@ -1224,7 +1224,7 @@ export const de: SiteContent = {
         voice: { text: 'Ich tippe meinen Ausweis an, nehme den neuen Scanner und bin unterwegs, niemand muss jemanden anrufen.', role: 'Fahrer, Logistikunternehmen' },
         next: {
           title: 'Der erste Tag und die Hochsaison',
-          text: 'Das Unternehmen plant, neuen Fahrern ihre Scanner am ersten Tag über Spind zu übergeben und freie Fächer in den Wochen vor Weihnachten für Leihgeräte zu nutzen.',
+          text: 'Das Unternehmen plant, neuen Fahrern ihre Scanner am ersten Tag über SPIND zu übergeben und freie Fächer in den Wochen vor Weihnachten für Leihgeräte zu nutzen.',
         },
       },
       {
@@ -1247,7 +1247,7 @@ export const de: SiteContent = {
         ],
         lede: 'Pflege und Ärzteschaft bekommen auf jeder Station um drei Uhr morgens genauso schnell ein funktionierendes Tablet wie mittags.',
         takeaways: [
-          'Spind Locker auf den Stationen und in der Ambulanz, geöffnet mit dem Dienstausweis.',
+          'SPIND Locker auf den Stationen und in der Ambulanz, geöffnet mit dem Dienstausweis.',
           'Das Nachtpersonal tauscht ein defektes Tablet oder einen Scanner selbst, ohne auf die Tagschicht zu warten.',
           'Jeder Zugriff wird protokolliert, so ist immer klar, wer wann welches Gerät hatte.',
         ],
@@ -1284,7 +1284,7 @@ export const de: SiteContent = {
         solution: {
           title: 'Locker auf den Stationen, tagsüber befüllt',
           text: [
-            'Spind Locker stehen auf den Stationen und in der Ambulanz, nahe an den Stationszimmern. Das Personal öffnet sie mit dem Dienstausweis, so weiß Spind, wer davor steht und welche Fächer diese Person öffnen darf.',
+            'SPIND Locker stehen auf den Stationen und in der Ambulanz, nahe an den Stationszimmern. Das Personal öffnet sie mit dem Dienstausweis, so weiß SPIND, wer davor steht und welche Fächer diese Person öffnen darf.',
             'Fällt nachts ein Tablet aus, nimmt die Pflegekraft einen bereiten Ersatz aus dem Locker und legt das defekte Gerät in ein Fach. Am Morgen sieht die Klinik-IT den Tausch in unserer Anwendung, holt das defekte Gerät ab und befüllt das Fach in der Tagschicht zu einer festen Zeit, damit nachts nichts ausgeht.',
             'Temporäre Geräte für zusätzliche Betten, Schulungen oder Gastpersonal kommen aus denselben Lockern. Die IT legt das Enddatum fest, die ausleihende Person bekommt vorher eine Erinnerung, und das Gerät kommt zurück ins Fach.',
           ],
@@ -1312,7 +1312,7 @@ export const de: SiteContent = {
           text: 'Der Klinikverbund startete auf einer Station mit vielen Nachtdiensten und nahm die anderen Stationen und die Ambulanz Schritt für Schritt dazu.',
           phases: [
             { when: 'Woche 1', title: 'Planen', text: 'IT, Pflegedirektion und Datenschutz legten fest, wo die Locker stehen und wer welche Fächer öffnen darf.' },
-            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit den Dienstausweisen, dem MDM und den Asset-Daten verbunden.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'SPIND wurde mit den Dienstausweisen, dem MDM und den Asset-Daten verbunden.' },
             { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute die Locker, die IT richtete die Fächer ein und die Stationsleitungen zeigten den Tausch jeder Schicht.' },
             { when: 'Wochen 7–8', title: 'Live gehen', text: 'Die erste Station ging live, die nächsten folgten, sobald die Nachtdienste damit vertraut waren.' },
           ],
@@ -1335,7 +1335,7 @@ export const de: SiteContent = {
         voice: { text: 'Ich muss niemanden wecken und nicht auf den Morgen warten, ich nehme ein neues Tablet und bin zurück auf Station.', role: 'Pflegekraft, Nachtdienst' },
         next: {
           title: 'Geräte für neues Personal',
-          text: 'Der Klinikverbund plant, neuem Personal seine Geräte am ersten Tag über Spind zu übergeben, damit der Start nicht mehr von den Bürozeiten der IT abhängt.',
+          text: 'Der Klinikverbund plant, neuem Personal seine Geräte am ersten Tag über SPIND zu übergeben, damit der Start nicht mehr von den Bürozeiten der IT abhängt.',
         },
       },
       {
@@ -1358,7 +1358,7 @@ export const de: SiteContent = {
         ],
         lede: 'Ein Locker in der Lobby hat dem IT-Team die kleinen Übergaben abgenommen, von der Maus bis zum Headset.',
         takeaways: [
-          'Ein Spind in der Lobby der Zentrale versorgt alle 600 Mitarbeitenden.',
+          'Ein SPIND in der Lobby der Zentrale versorgt alle 600 Mitarbeitenden.',
           'Mitarbeitende fordern Ersatz im Firmen-Chat an und öffnen das Fach mit Ausweis oder QR-Code.',
           'Das IT-Team arbeitet an Projekten, statt Headsets auszugeben.',
         ],
@@ -1394,12 +1394,12 @@ export const de: SiteContent = {
         solution: {
           title: 'Ein Locker in der Lobby',
           text: [
-            'Ein Spind Locker steht in der Lobby der Zentrale, neben dem Empfang und den Aufzügen, wo alle Mitarbeitenden auf dem Weg hinein vorbeikommen. Er hat kleine Fächer für Zubehör und breite Fächer für Laptops und Dockingstationen.',
+            'Ein SPIND Locker steht in der Lobby der Zentrale, neben dem Empfang und den Aufzügen, wo alle Mitarbeitenden auf dem Weg hinein vorbeikommen. Er hat kleine Fächer für Zubehör und breite Fächer für Laptops und Dockingstationen.',
             'Wer Ersatz braucht, fordert ihn im Firmen-Chat an und bekommt im selben Chat einen Abholcode. Am Locker öffnet die Person das Fach mit Firmenausweis oder QR-Code, nimmt den Ersatz und legt das defekte Gerät zurück.',
             'Das Licht am Fach zeigt der IT, welches Gerät getauscht werden muss. Das IT-Team hält Ersatzzubehör in den Fächern bereit, so braucht ein Tausch meist nicht mehr als einen Ausweis-Tap.',
           ],
           setup: [
-            { label: 'Locker', value: 'Ein Spind in der Lobby der Zentrale' },
+            { label: 'Locker', value: 'Ein SPIND in der Lobby der Zentrale' },
             { label: 'Module', value: 'Otto mit dem Bildschirm, Greta mit kleinen und breiten Fächern' },
             { label: 'Zugang', value: 'Firmenausweis oder QR-Code' },
             { label: 'Befüllen und Leeren', value: 'Das eigene IT-Team' },
@@ -1423,7 +1423,7 @@ export const de: SiteContent = {
           text: 'Mit einem Locker an einem Standort kam das Unternehmen in acht Wochen vom ersten Workshop zur ersten Übergabe.',
           phases: [
             { when: 'Woche 1', title: 'Planen', text: 'Das IT-Team listete die Geräte und das Zubehör auf, die am häufigsten den Besitzer wechseln, und wählte den Platz in der Lobby.' },
-            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit dem Firmen-Chat, den Firmenausweisen, dem MDM und den Asset-Daten verbunden.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'SPIND wurde mit dem Firmen-Chat, den Firmenausweisen, dem MDM und den Asset-Daten verbunden.' },
             { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute den Locker, und die IT legte fest, welche Fächer Ersatzzubehör halten und welche für Anfragen frei bleiben.' },
             { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte den Locker, und ein kurzer Beitrag im Firmen-Chat zeigte allen Mitarbeitenden, wie es funktioniert.' },
           ],
@@ -1469,7 +1469,7 @@ export const de: SiteContent = {
         ],
         lede: 'Zehn Unternehmen teilen sich eine Lobby und einen IT-Service, und kein Unternehmen sieht je die Geräte eines anderen.',
         takeaways: [
-          'Ein Spind System in der gemeinsamen Lobby versorgt zehn Mieter-Unternehmen.',
+          'Ein SPIND System in der gemeinsamen Lobby versorgt zehn Mieter-Unternehmen.',
           'Jedes Unternehmen sieht nur seine eigenen Fächer, Mitarbeitenden und Geräte und wird einzeln abgerechnet.',
           'Mitarbeitende öffnen ihre Fächer rund um die Uhr mit dem eigenen Firmenausweis oder einem QR-Code.',
         ],
@@ -1503,14 +1503,14 @@ export const de: SiteContent = {
           ],
         },
         solution: {
-          title: 'Ein Spind, zehn Mieter',
+          title: 'Ein SPIND, zehn Mieter',
           text: [
-            'Ein Spind System steht in der Campus-Lobby, mit mandantengetrenntem Zugang. Jedes Unternehmen bekommt eigene Fächer und einen eigenen Bereich in unserer Anwendung, mit eigenen Rollen und Regeln, und sein IT-Team sieht nur die eigenen Mitarbeitenden, Geräte und das eigene Protokoll.',
-            'Mitarbeitende melden sich mit ihrem eigenen Firmenausweis oder einem QR-Code an, und Spind öffnet nur die Fächer, die ihr Unternehmen ihnen zugewiesen hat. Neue Mitarbeitende holen am ersten Tag ihren Laptop, andere tauschen ein defektes Gerät oder geben ihre Ausstattung zurück, wenn sie gehen.',
+            'Ein SPIND System steht in der Campus-Lobby, mit mandantengetrenntem Zugang. Jedes Unternehmen bekommt eigene Fächer und einen eigenen Bereich in unserer Anwendung, mit eigenen Rollen und Regeln, und sein IT-Team sieht nur die eigenen Mitarbeitenden, Geräte und das eigene Protokoll.',
+            'Mitarbeitende melden sich mit ihrem eigenen Firmenausweis oder einem QR-Code an, und SPIND öffnet nur die Fächer, die ihr Unternehmen ihnen zugewiesen hat. Neue Mitarbeitende holen am ersten Tag ihren Laptop, andere tauschen ein defektes Gerät oder geben ihre Ausstattung zurück, wenn sie gehen.',
             'Der Campus-Betreiber stellt die Infrastruktur und befüllt die Locker nach festem Plan mit den Geräten, die IT-Teams und Lieferanten der Mieter anliefern. Abgerechnet wird pro Mieter, so zahlt jedes Unternehmen, was es nutzt.',
           ],
           setup: [
-            { label: 'Locker', value: 'Ein Spind System in der gemeinsamen Lobby' },
+            { label: 'Locker', value: 'Ein SPIND System in der gemeinsamen Lobby' },
             { label: 'Module', value: 'Otto mit dem Bildschirm, Lotte, Bruno und Greta' },
             { label: 'Zugang', value: 'Der eigene Firmenausweis oder ein QR-Code' },
             { label: 'Befüllen und Leeren', value: 'Der Campus-Betreiber, nach festem Plan' },
@@ -1533,9 +1533,9 @@ export const de: SiteContent = {
           text: 'Der Betreiber startete mit den drei Mietern, die als Erste gefragt hatten, und öffnete das System danach für jedes Unternehmen auf dem Campus.',
           phases: [
             { when: 'Woche 1', title: 'Planen', text: 'Der Betreiber und die ersten Mieter einigten sich auf Rollen, Fachgrößen, Befüllzeiten und Abrechnung.' },
-            { when: 'Woche 2', title: 'Verbinden', text: 'Spind wurde mit einem Bereich pro Mieter eingerichtet und mit den Ausweisen jedes Unternehmens verbunden.' },
+            { when: 'Woche 2', title: 'Verbinden', text: 'SPIND wurde mit einem Bereich pro Mieter eingerichtet und mit den Ausweisen jedes Unternehmens verbunden.' },
             { when: 'Wochen 3–6', title: 'Vorbereiten', text: 'Unser Team baute das Locker-System, und das IT-Team jedes Mieters legte seine eigenen Regeln und Fächer fest.' },
-            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte Spind in der Lobby, und die ersten Mieter übergaben Geräte darüber.' },
+            { when: 'Wochen 7–8', title: 'Live gehen', text: 'Unser Field-Partner installierte SPIND in der Lobby, und die ersten Mieter übergaben Geräte darüber.' },
           ],
         },
         results: {
@@ -1574,7 +1574,7 @@ export const de: SiteContent = {
 
   pricing: {
     title: 'Preise, die zu Ihrem Setup passen',
-    text: 'Jeder Spind wird für Ihre Standorte, Geräte und Anwendungsfälle kalkuliert, und wer die Locker selbst befüllt, zahlt weniger.',
+    text: 'Jeder SPIND wird für Ihre Standorte, Geräte und Anwendungsfälle kalkuliert, und wer die Locker selbst befüllt, zahlt weniger.',
     cta: 'Termin buchen',
   },
 
@@ -1584,18 +1584,18 @@ export const de: SiteContent = {
     intro: '',
     phases: [
       { label: 'Woche 1', from: 1, to: 1, title: 'Planen', text: 'Wir erfassen Standorte, Geräte und Übergabeabläufe in einem Workshop.' },
-      { label: 'Woche 2', from: 2, to: 2, title: 'Verbinden', text: 'Wir verbinden Spind mit Ihrer Anmeldung, Ihrem MDM und Ihren Asset-Daten.' },
+      { label: 'Woche 2', from: 2, to: 2, title: 'Verbinden', text: 'Wir verbinden SPIND mit Ihrer Anmeldung, Ihrem MDM und Ihren Asset-Daten.' },
       { label: 'Wochen 3–6', from: 3, to: 6, title: 'Vorbereiten', text: 'Wir bauen Ihren Locker, richten die Fächer ein und schulen Ihr Team.' },
-      { label: 'Wochen 7–8', from: 7, to: 8, title: 'Go-live', text: 'Unser Field-Partner installiert Spind und begleitet die ersten Übergaben.' },
+      { label: 'Wochen 7–8', from: 7, to: 8, title: 'Go-live', text: 'Unser Field-Partner installiert SPIND und begleitet die ersten Übergaben.' },
     ],
   },
 
   video: {
-    title: 'Spind in Aktion',
+    title: 'SPIND in Aktion',
     intro: '',
     src: '',
     poster: '/images/video-poster.jpg',
-    play: 'Spind Video abspielen',
+    play: 'SPIND Video abspielen',
     close: 'Video schließen',
     placeholder: '',
   },
@@ -1603,20 +1603,20 @@ export const de: SiteContent = {
   faq: {
     title: 'FAQ',
     items: [
-      { q: 'Was ist Spind?', a: 'Ein smarter Locker für die Unternehmens-IT: Mitarbeitende holen, geben zurück und tauschen Geräte rund um die Uhr an jedem Standort, und die IT sieht jede Übergabe.' },
-      { q: 'Ist Spind ein Geräteshop oder ein Automat?', a: 'Nein, Sie kaufen Ihre Geräte selbst und Spind übergibt sie an Ihre Leute.' },
-      { q: 'Für welche Unternehmen ist Spind gemacht?', a: 'Für Unternehmen, in denen Geräte oft den Besitzer wechseln: viele Standorte, Schichtarbeit, hybride Teams oder ein Campus, den sich mehrere Firmen teilen.' },
-      { q: 'Welche Übergaben kann Spind übernehmen?', a: 'Tausch defekter Geräte, Leihgeräte, verlorene Geräte, Rollouts, Onboarding, Rückgaben beim Offboarding und IT-Service an Standorten ohne IT-Personal.' },
-      { q: 'Ersetzt Spind unseren IT-Service-Desk?', a: 'Nein, die IT entscheidet weiterhin, wer welches Gerät bekommt, und Spind übernimmt die Übergabe selbst, die IT gibt die Anfrage nur frei und verfolgt sie.' },
-      { q: 'Wie viel IT-Zeit spart Spind?', a: 'Das hängt davon ab, wie viele Übergaben Sie haben, und unser Business-Case-Rechner ermittelt es in einer Minute aus Ihren eigenen Zahlen.' },
+      { q: 'Was ist SPIND?', a: 'Ein smarter Locker für die Unternehmens-IT: Mitarbeitende holen, geben zurück und tauschen Geräte rund um die Uhr an jedem Standort, und die IT sieht jede Übergabe.' },
+      { q: 'Ist SPIND ein Geräteshop oder ein Automat?', a: 'Nein, Sie kaufen Ihre Geräte selbst und SPIND übergibt sie an Ihre Leute.' },
+      { q: 'Für welche Unternehmen ist SPIND gemacht?', a: 'Für Unternehmen, in denen Geräte oft den Besitzer wechseln: viele Standorte, Schichtarbeit, hybride Teams oder ein Campus, den sich mehrere Firmen teilen.' },
+      { q: 'Welche Übergaben kann SPIND übernehmen?', a: 'Tausch defekter Geräte, Leihgeräte, verlorene Geräte, Rollouts, Onboarding, Rückgaben beim Offboarding und IT-Service an Standorten ohne IT-Personal.' },
+      { q: 'Ersetzt SPIND unseren IT-Service-Desk?', a: 'Nein, die IT entscheidet weiterhin, wer welches Gerät bekommt, und SPIND übernimmt die Übergabe selbst, die IT gibt die Anfrage nur frei und verfolgt sie.' },
+      { q: 'Wie viel IT-Zeit spart SPIND?', a: 'Das hängt davon ab, wie viele Übergaben Sie haben, und unser Business-Case-Rechner ermittelt es in einer Minute aus Ihren eigenen Zahlen.' },
       { q: 'Was kostet es?', a: 'Der Preis hängt von Ihren Standorten, Geräten und Anwendungsfällen ab, daher erstellen wir Ihr Angebot nach einem kurzen Gespräch.' },
       { q: 'Wie lange dauert es bis zum Start?', a: 'Etwa 8 Wochen vom ersten Workshop bis zu den ersten Übergaben, und Sie können mit einem Modul an einem Standort beginnen.' },
     ],
   },
 
   contact: {
-    title: 'Planen Sie Ihren ersten Spind-Standort in einem Gespräch',
-    intro: 'Zeigen Sie uns Ihre Standorte und Geräte, und in 30 Minuten zeigen wir Ihnen, wie Spind passt und was ein Pilot braucht.',
+    title: 'Planen Sie Ihren ersten SPIND-Standort in einem Gespräch',
+    intro: 'Zeigen Sie uns Ihre Standorte und Geräte, und in 30 Minuten zeigen wir Ihnen, wie SPIND passt und was ein Pilot braucht.',
     form: {
       name: 'Vollständiger Name',
       company: 'Unternehmen',
@@ -1644,14 +1644,14 @@ export const de: SiteContent = {
         sites: 'Bitte geben Sie eine ganze Zahl ab 1 ein.',
         summary: 'Bitte prüfen Sie die markierten Felder.',
       },
-      subject: 'Spind Gesprächsanfrage',
+      subject: 'SPIND Gesprächsanfrage',
     },
   },
 
   partnerPage: {
     label: 'Partnerprogramm',
-    meta: 'Werden Sie Spind-Partner: Field-Service-, Reseller-, Service-, Staging-, Lösch- und Logistik-Partner weltweit, für Device as a Service an jedem Kundenstandort.',
-    title: 'Werden Sie Spind-Partner, wo immer Sie arbeiten',
+    meta: 'Werden Sie SPIND-Partner: Field-Service-, Reseller-, Service-, Staging-, Lösch- und Logistik-Partner weltweit, für Device as a Service an jedem Kundenstandort.',
+    title: 'Werden Sie SPIND-Partner, wo immer Sie arbeiten',
     intro: 'Unsere Kunden haben Standorte in vielen Ländern, und mit Partnern wie Ihnen übergeben, bereiten, löschen und transportieren wir ihre Geräte an jedem davon.',
     typesTitle: 'Wen wir suchen',
     nextTitle: 'Wie es weitergeht',
@@ -1687,18 +1687,18 @@ export const de: SiteContent = {
         types: 'Bitte wählen Sie mindestens eine Option.',
         summary: 'Bitte prüfen Sie die markierten Felder.',
       },
-      subject: 'Spind-Partnerbewerbung',
+      subject: 'SPIND-Partnerbewerbung',
     },
   },
 
   footer: {
-    callTitle: 'Planen Sie Ihren Spind mit uns',
+    callTitle: 'Planen Sie Ihren SPIND mit uns',
     callText: 'Ein Gespräch von 30 Minuten: Ihre Standorte, Ihre Anwendungsfälle und wie ein Pilot aussehen würde.',
     callCta: 'Termin buchen',
-    byline: 'Spind',
+    byline: 'SPIND',
     impressum: 'Impressum',
     privacy: 'Datenschutz',
-    rightsOwner: 'Spind',
+    rightsOwner: 'SPIND',
     rights: 'Alle Rechte vorbehalten.',
     copyright: 'Copyright',
     legalNav: 'Rechtliches',
@@ -1710,7 +1710,7 @@ export const de: SiteContent = {
   legal: {
     impressum: {
       title: 'Impressum',
-      description: 'Impressum der Spind Website.',
+      description: 'Impressum der SPIND Website.',
       intro: [
         'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und dem serbischen Gesetz über den elektronischen Handel.',
       ],
@@ -1784,7 +1784,7 @@ export const de: SiteContent = {
     },
     privacy: {
       title: 'Datenschutz',
-      description: 'Datenschutzerklärung der Spind Website.',
+      description: 'Datenschutzerklärung der SPIND Website.',
       intro: [
         'Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns kontaktieren, warum wir das tun und welche Rechte Sie haben. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare Person beziehen.',
         'Wir verarbeiten personenbezogene Daten gemäß dem serbischen Gesetz zum Schutz personenbezogener Daten (Zakon o zaštiti podataka o ličnosti, „ZZPL“, Amtsblatt der Republik Serbien Nr. 87/2018) und, soweit sie auf uns anwendbar ist, der EU-Datenschutz-Grundverordnung (DSGVO). Wo diese Erklärung auf einen Artikel der DSGVO verweist, gilt auch die entsprechende Bestimmung des ZZPL.',

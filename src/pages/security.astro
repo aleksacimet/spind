@@ -14,7 +14,7 @@ import { getContent } from '../content/site';
 const locale = Astro.currentLocale ?? 'en';
 const P = getContent(locale).securityPage;
 ---
-<Base title={`${P.label} | Spind`} description={P.meta} locale={locale} darkHero>
+<Base title={`${P.label} | SPIND`} description={P.meta} locale={locale} darkHero>
   <TemplateHero id="security-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} device="security" visualLabel={P.visualLabel} />
   <SecurityBand title={P.securityTitle} items={P.security} />
   <Faq locale={locale} id="security-faq" title={P.faqTitle} items={P.faq} />

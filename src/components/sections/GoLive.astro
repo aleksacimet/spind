@@ -5,7 +5,7 @@ const t = getContent(Astro.currentLocale);
 const g = t.goLive;
 const weeks = Math.max(...g.phases.map((p) => p.to));
 ---
-<!-- Go live as a timeline: one thin track with a point where each phase starts and a Signal blue point where Spind
+<!-- Go live as a timeline: one thin track with a point where each phase starts and a Signal blue point where SPIND
      goes live; every phase shows its weeks, name and text (desktop: four equal columns; phones: a vertical list).
      When it comes into view a blue line runs along the track and lights each point as it passes. Desktop with a
      mouse: hovering a phase turns its stretch into a thick blue line with a bigger dot and its name blue. -->

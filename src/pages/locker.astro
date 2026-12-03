@@ -1,6 +1,6 @@
 ---
 /**
- * The locker, technically: the 3D locker hero, How it works (the four-step story), Modules and sizes, what every Spind has on board (feature rows with
+ * The locker, technically: the 3D locker hero, How it works (the four-step story), Modules and sizes, what every SPIND has on board (feature rows with
  * photos), what the site needs
  *, questions, next step, more of the product.
  */
@@ -19,7 +19,7 @@ const locale = Astro.currentLocale ?? 'en';
 const t = getContent(locale ?? Astro.currentLocale);
 const L = t.lockerPage;
 ---
-<Base title={`${L.label} | Spind`} description={L.meta} locale={locale} darkHero>
+<Base title={`${L.label} | SPIND`} description={L.meta} locale={locale} darkHero>
   <TemplateHero id="locker-page" label={L.label} title={L.title} intro={L.intro} primary={L.primary} secondary={L.secondary} visualLabel={L.visualLabel} />
   <HowItWorks locale={locale} />
   <Modules locale={locale} />

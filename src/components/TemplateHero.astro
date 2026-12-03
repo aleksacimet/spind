@@ -17,7 +17,7 @@ interface Props {
   /** A 3D use case scene instead of the locker: the use case slug (see Device3D / hero-device.ts). */
   device?: string;
 }
-const { id, label, title, intro, primary, secondary, visual = true, visualLabel = 'Spind', locale = Astro.currentLocale, device } = Astro.props;
+const { id, label, title, intro, primary, secondary, visual = true, visualLabel = 'SPIND', locale = Astro.currentLocale, device } = Astro.props;
 const primaryHref = lp(locale, Astro.props.primaryHref ?? '/contact');
 const secondaryHref = lp(locale, Astro.props.secondaryHref ?? '/business-case');
 ---
