@@ -16,7 +16,7 @@ const feature = t.nav.groups.find((g) => g.id === 'use-cases')!.feature;
 <Section id="use-cases" title={t.useCasesHome.title}>
   <ul class="tiles ucg" role="list">
     {cases.map((c, i) => (
-      <UseCaseCard stack slug={c.slug} title={c.title} text={c.heroTitle} delay={(i % 4) * 60} sizes="(min-width: 960px) 300px, 50vw" />
+      <UseCaseCard stack slug={c.slug} title={c.cardTitle ?? c.title} text={c.heroTitle} delay={(i % 4) * 60} sizes="(min-width: 960px) 300px, 50vw" />
     ))}
     <li class="tile ucg-feature" data-surface="dark" data-reveal="drawer" style="--d:180ms">
       <p class="overline">{feature.label}</p>

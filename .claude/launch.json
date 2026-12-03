@@ -23,6 +23,18 @@
         "4330"
       ],
       "port": 4330
+    },
+    {
+      "name": "spind-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4340",
+        "--directory",
+        "dist"
+      ],
+      "port": 4340
     }
   ]
 }

@@ -13,6 +13,15 @@ When a batch is built, move it from To build to Built and note the date.
 
 _Nothing waiting. Add new Figma changes here._
 
+## Built in code only, Figma still to update (2026-12-03, second round)
+
+- **Home use case cards:** short titles Faulty device, Rollout, Offboarding (DE: Defektes Gerät, Rollout, Offboarding); the use case pages keep their full titles.
+- **Business case calculator:** handovers per locker per month start at 80 (was 40).
+- **SPIND field service:** our own service is called "SPIND field service" (DE "SPIND Field Service") everywhere, instead of "our field partner" or "field service partner": home integrations tile (available), locker service tiles, use case steps and logs, stories, go live, FAQs. The partner programme keeps "Field service partner" as a partner type.
+- **Integrations page with fewer "partner" mentions:** title "SPIND works with your systems and your services", lane "Your services", "Who works at your lockers", "Your service provider", levels "Three ways to work with SPIND" (they open / they sign in), CTA "Map your systems with us"; menu text "Your systems and your services".
+- **Security page:** no line and no white gap between the hero and the dark security band: one dark surface.
+- **Locker badge photo:** to regenerate, prompt 2 in docs/image-prompts.md rewritten so the tap is a relaxed bent-arm gesture (no outstretched arm or fist) on a box-shaped locker.
+
 ## Built in code only, Figma still to update (2026-12-03, Pera's review)
 
 - **Name in capitals:** the product is written SPIND everywhere (English and German copy, page titles, metadata, the web app manifest).

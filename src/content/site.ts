@@ -72,7 +72,7 @@ const en = {
             items: [
               { label: 'Platform', text: 'Every locker in one application', href: '/platform', icon: 'platform' },
               { label: 'Workflows', text: 'Five actions behind every handover', href: '/workflows', icon: 'workflows' },
-              { label: 'Integrations', text: 'Your systems and your partners', href: '/integrations', icon: 'integrations' },
+              { label: 'Integrations', text: 'Your systems and your services', href: '/integrations', icon: 'integrations' },
               { label: 'Security', text: 'ISO 27001, roles and audit trail', href: '/security', icon: 'security' },
             ],
           },
@@ -319,7 +319,7 @@ const en = {
       capacity: { title: 'Capacity', rows: [['Otto', 7, 10], ['Lotte', 19, 24], ['Bruno', 3, 8]] as [string, number, number][], note: '29 of 42 drawers in use' },
       requests: { title: 'Requests', rows: [['Swap, laptop', 'Pending'], ['Pickup, phone', 'Done'], ['Loan, laptop', 'Done'], ['Return, headset', 'Expired'], ['Pickup, tablet', 'Cancelled']] as [string, string][] },
       expiry: { title: 'Pickup code', code: '4821', validFor: 'Valid for', options: ['24 h', '48 h', '7 days'], picked: 1, until: 'Expires Thu 18:00' },
-      log: { title: 'Activity log', rows: [['Mon 08:12', 'Laptop picked up', 'Drawer 04'], ['Mon 08:13', 'Old laptop returned', 'Drawer 04'], ['Mon 11:40', 'Drawers filled', 'Field partner'], ['Tue 07:05', 'Phone swapped', 'Drawer 09']] as [string, string, string][] },
+      log: { title: 'Activity log', rows: [['Mon 08:12', 'Laptop picked up', 'Drawer 04'], ['Mon 08:13', 'Old laptop returned', 'Drawer 04'], ['Mon 11:40', 'Drawers filled', 'SPIND field service'], ['Tue 07:05', 'Phone swapped', 'Drawer 09']] as [string, string, string][] },
       maps: { search: 'Search branch or serial', pins: ['Headquarters', 'Branch Graz', 'Warehouse Linz'] },
     },
   },
@@ -339,7 +339,7 @@ const en = {
       { key: 'lissa', title: 'LISSA Asset', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Badge, QR or PIN', text: 'Employees open drawers with their RFID badge, a QR code or a PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', title: 'Endpoint management', text: 'Devices are enrolled and secured through your MDM.', status: 'available' as IntegrationStatus },
-      { key: 'service', title: 'Field service', text: 'Our partner collects faulty devices and places new ones.', status: 'available' as IntegrationStatus },
+      { key: 'service', title: 'SPIND field service', text: 'Collects faulty devices and places new ones.', status: 'available' as IntegrationStatus },
       { key: 'teams', title: 'Chat apps', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', title: 'Your service desk', text: 'Kept informed without a ticket, with CMDB sync.', status: 'request' as IntegrationStatus },
     ],
@@ -352,7 +352,7 @@ const en = {
    * - Locker: the hardware (modules, what is on board, what the site needs).
    * - Platform: our application (overview, features, who sees what, security).
    * - Workflows: the five actions every handover is built from, and which use case uses which.
-   * - Integrations: how your systems and your partners connect.
+   * - Integrations: how your systems and your services connect.
    * Every product page ends the same way: questions, next step, "More of the product".
    */
   productMore: { title: 'More of the product' },
@@ -445,8 +445,8 @@ const en = {
     site: [
       { key: 'space', label: 'Space', title: 'A spot people pass every day', text: 'Room for the modules you choose, all 850 mm high.' },
       { key: 'connection', label: 'Connection', title: 'Power and network', text: 'We check both with you at the chosen spot before the delivery date.' },
-      { key: 'installation', label: 'Installation', title: 'Installed for you', text: 'Our field partner installs SPIND and runs the first handovers with you.' },
-      { key: 'maintenance', label: 'Service', title: 'Maintained for you', text: 'Our field partner maintains the lockers, and fills them unless your own IT does.' },
+      { key: 'installation', label: 'Installation', title: 'Installed for you', text: 'SPIND field service installs SPIND and runs the first handovers with you.' },
+      { key: 'maintenance', label: 'Service', title: 'Maintained for you', text: 'SPIND field service maintains the lockers, and fills them unless your own IT does.' },
     ],
     faqTitle: 'Questions about the locker',
     // TODO (Pera): confirm the monitor option (larger items) before launch.
@@ -455,7 +455,7 @@ const en = {
       { q: 'Can the locker hold larger items such as monitors?', a: 'Tell us what you hand out, and we check with you which setup fits larger items such as monitors.' },
       { q: 'How many drawers does a module have?', a: 'Lotte has 24 small drawers, Bruno 8 wide ones and Greta a mix of both, and every SPIND starts with Otto, the module with the touch screen.' },
       { q: 'Can we add modules later?', a: 'Yes, every SPIND starts with Otto, and you add Lotte, Bruno or Greta whenever you need more drawers.' },
-      { q: 'Can we fill and empty the locker ourselves?', a: 'Yes, your own IT team can fill and empty it for a lower price, or our field partner does it for you.' },
+      { q: 'Can we fill and empty the locker ourselves?', a: 'Yes, your own IT team can fill and empty it for a lower price, or SPIND field service does it for you.' },
       { q: 'What does the locker need on site?', a: 'A spot employees pass every day, with power and network, which we check with you before delivery.' },
     ],
     ctaTitle: 'Plan the locker for your site',
@@ -575,15 +575,15 @@ const en = {
    * TODO (Pera): confirm every "request" entry, the partner levels and the service partner types before launch.
    */
   integrationsPage: {
-    meta: 'How SPIND connects to your systems, from MDM and ITSM to identity and HR, and works with the partners who handle your devices.',
+    meta: 'How SPIND connects to your systems, from MDM and ITSM to identity and HR, and works with the companies who handle your devices.',
     label: 'Integrations',
-    title: 'SPIND works with your systems and your partners',
-    intro: 'Your software shares data with our application, and every partner who handles your devices gets their own access to the lockers.',
+    title: 'SPIND works with your systems and your services',
+    intro: 'Your software shares data with our application, and everyone who handles your devices gets their own access to the lockers.',
     primary: 'Talk to our integration team',
     secondary: 'Calculate your business case',
     /** Small blue line on integration tiles on the use case pages. */
     kindSystem: 'Your system',
-    kindService: 'Service partner',
+    kindService: 'Service',
     /**
      * "How it fits together": one diagram instead of an overview plus a map. Two lanes, kept apart: systems exchange
      * data with our application, partners work at the lockers. Our application runs the lockers at every site.
@@ -602,7 +602,7 @@ const en = {
         key: 'services',
         label: 'Services',
         kind: 'People',
-        title: 'Your partners',
+        title: 'Your services',
         text: 'Fill, empty and collect at the locker, each with a role that shows only their own work.',
         chips: ['service', 'partner', 'logistics', 'supplier'],
       },
@@ -638,25 +638,25 @@ const en = {
     ],
     /** Small dark band after the stages. */
     notListed: { label: 'Other systems', title: 'Your system is not listed?', text: 'We can most likely connect it through our REST API or webhooks, and we check it in the first workshop.', cta: 'Ask our integration team' },
-    servicesTitle: 'Partners who work at your lockers',
+    servicesTitle: 'Who works at your lockers',
     photoPlaceholder: 'Photo to come',
     /**
      * People and companies at the locker, shown one at a time beside a photo (auto-switching every few seconds).
      * "photo" describes the shot for the placeholder; drop the real photo in public/images/partners/<key>.jpg.
      */
     services: [
-      { key: 'service', title: 'SPIND field service', short: 'Our field service', examples: 'Our partner network', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.', photo: 'Our technician loading new laptops into SPIND drawers' },
-      { key: 'partner', title: 'Your service partner', short: 'Your service partner', examples: 'e.g. your IT field service company', text: 'Keeps working for you, now at the locker with its own role, so your contracts stay as they are.', photo: 'A service partner technician opening a drawer with a badge' },
+      { key: 'service', title: 'SPIND field service', short: 'SPIND field service', examples: 'Our own service team', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.', photo: 'Our technician loading new laptops into SPIND drawers' },
+      { key: 'partner', title: 'Your service provider', short: 'Your service provider', examples: 'e.g. your IT field service company', text: 'Keeps working for you, now at the locker with its own role, so your contracts stay as they are.', photo: 'A service technician opening a drawer with a badge' },
       { key: 'logistics', title: 'Logistics and couriers', short: 'Couriers', examples: 'e.g. your parcel or courier service', text: 'Deliver devices straight into a drawer and pick up returns, without a stop at reception.', photo: 'A courier bringing a trolley of boxed devices to the locker' },
-      { key: 'supplier', title: 'Suppliers and staging', short: 'Suppliers', examples: 'e.g. your device supplier or leasing partner', text: 'Load staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.', photo: 'A supplier loading staged laptops from a trolley into a drawer' },
-      { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling partner', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.', photo: 'A technician taking a faulty laptop out of a drawer and into a crate' },
+      { key: 'supplier', title: 'Suppliers and staging', short: 'Suppliers', examples: 'e.g. your device supplier or leasing company', text: 'Load staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.', photo: 'A supplier loading staged laptops from a trolley into a drawer' },
+      { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling company', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.', photo: 'A technician taking a faulty laptop out of a drawer and into a crate' },
       { key: 'filling', title: 'Your own IT and site staff', short: 'Your IT', examples: 'Filling model', text: 'Fill and empty the lockers yourselves for a lower price, with the same requests and log.', photo: 'An IT colleague filling the locker with a tablet in hand' },
     ],
-    levelsTitle: 'Every partner can work with SPIND',
+    levelsTitle: 'Three ways to work with SPIND',
     levels: [
-      { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, the partner opens exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
-      { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.',  },
-      { key: 'api', label: 'Level 3', title: 'System to system', text: 'If the partner runs its own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.',  },
+      { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, they open exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
+      { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'They sign in and see only their own sites, requests and history, nothing else.',  },
+      { key: 'api', label: 'Level 3', title: 'System to system', text: 'If they run their own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.',  },
     ],
     partnerTitle: 'We are looking for partners worldwide',
     partnerTypes: [
@@ -672,14 +672,14 @@ const en = {
     faqTitle: 'Integration questions',
     faq: [
       { q: 'Do we need to replace any of our systems?', a: 'No, your MDM, service desk and identity provider stay where they are and SPIND connects to them.' },
-      { q: 'Can a service partner without software work with SPIND?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
-      { q: 'Do we have to switch to your field service?', a: 'No, keep your own partner, use ours, or fill the lockers with your own IT team for a lower price.' },
+      { q: 'Can a service provider without software work with SPIND?', a: 'Yes, they get a role and open the drawers of each request with a badge, QR code or PIN, so a phone is all they need.' },
+      { q: 'Do we have to use SPIND field service?', a: 'No, keep your own service provider, use SPIND field service, or fill the lockers with your own IT team for a lower price.' },
       { q: 'Who builds the integration?', a: 'We do, together with your IT team: the basics in week 2 of the rollout, identity, HR and ITSM in a second stage.' },
       { q: 'Can you connect a system that is not on the list?', a: 'Most likely yes, through our REST API or webhooks, and we check it in the first workshop.' },
       { q: 'Can one integration serve all our sites?', a: 'Yes, the connection runs through our application, so every new locker and site uses it from day one.' },
     ],
-    ctaTitle: 'Map your partner systems with us',
-    ctaText: 'Bring your system list and your partners to a short call, and we show you where SPIND plugs in.',
+    ctaTitle: 'Map your systems with us',
+    ctaText: 'Bring your system list to a short call, and we show you where SPIND plugs in.',
     cta: 'Book a call',
   },
 
@@ -689,7 +689,7 @@ const en = {
     lifecycleTitle: 'Supports the full device lifecycle',
     lifecycle: [
       { title: 'Pool', text: 'New devices in stock' },
-      { title: 'SPIND', text: 'Loaded by our field partner' },
+      { title: 'SPIND', text: 'Loaded by SPIND field service' },
       { title: 'Employee', text: 'Picked up with badge, QR or PIN' },
       { title: 'Return', text: 'Faulty device returned' },
       { title: 'Refurbish', text: 'Wiped, back to the pool' },
@@ -712,7 +712,7 @@ const en = {
     inputsTitle: 'Your numbers',
     inputs: {
       lockers: { label: 'Lockers', hint: 'One SPIND per site', min: 1, max: 50, step: 1, value: 1 },
-      handovers: { label: 'Handovers per locker per month', hint: 'Pickups, returns and swaps', min: 5, max: 300, step: 5, value: 40 },
+      handovers: { label: 'Handovers per locker per month', hint: 'Pickups, returns and swaps', min: 5, max: 300, step: 5, value: 80 },
       minutesToday: { label: 'IT minutes per handover today', hint: 'Booking, waiting, walking and paperwork', min: 5, max: 120, step: 5, value: 30 },
       hourlyCost: { label: 'IT staff cost per hour (€)', hint: 'Starting hourly rate of an IT professional', min: 20, max: 150, step: 5, value: 45 },
     },
@@ -772,6 +772,7 @@ const en = {
       {
         slug: 'faulty-device-swap',
         title: 'Faulty device swap',
+        cardTitle: 'Faulty device', // shorter title on the home use case cards
         heroTitle: 'A broken laptop shouldn’t cost a working day',
         intro: 'Employees tap their badge, take the replacement and leave the faulty device in the drawer, the same day and without waiting for IT.',
         facts: {
@@ -793,7 +794,7 @@ const en = {
           { role: 'employee', title: 'Report', text: 'The employee reports the fault in the app, or walks straight up to the locker.' },
           { role: 'employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN.' },
           { role: 'spind', title: 'Swap', text: 'SPIND opens the right drawer: they take the replacement and leave the broken device.' },
-          { role: 'partner', title: 'Collect', text: 'Our field service partner collects the faulty device and puts in a new replacement.' },
+          { role: 'partner', title: 'Collect', text: 'SPIND field service collects the faulty device and puts in a new replacement.' },
         ],
         log: {
           title: 'Every swap is on record',
@@ -804,7 +805,7 @@ const en = {
             { time: '07:58', event: 'Drawer 08 opened', detail: 'RFID badge' },
             { time: '07:59', event: 'Replacement taken', detail: 'Laptop SN …4821 · assigned' },
             { time: '07:59', event: 'Faulty laptop returned', detail: 'Laptop SN …1177 · marked for repair' },
-            { time: '14:20', event: 'Collected and refilled', detail: 'Field service partner' },
+            { time: '14:20', event: 'Collected and refilled', detail: 'SPIND field service' },
           ],
         },
         benefits: [
@@ -824,7 +825,7 @@ const en = {
         faq: [
           { q: 'What if no replacement is left in the locker?', a: 'Our application shows how many replacements each locker has left, so it is refilled before it runs empty.' },
           { q: 'Does the employee get their apps and settings back?', a: 'The replacement is enrolled through your MDM, so apps and settings arrive when the employee signs in.' },
-          { q: 'Who repairs the faulty device?', a: 'Our field service partner collects it, or your own service partner does, and the log shows where it is at every step.' },
+          { q: 'Who repairs the faulty device?', a: 'SPIND field service collects it, or your own service partner does, and the log shows where it is at every step.' },
         ],
         cta: {
           title: 'Plan your first swap locker',
@@ -880,11 +881,11 @@ const en = {
           { key: 'access', text: 'Borrowers open the drawer with their own badge.' },
           { key: 'endpoint', text: 'Loan devices are reset through your MDM between two loans.' },
           { key: 'teams', text: 'Employees ask for a loan device in chat.' },
-          { key: 'filling', text: 'Your IT keeps the loan pool filled, or our partner does.' },
+          { key: 'filling', text: 'Your IT keeps the loan pool filled, or SPIND field service does.' },
         ],
         faq: [
           { q: 'What happens when a loan runs late?', a: 'The request shows as expired in our application, and IT sees at once who still has the device.' },
-          { q: 'Who resets a device between two loans?', a: 'Your IT or our field service partner resets it through your MDM before it goes back into a drawer.' },
+          { q: 'Who resets a device between two loans?', a: 'Your IT or SPIND field service resets it through your MDM before it goes back into a drawer.' },
           { q: 'Do loan devices need their own locker?', a: 'No, loan devices share the locker with replacements and new devices, each in its own drawer.' },
         ],
         cta: {
@@ -956,6 +957,7 @@ const en = {
       {
         slug: 'eou-rollout',
         title: 'EOU rollout',
+        cardTitle: 'Rollout', // shorter title on the home use case cards
         heroTitle: 'Roll out new devices without a single appointment',
         intro: 'Employees hand in the old device and take the new one in one visit, whenever it suits them.',
         facts: {
@@ -975,7 +977,7 @@ const en = {
         },
         steps: [
           { role: 'it', title: 'Plan', text: 'IT assigns the new devices to employees in our application.' },
-          { role: 'partner', title: 'Load', text: 'Our field partner fills the drawers with staged, ready-to-use devices.' },
+          { role: 'partner', title: 'Load', text: 'SPIND field service fills the drawers with staged, ready-to-use devices.' },
           { role: 'employee', title: 'Exchange', text: 'The employee returns the old device and opens the drawer with the new one.' },
           { role: 'partner', title: 'Refurbish', text: 'Old devices are collected, wiped and logged on their way back to the pool.' },
         ],
@@ -985,7 +987,7 @@ const en = {
           locker: 'Head office, lobby',
           entries: [
             { time: 'Mon 08:00', event: 'Rollout wave 3 assigned', detail: '120 employees · 3 sites' },
-            { time: 'Mon 18:30', event: 'Drawers filled', detail: 'Field partner · 40 laptops' },
+            { time: 'Mon 18:30', event: 'Drawers filled', detail: 'SPIND field service · 40 laptops' },
             { time: 'Tue 07:46', event: 'Old laptop returned', detail: 'SN …0932 · end of use' },
             { time: 'Tue 07:46', event: 'New laptop taken', detail: 'SN …5518 · assigned' },
             { time: 'Fri 17:00', event: 'Wave 3 status', detail: '96 done · 18 pending · 6 expired' },
@@ -1008,7 +1010,7 @@ const en = {
         faq: [
           { q: 'How many people can one locker serve in a rollout?', a: 'Drawers are refilled in waves, so one locker serves many more employees than it has drawers.' },
           { q: 'What if someone never comes to the locker?', a: 'Their exchange shows as pending or expired in our application, and IT follows up with just those people.' },
-          { q: 'Who wipes the old devices?', a: 'Our field partner collects them for wiping and refurbishment, or your own service partner does, and each device stays in the log.' },
+          { q: 'Who wipes the old devices?', a: 'SPIND field service collects them for wiping and refurbishment, or your own service partner does, and each device stays in the log.' },
         ],
         cta: {
           title: 'Plan your next rollout wave',
@@ -1037,7 +1039,7 @@ const en = {
         },
         steps: [
           { role: 'it', title: 'Prepare', text: 'IT assigns the starter devices to the new hire in our application.' },
-          { role: 'partner', title: 'Load', text: 'Our field partner puts the kit into a drawer at the right site.' },
+          { role: 'partner', title: 'Load', text: 'SPIND field service puts the kit into a drawer at the right site.' },
           { role: 'spind', title: 'Welcome', text: 'The new hire receives a QR code and PIN before day one.' },
           { role: 'employee', title: 'Start', text: 'They collect the kit at the locker, and the assignment is logged.' },
         ],
@@ -1047,7 +1049,7 @@ const en = {
           locker: 'Branch 02, reception',
           entries: [
             { time: 'Wed 10:15', event: 'Starter kit assigned', detail: 'New hire, Finance · starts Monday' },
-            { time: 'Thu 16:40', event: 'Kit placed in drawer 21', detail: 'Field partner' },
+            { time: 'Thu 16:40', event: 'Kit placed in drawer 21', detail: 'SPIND field service' },
             { time: 'Fri 09:00', event: 'Welcome code sent', detail: 'QR code and PIN' },
             { time: 'Mon 07:52', event: 'Kit collected', detail: 'Laptop, phone, headset · assigned' },
           ],
@@ -1079,6 +1081,7 @@ const en = {
       {
         slug: 'offboarding',
         title: 'Offboarding return',
+        cardTitle: 'Offboarding', // shorter title on the home use case cards
         heroTitle: 'Get every device back when people leave',
         intro: 'Leavers return their devices to a drawer on their last day, at any hour, and every return is logged.',
         facts: {
@@ -1100,7 +1103,7 @@ const en = {
           { role: 'it', title: 'Announce', text: 'IT creates the return request in our application.' },
           { role: 'employee', title: 'Identify', text: 'The leaver taps their badge or uses the QR code for an empty drawer.' },
           { role: 'employee', title: 'Return', text: 'They place the devices in the drawer and close it.' },
-          { role: 'partner', title: 'Collect', text: 'Our field partner collects the devices, and every step is logged.' },
+          { role: 'partner', title: 'Collect', text: 'SPIND field service collects the devices, and every step is logged.' },
         ],
         log: {
           title: 'Proof of every return',
@@ -1110,7 +1113,7 @@ const en = {
             { time: 'Mon 11:20', event: 'Return requested', detail: 'Leaver, Marketing · last day Friday' },
             { time: 'Fri 18:47', event: 'Drawer 05 opened', detail: 'QR code' },
             { time: 'Fri 18:48', event: 'Laptop and phone returned', detail: 'SN …2290 · SN …6013' },
-            { time: 'Mon 09:30', event: 'Collected for wiping', detail: 'Field partner' },
+            { time: 'Mon 09:30', event: 'Collected for wiping', detail: 'SPIND field service' },
           ],
         },
         benefits: [
@@ -1141,7 +1144,7 @@ const en = {
         slug: 'multi-site',
         title: 'Multi-site IT',
         heroTitle: 'The same IT service at every site',
-        intro: 'A SPIND at each site gives every employee the same service, and our partner network looks after every locker.',
+        intro: 'A SPIND at each site gives every employee the same service, and SPIND field service looks after every locker.',
         facts: {
           who: 'Branches, plants, warehouses and campuses',
           devices: 'Every device your sites hand out',
@@ -1160,7 +1163,7 @@ const en = {
         steps: [
           { role: 'spind', title: 'Place', text: 'A SPIND is installed at each site that needs one.' },
           { role: 'it', title: 'Connect', text: 'Every locker appears on the map in our application.' },
-          { role: 'partner', title: 'Service', text: 'Our field partner fills, collects and maintains the lockers.' },
+          { role: 'partner', title: 'Service', text: 'SPIND field service fills, collects and maintains the lockers.' },
           { role: 'it', title: 'Oversee', text: 'IT sees live status and capacity for every site in one place.' },
         ],
         log: {
@@ -1171,7 +1174,7 @@ const en = {
             { time: '06:10', event: 'Warehouse East · swap done', detail: 'Scanner · drawer 12' },
             { time: '07:25', event: 'Branch 02 · kit collected', detail: 'New hire, Sales' },
             { time: '09:40', event: 'Depot North · 2 replacements left', detail: 'Refill requested' },
-            { time: '15:05', event: 'Depot North · drawers filled', detail: 'Field partner' },
+            { time: '15:05', event: 'Depot North · drawers filled', detail: 'SPIND field service' },
           ],
         },
         benefits: [
@@ -1179,7 +1182,7 @@ const en = {
           { today: { title: 'Slower service at branches', text: 'Headquarters gets replacements first, branches wait.' }, spind: { title: 'The service headquarters gets', text: 'Branch staff get replacements just as fast.' } },
           { today: { title: 'Driving devices around', text: 'IT spends hours on the road between sites.' }, spind: { title: 'Fewer trips', text: 'IT stops driving devices between sites.' } },
           { today: { title: 'Closed when the shift runs', text: 'Plants and warehouses work around the clock, the IT desk does not.' }, spind: { title: 'Open on their shift', text: 'Plants and warehouses run around the clock, and so does the locker.' } },
-          { today: { title: 'Local partners to manage', text: 'Each site has its own contacts, contracts and calls.' }, spind: { title: 'A partner network', text: 'We manage the partners who service your lockers on site.' } },
+          { today: { title: 'Local partners to manage', text: 'Each site has its own contacts, contracts and calls.' }, spind: { title: 'SPIND field service', text: 'We service your lockers at every site.' } },
           { today: { title: 'Waiting for an IT visit', text: 'The fix comes when IT is next at the site.' }, spind: { title: 'No IT visit to wait for', text: 'The device is already on site.' } },
         ],
         connects: [
@@ -1189,9 +1192,9 @@ const en = {
           { key: 'partner', text: 'Your local service partner can take over a site with its own access.' },
         ],
         faq: [
-          { q: 'Does every site need its own IT staff?', a: 'No, employees use the locker on their own, and our field partner fills and maintains it.' },
+          { q: 'Does every site need its own IT staff?', a: 'No, employees use the locker on their own, and SPIND field service fills and maintains it.' },
           { q: 'Can we start with one site?', a: 'Yes, start with one site and add a locker wherever it pays off, and every new one joins the same view.' },
-          { q: 'Who services lockers at remote sites?', a: 'Our partner network covers your sites, or your own local service partner takes over with its own access.' },
+          { q: 'Who services lockers at remote sites?', a: 'SPIND field service covers your sites, or your own local service provider takes over with its own access.' },
         ],
         cta: {
           title: 'Map your sites with us',
@@ -1274,7 +1277,7 @@ const en = {
         takeaways: [
           'A replacement scanner waits in a drawer at all twelve depots, around the clock.',
           'Drivers swap a broken device themselves in minutes, without a hotline or a courier.',
-          'IT sees every swap per depot in one overview, and a field partner keeps the drawers filled.',
+          'IT sees every swap per depot in one overview, and SPIND field service keeps the drawers filled.',
         ],
         about: {
           title: 'Parcels, pallets and shifts around the clock',
@@ -1311,13 +1314,13 @@ const en = {
           text: [
             'Every depot now has a SPIND locker next to the dispatch office, on the way from the staff entrance to the loading bays. Each locker holds spare scanners and handhelds in small drawers, charged and ready to use.',
             'When a scanner fails, the driver taps their company badge at the locker. SPIND opens a drawer with a ready replacement, the driver takes it and puts the broken device into the next drawer. The swap is recorded with the person, both serial numbers and the time.',
-            'The light on the drawer shows our field service partner which drawers need attention. On a fixed round, the partner collects the broken devices for repair and fills the drawers again, so a replacement is always waiting.',
+            'The light on the drawer shows SPIND field service which drawers need attention. On a fixed round, the team collects the broken devices for repair and fills the drawers again, so a replacement is always waiting.',
           ],
           setup: [
             { label: 'Lockers', value: 'One SPIND per depot, 12 in total' },
             { label: 'Modules', value: 'Otto with the screen, Lotte with 24 small drawers' },
             { label: 'Access', value: 'Company badge, QR code as a backup' },
-            { label: 'Fills and empties', value: 'Our field service partner, on a fixed round' },
+            { label: 'Fills and empties', value: 'SPIND field service, on a fixed round' },
             { label: 'Connected to', value: 'Badge system, MDM and LISSA Asset' },
           ],
         },
@@ -1329,7 +1332,7 @@ const en = {
             { time: 'Tue 21:58', event: 'Drawer 04 opened', detail: 'Driver, night route 14 · RFID badge' },
             { time: 'Tue 21:58', event: 'Replacement taken', detail: 'Scanner SN …4471 · assigned' },
             { time: 'Tue 21:59', event: 'Faulty scanner returned', detail: 'Scanner SN …3082 · marked for repair' },
-            { time: 'Wed 06:40', event: 'Collected and refilled', detail: 'Field service partner · drawer 04 ready' },
+            { time: 'Wed 06:40', event: 'Collected and refilled', detail: 'SPIND field service · drawer 04 ready' },
           ],
         },
         rollout: {
@@ -1339,21 +1342,21 @@ const en = {
             { when: 'Week 1', title: 'Plan', text: 'In one workshop, IT, dispatch and our team mapped the depots, the devices and the right spot for each locker.' },
             { when: 'Week 2', title: 'Connect', text: 'SPIND was linked to the badge system, the MDM and the asset records, so every swap updates who has which device.' },
             { when: 'Weeks 3–6', title: 'Pilot', text: 'Two depots ran with SPIND, and dispatchers showed the swap to every shift at the morning briefing.' },
-            { when: 'Weeks 7–8', title: 'Roll out', text: 'Our field partner installed the other lockers, and every depot started with the same setup.' },
+            { when: 'Weeks 7–8', title: 'Roll out', text: 'SPIND field service installed the other lockers, and every depot started with the same setup.' },
           ],
         },
         results: {
           title: 'Swaps without a hotline',
           text: [
             'A broken scanner is no longer a ticket. Drivers swap it themselves at the start of their route, at any hour, and the hotline only hears about problems that need more than a new device.',
-            'Dispatchers and IT see every swap per depot in one overview. They know how many spare scanners each locker holds, and the field partner fills the drawers before they run out.',
+            'Dispatchers and IT see every swap per depot in one overview. They know how many spare scanners each locker holds, and SPIND field service fills the drawers before they run out.',
             'Because every swap is logged with both serial numbers, the asset records stay correct without anyone typing them in, and the question of who has which scanner always has an answer.',
           ],
           compare: [
             ['A ticket and a courier for every broken scanner', 'The driver swaps it at the locker'],
             ['One to two days without a device', 'A replacement in minutes, also at night'],
             ['Spare devices lent out on paper', 'Every swap logged with person and serial number'],
-            ['Broken devices pile up at the depots', 'The field partner collects them on a fixed round'],
+            ['Broken devices pile up at the depots', 'SPIND field service collects them on a fixed round'],
           ],
         },
         quote: { text: 'Our drivers no longer lose a shift to a broken scanner, they swap it at the start of the route.', role: 'Head of IT, logistics company' },
@@ -1561,7 +1564,7 @@ const en = {
             { when: 'Week 1', title: 'Plan', text: 'The IT team listed the devices and accessories that change hands most often and chose the spot in the lobby.' },
             { when: 'Week 2', title: 'Connect', text: 'SPIND was linked to the company chat, the company badges, the MDM and the asset records.' },
             { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker, and IT decided which drawers hold spare accessories and which stay free for requests.' },
-            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed the locker, and a short post in the company chat showed every employee how it works.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'SPIND field service installed the locker, and a short post in the company chat showed every employee how it works.' },
           ],
         },
         results: {
@@ -1671,7 +1674,7 @@ const en = {
             { when: 'Week 1', title: 'Plan', text: 'The operator and the first tenants agreed on roles, drawer sizes, filling times and billing.' },
             { when: 'Week 2', title: 'Connect', text: 'SPIND was set up with one space per tenant and linked to each company’s badges.' },
             { when: 'Weeks 3–6', title: 'Prepare', text: 'Our team built the locker system, and each tenant’s IT team set its own rules and drawers.' },
-            { when: 'Weeks 7–8', title: 'Go live', text: 'Our field partner installed SPIND in the lobby, and the first tenants handed over devices through it.' },
+            { when: 'Weeks 7–8', title: 'Go live', text: 'SPIND field service installed SPIND in the lobby, and the first tenants handed over devices through it.' },
           ],
         },
         results: {
@@ -1704,7 +1707,7 @@ const en = {
     items: [
       { title: 'Employee', text: 'Opens the right drawer with a badge, QR code or PIN, any time.' },
       { title: 'IT team', text: 'Creates and follows every request in our application.' },
-      { title: 'Field partner', text: 'Fills the drawers and collects returned devices.' },
+      { title: 'SPIND field service', text: 'Fills the drawers and collects returned devices.' },
     ],
   },
 
@@ -1723,7 +1726,7 @@ const en = {
       { label: 'Week 1', from: 1, to: 1, title: 'Plan', text: 'We map your sites, devices and handover flows in one workshop.' },
       { label: 'Week 2', from: 2, to: 2, title: 'Connect', text: 'We link SPIND to your sign-in, your MDM and your asset records.' },
       { label: 'Weeks 3–6', from: 3, to: 6, title: 'Prepare', text: 'We build your locker, set up the drawers and train your team.' },
-      { label: 'Weeks 7–8', from: 7, to: 8, title: 'Go live', text: 'Our field partner installs SPIND and runs the first handovers with you.' },
+      { label: 'Weeks 7–8', from: 7, to: 8, title: 'Go live', text: 'SPIND field service installs SPIND and runs the first handovers with you.' },
     ],
   },
 

@@ -480,6 +480,7 @@ body::before {
 main > .section.glow-band--page:last-child { margin-bottom: 0; border-bottom: 0; }
 /* A dark band right after a dark hero (Security): one dark surface, no grid line between them. */
 main > .space + .glow-band { border-top-color: transparent; }
+main > .space:has(+ .glow-band) { border-bottom: 0; margin-bottom: 0; }
 /* Panels on the band: the same frame as the contact form. */
 .glow-panel { background: color-mix(in srgb, var(--surface-neutral-dark) 88%, transparent); outline: var(--hair) solid var(--border-neutral-ondark); outline-offset: calc(var(--hair) * -1); backdrop-filter: blur(6px); }
 

@@ -45,15 +45,15 @@ Must match: *An employee tapping a company badge on the reader*
 ```
 Photorealistic product-in-use photo, 4:3 landscape, 2000 x 1500 px.
 
-Subject: an employee taps a plain white plastic company ID card on the round badge reader of a modern smart device locker. The locker is a waist-high cabinet (about 90 cm) with a matte white / very light grey finish, softly rounded edges and no handles. On its first module, a black glass touch screen sits in the upper part, the round badge reader (thin ring glowing soft blue) to the left of the screen, a small round camera lens to the right; below, small drawers with fine soft grey gaps and tiny light strips. The screen shows simple abstract shapes on dark navy, no text.
+Subject: an employee taps a plain white plastic company ID card on the round badge reader of a modern smart device locker. The locker is a box-shaped cabinet with a flat top, straight sides and only slightly rounded corners (not a curved or bulging body), matte white / very light grey finish, no handles. On its first module, a black glass touch screen sits in the upper part, the round badge reader (thin ring glowing soft blue) to the left of the screen, a small round camera lens to the right; below, small drawers with fine soft grey gaps and tiny light strips. The screen shows simple abstract shapes on dark navy, no text.
 
-The card is held flat against the reader and in sharp focus; the ring around the reader glows a little brighter blue. The person wears business casual clothes and a dark lanyard; show only hand, forearm and part of the torso (no full face), so the hand and card are the subject.
+The tap is a small, relaxed everyday gesture, not a reach or a punch: the person stands right next to the locker, side-on, upper arm hanging close to the body and the elbow bent, so only the forearm lifts to the reader. The card is held loosely between thumb and the first two fingers, the other fingers soft and open (no clenched fist, no knuckles pointed at the camera), and the card lies flat against the reader, in sharp focus; the ring around the reader glows a little brighter blue. The person wears business casual clothes and a dark lanyard; show the hand, the bent arm and part of the torso at the frame edge (no full face), so the hand and card are the subject.
 
-Composition: card and reader on the left third of the frame, the glowing screen softly visible to the right, camera slightly above, close-up; bright office softly blurred behind.
+Composition: card and reader on the left third of the frame, the glowing screen softly visible to the right, camera slightly above and to the side so the arm runs along the locker front, not toward the camera; close-up; bright office softly blurred behind.
 
 Look: clean editorial photo for a B2B technology website. Bright, airy modern European office, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with small blue accents (#2E8EFF). No harsh shadows, no warm orange cast.
 
-Do not include: any readable text, letters, numbers or logos (the ID card shows only a blank photo square and two grey bars); brand names; watermarks or AI sparkle marks; handles or keypads on the locker; distorted fingers; a sci-fi or cartoon look.
+Do not include: any readable text, letters, numbers or logos (the ID card shows only a blank photo square and two grey bars); brand names; watermarks or AI sparkle marks; handles or keypads on the locker; distorted fingers; a straight outstretched arm, a fist or a punching pose; a sci-fi or cartoon look.
 ```
 
 ### 3. QR scanner → `public/images/locker/qr.jpg`
