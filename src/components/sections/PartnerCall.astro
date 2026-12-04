@@ -1,7 +1,7 @@
 ---
 /**
  * Integrations "We are looking for partners worldwide" (Pera, 2026-11-27): SPIND builds a partner ecosystem so clients
- * can get device as a service at every site, worldwide. The six partner types as cards (icon tile, name, one
+ * can get device as a service at every site, worldwide. The five partner services as cards (icon tile, name, one
  * line), three per row on desktop, two on tablets, one on phones; under them a dark band with one line and the yellow
  * apply button (to the application form on /partners). Only the button is clickable, so only the button has a hover.
  */
@@ -11,8 +11,8 @@ import { anyIcon, ICON_VIEWBOX } from '../../content/icons';
 import { lp } from '../../i18n';
 const P = getContent(Astro.currentLocale).integrationsPage;
 const href = lp(Astro.currentLocale, '/partners');
-/** Icons in the order of partnerTypes: field service, reseller, service, staging, erase, logistics. */
-const icons = ['filling', 'hr', 'service', 'supplier', 'shield', 'logistics'];
+/** Icons in the order of partnerTypes: field, logistic, repair, staging, erase. */
+const icons = ['filling', 'logistics', 'service', 'supplier', 'shield'];
 ---
 <Section id="partners" title={P.partnerTitle}>
   <div class="pc">

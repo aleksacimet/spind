@@ -339,7 +339,7 @@ const en = {
       { key: 'lissa', title: 'LISSA Asset', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Badge, QR or PIN', text: 'Employees open drawers with their RFID badge, a QR code or a PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', title: 'Endpoint management', text: 'Devices are enrolled and secured through your MDM.', status: 'available' as IntegrationStatus },
-      { key: 'service', title: 'SPIND field service', text: 'Collects faulty devices and places new ones.', status: 'available' as IntegrationStatus },
+      { key: 'service', title: 'SPIND field service', text: 'Collects the faulty device and places a new one.', status: 'available' as IntegrationStatus },
       { key: 'teams', title: 'Chat apps', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', title: 'Your service desk', text: 'Kept informed without a ticket, with CMDB sync.', status: 'request' as IntegrationStatus },
     ],
@@ -536,7 +536,7 @@ const en = {
       { key: 'return', by: ['employee'], title: 'Return', who: 'Employee', text: 'Puts a device back into an empty drawer.' },
       { key: 'swap', by: ['employee'], title: 'Swap', who: 'Employee', text: 'Takes the new device and leaves the old one.' },
       { key: 'fill', by: ['it', 'partner'], title: 'Fill', who: 'IT or partner', text: 'Loads devices into drawers for open requests.' },
-      { key: 'empty', by: ['it', 'partner'], title: 'Empty', who: 'IT or partner', text: 'Collects returned and faulty devices.' },
+      { key: 'empty', by: ['it', 'partner'], title: 'Empty', who: 'IT or partner', text: 'Collects every returned or faulty device.' },
     ],
     /** Which actions each use case uses (keys from actions, slugs from solutions.items), from the use case steps. */
     matrix: {
@@ -660,12 +660,11 @@ const en = {
     ],
     partnerTitle: 'We are looking for partners worldwide',
     partnerTypes: [
-      { title: 'Field service partner', text: 'Fills, empties and maintains the lockers on site.' },
-      { title: 'Reseller', text: 'Offers SPIND to its own clients and supports them locally.' },
-      { title: 'Service partner', text: 'Handles IT services for our clients\u2019 devices on site.' },
-      { title: 'Staging partner', text: 'Prepares devices so they arrive ready to use.' },
-      { title: 'Erase partner', text: 'Wipes returned devices with certified data erasure.' },
-      { title: 'Logistics partner', text: 'Moves devices between suppliers, sites and lockers.' },
+      { title: 'Field Services', text: 'Fills, empties and maintains the lockers on site.' },
+      { title: 'Logistic Services', text: 'Moves devices between suppliers, sites and lockers.' },
+      { title: 'Repair Services', text: 'Repairs the faulty device and sends it back to the pool.' },
+      { title: 'Staging Services', text: 'Prepares devices so they arrive ready to use.' },
+      { title: 'Erase Services', text: 'Wipes returned devices with certified data erasure.' },
     ],
     partnerBand: 'Run one of these businesses? Tell us about it in a short form',
     partnerCta: 'Apply as a partner',
@@ -787,7 +786,7 @@ const en = {
           pains: [
             { who: 'employee', title: 'Days without a working device', text: 'Work moves to a phone or waits until the handover slot.' },
             { who: 'it', title: 'Senior time spent on handovers', text: 'Booking slots, walking to the desk and updating records takes longer than the fix.' },
-            { who: 'company', title: 'Faulty devices that never come back', text: 'Broken laptops sit in drawers for weeks, unwiped and off the records.' },
+            { who: 'company', title: 'The faulty device that never comes back', text: 'Broken laptops sit in drawers for weeks, unwiped and off the records.' },
           ],
         },
         steps: [
@@ -813,7 +812,7 @@ const en = {
           { today: { title: 'Days without a working device', text: 'The replacement has to be ordered, shipped and set up first.' }, spind: { title: 'Working again the same day', text: 'The replacement is waiting in the locker, ready to use.' } },
           { today: { title: 'Records kept by hand', text: 'Someone has to note which device went to whom, and often forgets.' }, spind: { title: 'Records that update themselves', text: 'Which device went to whom is in the log the moment the drawer closes.' } },
           { today: { title: 'Only during office hours', text: 'A device that breaks on the early shift waits until the desk opens.' }, spind: { title: 'At any hour', text: 'Early shift, late shift or weekend, the locker is open.' } },
-          { today: { title: 'Faulty devices go missing', text: 'Broken devices sit in drawers and never make it to repair.' }, spind: { title: 'Faulty devices come back', text: 'The old device is returned in the same visit, ready for repair.' } },
+          { today: { title: 'The faulty device goes missing', text: 'Broken devices sit in drawers and never make it to repair.' }, spind: { title: 'The faulty device comes back', text: 'The old device is returned in the same visit, ready for repair.' } },
           { today: { title: 'A ticket to chase', text: 'Employees follow up by mail and phone until someone answers.' }, spind: { title: 'No ticket to chase', text: 'One request or one badge tap, and the drawer opens.' } },
         ],
         connects: [
@@ -1402,12 +1401,12 @@ const en = {
           title: 'A broken tablet at night waits for the morning',
           text: [
             'When a tablet failed during the night shift, there was nobody to call. Staff wrote the problem down, shared a device with a colleague or went back to paper until the day shift arrived.',
-            'In the morning, IT collected the faulty devices from the wards, checked them and brought replacements by hand, which took a technician away from other work for hours every week.',
+            'In the morning, IT collected each faulty device from the wards, checked them and brought replacements by hand, which took a technician away from other work for hours every week.',
             'Short-term needs made it harder still. A ward with extra beds, a training course or a visiting doctor needed devices for a few days, and these loans lived in spreadsheets that were rarely up to date.',
           ],
           pains: [
             { who: 'employee', title: 'Time away from patients', text: 'Nurses share devices, switch to paper or walk to another ward to borrow one.' },
-            { who: 'it', title: 'Morning rounds for devices', text: 'Technicians collect faulty devices ward by ward and bring replacements by hand.' },
+            { who: 'it', title: 'Morning rounds for devices', text: 'Technicians collect each faulty device ward by ward and bring replacements by hand.' },
             { who: 'company', title: 'Loans without a record', text: 'Devices lent out for a few days are tracked in spreadsheets and often come back late.' },
           ],
         },
@@ -1466,7 +1465,7 @@ const en = {
           compare: [
             ['A broken tablet waits for the day shift', 'A replacement from the locker at any hour'],
             ['Devices shared or swapped for paper', 'Every nurse has a working device'],
-            ['IT collects faulty devices ward by ward', 'IT fills the lockers at fixed times'],
+            ['IT collects each faulty device ward by ward', 'IT fills the lockers at fixed times'],
             ['Loans tracked in spreadsheets', 'Loans with an end date and a full record'],
           ],
         },
@@ -1793,7 +1792,7 @@ const en = {
   /** Partner application page (/partners), from Pera's request of 2026-11-27: partners worldwide apply to work with us. */
   partnerPage: {
     label: 'Partner programme',
-    meta: 'Become a SPIND partner: field service, reseller, service, staging, erase and logistics partners worldwide, for device as a service at every client site.',
+    meta: 'Become a SPIND partner: field, logistic, repair, staging and erase services worldwide, for device as a service at every client site.',
     title: 'Become a SPIND partner, wherever you work',
     intro: 'Our clients run sites in many countries, and with partners like you we hand over, prepare, wipe and move their devices at every one of them.',
     typesTitle: 'Who we are looking for',

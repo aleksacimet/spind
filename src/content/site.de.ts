@@ -548,12 +548,11 @@ export const de: SiteContent = {
     ],
     partnerTitle: 'Wir suchen Partner weltweit',
     partnerTypes: [
-      { title: 'Field-Service-Partner', text: 'Befüllt, leert und wartet die Locker vor Ort.' },
-      { title: 'Reseller', text: 'Bietet SPIND den eigenen Kunden an und betreut sie vor Ort.' },
-      { title: 'Service-Partner', text: 'Übernimmt IT-Services für die Geräte unserer Kunden vor Ort.' },
-      { title: 'Staging-Partner', text: 'Bereitet Geräte vor, damit sie einsatzbereit ankommen.' },
-      { title: 'Lösch-Partner', text: 'Löscht zurückgegebene Geräte mit zertifizierter Datenlöschung.' },
-      { title: 'Logistik-Partner', text: 'Bringt Geräte zwischen Lieferanten, Standorten und Lockern.' },
+      { title: 'Field Services', text: 'Befüllt, leert und wartet die Locker vor Ort.' },
+      { title: 'Logistik-Services', text: 'Bringt Geräte zwischen Lieferanten, Standorten und Lockern.' },
+      { title: 'Reparatur-Services', text: 'Repariert das defekte Gerät und bringt es zurück in den Pool.' },
+      { title: 'Staging-Services', text: 'Bereitet Geräte vor, damit sie einsatzbereit ankommen.' },
+      { title: 'Lösch-Services', text: 'Löscht zurückgegebene Geräte mit zertifizierter Datenlöschung.' },
     ],
     partnerBand: 'Eines davon ist Ihr Geschäft? Erzählen Sie uns in einem kurzen Formular davon',
     partnerCta: 'Als Partner bewerben',
@@ -1653,7 +1652,7 @@ export const de: SiteContent = {
 
   partnerPage: {
     label: 'Partnerprogramm',
-    meta: 'Werden Sie SPIND-Partner: Field-Service-, Reseller-, Service-, Staging-, Lösch- und Logistik-Partner weltweit, für Device as a Service an jedem Kundenstandort.',
+    meta: 'Werden Sie SPIND-Partner: Field, Logistik, Reparatur, Staging und Löschung als Services weltweit, für Device as a Service an jedem Kundenstandort.',
     title: 'Werden Sie SPIND-Partner, wo immer Sie arbeiten',
     intro: 'Unsere Kunden haben Standorte in vielen Ländern, und mit Partnern wie Ihnen übergeben, bereiten, löschen und transportieren wir ihre Geräte an jedem davon.',
     typesTitle: 'Wen wir suchen',
