@@ -76,9 +76,10 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
   .hub { display: flex; flex-direction: column; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); min-height: 360px; }
   .hub h3 { color: var(--text-neutral-onsurface); }
   .hub p { color: var(--text-neutral-ondark); max-width: 360px; }
-  .hub-btn { align-self: stretch; justify-content: center; margin-top: auto; } /* full card width, at the bottom */
-  /* Connecting visual: hairline curves, dark nodes with white icons, the yellow SPIND logomark in the middle. */
-  .hub-net { display: block; width: 100%; height: auto; max-width: 440px; margin: var(--spacing-gap-general-object-md) auto 0; overflow: visible; }
+  .hub-btn { align-self: stretch; justify-content: center; } /* full card width, at the bottom (pushed down by the visual's auto margin) */
+  /* Connecting visual: hairline curves, dark nodes with white icons, the yellow SPIND logomark in the middle.
+     Auto margins on all sides keep it centred in the free space of the card, between the title and the button. */
+  .hub-net { display: block; width: 100%; height: auto; max-width: 440px; margin: auto; overflow: visible; }
   .net-line { fill: none; stroke: color-mix(in srgb, var(--neutral-white) 18%, transparent); stroke-width: 1; }
   .net-flow { fill: none; stroke: var(--surface-cta-default); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 6 154; stroke-dashoffset: 0; opacity: 0; }
   .net-node rect { fill: color-mix(in srgb, var(--neutral-white) 6%, transparent); stroke: color-mix(in srgb, var(--neutral-white) 22%, transparent); stroke-width: 1; }
