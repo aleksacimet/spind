@@ -102,7 +102,7 @@ const en = {
             title: 'Device lifecycle',
             items: [
               { label: 'Faulty device', text: 'Take the new one, leave the old', href: '/use-cases/faulty-device-swap' },
-              { label: 'Temporary devices', text: 'A loan device for a project', href: '/use-cases/temporary-device' },
+              { label: 'Temporary device', text: 'A loan device for a project', href: '/use-cases/temporary-device' },
               { label: 'Lost device', text: 'A replacement on the same day', href: '/use-cases/lost-device' },
               { label: 'Rollout', text: 'Old device in, new device out', href: '/use-cases/eou-rollout' },
             ],
@@ -255,10 +255,10 @@ const en = {
       { key: 'request', role: 'Employee', title: 'Request', text: 'The employee asks in the app or in their work chat, or simply walks up to the locker.', shot: 'An employee requesting a replacement laptop on their phone' },
       { key: 'identify', role: 'Employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN from the request.', shot: 'An employee tapping a company badge on the locker' },
       { key: 'open', role: 'SPIND', title: 'Open', text: 'SPIND opens the right drawer: they take the new device and leave the old one.', shot: 'An open, blue-lit drawer with a laptop inside' },
-      { key: 'tracked', role: 'IT', title: 'Tracked', text: 'Every action is logged with person, device, drawer and time, so IT sees each handover.', shot: 'IT checking the handover log on a laptop' },
+      { key: 'tracked', role: 'IT', title: 'Track', text: 'Every action is logged with person, device, drawer and time, so IT sees each handover.', shot: 'IT checking the handover log on a laptop' },
     ],
     photoPlaceholder: 'Photo to come',
-    lockerLabel: 'SPIND locker showing the current step: request, identify, open drawer or logged',
+    lockerLabel: 'SPIND locker showing the current step: request, identify, open or track',
     /** Locker screen per step. Keep each under 18 characters. */
     screen: { request: 'New request', code: 'Badge, QR or PIN', open: 'Drawer 08 open', logged: 'Logged' },
     /** Smaller line under the title on the screen, per step. */
@@ -333,15 +333,15 @@ const en = {
     title: 'Connected to the tools you already run',
     intro: '',
     hubTitle: 'Every handover lands in your systems',
-    readFull: 'Read full',
+    readFull: 'Read more',
     lissaHref: '/integrations',
     items: [
       { key: 'lissa', title: 'LISSA Asset', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
       { key: 'access', title: 'Badge, QR or PIN', text: 'Employees open drawers with their RFID badge, a QR code or a PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', title: 'Endpoint management', text: 'Devices are enrolled and secured through your MDM.', status: 'available' as IntegrationStatus },
       { key: 'service', title: 'SPIND field service', text: 'Collects the faulty device and places a new one.', status: 'available' as IntegrationStatus },
-      { key: 'teams', title: 'Chat apps', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
-      { key: 'servicedesk', title: 'Your service desk', text: 'Kept informed without a ticket, with CMDB sync.', status: 'request' as IntegrationStatus },
+      { key: 'teams', title: 'Chat app', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
+      { key: 'servicedesk', title: 'ITSM and service desk', text: 'Kept informed without a ticket, with CMDB sync.', status: 'request' as IntegrationStatus },
     ],
     note: 'Need another system? We connect it in week 2 of your rollout',
     more: 'See all integrations',
@@ -374,11 +374,11 @@ const en = {
     rolesNext: 'Next role',
     photoPlaceholder: 'Photo to come',
     roles: [
-      { key: 'roles', title: 'Employees', examples: 'Badge, QR code or PIN', text: 'Request a device in the app, in their chat app or at the locker, and open only the drawer meant for them.', sees: 'Their own requests', opens: 'Only the drawer meant for them', link: { label: 'How a pickup works', href: '/locker#how-it-works' }, photo: 'An employee picking up a laptop from an open, blue-lit drawer', img: '/images/roles/employee.jpg' },
+      { key: 'roles', title: 'Employee', examples: 'Badge, QR code or PIN', text: 'Requests a device in the app, in their chat app or at the locker, and opens only the drawer meant for them.', sees: 'Their own requests', opens: 'Only the drawer meant for them', link: { label: 'How a pickup works', href: '/locker#how-it-works' }, photo: 'An employee picking up a laptop from an open, blue-lit drawer', img: '/images/roles/employee.jpg' },
       { key: 'lissa', title: 'IT team', examples: 'Our application', text: 'Creates requests, sets how long codes stay valid and follows every locker, site and handover.', sees: 'Every locker, site and handover', opens: 'Any drawer, through a request', link: { label: 'What IT sees', href: '#features' }, photo: 'An IT colleague with a tablet checking the locker', img: '/images/partners/filling.jpg' },
-      { key: 'partner', title: 'Service partners', examples: 'Badge, code or login', text: 'See only their own sites, requests and history, and open only the drawers of their requests.', sees: 'Their own sites, requests and history', opens: 'Only the drawers of their requests', link: { label: 'How partners get access', href: '/integrations#levels' }, photo: 'A service partner opening a drawer with a badge', img: '/images/partners/partner.jpg' },
+      { key: 'partner', title: 'Service partner', examples: 'Badge, code or login', text: 'Sees only its own sites, requests and history, and opens only the drawers of its requests.', sees: 'Its own sites, requests and history', opens: 'Only the drawers of its requests', link: { label: 'How partners get access', href: '/integrations#levels' }, photo: 'A service partner opening a drawer with a badge', img: '/images/partners/partner.jpg' },
       // TODO (Pera): tenant separation is the core of the campus case; confirm it explicitly before launch.
-      { key: 'tenant', title: 'Companies on a shared site', examples: 'Tenant separation', text: 'Each company sees only its own drawers, permissions and devices, even in one shared lobby.', sees: 'Only their company’s drawers and devices', opens: 'Only their own drawers, in a shared lobby', link: { label: 'Security and tenant separation', href: '/security' }, photo: 'Employees of two companies using one locker in a shared lobby', img: '/images/roles/tenant.jpg' },
+      { key: 'tenant', title: 'Company on a shared site', examples: 'Tenant separation', text: 'Sees only its own drawers, permissions and devices, even in a lobby shared with other companies.', sees: 'Only its own drawers and devices', opens: 'Only their own drawers, in a shared lobby', link: { label: 'Security and tenant separation', href: '/security' }, photo: 'Employees of two companies using one locker in a shared lobby', img: '/images/roles/tenant.jpg' },
     ],
     faqTitle: 'Questions about the platform',
     faq: [
@@ -512,7 +512,7 @@ const en = {
         note: '',
       },
       {
-        step: 'Tracked',
+        step: 'Track',
         title: 'Every action goes on record',
         items: [
           { icon: 'check', label: 'Person', who: '' },
@@ -622,13 +622,13 @@ const en = {
     /** Software only. "short" is the name on the diagram chips. "stage" is the rollout stage it belongs to. */
     systems: [
       { key: 'lissa', stage: 1, title: 'LISSA Asset', short: 'LISSA Asset', examples: 'Included: asset management', text: 'Every device in a drawer is an asset with its full history.', logo: true, status: 'available' as IntegrationStatus },
-      { key: 'access', stage: 1, title: 'Badges and access', short: 'Badges', examples: 'Your RFID badges, QR code or PIN', text: 'Employees open drawers with the badge they already carry, or with a QR code or PIN.', status: 'available' as IntegrationStatus },
-      { key: 'endpoint', stage: 1, title: 'MDM and endpoints', short: 'MDM', examples: 'e.g. Microsoft Intune, Jamf', text: 'Devices are enrolled and secured through your MDM before and after the drawer.', status: 'available' as IntegrationStatus },
+      { key: 'access', stage: 1, title: 'Badge, QR or PIN', short: 'Badge', examples: 'Your RFID badges, QR code or PIN', text: 'Employees open drawers with the badge they already carry, or with a QR code or PIN.', status: 'available' as IntegrationStatus },
+      { key: 'endpoint', stage: 1, title: 'Endpoint management', short: 'MDM', examples: 'e.g. Microsoft Intune, Jamf', text: 'Devices are enrolled and secured through your MDM before and after the drawer.', status: 'available' as IntegrationStatus },
       { key: 'sso', stage: 2, title: 'Identity and SSO', short: 'Identity and SSO', examples: 'e.g. Microsoft Entra ID, Okta', text: 'Access with the corporate identity, permissions per employee.', status: 'request' as IntegrationStatus },
-      { key: 'hr', stage: 2, title: 'HR systems', short: 'HR system', examples: 'e.g. SAP SuccessFactors, Workday', text: 'Joiners and leavers set locker permissions automatically.', status: 'request' as IntegrationStatus },
+      { key: 'hr', stage: 2, title: 'HR system', short: 'HR system', examples: 'e.g. SAP SuccessFactors, Workday', text: 'Joiners and leavers set locker permissions automatically.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', stage: 2, title: 'ITSM and service desk', short: 'Service desk', examples: 'e.g. ServiceNow', text: 'Informed without a ticket, with CMDB sync instead of double maintenance.', status: 'request' as IntegrationStatus },
-      { key: 'teams', stage: 3, title: 'Chat apps', short: 'Chat apps', examples: 'LISSA agent', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
-      { key: 'ai', stage: 3, title: 'AI assistants', short: 'AI assistants', examples: 'MCP server', text: 'Assistants trigger actions, like a replacement for drawer 4.', status: 'request' as IntegrationStatus },
+      { key: 'teams', stage: 3, title: 'Chat app', short: 'Chat app', examples: 'LISSA agent', text: 'Employees ask in chat and receive a pickup code.', status: 'request' as IntegrationStatus },
+      { key: 'ai', stage: 3, title: 'AI assistant', short: 'AI assistant', examples: 'MCP server', text: 'An assistant triggers actions, like a replacement for drawer 4.', status: 'request' as IntegrationStatus },
     ],
     /** Rollout stages from Pera's integration proposal: the head tile of each row of systems. */
     stages: [
@@ -647,16 +647,16 @@ const en = {
     services: [
       { key: 'service', title: 'SPIND field service', short: 'SPIND field service', examples: 'Our own service team', text: 'Fills the drawers, collects faulty and returned devices and maintains the lockers.', photo: 'Our technician loading new laptops into SPIND drawers' },
       { key: 'partner', title: 'Your service provider', short: 'Your service provider', examples: 'e.g. your IT field service company', text: 'Keeps working for you, now at the locker with its own role, so your contracts stay as they are.', photo: 'A service technician opening a drawer with a badge' },
-      { key: 'logistics', title: 'Logistics and couriers', short: 'Couriers', examples: 'e.g. your parcel or courier service', text: 'Deliver devices straight into a drawer and pick up returns, without a stop at reception.', photo: 'A courier bringing a trolley of boxed devices to the locker' },
-      { key: 'supplier', title: 'Suppliers and staging', short: 'Suppliers', examples: 'e.g. your device supplier or leasing company', text: 'Load staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.', photo: 'A supplier loading staged laptops from a trolley into a drawer' },
-      { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling company', text: 'Collect faulty and end-of-use devices, wipe them and send them back to the pool.', photo: 'A technician taking a faulty laptop out of a drawer and into a crate' },
-      { key: 'filling', title: 'Your own IT and site staff', short: 'Your IT', examples: 'Filling model', text: 'Fill and empty the lockers yourselves for a lower price, with the same requests and log.', photo: 'An IT colleague filling the locker with a tablet in hand' },
+      { key: 'logistics', title: 'Courier service', short: 'Courier', examples: 'e.g. your parcel or courier service', text: 'Delivers devices straight into a drawer and picks up returns, without a stop at reception.', photo: 'A courier bringing a trolley of boxed devices to the locker' },
+      { key: 'supplier', title: 'Device supplier', short: 'Supplier', examples: 'e.g. your device supplier or leasing company', text: 'Loads staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.', photo: 'A supplier loading staged laptops from a trolley into a drawer' },
+      { key: 'repair', title: 'Repair and refurbishment', short: 'Repair', examples: 'e.g. your repair or recycling company', text: 'Collects faulty and end-of-use devices, wipes them and sends them back to the pool.', photo: 'A technician taking a faulty laptop out of a drawer and into a crate' },
+      { key: 'filling', title: 'Your own IT team', short: 'Your IT', examples: 'Filling model', text: 'Fills and empties the lockers itself for a lower price, with the same requests and log.', photo: 'An IT colleague filling the locker with a tablet in hand' },
     ],
     levelsTitle: 'Three ways to work with SPIND',
     levels: [
-      { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, they open exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
-      { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'They sign in and see only their own sites, requests and history, nothing else.',  },
-      { key: 'api', label: 'Level 3', title: 'System to system', text: 'If they run their own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.',  },
+      { key: 'access', label: 'Level 1', title: 'A badge or a code', text: 'IT creates a fill or pickup request, the partner opens exactly those drawers with a badge, QR code or PIN, and every step is logged.',  },
+      { key: 'lissa', label: 'Level 2', title: 'A login to our application', text: 'The partner signs in and sees only its own sites, requests and history, nothing else.',  },
+      { key: 'api', label: 'Level 3', title: 'System to system', text: 'If the partner runs its own dispatch or ticket system, requests and status updates flow through our REST API and webhooks.',  },
     ],
     partnerTitle: 'We are looking for partners worldwide',
     partnerTypes: [
@@ -792,8 +792,8 @@ const en = {
         steps: [
           { role: 'employee', title: 'Report', text: 'The employee reports the fault in the app, or walks straight up to the locker.' },
           { role: 'employee', title: 'Identify', text: 'They tap their RFID badge, or scan the QR code or enter the PIN.' },
-          { role: 'spind', title: 'Swap', text: 'SPIND opens the right drawer: they take the replacement and leave the broken device.' },
-          { role: 'partner', title: 'Collect', text: 'SPIND field service collects the faulty device and puts in a new replacement.' },
+          { role: 'spind', title: 'Swap', text: 'SPIND opens the right drawer: they take the replacement and leave the faulty device.' },
+          { role: 'partner', title: 'Collect', text: 'SPIND field service collects the faulty device and puts in the next replacement.' },
         ],
         log: {
           title: 'Every swap is on record',
@@ -819,7 +819,7 @@ const en = {
           { key: 'access', text: 'Employees open the drawer with the badge they already carry.' },
           { key: 'endpoint', text: 'The replacement is enrolled and secured before it goes in.' },
           { key: 'servicedesk', text: 'The swap is noted in your service desk without a new ticket.' },
-          { key: 'service', text: 'Collects the faulty device and puts in a new replacement.' },
+          { key: 'service', text: 'Collects the faulty device and puts in the next replacement.' },
         ],
         faq: [
           { q: 'What if no replacement is left in the locker?', a: 'Our application shows how many replacements each locker has left, so it is refilled before it runs empty.' },
@@ -833,7 +833,7 @@ const en = {
       },
       {
         slug: 'temporary-device',
-        title: 'Temporary devices',
+        title: 'Temporary device',
         heroTitle: 'Lend a device for exactly as long as it is needed',
         intro: 'Employees borrow a laptop or phone for a project, trip or repair, and bring it back to the locker when the loan ends.',
         facts: {
@@ -1215,7 +1215,7 @@ const en = {
     countMany: 'stories',
     featured: 'Featured story',
     read: 'Read the story',
-    readFull: 'Read full',
+    readFull: 'Read more',
     quotesTitle: 'What IT teams say',
     quotesCta: 'All customer stories',
     facts: { industry: 'Industry', employees: 'Employees', size: 'Setup', sites: 'Sites', solutions: 'Use cases' },
@@ -1416,7 +1416,7 @@ const en = {
             { title: 'Open around the clock', text: 'The night shift needs the same access to devices as the day shift.' },
             { title: 'The badge staff already carry', text: 'No new app and no extra password, just the staff ID badge that also opens the doors.' },
             { title: 'A full record of every access', text: 'Every removal and return has to be traceable for data protection and audits.' },
-            { title: 'Loans with an end date', text: 'Temporary devices come back on time, without IT chasing them.' },
+            { title: 'Loans with an end date', text: 'Loan devices come back on time, without IT chasing them.' },
           ],
         },
         solution: {
@@ -1424,7 +1424,7 @@ const en = {
           text: [
             'SPIND lockers stand on the wards and in the outpatient area, close to the nursing stations. Staff open them with their staff ID badge, so SPIND knows who they are and which drawers they may open.',
             'At night, a nurse whose tablet fails takes a ready replacement from the locker and puts the faulty one into a drawer. In the morning, hospital IT sees the swap in our application, collects the faulty device and fills the drawer during the day shift at a fixed time, so nothing runs out at night.',
-            'Temporary devices for extra beds, training or visiting staff come from the same lockers. IT sets the end date, the borrower gets a reminder before it, and the device goes back into a drawer.',
+            'Loan devices for extra beds, training or visiting staff come from the same lockers. IT sets the end date, the borrower gets a reminder before it, and the device goes back into a drawer.',
           ],
           setup: [
             { label: 'Lockers', value: 'On the wards and in the outpatient area' },
@@ -1777,7 +1777,7 @@ const en = {
       },
       sending: 'Sending',
       success: 'Thank you, your request is on its way.',
-      failure: 'Something went wrong, please email us directly.',
+      failure: 'Your request could not be sent. Please email us directly.',
       mailtoNote: 'Your email app will open with the request filled in.',
       errors: {
         required: 'Please fill in this field.',
@@ -1821,7 +1821,7 @@ const en = {
       },
       sending: 'Sending',
       success: 'Thank you, your application is on its way and we reply within a week.',
-      failure: 'Something went wrong, please email us directly.',
+      failure: 'Your application could not be sent. Please email us directly.',
       mailtoNote: 'Your email app will open with the application filled in.',
       errors: {
         required: 'Please fill in this field.',

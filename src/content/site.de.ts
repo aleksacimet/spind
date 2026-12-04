@@ -61,7 +61,7 @@ export const de: SiteContent = {
             title: 'Geräte-Lebenszyklus',
             items: [
               { label: 'Defektes Gerät', text: 'Neues nehmen, altes abgeben', href: '/use-cases/faulty-device-swap' },
-              { label: 'Leihgeräte', text: 'Ein Gerät auf Zeit, z. B. für Projekte', href: '/use-cases/temporary-device' },
+              { label: 'Leihgerät', text: 'Ein Gerät auf Zeit, z. B. für Projekte', href: '/use-cases/temporary-device' },
               { label: 'Verlorenes Gerät', text: 'Ersatz noch am selben Tag', href: '/use-cases/lost-device' },
               { label: 'Rollout', text: 'Altgerät rein, Neugerät raus', href: '/use-cases/eou-rollout' },
             ],
@@ -200,10 +200,10 @@ export const de: SiteContent = {
       { key: 'request', role: 'Mitarbeitende', title: 'Anfragen', text: 'Mitarbeitende fragen in der App oder im Firmen-Chat an, oder gehen einfach direkt zum Locker.', shot: 'Eine Mitarbeiterin fordert am Smartphone einen Ersatz-Laptop an' },
       { key: 'identify', role: 'Mitarbeitende', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN aus der Anfrage ein.', shot: 'Eine Mitarbeiterin hält ihren Firmenausweis an den Locker' },
       { key: 'open', role: 'SPIND', title: 'Öffnen', text: 'SPIND öffnet das richtige Fach: Sie nehmen das neue Gerät und lassen das alte da.', shot: 'Ein offenes, blau beleuchtetes Fach mit einem Laptop' },
-      { key: 'tracked', role: 'IT', title: 'Protokolliert', text: 'Jede Aktion wird mit Person, Gerät, Fach und Uhrzeit protokolliert, so sieht die IT jede Übergabe.', shot: 'Die IT prüft das Übergabe-Protokoll am Laptop' },
+      { key: 'tracked', role: 'IT', title: 'Protokollieren', text: 'Jede Aktion wird mit Person, Gerät, Fach und Uhrzeit protokolliert, so sieht die IT jede Übergabe.', shot: 'Die IT prüft das Übergabe-Protokoll am Laptop' },
     ],
     photoPlaceholder: 'Foto folgt',
-    lockerLabel: 'SPIND Locker mit dem aktuellen Schritt: Anfrage, Ausweis, offenes Fach oder protokolliert',
+    lockerLabel: 'SPIND Locker mit dem aktuellen Schritt: Anfragen, Ausweisen, Öffnen oder Protokollieren',
     screen: { request: 'Neue Anfrage', code: 'Ausweis, QR, PIN', open: 'Fach 08 offen', logged: 'Protokolliert' },
     screenSub: { request: 'Defektes Gerät tauschen', code: 'Ausweis antippen oder Code scannen', open: 'Neues nehmen, altes hineinlegen', logged: 'Tausch für die IT gespeichert' },
     drawerLabel: 'Fach',
@@ -273,8 +273,8 @@ export const de: SiteContent = {
       { key: 'access', title: 'Ausweis, QR oder PIN', text: 'Mitarbeitende öffnen Fächer mit RFID-Ausweis, QR-Code oder PIN.', status: 'available' as IntegrationStatus },
       { key: 'endpoint', title: 'Endpoint-Management', text: 'Geräte werden über Ihr MDM registriert und abgesichert.', status: 'available' as IntegrationStatus },
       { key: 'service', title: 'SPIND Field Service', text: 'Holt defekte Geräte ab und legt neue ein.', status: 'available' as IntegrationStatus },
-      { key: 'teams', title: 'Chat-Apps', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
-      { key: 'servicedesk', title: 'Ihr Service Desk', text: 'Informiert ohne Ticket, mit CMDB-Abgleich.', status: 'request' as IntegrationStatus },
+      { key: 'teams', title: 'Chat-App', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
+      { key: 'servicedesk', title: 'ITSM und Service Desk', text: 'Informiert ohne Ticket, mit CMDB-Abgleich.', status: 'request' as IntegrationStatus },
     ],
     note: 'Sie brauchen ein weiteres System? Wir binden es in Woche 2 Ihrer Einführung an',
     more: 'Alle Integrationen',
@@ -299,8 +299,8 @@ export const de: SiteContent = {
     roles: [
       { key: 'roles', title: 'Mitarbeitende', examples: 'Ausweis, QR-Code oder PIN', text: 'Fragen ein Gerät in der App, in ihrer Chat-App oder am Locker an und öffnen nur das Fach, das für sie bestimmt ist.', sees: 'Ihre eigenen Anfragen', opens: 'Nur das Fach, das für sie bestimmt ist', link: { label: 'So läuft eine Abholung', href: '/locker#how-it-works' }, photo: 'Eine Mitarbeiterin holt einen Laptop aus einem offenen, blau beleuchteten Fach', img: '/images/roles/employee.jpg' },
       { key: 'lissa', title: 'IT-Team', examples: 'Unsere Anwendung', text: 'Legt Anfragen an, bestimmt, wie lange Codes gelten, und verfolgt jeden Locker, Standort und jede Übergabe.', sees: 'Jeden Locker, Standort und jede Übergabe', opens: 'Jedes Fach, über eine Anfrage', link: { label: 'Was die IT sieht', href: '#features' }, photo: 'Eine IT-Kollegin prüft den Locker mit dem Tablet', img: '/images/partners/filling.jpg' },
-      { key: 'partner', title: 'Servicepartner', examples: 'Ausweis, Code oder Login', text: 'Sehen nur ihre eigenen Standorte, Anfragen und Historie und öffnen nur die Fächer ihrer Anfragen.', sees: 'Ihre eigenen Standorte, Anfragen und Historie', opens: 'Nur die Fächer ihrer Anfragen', link: { label: 'So erhalten Partner Zugang', href: '/integrations#levels' }, photo: 'Eine Servicepartnerin öffnet ein Fach mit ihrem Ausweis', img: '/images/partners/partner.jpg' },
-      { key: 'tenant', title: 'Unternehmen an einem gemeinsamen Standort', examples: 'Mandantentrennung', text: 'Jedes Unternehmen sieht nur seine eigenen Fächer, Rechte und Geräte, auch in einer gemeinsamen Lobby.', sees: 'Nur die Fächer und Geräte des eigenen Unternehmens', opens: 'Nur die eigenen Fächer, in einer gemeinsamen Lobby', link: { label: 'Sicherheit und Mandantentrennung', href: '/security' }, photo: 'Mitarbeitende zweier Unternehmen nutzen einen Locker in einer gemeinsamen Lobby', img: '/images/roles/tenant.jpg' },
+      { key: 'partner', title: 'Servicepartner', examples: 'Ausweis, Code oder Login', text: 'Sieht nur seine eigenen Standorte, Anfragen und Historie und öffnet nur die Fächer seiner Anfragen.', sees: 'Seine eigenen Standorte, Anfragen und Historie', opens: 'Nur die Fächer seiner Anfragen', link: { label: 'So erhalten Partner Zugang', href: '/integrations#levels' }, photo: 'Eine Servicepartnerin öffnet ein Fach mit ihrem Ausweis', img: '/images/partners/partner.jpg' },
+      { key: 'tenant', title: 'Unternehmen an einem gemeinsamen Standort', examples: 'Mandantentrennung', text: 'Sieht nur seine eigenen Fächer, Rechte und Geräte, auch in einer Lobby, die es mit anderen Unternehmen teilt.', sees: 'Nur seine eigenen Fächer und Geräte', opens: 'Nur die eigenen Fächer, in einer gemeinsamen Lobby', link: { label: 'Sicherheit und Mandantentrennung', href: '/security' }, photo: 'Mitarbeitende zweier Unternehmen nutzen einen Locker in einer gemeinsamen Lobby', img: '/images/roles/tenant.jpg' },
     ],
     faqTitle: 'Fragen zur Plattform',
     faq: [
@@ -425,7 +425,7 @@ export const de: SiteContent = {
         note: '',
       },
       {
-        step: 'Protokolliert',
+        step: 'Protokollieren',
         title: 'Jede Aktion wird festgehalten',
         items: [
           { icon: 'check', label: 'Person', who: '' },
@@ -516,13 +516,13 @@ export const de: SiteContent = {
     systemsHead: { system: 'System', examples: 'Beispiele', text: 'Was es tut', status: 'Status' },
     systems: [
       { key: 'lissa', stage: 1, title: 'LISSA Asset', short: 'LISSA Asset', examples: 'Inklusive: Asset-Management', text: 'Jedes Gerät im Fach ist ein Asset mit seiner ganzen Historie.', logo: true, status: 'available' as IntegrationStatus },
-      { key: 'access', stage: 1, title: 'Ausweise und Zugang', short: 'Ausweise', examples: 'Ihre RFID-Ausweise, QR-Code oder PIN', text: 'Mitarbeitende öffnen Fächer mit dem Ausweis, den sie ohnehin dabeihaben, oder mit QR-Code oder PIN.', status: 'available' as IntegrationStatus },
-      { key: 'endpoint', stage: 1, title: 'MDM und Endpoints', short: 'MDM', examples: 'z. B. Microsoft Intune, Jamf', text: 'Geräte werden vor und nach dem Fach über Ihr MDM registriert und abgesichert.', status: 'available' as IntegrationStatus },
+      { key: 'access', stage: 1, title: 'Ausweis, QR oder PIN', short: 'Ausweis', examples: 'Ihre RFID-Ausweise, QR-Code oder PIN', text: 'Mitarbeitende öffnen Fächer mit dem Ausweis, den sie ohnehin dabeihaben, oder mit QR-Code oder PIN.', status: 'available' as IntegrationStatus },
+      { key: 'endpoint', stage: 1, title: 'Endpoint-Management', short: 'MDM', examples: 'z. B. Microsoft Intune, Jamf', text: 'Geräte werden vor und nach dem Fach über Ihr MDM registriert und abgesichert.', status: 'available' as IntegrationStatus },
       { key: 'sso', stage: 2, title: 'Identität und SSO', short: 'Identität und SSO', examples: 'z. B. Microsoft Entra ID, Okta', text: 'Zugang mit der Unternehmensidentität, Rechte pro Person.', status: 'request' as IntegrationStatus },
-      { key: 'hr', stage: 2, title: 'HR-Systeme', short: 'HR-System', examples: 'z. B. SAP SuccessFactors, Workday', text: 'Ein- und Austritte steuern die Locker-Rechte automatisch.', status: 'request' as IntegrationStatus },
+      { key: 'hr', stage: 2, title: 'HR-System', short: 'HR-System', examples: 'z. B. SAP SuccessFactors, Workday', text: 'Ein- und Austritte steuern die Locker-Rechte automatisch.', status: 'request' as IntegrationStatus },
       { key: 'servicedesk', stage: 2, title: 'ITSM und Service Desk', short: 'Service Desk', examples: 'z. B. ServiceNow', text: 'Informiert ohne Ticket, CMDB-Abgleich statt doppelter Pflege.', status: 'request' as IntegrationStatus },
-      { key: 'teams', stage: 3, title: 'Chat-Apps', short: 'Chat-Apps', examples: 'LISSA Agent', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
-      { key: 'ai', stage: 3, title: 'KI-Assistenten', short: 'KI-Assistenten', examples: 'MCP-Server', text: 'Assistenten lösen Aktionen aus, etwa Ersatz für Fach 4.', status: 'request' as IntegrationStatus },
+      { key: 'teams', stage: 3, title: 'Chat-App', short: 'Chat-App', examples: 'LISSA Agent', text: 'Mitarbeitende fragen im Chat an und erhalten einen Abholcode.', status: 'request' as IntegrationStatus },
+      { key: 'ai', stage: 3, title: 'KI-Assistent', short: 'KI-Assistent', examples: 'MCP-Server', text: 'Ein Assistent löst Aktionen aus, etwa Ersatz für Fach 4.', status: 'request' as IntegrationStatus },
     ],
     stages: [
       { label: 'Stufe 1', title: 'Ab dem ersten Tag', text: 'Asset-Daten, Ausweiszugang und Ihr MDM funktionieren, sobald der erste Locker läuft.' },
@@ -535,10 +535,10 @@ export const de: SiteContent = {
     services: [
       { key: 'service', title: 'SPIND Field Service', short: 'SPIND Field Service', examples: 'Unser eigenes Serviceteam', text: 'Befüllt die Fächer, holt defekte und zurückgegebene Geräte ab und wartet die Locker.', photo: 'Unser Techniker legt neue Laptops in die SPIND-Fächer' },
       { key: 'partner', title: 'Ihr Servicedienstleister', short: 'Ihr Dienstleister', examples: 'z. B. Ihr IT-Field-Service-Dienstleister', text: 'Arbeitet weiter für Sie, jetzt am Locker mit eigener Rolle, und Ihre Verträge bleiben, wie sie sind.', photo: 'Ein Techniker des Servicepartners öffnet ein Fach mit dem Ausweis' },
-      { key: 'logistics', title: 'Logistik und Kuriere', short: 'Kuriere', examples: 'z. B. Ihr Paket- oder Kurierdienst', text: 'Liefern Geräte direkt ins Fach und holen Rückgaben ab, ohne Umweg über den Empfang.', photo: 'Ein Kurier bringt einen Wagen mit verpackten Geräten zum Locker' },
-      { key: 'supplier', title: 'Lieferanten und Staging', short: 'Lieferanten', examples: 'z. B. Ihr Gerätelieferant oder Leasinggeber', text: 'Legen vorbereitete, einsatzbereite Geräte in die Fächer, ohne Umweg über die Zentrale.', photo: 'Ein Lieferant legt vorbereitete Laptops vom Wagen in ein Fach' },
-      { key: 'repair', title: 'Reparatur und Aufbereitung', short: 'Reparatur', examples: 'z. B. Ihr Reparatur- oder Recyclingdienstleister', text: 'Holen defekte und ausgemusterte Geräte ab, löschen sie und bringen sie zurück in den Pool.', photo: 'Ein Techniker nimmt einen defekten Laptop aus dem Fach und legt ihn in eine Kiste' },
-      { key: 'filling', title: 'Ihre IT und Ihr Standortpersonal', short: 'Ihre IT', examples: 'Befüllung', text: 'Befüllen und leeren Sie die Locker selbst zu einem günstigeren Preis, mit denselben Anfragen und demselben Protokoll.', photo: 'Eine IT-Kollegin befüllt den Locker, Tablet in der Hand' },
+      { key: 'logistics', title: 'Kurierdienst', short: 'Kurier', examples: 'z. B. Ihr Paket- oder Kurierdienst', text: 'Liefert Geräte direkt ins Fach und holt Rückgaben ab, ohne Umweg über den Empfang.', photo: 'Ein Kurier bringt einen Wagen mit verpackten Geräten zum Locker' },
+      { key: 'supplier', title: 'Gerätelieferant', short: 'Lieferant', examples: 'z. B. Ihr Gerätelieferant oder Leasinggeber', text: 'Legt vorbereitete, einsatzbereite Geräte in die Fächer, ohne Umweg über die Zentrale.', photo: 'Ein Lieferant legt vorbereitete Laptops vom Wagen in ein Fach' },
+      { key: 'repair', title: 'Reparatur und Aufbereitung', short: 'Reparatur', examples: 'z. B. Ihr Reparatur- oder Recyclingdienstleister', text: 'Holt defekte und ausgemusterte Geräte ab, löscht sie und bringt sie zurück in den Pool.', photo: 'Ein Techniker nimmt einen defekten Laptop aus dem Fach und legt ihn in eine Kiste' },
+      { key: 'filling', title: 'Ihr eigenes IT-Team', short: 'Ihre IT', examples: 'Befüllung', text: 'Befüllt und leert die Locker selbst zu einem günstigeren Preis, mit denselben Anfragen und demselben Protokoll.', photo: 'Eine IT-Kollegin befüllt den Locker, Tablet in der Hand' },
     ],
     levelsTitle: 'Drei Wege, mit SPIND zu arbeiten',
     levels: [
@@ -667,7 +667,7 @@ export const de: SiteContent = {
           { role: 'employee', title: 'Melden', text: 'Mitarbeitende melden den Defekt in der App oder gehen direkt zum Locker.' },
           { role: 'employee', title: 'Ausweisen', text: 'Sie halten ihren RFID-Ausweis an, scannen den QR-Code oder geben die PIN ein.' },
           { role: 'spind', title: 'Tauschen', text: 'SPIND öffnet das richtige Fach: Sie nehmen das Ersatzgerät und lassen das defekte da.' },
-          { role: 'partner', title: 'Abholen', text: 'Der SPIND Field Service holt das defekte Gerät ab und legt neuen Ersatz ein.' },
+          { role: 'partner', title: 'Abholen', text: 'Der SPIND Field Service holt das defekte Gerät ab und legt das nächste Ersatzgerät ein.' },
         ],
         log: {
           title: 'Jeder Tausch ist dokumentiert',
@@ -693,7 +693,7 @@ export const de: SiteContent = {
           { key: 'access', text: 'Mitarbeitende öffnen das Fach mit dem Ausweis, den sie ohnehin dabeihaben.' },
           { key: 'endpoint', text: 'Das Ersatzgerät ist registriert und abgesichert, bevor es ins Fach kommt.' },
           { key: 'servicedesk', text: 'Der Tausch landet ohne neues Ticket in Ihrem Service Desk.' },
-          { key: 'service', text: 'Holt das defekte Gerät ab und legt neuen Ersatz ein.' },
+          { key: 'service', text: 'Holt das defekte Gerät ab und legt das nächste Ersatzgerät ein.' },
         ],
         faq: [
           { q: 'Was, wenn kein Ersatzgerät mehr im Locker ist?', a: 'Unsere Anwendung zeigt, wie viele Ersatzgeräte jeder Locker noch hat, damit er nachgefüllt wird, bevor er leer ist.' },
@@ -707,7 +707,7 @@ export const de: SiteContent = {
       },
       {
         slug: 'temporary-device',
-        title: 'Leihgeräte',
+        title: 'Leihgerät',
         heroTitle: 'Geräte genau so lange verleihen, wie sie gebraucht werden',
         intro: 'Mitarbeitende leihen einen Laptop oder ein Smartphone für Projekt, Reise oder Reparatur und bringen es zum Ende der Leihfrist zurück in den Locker.',
         facts: {
@@ -1280,7 +1280,7 @@ export const de: SiteContent = {
             { title: 'Rund um die Uhr offen', text: 'Die Nachtschicht braucht denselben Zugang zu Geräten wie die Tagschicht.' },
             { title: 'Der Ausweis, den alle schon haben', text: 'Keine neue App und kein zusätzliches Passwort, nur der Dienstausweis, der auch die Türen öffnet.' },
             { title: 'Ein vollständiges Protokoll', text: 'Jede Entnahme und Rückgabe muss für Datenschutz und Audits nachvollziehbar sein.' },
-            { title: 'Ausleihen mit Enddatum', text: 'Temporäre Geräte kommen pünktlich zurück, ohne dass die IT ihnen hinterherläuft.' },
+            { title: 'Ausleihen mit Enddatum', text: 'Leihgeräte kommen pünktlich zurück, ohne dass die IT ihnen hinterherläuft.' },
           ],
         },
         solution: {
@@ -1288,7 +1288,7 @@ export const de: SiteContent = {
           text: [
             'SPIND Locker stehen auf den Stationen und in der Ambulanz, nahe an den Stationszimmern. Das Personal öffnet sie mit dem Dienstausweis, so weiß SPIND, wer davor steht und welche Fächer diese Person öffnen darf.',
             'Fällt nachts ein Tablet aus, nimmt die Pflegekraft einen bereiten Ersatz aus dem Locker und legt das defekte Gerät in ein Fach. Am Morgen sieht die Klinik-IT den Tausch in unserer Anwendung, holt das defekte Gerät ab und befüllt das Fach in der Tagschicht zu einer festen Zeit, damit nachts nichts ausgeht.',
-            'Temporäre Geräte für zusätzliche Betten, Schulungen oder Gastpersonal kommen aus denselben Lockern. Die IT legt das Enddatum fest, die ausleihende Person bekommt vorher eine Erinnerung, und das Gerät kommt zurück ins Fach.',
+            'Leihgeräte für zusätzliche Betten, Schulungen oder Gastpersonal kommen aus denselben Lockern. Die IT legt das Enddatum fest, die ausleihende Person bekommt vorher eine Erinnerung, und das Gerät kommt zurück ins Fach.',
           ],
           setup: [
             { label: 'Locker', value: 'Auf den Stationen und in der Ambulanz' },
@@ -1638,7 +1638,7 @@ export const de: SiteContent = {
       },
       sending: 'Wird gesendet',
       success: 'Vielen Dank, Ihre Anfrage ist unterwegs.',
-      failure: 'Etwas ist schiefgelaufen, bitte schreiben Sie uns direkt eine E-Mail.',
+      failure: 'Ihre Anfrage konnte nicht gesendet werden. Bitte schreiben Sie uns direkt eine E-Mail.',
       mailtoNote: 'Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage.',
       errors: {
         required: 'Bitte füllen Sie dieses Feld aus.',
@@ -1681,7 +1681,7 @@ export const de: SiteContent = {
       },
       sending: 'Wird gesendet',
       success: 'Danke, Ihre Bewerbung ist unterwegs und wir antworten innerhalb einer Woche.',
-      failure: 'Etwas ist schiefgelaufen, bitte schreiben Sie uns direkt.',
+      failure: 'Ihre Bewerbung konnte nicht gesendet werden. Bitte schreiben Sie uns direkt eine E-Mail.',
       mailtoNote: 'Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Bewerbung.',
       errors: {
         required: 'Bitte füllen Sie dieses Feld aus.',
