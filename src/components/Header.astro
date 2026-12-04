@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { getContent } from '../content/site';
+import { SHOW_VIDEO } from '../content/flags';
 
 interface Props {
   /** Home page: header starts transparent over the accent band. */
@@ -19,6 +20,8 @@ import { switchPath, asLocale } from '../i18n';
 const prefix = locale === 'en' ? '' : `/${locale}`;
 const to = (h: string) => resolve(h, base, prefix);
 const groups = t.nav.groups;
+// A feature card that opens the film (#video) is left out while the video is switched off (content/flags.ts).
+const showFeature = (f: { href: string }) => SHOW_VIDEO || !f.href.endsWith('#video');
 // Menus keep 2 link columns + the feature card. A menu with more sections (Case studies, one per industry) stacks them in pairs.
 const stacks = (cols: typeof groups[number]['columns']) => cols.length <= 2 ? cols.map((c) => [c]) : [cols.filter((_, i) => i % 2 === 0), cols.filter((_, i) => i % 2 === 1)];
 const current = t.nav.languages.find((l) => l.code === locale) ?? t.nav.languages[0];
@@ -65,7 +68,7 @@ const onContact = /\/(contact|business-case)\/?$/.test(Astro.url.pathname);
                     </>))}
                   </div>
                 ))}
-                <div class="dd-col dd-col--feature">
+                {showFeature(g.feature) && <div class="dd-col dd-col--feature">
                   <p class="dd-title"><span class="sq" aria-hidden="true"></span>{g.feature.label}</p>
                   <div class="dd-feature" data-surface="dark" data-hero>
                   <div class="space-glow" aria-hidden="true"></div>
@@ -75,7 +78,7 @@ const onContact = /\/(contact|business-case)\/?$/.test(Astro.url.pathname);
                   </div>
                   <a class="btn btn--cta btn--sm" href={to(g.feature.href)} data-nav-item>{g.feature.cta}<span class="arrow" aria-hidden="true">→</span></a>
                   </div>
-                </div>
+                </div>}
               </div>
             </div>
           </li>

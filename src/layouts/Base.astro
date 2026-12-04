@@ -24,6 +24,7 @@ import hanken400 from '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import VideoModal from '../components/VideoModal.astro';
+import { SHOW_VIDEO } from '../content/flags';
 import { getContent } from '../content/site';
 import { switchPath, locales } from '../i18n';
 
@@ -115,7 +116,7 @@ const base = home ? '' : locale === 'en' ? '/' : `/${locale}/`;
       <slot />
     </main>
     <Footer base={base} locale={locale} />
-    <VideoModal />
+    {SHOW_VIDEO && <VideoModal />}
     <!--
       Grid fit, run before first paint and again by main.ts on resize and font load.
       1. Tile groups [data-fit]: every tile gets enough whole rows for its text (same for the whole group).

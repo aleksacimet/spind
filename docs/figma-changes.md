@@ -13,6 +13,11 @@ When a batch is built, move it from To build to Built and note the date.
 
 _Nothing waiting. Add new Figma changes here._
 
+## Built in code only, Figma still to update (2026-12-04)
+
+- **Video hidden for the MVP:** the film overlay, the home hero's secondary button ("See how it works" / "So funktioniert es") and the Product menu's "See SPIND in action" card are switched off with one flag, `SHOW_VIDEO` in `src/content/flags.ts` (set it to true to bring all three back). The Product menu now shows its two link columns only.
+- **Image prompts:** docs/image-prompts.md rewritten page by page for the 22 photos the site shows today (Locker, Platform, Home and use case pages, Integrations), with new prompts for the six partner photos.
+
 ## Built in code only, Figma still to update (2026-12-03, second round)
 
 - **Home use case cards:** short titles Faulty device, Rollout, Offboarding (DE: Defektes Gerät, Rollout, Offboarding); the use case pages keep their full titles.

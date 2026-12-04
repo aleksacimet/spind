@@ -1,29 +1,43 @@
-# Image prompts for the Spind website
+# Image prompts for the SPIND website
 
-Prompts for an image model (ChatGPT / GPT‑image, Gemini / Imagen, Midjourney, Firefly…) to fill the 12 photo slots that show "Photo to come" on the site today. Every prompt is **self‑contained**: copy one block, paste it, generate. The model needs no other context.
+Every **photo** the site shows today, page by page, with a ready prompt for each. Visuals are left out on purpose: the 3D lockers and devices, the animated cards, icons, logos and the clay renders that stand in until a photo exists.
 
-**After generating:** save as JPG at the path given (or hand the files over in any size, PNG or JPG, and they get converted and placed). The site picks a file up automatically at that path on the next deploy; until then the placeholder stays.
+Every prompt is **self-contained**: copy one block into an image model (ChatGPT / GPT-image, Gemini / Imagen, Midjourney, Firefly, Figma AI), generate, and save the result as JPG at the path given. The site picks the new file up at that path on the next deploy (a use case photo replaces its clay render automatically).
 
-**Status (2026-12-02):** 11 of 12 placed. Still to generate: the four home "The problem" pictures (**13–16**, `public/images/problem/`). The four Locker page "How it works" pictures (**17–20**) were placed on 2026-12-02. To generate: the seven use case pictures (**21–27**, `public/images/use-cases/`). The home Resources section was removed on 2026-12-01, so the Resources group (**7–12**) is no longer shown anywhere and needs nothing more.
+_Updated 2026-12-04. Replaces the earlier list, which also held prompts for slots the site no longer shows (see the end of this file)._
 
 **Tips**
-- Generate 3–4 variants per prompt and pick the one where the locker looks most like the description (white, no handles, screen on the first module, blue light only on the open drawer).
-- Check hands, fingers, badges and phones closely; regenerate if anything is distorted.
-- Use the same model and, if it supports it, the same style reference or seed for a whole group (locker, roles, resources), so each group looks like one shoot.
-- Crop out or regenerate anything that shows readable text, a logo or a watermark (including the small sparkle some models add in a corner).
+- Generate 3–4 variants per prompt and keep the one where the locker matches the description: white, box-shaped, no handles, screen on the first cabinet, blue light only on the open drawer.
+- Check hands, fingers, badges and phones closely; regenerate anything distorted.
+- Generate one group in one session with the same model, and give it one existing photo as a style reference (e.g. `public/images/how/open.jpg`), so each group looks like one shoot.
+- Crop out or regenerate any readable text, logo or watermark, including the small sparkle some models add in a corner.
 
-| Group | Files | Size to generate | How the site shows it |
+## Overview
+
+| Page (EN + DE) | Section | Images | Files |
 |---|---|---|---|
-| Locker | `public/images/locker/{screen,badge,qr,light}.jpg` | 4:3, 2000 × 1500 | Whole image, framed on a grey stage, up to 560 × 420 px (Locker page, "What every Spind has on board") |
-| Roles | `public/images/roles/{employee,tenant}.jpg` | 4:3, 2400 × 1800 | Cropped to fill: about 1.15 : 1 on desktop, 1.4 : 1 on phones. Keep the subject in the middle 60 % of the width and 70 % of the height (Platform page, "Everyone sees only their own work") |
-| Resources | `public/images/resources/{checklist,calculator,stories,integrations,video,partners}.jpg` | 16:10, 1600 × 1000 | Not shown anymore: the home Resources section was removed on 2026-12-01 |
+| Home `/` | Use cases | 7 | `use-cases/*.jpg` (#10–16) |
+| Locker `/locker` | From request to device in 4 steps | 4 | `how/*.jpg` (#4–7) |
+| Locker `/locker` | What every SPIND has on board | 3 | `locker/{screen,badge,qr}.jpg` (#1–3) |
+| Platform `/platform` | Everyone sees only their own work | 4 | `roles/{employee,tenant}.jpg` (#8–9) + `partners/{filling,partner}.jpg` (#22, #18) |
+| Integrations `/integrations` | Who works at your lockers | 6 | `partners/*.jpg` (#17–22) |
+| Use case pages `/use-cases/<slug>` | More use cases | 6 per page | the other `use-cases/*.jpg` (#10–16) |
+| Use case pages, Contact `/contact` | Expert banner / contact card | 1 | `pera-jovicki.png`: a real portrait, **not generated** |
+
+All paths are under `public/images/`. Pages with no photos: Workflows, Security, Partners, Business case, Customers (list and stories), Impressum, Privacy.
+
+**Not on the site for the MVP:** the video poster (`video-poster.jpg`); the film overlay is switched off (`src/content/flags.ts`).
 
 ---
 
-## Locker page — "What every Spind has on board"
+## Locker page — "What every SPIND has on board"
+
+| Files | Size to generate | How the site shows it |
+|---|---|---|
+| `public/images/locker/{screen,badge,qr}.jpg` | 4:3, 2000 × 1500 | Whole image on a grey stage, up to 560 × 420 px. |
 
 ### 1. Touch screen → `public/images/locker/screen.jpg`
-Must match: *Close-up of Otto's touch screen guiding a pickup*
+Shows: *Close-up of Otto's touch screen guiding a pickup*
 
 ```
 Photorealistic close-up product photo, 4:3 landscape, 2000 x 1500 px.
@@ -40,7 +54,7 @@ Do not include: any readable text, letters, numbers or logos anywhere (the scree
 ```
 
 ### 2. Badge reader → `public/images/locker/badge.jpg`
-Must match: *An employee tapping a company badge on the reader*
+Shows: *An employee tapping a company badge on the reader*
 
 ```
 Photorealistic product-in-use photo, 4:3 landscape, 2000 x 1500 px.
@@ -57,7 +71,7 @@ Do not include: any readable text, letters, numbers or logos (the ID card shows 
 ```
 
 ### 3. QR scanner → `public/images/locker/qr.jpg`
-Must match: *A phone with a QR code held up to the scanner*
+Shows: *A phone with a QR code held up to the scanner*
 
 ```
 Photorealistic close-up photo, 4:3 landscape, 2000 x 1500 px.
@@ -71,241 +85,18 @@ Look: clean editorial photo for a B2B technology website. Bright, airy modern Eu
 Do not include: any readable text, letters, numbers or logos; brand names on the phone; watermarks or AI sparkle marks; handles or keypads on the locker; distorted fingers; a sci-fi or cartoon look.
 ```
 
-### 4. Drawer lights → `public/images/locker/light.jpg`
-Must match: *An open drawer lit blue, a laptop inside*
-
-```
-Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
-
-Subject: a modern smart device locker for company IT, a waist-high row of cabinets (about 90 cm) in matte white / very light grey with softly rounded edges and no handles. One wide drawer is pulled out about 20 cm; its compartment glows soft blue from inside (#2E8EFF), and a closed, plain silver-white laptop lies in the drawer tray. The small light strip in the lower right corner of the open drawer's front glows blue; all other drawers are closed, their fronts slightly lighter than the cabinet and separated by fine soft grey gaps. The blue light softly reflects on the laptop lid.
-
-Composition: three-quarter view from the left at drawer height, the open drawer slightly right of centre; neighbouring drawers lead the eye toward it; shallow depth of field.
-
-Look: clean editorial photo for a B2B technology website. Bright, airy modern European office, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the only strong colour. No harsh shadows, no warm orange cast.
-
-Do not include: any readable text, letters, numbers or logos (a small, barely visible light grey wordmark on the cabinet is fine but must not be readable); brand names on the laptop; watermarks or AI sparkle marks; handles or keypads; a sci-fi or cartoon look.
-```
-
 ---
 
-## Platform page — "Everyone sees only their own work" (role photos)
-
-One card per role. The IT team and Service partners cards already use the supplied partner photos (`public/images/partners/filling.jpg`, `partner.jpg`); these two complete the set, so match their look: bright white office, the white locker, a person in the middle of a natural action.
-
-### 5. Employees → `public/images/roles/employee.jpg`
-Must match: *An employee picking up a laptop from an open, blue-lit drawer*
-
-```
-Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
-
-Scene: a bright modern office in daylight, large windows, light floor, a few desks and plants far behind and softly blurred. Against a wall stands a smart device locker for company IT: a row of three cabinets with a matte white / very light grey finish, softly rounded edges and no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left of the screen and a small round camera lens to the right; below it a grid of small drawers and one wide drawer. The other cabinets are grids of drawers, separated by fine soft grey gaps. One wide drawer is pulled out and glows soft blue from inside (#2E8EFF).
-
-An employee in smart casual clothes (around 30, relaxed, company badge on a lanyard) lifts a closed, plain silver-white laptop out of the open blue-lit drawer with both hands, glancing down at it. Quick, everyday moment, no IT person around.
-
-Composition: person and open drawer in the middle of the frame, all important elements within the central 60 % of the width and 70 % of the height (the site crops the edges to about 1.15 : 1 on desktop and 1.4 : 1 on phones); camera at chest height, three-quarter view, 35 to 50 mm.
-
-Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour; natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
-
-Do not include: readable text, logos or company names (also not on the badge or laptop); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; a sci-fi or cartoon look.
-```
-
-### 6. Companies on a shared site → `public/images/roles/tenant.jpg`
-Must match: *Employees of two companies using one locker in a shared lobby*
-
-```
-Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
-
-Scene: the large shared lobby of a modern office building that houses several companies, in daylight: glass facade, light stone floor, exposed concrete, a seating area and people passing far behind (blurred). Along one wall stands a long smart device locker for company IT: a row of four cabinets with a matte white / very light grey finish, softly rounded edges and no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left of it; the others are grids of small and wide drawers separated by fine soft grey gaps. Two drawers at opposite ends of the row are open and glow soft blue from inside (#2E8EFF).
-
-Two employees from different companies use the locker at the same time, a comfortable distance apart, each at their own drawer: one woman in a dark blazer with a navy lanyard takes a phone out of a small drawer on the left, one man in a light knit sweater with a grey lanyard places a laptop into a wide drawer on the right. They do not interact; it reads as one shared locker, used independently.
-
-Composition: the locker row runs slightly diagonally through the middle of the frame, both people within the central 60 % of the width and 70 % of the height (the site crops the edges to about 1.15 : 1 on desktop and 1.4 : 1 on phones); camera at eye level, 35 mm.
-
-Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, concrete, pale ice blue) with blue accents; natural poses, nobody looking at the camera. No harsh shadows, no warm orange cast.
-
-Do not include: readable text, signage, logos or company names (also not on lanyards); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; a sci-fi or cartoon look.
-```
-
----
-
-## Home page — "Plan your Spind rollout" (resource card covers)
-
-These are 3D renders, not photos, in the same look as the rest of the site's illustrations. All six share one style:
-
-> **Style (part of every prompt below):** 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF) such as light lines, dots and rings on the floor, on a deep navy‑black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, no text, generous empty space around the objects.
-
-### 7. Checklist → `public/images/resources/checklist.jpg`
-Card: *Everything your site needs before the first locker arrives*
-
-```
-3D render, 16:10 landscape, 1600 x 1000 px.
-
-Objects: a white clay clipboard standing at a slight angle with a checklist made of five rounded bars, the first three with small glowing blue tick circles; next to it a small, simple white clay locker (a rounded cabinet with a dark screen and a grid of drawers, one drawer glowing blue), a coiled clay tape measure and a clay power plug with a short cable. Arranged as a small still life on the floor, centred, all objects within the middle 70 % of the frame.
-
-Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF) such as light lines, dots and rings on the floor, on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
-
-Do not include: any text, letters, numbers or logos; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
-```
-
-### 8. Calculator → `public/images/resources/calculator.jpg`
-Card: *See how much IT time Spind saves at your sites*
-
-```
-3D render, 16:10 landscape, 1600 x 1000 px.
-
-Objects: a white clay bar chart of five rounded bars, falling from left to right, the last and lowest bar glowing blue; in front of it a small white clay stopwatch with a blue hand, and to the side a small, simple white clay locker (rounded cabinet, dark screen, grid of drawers). A thin glowing blue line on the floor runs along the tops of the bars. Centred, all objects within the middle 70 % of the frame.
-
-Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF), on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
-
-Do not include: any text, letters, numbers, currency signs or logos; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
-```
-
-### 9. Case studies → `public/images/resources/stories.jpg`
-Card: *How IT teams run handovers with Spind*
-
-```
-3D render, 16:10 landscape, 1600 x 1000 px.
-
-Objects: three small white clay buildings on round clay plinths, in a gentle arc: a low warehouse with a roller door, a hospital block with a simple cross shape, and an office tower. In front of each building stands a tiny white locker (rounded cabinet, dark screen, grid of drawers), each with one drawer glowing blue. Thin glowing blue dotted lines on the floor connect the three plinths. Above the middle building floats a small white clay speech bubble with two blue quotation marks. Centred, all objects within the middle 70 % of the frame.
-
-Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF), on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
-
-Do not include: any text, letters, numbers or logos; red crosses (the hospital cross is white clay); bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
-```
-
-### 10. Integrations guide → `public/images/resources/integrations.jpg`
-Card: *How Spind connects to your systems and partners*
-
-```
-3D render, 16:10 landscape, 1600 x 1000 px.
-
-Objects: in the centre, a white clay locker (rounded cabinet with a dark screen in its upper part and a grid of drawers, one drawer glowing blue). Around it in a loose half circle, six small white clay tiles, standing like app icons, each with a simple glowing blue line symbol: a shield, a ticket, an ID card, two people, a speech bubble, a wrench. Thin glowing blue lines with small moving-light dots run along the floor from each tile to the locker. Centred, all objects within the middle 70 % of the frame.
-
-Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF), on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
-
-Do not include: any text, letters, numbers or logos (the symbols are simple line icons only); bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
-```
-
-### 11. Video → `public/images/resources/video.jpg`
-Card: *A real pickup, from the request to the open drawer*
-
-```
-3D render, 16:10 landscape, 1600 x 1000 px.
-
-Objects: a white clay locker (rounded cabinet, dark screen in its upper part, grid of drawers) with one drawer pulled out and glowing blue, a small plain phone lying in it. In front of the locker, slightly to the right, a large round white clay disc standing upright with a blue play triangle in its centre. A thin rounded rectangle of soft blue light frames the scene like a video frame. Centred, all objects within the middle 70 % of the frame.
-
-Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF), on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
-
-Do not include: any text, letters, numbers, timecodes or logos; a film camera or clapperboard; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
-```
-
-### 12. Partner programme → `public/images/resources/partners.jpg`
-Card: *Become a Spind partner in your region*
-
-```
-3D render, 16:10 landscape, 1600 x 1000 px.
-
-Objects: a large flat round white clay disc lying on the floor like a simplified map of a region, with softly raised landmasses. On it stand four tiny white lockers (rounded cabinets with a dark screen and a grid of drawers) at different spots, each marked by a small glowing blue location ring. Thin glowing blue dotted routes link them. A small white clay delivery van drives along one route. Centred, all objects within the middle 70 % of the frame.
-
-Style: 3D render in a modern clay style: matte white and very light grey objects with softly rounded edges, soft global illumination and soft contact shadows, small glowing blue accents (#2E8EFF), on a deep navy-black background (#0D1015) with a faint soft pool of light under the objects. Minimal, calm, techno. No dark outlines, generous empty space.
-
-Do not include: any text, letters, numbers, flags or logos; real country outlines; bright colours other than the blue accents; a cartoon or toy look; watermarks or AI sparkle marks.
-```
-
----
-
-## Home page — "The problem" (four card pictures)
-
-Section title: *Device handovers don't fit how companies work today*. Four cards, two per row. Each card has a wide picture strip on top (today a grey stage with a small animated snapshot), then a title and one line. Once a file exists at the path below, it replaces the snapshot and its animation in that card automatically.
+## Locker page — "From request to device in 4 steps"
 
 | Files | Size to generate | How the site shows it |
 |---|---|---|
-| `public/images/problem/{waste,hybrid,sites,offhours}.jpg` | 5:2, 2400 × 960 | Fills the strip edge to edge: about 600 × 240 px on desktop, about 340 × 220 px on phones (sides cropped). Keep the subject in the middle 55 % of the width; nothing important near the edges. |
+| `public/images/how/{request,identify,open,tracked}.jpg` | 4:3, 2000 × 1500 | Whole at 4:3 at the top of each card (about 600 × 450 px on desktop). Keep a little air around the subject. |
 
-Shared look for all four (repeated inside every prompt, so each one works alone): one photoshoot, same light and colour grading, so the four strips read as a set next to each other.
+One story told by one employee: use the same person (woman, around 30, navy blazer over a light top, dark blue lanyard) in 4–6.
 
-### 13. Talent waste → `public/images/problem/waste.jpg`
-Card text: *Talent waste — Senior people spend hours on handovers instead of working*
-
-```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
-
-Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says that experienced, well-paid IT specialists lose hours every week handing out and taking back laptops and phones by hand, instead of doing their actual expert work. The picture must show that waste of a skilled person's time, calmly, without drama.
-
-Subject: a senior IT engineer, around 45, smart-casual (plain light grey or navy knit, no logos), standing at a small desk in a bright modern office corridor. The engineer is doing a routine, low-value task: peeling a sticker off a laptop box, with three or four more unopened laptop boxes and a clipboard with a paper form stacked beside them. Behind the person, softly out of focus, a large monitor on their own desk shows abstract dashboards and architecture diagrams (only coloured shapes and lines) - the important work that is waiting. A wall clock or wristwatch is visible but its face is blurred or has no numbers. The person's expression is neutral and patient, slightly glancing at their watch.
-
-Composition: camera at chest height, 35 mm look. The person and the boxes sit in the middle of the frame (middle 55 % of the width); the left and right edges are only soft, out-of-focus office (white walls, plants, glass) so they can be cropped away. Shallow depth of field.
-
-Look: clean editorial photography for a European B2B technology company. Bright, airy, soft natural daylight from a large window, cool neutral palette (white, light grey, pale ice blue) with a few small blue accents (#2E8EFF), for example a blue lanyard. No harsh shadows, no warm orange cast, no dramatic lighting.
-
-Do not include: any readable text, letters, numbers or logos (on boxes, screens, clothes, stickers or the clock); brand names on devices; watermarks or AI sparkle marks in the corners; stressed or angry faces; a messy or dark office; distorted hands or fingers; cartoon, 3D render or illustration styles.
-```
-
-### 14. Hybrid work → `public/images/problem/hybrid.jpg`
-Card text: *Hybrid work — Employees are rarely on site when IT staff is*
-
-```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
-
-Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says that in hybrid work, employees and the IT team are rarely in the office on the same day, so handing over a laptop in person is hard to arrange. The picture must show "we keep missing each other".
-
-Subject: a modern open-plan office in daylight, seen across a row of empty desks. On the left side of the middle area, an employee (woman, around 30, casual blazer, no logos) has just arrived and stands at an empty hot desk with her bag, looking around. On the right side of the middle area, a closed glass door to a small IT room with the light switched off and an empty chair inside: IT is not here today. On the desk between them lies a small sealed laptop box or an envelope waiting, untouched. Most desks are empty, chairs pushed in, monitors dark.
-
-Composition: camera at standing eye height, wide 28-35 mm look, slightly from the side so the row of desks leads the eye from the employee to the empty IT room. Keep both the employee and the IT door inside the middle 55 % of the width; the outer edges are only soft office space (windows, plants, white walls) that can be cropped away. Moderate depth of field.
-
-Look: clean editorial photography for a European B2B technology company. Bright, airy, soft natural daylight from large windows, cool neutral palette (white, light grey, pale ice blue) with a few small blue accents (#2E8EFF), for example a blue chair or notebook. Calm and quiet, a little lonely, not gloomy. No harsh shadows, no warm orange cast.
-
-Do not include: any readable text, letters, numbers, signs or logos (on doors, screens, boxes or clothes); calendars with dates; watermarks or AI sparkle marks in the corners; crowds; distorted hands or faces; cartoon, 3D render or illustration styles.
-```
-
-### 15. Many sites → `public/images/problem/sites.jpg`
-Card text: *Many sites — Every branch expects the same service, but few have IT staff*
-
-```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
-
-Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says a company has many locations (a head office, branches, warehouses), everyone expects the same IT service everywhere, but most locations have no IT person on site. The picture must show "many places, spread out, far apart".
-
-Subject: an aerial drone view, late morning, of a calm European business park and small town edge: a modern glass head office building in the middle, and further away, connected by roads, two or three smaller buildings - a small branch office and a low white warehouse with loading docks. Fields, trees and roads between them make the distances clear. Very subtle thin glowing blue lines (#2E8EFF), like a soft light trail, run along the roads from the head office to each smaller building; they are faint and elegant, not a graphic overlay with arrows or icons.
-
-Composition: high oblique drone angle (about 45 degrees), wide view. Keep the head office and the other buildings inside the middle 55 % of the width; the left and right edges are only fields, trees and roads that can be cropped away. Everything sharp, slight atmospheric haze in the distance.
-
-Look: clean editorial photography for a European B2B technology company. Soft daylight with a light overcast, cool neutral palette (white roofs, light grey concrete, pale greens, pale ice blue sky) with the small blue light accents. No dramatic sunset, no warm orange cast, no heavy contrast.
-
-Do not include: any readable text, letters, numbers, signs or logos on buildings, trucks or roads; map pins, icons, labels or UI elements; watermarks or AI sparkle marks in the corners; cars with readable plates; a futuristic sci-fi city; cartoon, 3D render or illustration styles.
-```
-
-### 16. Off-hours → `public/images/problem/offhours.jpg`
-Card text: *Off-hours — Devices break at 6 am and on weekends, not 9 to 5*
-
-```
-Photorealistic editorial photo, very wide 5:2 landscape, 2400 x 960 px.
-
-Context (so you understand the scene): this picture sits at the top of a small card on a B2B website. The card says devices break early in the morning, late in the evening and on weekends, when the company's IT service desk is closed. The picture must show "it is very early, I need help now, and nobody from IT is here".
-
-Subject: just before sunrise in a quiet company building - a lobby or factory office near the entrance. A field technician or shift worker (man, around 35, plain dark work jacket with a reflective strip, no logos) sits on the edge of a bench or stands at a high table, holding an open laptop that shows a plain black screen with no image, frowning slightly and checking his phone. Behind him, softly out of focus, the glass door of a closed service desk / IT counter with its lights off and a pulled-down shutter. Through large windows, the sky is deep blue with the first pale light of dawn; outside lamps are still on.
-
-Composition: camera at seated eye height, 35-50 mm look. The person and the laptop sit in the middle 55 % of the width; the closed IT counter is visible behind him within that area too. The outer edges are only soft, dark-blue window and wall that can be cropped away. Shallow depth of field.
-
-Look: clean editorial photography for a European B2B technology company, the same series as bright daylight office photos but at dawn: cool blue morning light from the windows (#2E8EFF tones), a soft neutral fill light on the person's face, white and light grey interior. Quiet and calm, not dark or gloomy - the picture still reads well when small. No warm orange cast, no neon.
-
-Do not include: any readable text, letters, numbers, clocks with readable faces, signs or logos (on the laptop, phone, jacket or counter); error messages written on the screen; watermarks or AI sparkle marks in the corners; distorted hands or faces; cartoon, 3D render or illustration styles.
-```
-
----
-
-## Locker page — "How it works" (four step pictures)
-
-Section title: *From request to device in 4 steps*. Four cards, two per row: a picture on top, then the title and one line. Until a file exists at the path below, the picture area shows the "Photo to come" placeholder with the shot it needs.
-
-| Files | Size to generate | How the site shows it |
-|---|---|---|
-| `public/images/how/{request,identify,open,tracked}.jpg` | 4:3, 2000 × 1500 | Shown whole at 4:3 at the top of the card (about 600 × 450 px on desktop, the full card width on phones). Keep a little air around the subject. |
-
-Shared look: the same photoshoot as the Locker page photos already on the site (`locker/screen.jpg`, `badge.jpg`, `qr.jpg`): the same white locker, bright white office, soft daylight, blue accents. The four pictures are one story told by one employee, so use the same person (woman, around 30, navy blazer over a light top, dark blue lanyard) in 17–19. Generate them in one session with the same model, and use the existing `badge.jpg` as a style reference image where the model supports it. Devices are ordinary everyday devices: a normal modern smartphone and a normal silver laptop, nothing stuck on them.
-
-### 17. Request → `public/images/how/request.jpg`
-Card text: *Request — The employee asks in the app or in a chat tool like Teams, or simply walks up to the locker*
+### 4. Request → `public/images/how/request.jpg`
+Card: *The employee asks in the app or in their work chat, or simply walks up to the locker.*
 
 ```
 Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
@@ -321,9 +112,8 @@ Look: clean editorial photography for a European B2B technology company, the sam
 Do not include: readable text, app names or logos anywhere (on the phone, laptop or clothes); notes, stickers or labels on any device; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 18. Identify → `public/images/how/identify.jpg`
-_Regenerated 2026-12-03 with this prompt (Figma AI, gpt-image-2.5-flare): box-shaped locker, subject in the vertical middle for the 2:1 crop._
-Card text: *Identify — They tap their RFID badge, or scan the QR code or enter the PIN from the request*
+### 5. Identify → `public/images/how/identify.jpg`
+Card: *They tap their RFID badge, or scan the QR code or enter the PIN from the request.*
 
 ```
 Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
@@ -339,8 +129,8 @@ Look: clean editorial photography for a European B2B technology company, the sam
 Do not include: any readable text, letters, numbers or logos (the ID card shows only a blank photo square and two grey bars); brand names; watermarks or AI sparkle marks; handles or keypads on the locker; a curved, rounded or bulging locker body; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 19. Open → `public/images/how/open.jpg`
-Card text: *Open — Spind opens the right drawer: they take the new device and leave the old one*
+### 6. Open → `public/images/how/open.jpg`
+Card: *SPIND opens the right drawer: they take the new device and leave the old one.*
 
 ```
 Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
@@ -356,8 +146,8 @@ Look: clean editorial photography for a European B2B technology company, the sam
 Do not include: any readable text, letters, numbers or logos (a small, barely visible light grey wordmark on the cabinet is fine but must not be readable); notes, stickers or labels on the laptops; watermarks or AI sparkle marks; handles or keypads; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 20. Tracked → `public/images/how/tracked.jpg`
-Card text: *Tracked — Every action is logged with person, device, drawer and time, so IT sees each handover*
+### 7. Track → `public/images/how/tracked.jpg`
+Card: *Every action is logged with person, device, drawer and time, so IT sees each handover.*
 
 ```
 Photorealistic editorial photo, 4:3 landscape, 2000 x 1500 px.
@@ -375,18 +165,62 @@ Do not include: readable text, dates or logos (on the screen, keyboard, cup or c
 
 ---
 
-## Use case pictures (seven, replace the clay renders)
+## Platform page — "Everyone sees only their own work"
 
-Shown wherever a use case appears: the use case cards (home Use cases, More use cases, case studies), the Use cases menu and the five-actions table. Today these show small 3D clay renders (`<slug>-400.webp`, `-800.webp`); a photo at the path below replaces the render automatically.
+Four role cards. Employee and Company on a shared site use the two photos below; IT team and Service partner reuse the partner photos `partners/filling.jpg` (#22) and `partners/partner.jpg` (#18), so keep all six in the same look.
 
 | Files | Size to generate | How the site shows it |
 |---|---|---|
-| `public/images/use-cases/{faulty-device-swap,temporary-device,lost-device,eou-rollout,onboarding,offboarding,multi-site}.jpg` | 4:3, 2000 × 1500 | Whole at 4:3 on stacked cards; cropped to about a square or an upright strip on side-by-side cards and in the menu. Keep the subject in the middle 50 % of the width. |
+| `public/images/roles/{employee,tenant}.jpg` | 4:3, 2400 × 1800 | Cropped to fill: about 1.15 : 1 on desktop, 1.4 : 1 on phones. Keep the subject in the middle 60 % of the width and 70 % of the height. |
 
-Shared look: the same shoot as the Locker page and How it works photos (white locker, bright office, soft daylight, one blue accent). Each picture has **one subject in sharp focus** and nothing else that competes with it: no people's faces, ordinary devices, nothing stuck on them. Generate all seven in one session with the same model, using `public/images/how/open.jpg` as a style reference where the model supports it.
+### 8. Employee → `public/images/roles/employee.jpg`
+Shows: *An employee picking up a laptop from an open, blue-lit drawer*
 
-### 21. Faulty device swap → `public/images/use-cases/faulty-device-swap.jpg`
-Card: *A broken laptop shouldn't cost a working day*
+```
+Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
+
+Scene: a bright modern office in daylight, large windows, light floor, a few desks and plants far behind and softly blurred. Against a wall stands a smart device locker for company IT: a row of three cabinets with a matte white / very light grey finish, softly rounded edges and no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left of the screen and a small round camera lens to the right; below it a grid of small drawers and one wide drawer. The other cabinets are grids of drawers, separated by fine soft grey gaps. One wide drawer is pulled out and glows soft blue from inside (#2E8EFF).
+
+An employee in smart casual clothes (around 30, relaxed, company badge on a lanyard) lifts a closed, plain silver-white laptop out of the open blue-lit drawer with both hands, glancing down at it. Quick, everyday moment, no IT person around.
+
+Composition: person and open drawer in the middle of the frame, all important elements within the central 60 % of the width and 70 % of the height (the site crops the edges to about 1.15 : 1 on desktop and 1.4 : 1 on phones); camera at chest height, three-quarter view, 35 to 50 mm.
+
+Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour; natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, logos or company names (also not on the badge or laptop); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; a sci-fi or cartoon look.
+```
+
+### 9. Company on a shared site → `public/images/roles/tenant.jpg`
+Shows: *Employees of two companies using one locker in a shared lobby*
+
+```
+Photorealistic editorial photo, 4:3 landscape, 2400 x 1800 px.
+
+Scene: the large shared lobby of a modern office building that houses several companies, in daylight: glass facade, light stone floor, exposed concrete, a seating area and people passing far behind (blurred). Along one wall stands a long smart device locker for company IT: a row of four cabinets with a matte white / very light grey finish, softly rounded edges and no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin blue ring) to the left of it; the others are grids of small and wide drawers separated by fine soft grey gaps. Two drawers at opposite ends of the row are open and glow soft blue from inside (#2E8EFF).
+
+Two employees from different companies use the locker at the same time, a comfortable distance apart, each at their own drawer: one woman in a dark blazer with a navy lanyard takes a phone out of a small drawer on the left, one man in a light knit sweater with a grey lanyard places a laptop into a wide drawer on the right. They do not interact; it reads as one shared locker, used independently.
+
+Composition: the locker row runs slightly diagonally through the middle of the frame, both people within the central 60 % of the width and 70 % of the height (the site crops the edges to about 1.15 : 1 on desktop and 1.4 : 1 on phones); camera at eye level, 35 mm.
+
+Look: clean editorial photo for a B2B technology website, soft natural daylight, cool neutral palette (white, light grey, concrete, pale ice blue) with blue accents; natural poses, nobody looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, signage, logos or company names (also not on lanyards); watermarks or AI sparkle marks; handles or keypads on the locker; distorted hands; a sci-fi or cartoon look.
+```
+
+---
+
+## Home page and use case pages — use case pictures
+
+The home "Use cases" grid shows all seven; each use case page shows the other six under "More use cases".
+
+| Files | Size to generate | How the site shows it |
+|---|---|---|
+| `public/images/use-cases/{faulty-device-swap,temporary-device,lost-device,eou-rollout,onboarding,offboarding,multi-site}.jpg` | 4:3, 2000 × 1500 | Whole at 4:3 on the home cards; cropped to about a square or an upright strip on side-by-side cards. Keep the subject in the middle 50 % of the width. |
+
+One subject in sharp focus per picture, no faces, ordinary devices with nothing stuck on them.
+
+### 10. Faulty device → `public/images/use-cases/faulty-device-swap.jpg`
+Card: *A broken laptop shouldn’t cost a working day*
 
 ```
 Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
@@ -402,7 +236,7 @@ Look: clean, techy product photography for a European B2B technology company, th
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 22. Temporary devices → `public/images/use-cases/temporary-device.jpg`
+### 11. Temporary device → `public/images/use-cases/temporary-device.jpg`
 Card: *Lend a device for exactly as long as it is needed*
 
 ```
@@ -419,8 +253,8 @@ Look: clean, techy product photography for a European B2B technology company, th
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 23. Lost device → `public/images/use-cases/lost-device.jpg`
-Card: *A lost phone shouldn't stop anyone for days*
+### 12. Lost device → `public/images/use-cases/lost-device.jpg`
+Card: *A lost phone shouldn’t stop anyone for days*
 
 ```
 Photorealistic product photo, 4:3 landscape, 2000 x 1500 px.
@@ -436,7 +270,7 @@ Look: clean, techy product photography for a European B2B technology company, th
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 24. EOU rollout → `public/images/use-cases/eou-rollout.jpg`
+### 13. Rollout → `public/images/use-cases/eou-rollout.jpg`
 Card: *Roll out new devices without a single appointment*
 
 ```
@@ -453,7 +287,7 @@ Look: clean, techy product photography for a European B2B technology company, th
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 25. Onboarding → `public/images/use-cases/onboarding.jpg`
+### 14. Onboarding → `public/images/use-cases/onboarding.jpg`
 Card: *New hires have a working laptop from minute one*
 
 ```
@@ -470,7 +304,7 @@ Look: clean, techy product photography for a European B2B technology company, th
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 26. Offboarding return → `public/images/use-cases/offboarding.jpg`
+### 15. Offboarding → `public/images/use-cases/offboarding.jpg`
 Card: *Get every device back when people leave*
 
 ```
@@ -487,7 +321,7 @@ Look: clean, techy product photography for a European B2B technology company, th
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
 
-### 27. Multi-site IT → `public/images/use-cases/multi-site.jpg`
+### 16. Multi-site → `public/images/use-cases/multi-site.jpg`
 Card: *The same IT service at every site*
 
 ```
@@ -503,3 +337,149 @@ Look: clean, techy product photography for a European B2B technology company, th
 
 Do not include: readable text, letters, numbers or logos anywhere; notes, stickers or labels on devices; extra clutter or more objects than described; watermarks or AI sparkle marks in the corners; distorted hands or fingers; cartoon, 3D render or illustration styles.
 ```
+
+---
+
+## Integrations page — "Who works at your lockers"
+
+Six partners, shown one at a time beside a photo that switches every few seconds. `partner.jpg` and `filling.jpg` also appear on the Platform page.
+
+| Files | Size to generate | How the site shows it |
+|---|---|---|
+| `public/images/partners/{service,partner,logistics,supplier,repair,filling}.jpg` | 3:2, 2400 × 1600 (like the current files) | Cropped to fill a large panel beside the text. Keep the person and the open drawer in the middle 60 % of the width and 70 % of the height. |
+
+Same shoot as the rest of the site: white locker, bright office, soft daylight, blue drawer light. Different person per partner, each mid-task.
+
+### 17. SPIND field service → `public/images/partners/service.jpg`
+Text: *Fills the drawers, collects faulty and returned devices and maintains the lockers.*
+Shows: *Our technician loading new laptops into SPIND drawers*
+
+```
+Photorealistic editorial photo, 3:2 landscape, 2400 x 1600 px.
+
+Context (so you understand the scene): this picture sits beside a short text on a B2B website for a smart device locker used by company IT. It shows one kind of partner who works at the locker for the customer.
+
+Scene: a bright modern office or building lobby in daylight, large windows, light floor, softly blurred desks and plants far behind. The locker is a row of box-shaped cabinets about 90 cm high with a flat top, straight sides and only slightly rounded corners, matte white / very light grey finish, no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin glowing blue ring) to the left of the screen and a small round camera lens to the right; below and in the other cabinets, grids of small and wide drawers separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. The screen shows simple abstract shapes on dark navy, no text.
+
+Subject: a field service technician (man, around 35, plain dark navy work jacket and trousers, no logos) crouches at the locker and slides a closed, plain silver laptop into a wide drawer that is pulled out and glows soft blue from inside (#2E8EFF). A small stack of two more closed laptops rests on his knee or on a plain grey crate beside him. Focused, routine, calm.
+
+Composition: Technician and open drawer slightly right of centre, the screen cabinet on the left. Person and open drawer within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view, 35 to 50 mm, shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour (#2E8EFF); natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers, logos or company names anywhere (clothes, boxes, devices, vehicles, the locker); notes, stickers or labels on devices; watermarks or AI sparkle marks in the corners; handles or keypads on the locker; a curved or bulging locker body; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+### 18. Your service provider → `public/images/partners/partner.jpg`
+Text: *Keeps working for you, now at the locker with its own role, so your contracts stay as they are.*
+Shows: *A service technician opening a drawer with a badge*
+
+```
+Photorealistic editorial photo, 3:2 landscape, 2400 x 1600 px.
+
+Context (so you understand the scene): this picture sits beside a short text on a B2B website for a smart device locker used by company IT. It shows one kind of partner who works at the locker for the customer.
+
+Scene: a bright modern office or building lobby in daylight, large windows, light floor, softly blurred desks and plants far behind. The locker is a row of box-shaped cabinets about 90 cm high with a flat top, straight sides and only slightly rounded corners, matte white / very light grey finish, no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin glowing blue ring) to the left of the screen and a small round camera lens to the right; below and in the other cabinets, grids of small and wide drawers separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. The screen shows simple abstract shapes on dark navy, no text.
+
+Subject: a service technician from an external IT company (woman, around 35, dark grey work jacket over a light shirt, grey lanyard, no logos) holds a plain white ID card flat against the round badge reader; next to the screen, one drawer has just sprung open a few centimetres and glows soft blue (#2E8EFF). Relaxed bent-arm gesture, card held loosely between thumb and fingers.
+
+Composition: Hand, reader and opening drawer in the middle of the frame; the person in profile or from the shoulders down. Person and open drawer within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view, 35 to 50 mm, shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour (#2E8EFF); natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers, logos or company names anywhere (clothes, boxes, devices, vehicles, the locker); notes, stickers or labels on devices; watermarks or AI sparkle marks in the corners; handles or keypads on the locker; a curved or bulging locker body; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+### 19. Courier service → `public/images/partners/logistics.jpg`
+Text: *Delivers devices straight into a drawer and picks up returns, without a stop at reception.*
+Shows: *A courier bringing a trolley of boxed devices to the locker*
+
+```
+Photorealistic editorial photo, 3:2 landscape, 2400 x 1600 px.
+
+Context (so you understand the scene): this picture sits beside a short text on a B2B website for a smart device locker used by company IT. It shows one kind of partner who works at the locker for the customer.
+
+Scene: a bright modern office or building lobby in daylight, large windows, light floor, softly blurred desks and plants far behind. The locker is a row of box-shaped cabinets about 90 cm high with a flat top, straight sides and only slightly rounded corners, matte white / very light grey finish, no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin glowing blue ring) to the left of the screen and a small round camera lens to the right; below and in the other cabinets, grids of small and wide drawers separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. The screen shows simple abstract shapes on dark navy, no text.
+
+Subject: a courier (man, around 30, plain dark polo and trousers, no logos) pushes a flat grey platform trolley loaded with a neat stack of plain white device boxes up to the locker; one wide drawer is open and glows soft blue (#2E8EFF), ready for the first box. Mid-motion, everyday.
+
+Composition: Trolley, courier and open drawer read left to right across the middle of the frame. Person and open drawer within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view, 35 to 50 mm, shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour (#2E8EFF); natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers, logos or company names anywhere (clothes, boxes, devices, vehicles, the locker); notes, stickers or labels on devices; watermarks or AI sparkle marks in the corners; handles or keypads on the locker; a curved or bulging locker body; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+### 20. Device supplier → `public/images/partners/supplier.jpg`
+Text: *Loads staged, ready-to-use devices into the drawers, so they skip the detour via headquarters.*
+Shows: *A supplier loading staged laptops from a trolley into a drawer*
+
+```
+Photorealistic editorial photo, 3:2 landscape, 2400 x 1600 px.
+
+Context (so you understand the scene): this picture sits beside a short text on a B2B website for a smart device locker used by company IT. It shows one kind of partner who works at the locker for the customer.
+
+Scene: a bright modern office or building lobby in daylight, large windows, light floor, softly blurred desks and plants far behind. The locker is a row of box-shaped cabinets about 90 cm high with a flat top, straight sides and only slightly rounded corners, matte white / very light grey finish, no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin glowing blue ring) to the left of the screen and a small round camera lens to the right; below and in the other cabinets, grids of small and wide drawers separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. The screen shows simple abstract shapes on dark navy, no text.
+
+Subject: a supplier's technician (man, around 40, dark navy jacket, no logos) bends to slide a closed, plain silver laptop from a small white service cart into a wide drawer that is pulled out and glows soft blue (#2E8EFF). On the cart, a few more identical closed laptops lie stacked, ready.
+
+Composition: Person, cart and open drawer in the middle of the frame, the locker running slightly diagonally. Person and open drawer within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view, 35 to 50 mm, shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour (#2E8EFF); natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers, logos or company names anywhere (clothes, boxes, devices, vehicles, the locker); notes, stickers or labels on devices; watermarks or AI sparkle marks in the corners; handles or keypads on the locker; a curved or bulging locker body; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+### 21. Repair and refurbishment → `public/images/partners/repair.jpg`
+Text: *Collects faulty and end-of-use devices, wipes them and sends them back to the pool.*
+Shows: *A technician taking a faulty laptop out of a drawer and into a crate*
+
+```
+Photorealistic editorial photo, 3:2 landscape, 2400 x 1600 px.
+
+Context (so you understand the scene): this picture sits beside a short text on a B2B website for a smart device locker used by company IT. It shows one kind of partner who works at the locker for the customer.
+
+Scene: a bright modern office or building lobby in daylight, large windows, light floor, softly blurred desks and plants far behind. The locker is a row of box-shaped cabinets about 90 cm high with a flat top, straight sides and only slightly rounded corners, matte white / very light grey finish, no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin glowing blue ring) to the left of the screen and a small round camera lens to the right; below and in the other cabinets, grids of small and wide drawers separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. The screen shows simple abstract shapes on dark navy, no text.
+
+Subject: a repair technician (man, around 50, grey hair, light grey work shirt, no logos) lifts a closed, plain grey laptop out of an open drawer that glows soft blue (#2E8EFF) and is about to place it into a plain dark grey plastic crate standing on the floor, where another laptop already lies.
+
+Composition: Open drawer, hands and crate in the middle of the frame; the screen cabinet softly visible on the left. Person and open drawer within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view, 35 to 50 mm, shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour (#2E8EFF); natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers, logos or company names anywhere (clothes, boxes, devices, vehicles, the locker); notes, stickers or labels on devices; watermarks or AI sparkle marks in the corners; handles or keypads on the locker; a curved or bulging locker body; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+### 22. Your own IT team → `public/images/partners/filling.jpg`
+Text: *Fills and empties the lockers itself for a lower price, with the same requests and log.*
+Shows: *An IT colleague filling the locker with a tablet in hand*
+
+```
+Photorealistic editorial photo, 3:2 landscape, 2400 x 1600 px.
+
+Context (so you understand the scene): this picture sits beside a short text on a B2B website for a smart device locker used by company IT. It shows one kind of partner who works at the locker for the customer.
+
+Scene: a bright modern office or building lobby in daylight, large windows, light floor, softly blurred desks and plants far behind. The locker is a row of box-shaped cabinets about 90 cm high with a flat top, straight sides and only slightly rounded corners, matte white / very light grey finish, no handles. The first cabinet has a black glass touch screen in its upper part with a round badge reader (thin glowing blue ring) to the left of the screen and a small round camera lens to the right; below and in the other cabinets, grids of small and wide drawers separated by fine soft grey gaps, each with a tiny light strip in its lower right corner. The screen shows simple abstract shapes on dark navy, no text.
+
+Subject: an IT colleague (woman, around 30, navy blazer over a light top, dark blue lanyard, no logos) stands next to the locker and checks a plain tablet in one hand; a wide drawer beside her is pulled out and glows soft blue (#2E8EFF), with a closed silver laptop inside. She looks at the tablet, relaxed and in control. The locker is a long row, so it reads as 'she runs it herself'.
+
+Composition: Person on the left third, the locker row and open drawer to the right; full figure or knees up. Person and open drawer within the central 60 % of the width and 70 % of the height (the site crops the edges); camera at chest height, three-quarter view, 35 to 50 mm, shallow depth of field.
+
+Look: clean editorial photography for a European B2B technology company, the same series as the existing photos of this white smart locker in a bright office. Bright, airy, soft natural daylight, cool neutral palette (white, light grey, pale ice blue) with the blue drawer light as the strongest colour (#2E8EFF); natural pose, person not looking at the camera. No harsh shadows, no warm orange cast.
+
+Do not include: readable text, letters, numbers, logos or company names anywhere (clothes, boxes, devices, vehicles, the locker); notes, stickers or labels on devices; watermarks or AI sparkle marks in the corners; handles or keypads on the locker; a curved or bulging locker body; distorted hands or faces; cartoon, 3D render or illustration styles.
+```
+
+---
+
+## Not generated
+
+- **Pera Jovicki portrait** → `public/images/pera-jovicki.png`. A real person (expert banner on the use case pages, contact card on the Contact page): use a real photo, never a generated one.
+
+## Slots the site no longer shows
+
+Their prompts are in the git history of this file (before 2026-12-04) if they come back:
+- Video poster → `video-poster.jpg` (video switched off for the MVP).
+- Home "The problem" pictures → `problem/{waste,hybrid,sites,offhours}.jpg` (the animated cards show instead).
+- Drawer lights → `locker/light.jpg` (the "On board" list has three items now).
+- Home resource covers → `resources/*.jpg` (the Resources section was removed).
