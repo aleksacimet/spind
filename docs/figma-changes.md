@@ -16,7 +16,8 @@ _Nothing waiting. Add new Figma changes here._
 ## Built in code only, Figma still to update (2026-12-04)
 
 - **Video hidden for the MVP:** the film overlay, the home hero's secondary button ("See how it works" / "So funktioniert es") and the Product menu's "See SPIND in action" card are switched off with one flag, `SHOW_VIDEO` in `src/content/flags.ts` (set it to true to bring all three back). The Product menu now shows its two link columns only.
-- **Image prompts:** docs/image-prompts.md rewritten page by page for the 22 photos the site shows today (Locker, Platform, Home and use case pages, Integrations), with new prompts for the six partner photos.
+- **Photo set B:** a second set of photos can be tried out by pasting files into public/images/set-b/, named per place (docs/image-prompts.md lists the 24 names); each replaces the current photo there, the rest stay. Switch: `PHOTO_SET` in src/content/flags.ts. docs/image-prompts.md rewritten for set B on the real locker: Otto + Lotte side by side, 200 cm, straight 90-degree angles, the same screen on every photo.
+- **Image prompts (first pass, replaced the same day):** docs/image-prompts.md rewritten page by page for the 22 photos the site shows today (Locker, Platform, Home and use case pages, Integrations), with new prompts for the six partner photos.
 
 ## Built in code only, Figma still to update (2026-12-03, second round)
 

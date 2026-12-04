@@ -26,7 +26,7 @@ const L = t.lockerPage;
 
   <!-- On board: one row per part (label, title, line) beside its photo, sides swapping (FeatureRows). -->
   <Section id="hardware" title={L.hardwareTitle}>
-    <FeatureRows dir="/images/locker" placeholder={L.photoPlaceholder} items={L.hardware.map((h) => ({ key: h.key, label: h.examples, title: h.title, text: h.text, photo: h.photo }))} />
+    <FeatureRows dir="/images/locker" set="locker-onboard" placeholder={L.photoPlaceholder} items={L.hardware.map((h) => ({ key: h.key, label: h.examples, title: h.title, text: h.text, photo: h.photo }))} />
   </Section>
 
   <Section id="site-needs" title={L.siteTitle}>

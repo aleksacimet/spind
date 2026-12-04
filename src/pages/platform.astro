@@ -17,6 +17,8 @@ import { getContent } from '../content/site';
 const locale = Astro.currentLocale ?? 'en';
 const t = getContent(locale ?? Astro.currentLocale);
 const P = t.platformPage;
+// Role key -> its name in the photo set being tried out (flags.ts PHOTO_SET, docs/image-prompts.md).
+const roleSetNames: Record<string, string> = { roles: 'employee', lissa: 'it-team', partner: 'service-partner', tenant: 'shared-site' };
 ---
 <Base title={`${P.label} | SPIND`} description={P.meta} locale={locale} darkHero>
   <TemplateHero id="platform-page" label={P.label} title={P.title} intro={P.intro} primary={P.primary} secondary={P.secondary} device="platform" visualLabel={P.title} />
@@ -34,7 +36,7 @@ const P = t.platformPage;
         statement: r.text,
         line: { icon: anyIcon(r.key), text: r.examples },
         link: r.link,
-        photo: { src: r.img, alt: r.photo },
+        photo: { src: r.img, alt: r.photo, set: `platform-roles-${roleSetNames[r.key] ?? r.key}` },
       }))}
     />
   </Section>

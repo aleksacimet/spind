@@ -3,7 +3,7 @@
  * How it works (Locker page): the four steps as four cards, two per row from 640px, built like the home "The problem"
  * cards. Each card opens with a 4:3 picture, shown whole, then the title and one line. Until a picture exists at
  * public/images/how/<key>.jpg (request, identify, open, tracked) the strip shows the "Photo to come" placeholder with
- * the shot it needs (PhotoSlot). Prompts for the four pictures: docs/image-prompts.md, 4-7.
+ * the shot it needs (PhotoSlot). Prompts for the four pictures: docs/image-prompts.md.
  * Information cards, not links: no hover state.
  */
 import Section from '../Section.astro';
@@ -16,7 +16,7 @@ const h = t.how;
   <ol class="hw" role="list">
     {h.steps.map((s, i) => (
       <li class="hw-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
-        <PhotoSlot class="hw-vis" src={`/images/how/${s.key}.jpg`} alt={s.shot} label={h.photoPlaceholder} />
+        <PhotoSlot class="hw-vis" src={`/images/how/${s.key}.jpg`} alt={s.shot} label={h.photoPlaceholder} set={`locker-steps-${s.key}`} />
         <div class="hw-body title-body">
           <h3>{s.title}</h3>
           <p>{s.text}</p>

@@ -7,8 +7,9 @@
  */
 import PhotoSlot from './PhotoSlot.astro';
 interface Item { key: string; label: string; title: string; text: string; photo: string }
-interface Props { items: Item[]; dir: string; placeholder: string }
-const { items, dir, placeholder } = Astro.props;
+/** set: prefix of the photo-set names, one per row: <set>-<key> (see PhotoSlot). */
+interface Props { items: Item[]; dir: string; placeholder: string; set?: string }
+const { items, dir, placeholder, set } = Astro.props;
 ---
 <ul class="tiles fr" role="list">
   {items.map((f, i) => (
@@ -21,7 +22,7 @@ const { items, dir, placeholder } = Astro.props;
         </div>
       </div>
       <div class="fr-stage">
-        <PhotoSlot class="fr-photo" src={`${dir}/${f.key}.jpg`} alt={f.photo} label={placeholder} />
+        <PhotoSlot class="fr-photo" src={`${dir}/${f.key}.jpg`} alt={f.photo} label={placeholder} set={set && `${set}-${f.key}`} />
       </div>
     </li>
   ))}

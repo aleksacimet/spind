@@ -16,7 +16,8 @@ export interface SpotlightSlide {
   line?: { icon: string; text: string };
   pair?: { label: string; value: string }[];
   link?: { label: string; href: string };
-  photo: { src: string; alt: string };
+  /** set: the photo's name in the photo set being tried out (PhotoSlot). */
+  photo: { src: string; alt: string; set?: string };
 }
 interface Props { name: string; slides: SpotlightSlide[]; prev: string; next: string; placeholder: string }
 const { name, slides, prev, next, placeholder } = Astro.props;
@@ -44,7 +45,7 @@ const many = slides.length > 1;
           )}
           {s.link && <a class="sp-link" href={lp(Astro.currentLocale, s.link.href)}><span class="sp-link-t">{s.link.label}</span><svg class="sp-link-arrow" viewBox={ICON_VIEWBOX} width="20" height="20" aria-hidden="true"><path d={miscIcons.arrowOutward} /></svg></a>}
         </div>
-        <PhotoSlot class="sp-photo" src={s.photo.src} alt={s.photo.alt} label={placeholder} />
+        <PhotoSlot class="sp-photo" src={s.photo.src} alt={s.photo.alt} label={placeholder} set={s.photo.set} />
       </article>
     ))}
   </div>

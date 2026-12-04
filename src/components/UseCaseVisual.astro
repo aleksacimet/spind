@@ -10,6 +10,7 @@
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { photoIf } from '../content/brand';
 interface Props {
   slug: string;
   class?: string;
@@ -19,9 +20,10 @@ interface Props {
 }
 const { slug, class: className = '', sizes = '(min-width: 640px) 240px, 40vw', eager = false } = Astro.props;
 const inPublic = (p: string) => existsSync(join(process.cwd(), 'public', p));
-const photo = `/images/use-cases/${slug}.jpg`;
+// A photo-set file named usecases-<slug> wins (flags.ts PHOTO_SET).
+const photo = photoIf(`/images/use-cases/${slug}.jpg`, `usecases-${slug}`);
 const render = (w: number) => `/images/use-cases/${slug}-${w}.webp`;
-const hasPhoto = inPublic(photo);
+const hasPhoto = !!photo;
 const hasRender = !hasPhoto && inPublic(render(800));
 const loading = eager ? 'eager' : 'lazy';
 ---
