@@ -1,0 +1,204 @@
+Page	Section
+All pages	Header (menu); 
+	Footer; 
+
+/	Hero: Devices available 24/7, without bothering the IT desk; 
+	Device handovers don’t fit how companies work today; 
+	One locker for every device handover; 
+	Connected to the tools you already run; 
+	What IT teams say; 
+	Pricing that fits your setup; 
+	Go live in 8 weeks; 
+	Frequently asked questions; 
+
+/locker	Hero: Build your own Spind, one module at a time; 
+	From request to device in 4 steps; 
+	Built with respect to industry standards; 
+	What every Spind has on board; 
+	What your site needs; 
+	Frequently asked questions; 
+	Plan the locker for your site; 
+	More of the product; 
+
+/platform	Hero: Every locker, request and device in one application; 
+	What IT sees in our application; 
+	Everyone sees only their own work; 
+	Frequently asked questions; 
+	See our application with your own sites; 
+	More of the product; 
+
+/workflows	Hero: Five actions run every handover; 
+	Every handover runs through the same four steps; 
+	Five actions cover every use case; 
+	Frequently asked questions; 
+	Map your handovers with us; 
+	More of the product; 
+
+/integrations	Hero: Spind works with your systems and your partners; 
+	How it fits together; 
+	Systems we connect, in three stages; 
+	Your system is not listed?; 
+	Partners who work at your lockers; 
+	Every partner can work with Spind, with or without software; 
+	We are looking for partners worldwide; 
+	Frequently asked questions; 
+	Map your partner systems with us; 
+	More of the product; 
+
+/security	Hero: Every handover secured, logged and in the EU; 
+	Built for enterprise security reviews; 
+	Frequently asked questions; 
+	Bring your security questionnaire; 
+	More of the product; 
+
+/use-cases/onboarding	Hero: New hires have a working laptop from minute one; 
+	Day one often starts with waiting; 
+	Our framework; 
+	Ready before the first day; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Make day one work at every site; 
+	More use cases; 
+
+/use-cases/offboarding	Hero: Get every device back when people leave; 
+	Leavers take their time, and sometimes the laptop; 
+	Our framework; 
+	Proof of every return; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Close every leaver’s file with a record; 
+	More use cases; 
+
+/use-cases/faulty-device-swap	Hero: A broken laptop shouldn’t cost a working day; 
+	One broken laptop, two lost days; 
+	Our framework; 
+	Every swap is on record; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Plan your first swap locker; 
+	More use cases; 
+
+/use-cases/lost-device	Hero: A lost phone shouldn’t stop anyone for days; 
+	A lost phone is two problems at once; 
+	Our framework; 
+	The loss and the replacement in one record; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Keep replacements where people work; 
+	More use cases; 
+
+/use-cases/temporary-device	Hero: Lend a device for exactly as long as it is needed; 
+	Loan devices disappear into spreadsheets; 
+	Our framework; 
+	Every loan has a start and an end; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Set up a loan pool at one site; 
+	More use cases; 
+
+/use-cases/eou-rollout	Hero: Roll out new devices without a single appointment; 
+	A rollout of 800 laptops is 1,600 handovers; 
+	Our framework; 
+	Progress you can read at a glance; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Plan your next rollout wave; 
+	More use cases; 
+
+/use-cases/multi-site	Hero: The same IT service at every site; 
+	IT sits at headquarters, devices break everywhere; 
+	Our framework; 
+	Every site in one view; 
+	What changes with Spind; 
+	What it connects to; 
+	Frequently asked questions; 
+	Map your sites with us; 
+	More use cases; 
+
+/customers	Hero: How enterprise IT teams run handovers with Spind; 
+	Customer stories; 
+
+/customers/office-head-office	Hero: Replacement hardware in the office, without a trip to IT; 
+	A head office with its own IT team; 
+	Small requests, big interruptions; 
+	Handovers without the IT office; 
+	One locker in the lobby; 
+	A headset swap before the first call; 
+	Live in eight weeks, in one lobby; 
+	Self-service, also before nine; 
+	Loan laptops for projects; 
+	Write the next story with us; 
+	More stories; 
+
+/customers/office-campus	Hero: Ten companies, one system, one lobby; 
+	Ten companies under one roof; 
+	A shared service nobody could share; 
+	One system, kept apart by company; 
+	One Spind, ten tenants; 
+	A first day on campus; 
+	Three tenants first, then the campus; 
+	The same service for every tenant; 
+	More tenants, more modules; 
+	Write the next story with us; 
+	More stories; 
+
+/customers/hospital-network	Hero: Night shift at three in the morning: a replacement device in minutes; 
+	Several hospitals, one IT team; 
+	A broken tablet at night waits for the morning; 
+	Self-service that fits a hospital; 
+	Lockers on the wards, filled by day; 
+	Three in the morning on a ward; 
+	One ward first, then the whole house; 
+	Self-service, around the clock; 
+	Devices for new staff; 
+	Write the next story with us; 
+	More stories; 
+
+/customers/logistics-network	Hero: Defective scanner at 10 p.m.: the driver swaps it themselves; 
+	Parcels, pallets and shifts around the clock; 
+	Two days without a scanner; 
+	A swap without IT on site; 
+	A Spind at every depot; 
+	A night route, step by step; 
+	Two depots first, then the network; 
+	Swaps without a hotline; 
+	Day one and the busy season; 
+	Write the next story with us; 
+	More stories; 
+
+/business-case	Hero: See how much money Spind saves; 
+
+/contact	Hero: Plan your first Spind site in one call; 
+
+/partners	Hero: Become a Spind partner, wherever you work; 
+
+/impressum	Hero: Impressum; 
+	Provider; 
+	Represented by; 
+	Contact; 
+	Register entry; 
+	VAT ID; 
+	Responsible for content; 
+	EU dispute resolution; 
+	Liability for content; 
+	Liability for links; 
+	Copyright; 
+
+/privacy	Hero: Privacy; 
+	Controller; 
+	Data protection officer; 
+	Hosting and server log files; 
+	Contact form and email; 
+	Cookies and tracking; 
+	Links to other websites; 
+	Recipients and transfers to third countries; 
+	Your rights; 
+	SSL/TLS encryption; 
+	Changes to this policy; 
+

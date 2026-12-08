@@ -3,7 +3,7 @@ import { LOGO_PATHS, LOGO_VIEWBOX } from './logo-path';
 /**
  * Front view of the SPIND locker, drawn as SVG so it can animate.
  * Geometry is locked to the page grid: every module is 2 cells wide, the locker is 3 cells tall.
- * Modules: master (screen, then 3 x 3 small and 1 wide), s24 (3 x 8), n8 (8 wide), m124 (3 x 4 small, then 4 wide).
+ * Modules: master (screen, then 3 x 3 small and 2 wide), s24 (3 x 8), n8 (8 wide), m124 (3 x 4 small, then 4 wide).
  */
 type ModuleKey = 'master' | 's24' | 'n8' | 'm124';
 
@@ -38,7 +38,10 @@ const H = 300; // total height = 3 cells
 const BH = 288; // body height
 const PAD = 6;
 const DG = 3;
-const MASTER_TOP = 150; // Otto's drawer field starts under the screen, readers, slot and logo
+const MASTER_ROWS = 5; // 3 rows of 3 phone drawers, then 2 laptop drawers
+const MASTER_ROW_H = (BH - PAD - 150 - DG * 3) / 4; // drawer height kept from the earlier 4-row field
+const MASTER_TOP = BH - PAD - MASTER_ROWS * MASTER_ROW_H - (MASTER_ROWS - 1) * DG; // drawer field starts under the screen, readers, slot and logo
+const UI = 0.7; // Otto's interface (screen, readers, slot) at 70%, so the fifth drawer row fits
 const totalW = modules.length * MW + (modules.length - 1) * gap;
 
 type Drawer = { x: number; y: number; w: number; h: number; accent: boolean; order: number; n: number; kind: 'small' | 'wide' };
@@ -48,10 +51,10 @@ function drawersFor(key: ModuleKey, ox: number): Drawer[] {
   const innerW = MW - PAD * 2;
   const smallW0 = (innerW - DG * 2) / 3;
   if (key === 'master') {
-    // Otto: 9 smartphone drawers (3 x 3) under the screen and one laptop drawer below them.
+    // Otto: 9 smartphone drawers (3 x 3) under the screen and two laptop drawers below them.
     const top = MASTER_TOP;
-    const rowH = (BH - PAD - top - DG * 3) / 4;
-    for (let r = 0; r < 4; r++) {
+    const rowH = MASTER_ROW_H;
+    for (let r = 0; r < MASTER_ROWS; r++) {
       const y = top + r * (rowH + DG);
       if (r < 3) for (let c = 0; c < 3; c++) out.push({ x: ox + PAD + c * (smallW0 + DG), y, w: smallW0, h: rowH, accent: false, order: 0, n: 0, kind: 'small' });
       else out.push({ x: ox + PAD, y, w: innerW, h: rowH, accent: false, order: 0, n: 0, kind: 'wide' });
@@ -126,6 +129,7 @@ const accentDrawer = all.find((d) => d.accent);
         const sx = m.ox + 40, sy = 20, sw = 120, sh = 88, cy = sy + sh / 2;
         return (
         <g class="master">
+          <g transform={`translate(${m.ox + MW / 2} 12) scale(${UI}) translate(${-(m.ox + MW / 2)} -16)`}>
           <rect class="bezel" x={sx - 4} y={sy - 4} width={sw + 8} height={sh + 8} rx="7" />
           <rect class="screen-glow" x={sx} y={sy} width={sw} height={sh} rx="4" filter={`url(#${g('glow')})`} />
           <rect class="screen" x={sx} y={sy} width={sw} height={sh} rx="4" fill={`url(#${g('screen')})`} />
@@ -178,8 +182,9 @@ const accentDrawer = all.find((d) => d.accent);
             <circle class="reader-lens" cx={m.ox + MW - 20} cy={cy} r="4.5" />
           </g>
           <rect class="slot" x={m.ox + 70} y={sy + sh + 14} width="60" height="3" rx="1.5" />
+          </g>
           {/* SPIND logo on Otto's frame between the slot and the drawers: small and light grey, there but quiet. */}
-          <svg class="brand-logo" x={m.ox + PAD + 2} y="132" width="28" height="12" viewBox={LOGO_VIEWBOX} aria-hidden="true">
+          <svg class="brand-logo" x={m.ox + PAD + 2} y={MASTER_TOP - 18} width="28" height="12" viewBox={LOGO_VIEWBOX} aria-hidden="true">
             {LOGO_PATHS.map((p) => <path d={p.d} fill-rule={p.evenodd ? 'evenodd' : undefined} clip-rule={p.evenodd ? 'evenodd' : undefined} />)}
           </svg>
         </g>

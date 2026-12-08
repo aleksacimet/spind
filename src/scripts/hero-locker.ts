@@ -3,7 +3,7 @@
  * Look: modern clay render. One matte light material, soft light and soft shadows, gaps are soft grooves (no dark
  * outlines), and a few techno accents that light up blue: drawer light strips, the reader ring, the screen.
  * Modules stand left to right as listed in data-modules: Otto (master: touch screen, readers, a small grey logo,
- * then 9 smartphone drawers and 1 laptop drawer), Lotte (s24: 24 small drawers), Bruno (n8: 8 wide
+ * then 9 smartphone drawers and 2 laptop drawers), Lotte (s24: 24 small drawers), Bruno (n8: 8 wide
  * drawers), Greta (m124: 12 small, then 4 wide). compact is an alias for master.
  *
  * - Mouse over the stage: the locker turns a little toward the pointer and springs back when it leaves.
@@ -687,54 +687,64 @@ export function initHeroLocker(stage: HTMLElement) {
   /** Otto: screen, readers and slot on top. Below: the service panel, or (compact) a field of drawers. */
   function otto(x: number, below?: { rows: number[]; first: number }): number {
     const m = cabinet(x);
+    // Drawer field: 9 phone drawers and 2 laptop drawers, each the same height as on the other modules' fields.
+    const y0 = PL + FM;
+    const rows = below?.rows ?? [];
+    const rowH = (0.47 - y0 - DG * 5) / 4; // drawer height kept from the 4-row layout
+    const top = below ? y0 + rows.length * rowH + (rows.length + 1) * DG : 0.47;
+    // Interface (screen, readers, slot) at 70%, so the extra drawer row fits under it. Built at full size in ui,
+    // which is scaled in x and y only (depth offsets stay exact).
+    const UI = 0.7;
+    const sy = TOP - 0.042 - 0.125 * UI;
+    const ui = new Group();
+    ui.position.y = sy;
+    ui.scale.set(UI, UI, 1);
+    m.add(ui);
     // Touch screen behind one sheet of black glass.
-    const sy = TOP - 0.06 - 0.125;
     const bezel = mesh(rbox(0.36, 0.25, 0.014, 0.012, 4), glass);
-    bezel.position.set(0, sy, FZ + 0.001);
-    m.add(bezel);
+    bezel.position.set(0, 0, FZ + 0.001);
+    ui.add(bezel);
     const screen = new Mesh(
       new PlaneGeometry(0.33, 0.206),
       new MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: scrTex, emissiveIntensity: 0.95, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03 })
     );
-    screen.position.set(0, sy + 0.004, FZ + 0.0082);
-    m.add(screen);
+    screen.position.set(0, 0.004, FZ + 0.0082);
+    ui.add(screen);
     const sheen = new Mesh(
       new PlaneGeometry(0.36, 0.25),
       new MeshBasicMaterial({ map: sheenTexture(), transparent: true, depthWrite: false, toneMapped: false, opacity: 0.9 })
     );
-    sheen.position.set(0, sy, FZ + 0.0085);
-    m.add(sheen);
+    sheen.position.set(0, 0, FZ + 0.0085);
+    ui.add(sheen);
 
     // Badge reader (left, with a soft blue ring) and QR camera (right).
     const readerGeo = new CylinderGeometry(0.026, 0.026, 0.006, 64);
     for (const side of [-1, 1]) {
       const r = mesh(readerGeo, readerMat, false);
       r.rotation.x = Math.PI / 2;
-      r.position.set(side * 0.24, sy, FZ + 0.002);
-      m.add(r);
+      r.position.set(side * 0.24, 0, FZ + 0.002);
+      ui.add(r);
     }
     const ring = new Mesh(new RingGeometry(0.0215, 0.0235, 64), ringGlow);
-    ring.position.set(-0.24, sy, FZ + 0.0052);
-    m.add(ring);
+    ring.position.set(-0.24, 0, FZ + 0.0052);
+    ui.add(ring);
     const nfc = new Mesh(new CircleGeometry(0.017, 48), new MeshBasicMaterial({ map: nfcTexture(), transparent: true, depthWrite: false }));
-    nfc.position.set(-0.24, sy, FZ + 0.0053);
-    m.add(nfc);
+    nfc.position.set(-0.24, 0, FZ + 0.0053);
+    ui.add(nfc);
     const lens = mesh(new CylinderGeometry(0.0085, 0.0085, 0.003, 48), lensMat, false);
     lens.rotation.x = Math.PI / 2;
-    lens.position.set(0.24, sy, FZ + 0.0058);
-    m.add(lens);
+    lens.position.set(0.24, 0, FZ + 0.0058);
+    ui.add(lens);
     const lensRing = mesh(new CylinderGeometry(0.0118, 0.0118, 0.002, 48), metal, false);
     lensRing.rotation.x = Math.PI / 2;
-    lensRing.position.set(0.24, sy, FZ + 0.005);
-    m.add(lensRing);
+    lensRing.position.set(0.24, 0, FZ + 0.005);
+    ui.add(lensRing);
 
     // Return slot under the screen: a shallow groove.
     const slot = mesh(rbox(0.15, 0.006, 0.004, 0.0025, 2), detail, false);
-    slot.position.set(0, sy - 0.125 - 0.045, FZ - 0.0012);
-    m.add(slot);
+    slot.position.set(0, -0.125 - 0.045, FZ - 0.0012);
+    ui.add(slot);
 
-    const top = 0.47;
-    const y0 = PL + FM;
     const lw = 0.078;
     const lh = (lw * LOGO_H) / LOGO_W;
     const logoMat = () =>
@@ -745,7 +755,7 @@ export function initHeroLocker(stage: HTMLElement) {
       const logo = new Mesh(new PlaneGeometry(lw, lh), logoMat());
       logo.position.set(-W / 2 + FM + 0.034 + lw / 2, top + 0.042, FZ + 0.0003);
       m.add(logo);
-      return drawerField(m, below.rows, top, y0, below.first);
+      return drawerField(m, rows, top, y0, below.first);
     }
 
     // Service panel: one big front with the logo, vents and a key lock.
@@ -786,9 +796,9 @@ export function initHeroLocker(stage: HTMLElement) {
     n8: [1, 1, 1, 1, 1, 1, 1, 1],
     m124: [3, 3, 3, 3, 1, 1, 1, 1],
   };
-  // Otto (master): 9 smartphone drawers (3 x 3) and one laptop drawer below them, under the screen (per Pera, 27 Nov).
+  // Otto (master): 9 smartphone drawers (3 x 3) and two laptop drawers below them, under the screen.
   // compact is kept as an alias for the same module.
-  const MASTER_ROWS = [3, 3, 3, 1];
+  const MASTER_ROWS = [3, 3, 3, 1, 1];
   const keys = (stage.dataset.modules || 'master,s24,n8').split(',').filter((k) => k === 'master' || k === 'compact' || ROWS[k]);
   const step = W + GAP;
   let nextDrawer = 1;
