@@ -6,17 +6,7 @@
       "statusCode": 301
     },
     {
-      "route": "/solutions/eou-rollout/",
-      "redirect": "/use-cases/eou-rollout",
-      "statusCode": 301
-    },
-    {
       "route": "/solutions/faulty-device-swap",
-      "redirect": "/use-cases/faulty-device-swap",
-      "statusCode": 301
-    },
-    {
-      "route": "/solutions/faulty-device-swap/",
       "redirect": "/use-cases/faulty-device-swap",
       "statusCode": 301
     },
@@ -26,17 +16,7 @@
       "statusCode": 301
     },
     {
-      "route": "/solutions/lost-device/",
-      "redirect": "/use-cases/lost-device",
-      "statusCode": 301
-    },
-    {
       "route": "/solutions/multi-site",
-      "redirect": "/use-cases/multi-site",
-      "statusCode": 301
-    },
-    {
-      "route": "/solutions/multi-site/",
       "redirect": "/use-cases/multi-site",
       "statusCode": 301
     },
@@ -46,17 +26,7 @@
       "statusCode": 301
     },
     {
-      "route": "/solutions/offboarding/",
-      "redirect": "/use-cases/offboarding",
-      "statusCode": 301
-    },
-    {
       "route": "/solutions/onboarding",
-      "redirect": "/use-cases/onboarding",
-      "statusCode": 301
-    },
-    {
-      "route": "/solutions/onboarding/",
       "redirect": "/use-cases/onboarding",
       "statusCode": 301
     },
@@ -66,27 +36,12 @@
       "statusCode": 301
     },
     {
-      "route": "/solutions/temporary-device/",
-      "redirect": "/use-cases/temporary-device",
-      "statusCode": 301
-    },
-    {
       "route": "/solutions/new-device-pickup",
       "redirect": "/use-cases/faulty-device-swap",
       "statusCode": 301
     },
     {
-      "route": "/solutions/new-device-pickup/",
-      "redirect": "/use-cases/faulty-device-swap",
-      "statusCode": 301
-    },
-    {
       "route": "/solutions",
-      "redirect": "/#workflows",
-      "statusCode": 301
-    },
-    {
-      "route": "/solutions/",
       "redirect": "/#workflows",
       "statusCode": 301
     },
@@ -101,17 +56,7 @@
       "statusCode": 301
     },
     {
-      "route": "/use-cases/new-device-pickup/",
-      "redirect": "/use-cases/faulty-device-swap",
-      "statusCode": 301
-    },
-    {
       "route": "/customers/muster-logistik",
-      "redirect": "/customers/logistics-network",
-      "statusCode": 301
-    },
-    {
-      "route": "/customers/muster-logistik/",
       "redirect": "/customers/logistics-network",
       "statusCode": 301
     },
@@ -121,17 +66,7 @@
       "statusCode": 301
     },
     {
-      "route": "/customers/klinikum-musterstadt/",
-      "redirect": "/customers/hospital-network",
-      "statusCode": 301
-    },
-    {
       "route": "/customers/beispiel-energie",
-      "redirect": "/customers",
-      "statusCode": 301
-    },
-    {
-      "route": "/customers/beispiel-energie/",
       "redirect": "/customers",
       "statusCode": 301
     },
@@ -141,27 +76,12 @@
       "statusCode": 301
     },
     {
-      "route": "/customers/beispiel-versicherung/",
-      "redirect": "/customers",
-      "statusCode": 301
-    },
-    {
       "route": "/video",
       "redirect": "/#video",
       "statusCode": 301
     },
     {
-      "route": "/video/",
-      "redirect": "/#video",
-      "statusCode": 301
-    },
-    {
       "route": "/de/video",
-      "redirect": "/de/#video",
-      "statusCode": 301
-    },
-    {
-      "route": "/de/video/",
       "redirect": "/de/#video",
       "statusCode": 301
     },
