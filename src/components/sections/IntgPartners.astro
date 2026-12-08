@@ -10,17 +10,23 @@
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
 import { partnerPhoto } from '../../content/brand';
+import { responsive } from '../../integrations/images.mjs';
 import { ICON_VIEWBOX, miscIcons } from '../../content/icons';
 const P = getContent(Astro.currentLocale).integrationsPage;
-const items = P.services.map((s) => ({ ...s, src: partnerPhoto(s.key) }));
+// Photo drawn width (object-fit cover): up to 784px from 960px, about the screen width below.
+const SIZES = '(min-width: 960px) 800px, (min-width: 360px) 100vw, 360px';
+const items = await Promise.all(P.services.map(async (s) => {
+  const src = partnerPhoto(s.key);
+  return { ...s, src, img: src ? await responsive(src, SIZES) : null };
+}));
 ---
 <Section id="services" title={P.servicesTitle}>
   <div class="pr" data-rotator data-reveal>
     <div class="pr-stage" role="tabpanel" id="pr-panel" aria-labelledby="pr-tab-0">
       {items.map((s, i) => (
         <figure class:list={['pr-shot', { 'is-on': i === 0 }]} data-slide>
-          {s.src
-            ? <img src={s.src} alt={s.photo} loading="lazy" />
+          {s.img
+            ? <img {...s.img} alt={s.photo} loading="lazy" />
             : (
               <div class="pr-ph" role="img" aria-label={s.photo}>
                 <svg viewBox={ICON_VIEWBOX} width="32" height="32" aria-hidden="true"><path d={miscIcons.camera} /></svg>

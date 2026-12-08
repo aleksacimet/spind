@@ -18,6 +18,7 @@
  *   fill-only hover rule as the lockers).
  * - Ambient: the floor accents move. Reduced motion: a still scene.
  * - Renders only while visible. If WebGL is missing the stage stays empty (the hero copy carries the page).
+ * - Start-up (three-start.ts): built after the page's first paint, in steps; shaders compile before the first frame.
  */
 import {
   CanvasTexture,
@@ -59,6 +60,7 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { LOGO_H, LOGO_W } from '../components/logo-path';
+import { afterPaint, breathe, shadersReady } from './three-start';
 import { buildLocker, logoCanvas, LD as LK_D, LGAP as LK_GAP, LTOP, LW as LK_W, OTTO_LAPTOP, type ModuleKey } from './locker-model';
 
 /* ---------- Phone dimensions (scene units; the phone is the hero, so it's big) ---------- */
@@ -1808,11 +1810,13 @@ export const DEVICE_SCENES = Object.keys(SCENES);
 const BLEED_X = 0.6;
 const BLEED_Y = 0.45;
 
-export function initHeroDevice(stage: HTMLElement) {
+export async function initHeroDevice(stage: HTMLElement) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const make = SCENES[stage.getAttribute('data-device-3d') || ''] ?? sceneLost;
 
+  // The page paints its text first; the scene is built right after.
+  await afterPaint();
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -1829,6 +1833,7 @@ export function initHeroDevice(stage: HTMLElement) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', stage.dataset.label || '');
   stage.appendChild(canvas);
+  await breathe();
 
   /* ---------- Scene and light: the lockers' studio ---------- */
   const scene = new Scene();
@@ -1836,6 +1841,7 @@ export function initHeroDevice(stage: HTMLElement) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.62;
   pmrem.dispose();
+  await breathe();
 
   const M = materials();
   const S = make(M, stage.dataset.pose || 'dropped');
@@ -1913,6 +1919,7 @@ export function initHeroDevice(stage: HTMLElement) {
   let raf = 0;
   let last = 0;
   let visible = true;
+  let ready = false; // no frames until the shaders are compiled
   const ambient = !reduce;
 
   function spring(dt: number) {
@@ -1946,7 +1953,7 @@ export function initHeroDevice(stage: HTMLElement) {
     else last = 0;
   }
   function kick() {
-    if (!raf && visible) raf = requestAnimationFrame(frame);
+    if (ready && !raf && visible) raf = requestAnimationFrame(frame);
   }
 
   stage.addEventListener('pointermove', (e) => {
@@ -1971,4 +1978,7 @@ export function initHeroDevice(stage: HTMLElement) {
   });
   new ResizeObserver(resize).observe(stage);
   resize();
+  await shadersReady(renderer, scene, camera);
+  ready = true;
+  kick();
 }

@@ -11,24 +11,30 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { photoIf } from '../content/brand';
+import { responsive } from '../integrations/images.mjs';
 interface Props {
   slug: string;
   class?: string;
-  /** Rendered width of the box, for the browser's choice between the 400 and 800 px render. */
+  /** Rendered width of the picture (img sizes), for the browser's choice of render or photo copy. */
   sizes?: string;
   eager?: boolean;
 }
-const { slug, class: className = '', sizes = '(min-width: 640px) 240px, 40vw', eager = false } = Astro.props;
+const { slug, class: className = '', eager = false } = Astro.props;
+const sizes = Astro.props.sizes ?? '(min-width: 640px) 240px, 40vw';
+// A photo fills the full card height in the side-by-side cards (object-fit cover), so it is drawn wider than the
+// 240px box: up to about 410px (measured on the English and German use case pages, 320-1920px screens).
+const photoSizes = Astro.props.sizes ?? '(min-width: 640px) 440px, 420px';
 const inPublic = (p: string) => existsSync(join(process.cwd(), 'public', p));
 // A photo-set file named usecases-<slug> wins (flags.ts PHOTO_SET).
 const photo = photoIf(`/images/use-cases/${slug}.jpg`, `usecases-${slug}`);
 const render = (w: number) => `/images/use-cases/${slug}-${w}.webp`;
 const hasPhoto = !!photo;
+const photoImg = photo ? await responsive(photo, photoSizes) : null;
 const hasRender = !hasPhoto && inPublic(render(800));
 const loading = eager ? 'eager' : 'lazy';
 ---
 <div class:list={['ucv', { 'ucv--render': hasRender }, className]} aria-hidden="true">
-  {hasPhoto && <img src={photo} alt="" loading={loading} decoding="async" />}
+  {photoImg && <img {...photoImg} alt="" loading={loading} decoding="async" />}
   {hasRender && <img src={render(800)} srcset={`${render(400)} 400w, ${render(800)} 800w`} sizes={sizes} width="800" height="800" alt="" loading={loading} decoding="async" />}
 </div>
 

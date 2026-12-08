@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import spindImages from './src/integrations/images.mjs';
+import preloadModules from './src/integrations/preload-modules.mjs';
 
 // Hosted on Azure Static Web Apps at www.spind.tech (spind.tech 301-redirects to www at Loopia). SITE_URL, a GitHub repository
 // variable read by the deploy workflow, overrides it. Used for canonical URLs, Open Graph and the sitemap.
@@ -62,6 +64,10 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
+    // Photos: responsive WebP copies instead of the multi-megabyte originals (src/integrations/images.mjs).
+    spindImages(),
+    // Scripts: modulepreload in <head>, three.js included on pages with a 3D scene (src/integrations/preload-modules.mjs).
+    preloadModules(),
     sitemap({
       filter: (page) => !page.includes('/og'),
       i18n: { defaultLocale: 'en', locales: { en: 'en-GB', de: 'de-DE' } },

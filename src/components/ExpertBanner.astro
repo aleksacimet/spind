@@ -6,11 +6,13 @@
  */
 import { getContent, contact } from '../content/site';
 import { lp } from '../i18n';
+import { responsive } from '../integrations/images.mjs';
 const S = getContent(Astro.currentLocale).solutions;
+const photo = await responsive(contact.photo, '80px', [80, 160, 240]);
 ---
 <div class="tiles xb-wrap">
   <aside class="tile xb" aria-label={S.expert.label} data-reveal="drawer" style="--d:360ms">
-    <img class="xb-photo" src={contact.photo} alt={contact.name} width="80" height="80" loading="lazy" />
+    <img class="xb-photo" {...photo} alt={contact.name} width="80" height="80" loading="lazy" />
     <div class="xb-body">
       <p class="overline">{S.expert.label}</p>
       <div class="title-body">

@@ -13,6 +13,8 @@
  *   in the Open step the target drawer's light strip turns blue.
  * - Touch screens: a slow sway instead of the tilt. Reduced motion: no turning, drawers snap open.
  * - Renders only while something moves and pauses off screen. If WebGL is missing, the SVG drawing stays.
+ * - Start-up (three-start.ts): built after the page's first paint, in steps that leave the browser free in between;
+ *   the shaders compile before the first frame, in parallel where the browser can.
  * Hover motion here is a deliberate exception to the site's fill-only hover rule (asked for on 2026-11-25).
  */
 import {
@@ -47,6 +49,7 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { LOGO_PATHS, LOGO_W, LOGO_H } from '../components/logo-path';
+import { afterPaint, breathe, shadersReady, warmUp } from './three-start';
 
 /* ---------- Dimensions in metres (a module is 600 wide, 910 tall, 500 deep) ---------- */
 const W = 0.6; // module width
@@ -203,7 +206,7 @@ function nfcTexture() {
   return texture(c);
 }
 
-export function initHeroLocker(stage: HTMLElement) {
+export async function initHeroLocker(stage: HTMLElement) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const copy: Screen = JSON.parse(stage.dataset.screen || '{}');
@@ -211,6 +214,8 @@ export function initHeroLocker(stage: HTMLElement) {
   const storyDrawer = Number(stage.dataset.storyDrawer || 0);
   let storyStep = story ? Number(stage.dataset.state || 0) : -1;
 
+  // The page paints its text first; the locker is built right after.
+  await afterPaint();
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -229,6 +234,7 @@ export function initHeroLocker(stage: HTMLElement) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', stage.dataset.label || '');
   stage.appendChild(canvas);
+  await breathe();
 
   /* ---------- Scene, light: a big soft studio light, like a clay render ---------- */
   const scene = new Scene();
@@ -236,6 +242,7 @@ export function initHeroLocker(stage: HTMLElement) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.62;
   pmrem.dispose();
+  await breathe();
 
   const key = new SpotLight(0xffffff, 1.55, 0, 0.5, 1, 0);
   key.position.set(-0.85, 4.5, 3.4); // high, so floor shadows stay short and inside the stage
@@ -877,6 +884,7 @@ export function initHeroLocker(stage: HTMLElement) {
   let last = 0;
   let visible = true;
   let forceOnce = false;
+  let ready = false; // no frames until the shaders are compiled
 
   function spring(dt: number) {
     const k = 34;
@@ -979,6 +987,7 @@ export function initHeroLocker(stage: HTMLElement) {
     else last = 0;
   }
   function kick(force = false) {
+    if (!ready) return;
     if (force) forceOnce = true;
     if (!raf && (visible || forceOnce)) raf = requestAnimationFrame(frame);
   }
@@ -1038,12 +1047,24 @@ export function initHeroLocker(stage: HTMLElement) {
   });
   new ResizeObserver(resize).observe(stage);
 
-  const start = () => {
+  // The screen is drawn once the two fonts it uses are in (only those, not every font on the page), and frames start
+  // once the shaders are compiled; both get ready at the same time.
+  const first = (stack: string) => stack.split(',')[0].trim();
+  const screenFonts: Promise<unknown> = document.fonts?.load
+    ? Promise.all([document.fonts.load(`700 64px ${first(fontDisplay)}`), document.fonts.load(`400 32px ${first(fontBody)}`)])
+    : Promise.resolve();
+  screenFonts.catch(() => {}).then(() => {
     refreshScreen();
-    resize();
-  };
-  if (document.fonts?.status === 'loaded') start();
-  else document.fonts.ready.then(start);
+    kick(true);
+  });
+  await shadersReady(renderer, scene, camera);
+  ready = true;
+  resize();
+
+  // Materials first shown on hover (blue light strip, trays, devices): compiled while idle, so the first hover is smooth.
+  const warm = new Group();
+  for (const m of [activeMat, trayMat, phoneMat, laptopMat]) warm.add(new Mesh(phoneGeo, m));
+  warmUp(renderer, warm, camera, scene);
 
   if (import.meta.env.DEV) {
     const w = window as unknown as Record<string, Record<string, unknown> | undefined>;

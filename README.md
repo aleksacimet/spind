@@ -116,6 +116,12 @@ Every use case has a picture in the clay look of the 3D heroes, used wherever us
 - A real photo wins: drop `public/images/use-cases/<slug>.jpg` in and rebuild.
 - To change a render: edit its composition in `src/scripts/usecase-stills.ts` (built from the same parts as `hero-device.ts`), run `npm run dev`, open `/dev/stills` and click **Save all**. The dev server writes the WebP files (plugin `spind-stills` in `astro.config.mjs`). `/dev/stills` exists only in `astro dev`, never in the build.
 
+## Page speed
+
+- **Photos** (`src/integrations/images.mjs`): put the original, however large, in `public/images/`. Every photo slot (PhotoSlot, UseCaseVisual, Integrations partners, Pera's photo) gets a `srcset` of WebP copies (400 to 1920 px, never wider than the original), made by sharp after `astro build` and on request in `astro dev`. Copies live at `/_img/…` and are cached for a year (the URL changes when the photo does). Give a new slot a `sizes` value at least as wide as the photo is drawn (with `object-fit: cover` that can be wider than its box).
+- **Scripts** (`src/integrations/preload-modules.mjs`): after the build every page gets `<link rel="modulepreload">` for its scripts, and pages with a 3D locker or 3D scene also for three.js, so it downloads alongside the page instead of after `main.ts` runs.
+- **3D start-up** (`src/scripts/three-start.ts`): the 3D heroes are built after the page's first paint, in short steps, and their shaders compile before the first frame (in parallel where the browser can), so the hero text never waits for the 3D scene.
+
 ## Menus, solution pages and the business case
 
 - **Header menus** (`nav.groups` in `src/content/site.ts`): Product, Solutions and Resources open a full-width panel with link columns and a featured card. `href` is `#section` for a home page section or `/path` for a page. The footer link groups are built from the same data.

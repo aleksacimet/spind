@@ -5,15 +5,20 @@
  * src: public path checked at build time (photoIf). Fills its box (object-fit cover); the parent sets the size.
  */
 import { photoIf } from '../content/brand';
+import { responsive } from '../integrations/images.mjs';
 import { ICON_VIEWBOX, miscIcons } from '../content/icons';
-/** set: this slot's name in the photo set being tried out (flags.ts PHOTO_SET); a file with that name wins over src. */
-interface Props { src: string; alt: string; label: string; class?: string; eager?: boolean; set?: string }
-const { src, alt, label, class: className = '', eager = false, set } = Astro.props;
+/**
+ * set: this slot's name in the photo set being tried out (flags.ts PHOTO_SET); a file with that name wins over src.
+ * sizes: the width the photo is drawn at (img sizes), so the browser picks the right WebP copy (integrations/images.mjs).
+ */
+interface Props { src: string; alt: string; label: string; class?: string; eager?: boolean; set?: string; sizes?: string }
+const { src, alt, label, class: className = '', eager = false, set, sizes = '100vw' } = Astro.props;
 const file = photoIf(src, set);
+const img = file ? await responsive(file, sizes) : null;
 ---
 <div class:list={['ps', className]}>
-  {file
-    ? <img src={file} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  {img
+    ? <img {...img} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     : (
       <div class="ps-ph" role="img" aria-label={alt}>
         <svg viewBox={ICON_VIEWBOX} width="28" height="28" aria-hidden="true"><path d={miscIcons.camera} /></svg>

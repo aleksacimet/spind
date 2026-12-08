@@ -22,7 +22,7 @@ const { items, dir, placeholder, set } = Astro.props;
         </div>
       </div>
       <div class="fr-stage">
-        <PhotoSlot class="fr-photo" src={`${dir}/${f.key}.jpg`} alt={f.photo} label={placeholder} set={set && `${set}-${f.key}`} />
+        <PhotoSlot class="fr-photo" src={`${dir}/${f.key}.jpg`} alt={f.photo} label={placeholder} set={set && `${set}-${f.key}`} sizes="(min-width: 960px) 800px, 105vw" />
       </div>
     </li>
   ))}

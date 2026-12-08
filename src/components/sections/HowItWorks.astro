@@ -16,7 +16,7 @@ const h = t.how;
   <ol class="hw" role="list">
     {h.steps.map((s, i) => (
       <li class="hw-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
-        <PhotoSlot class="hw-vis" src={`/images/how/${s.key}.jpg`} alt={s.shot} label={h.photoPlaceholder} set={`locker-steps-${s.key}`} />
+        <PhotoSlot class="hw-vis" src={`/images/how/${s.key}.jpg`} alt={s.shot} label={h.photoPlaceholder} set={`locker-steps-${s.key}`} sizes="(min-width: 1280px) 640px, (min-width: 960px) 500px, 420px" />
         <div class="hw-body title-body">
           <h3>{s.title}</h3>
           <p>{s.text}</p>

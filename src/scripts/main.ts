@@ -268,7 +268,7 @@ if (motionOK() && window.matchMedia('(hover: hover) and (pointer: fine)').matche
 const lockers3d = [...document.querySelectorAll<HTMLElement>('[data-locker-3d]')];
 if (lockers3d.length) {
   import('./hero-locker')
-    .then((m) => lockers3d.forEach((el) => m.initHeroLocker(el)))
+    .then((m) => lockers3d.forEach((el) => m.initHeroLocker(el).catch(() => el.classList.add('is-fallback'))))
     .catch(() => lockers3d.forEach((el) => el.classList.add('is-fallback')));
 }
 
@@ -276,7 +276,7 @@ if (lockers3d.length) {
 const devices3d = [...document.querySelectorAll<HTMLElement>('[data-device-3d]')];
 if (devices3d.length) {
   import('./hero-device')
-    .then((m) => devices3d.forEach((el) => m.initHeroDevice(el)))
+    .then((m) => devices3d.forEach((el) => m.initHeroDevice(el).catch(() => el.classList.add('is-fallback'))))
     .catch(() => devices3d.forEach((el) => el.classList.add('is-fallback')));
 }
 

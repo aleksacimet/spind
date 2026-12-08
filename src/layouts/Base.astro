@@ -18,7 +18,8 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import plex700 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
+// Preloaded: the hero title (h1, Space Grotesk 700) and body text (Hanken Grotesk 400). The 3D locker screen uses the same two.
+import display700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
 import hanken400 from '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2?url';
 
 import Header from '../components/Header.astro';
@@ -78,7 +79,7 @@ const base = home ? '' : locale === 'en' ? '/' : `/${locale}/`;
     <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <link rel="preload" href={plex700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={display700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={hanken400} as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph -->

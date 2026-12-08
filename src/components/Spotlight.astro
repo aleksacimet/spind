@@ -45,7 +45,7 @@ const many = slides.length > 1;
           )}
           {s.link && <a class="sp-link" href={lp(Astro.currentLocale, s.link.href)}><span class="sp-link-t">{s.link.label}</span><svg class="sp-link-arrow" viewBox={ICON_VIEWBOX} width="20" height="20" aria-hidden="true"><path d={miscIcons.arrowOutward} /></svg></a>}
         </div>
-        <PhotoSlot class="sp-photo" src={s.photo.src} alt={s.photo.alt} label={placeholder} set={s.photo.set} />
+        <PhotoSlot class="sp-photo" src={s.photo.src} alt={s.photo.alt} label={placeholder} set={s.photo.set} sizes="(min-width: 960px) 680px, (min-width: 414px) 94vw, 370px" />
       </article>
     ))}
   </div>
