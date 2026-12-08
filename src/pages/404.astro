@@ -1,0 +1,11 @@
+---
+/** Not-found page. Built as /404.html; public/staticwebapp.config.json serves it for every unknown path. */
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+---
+<Base title="Page not found | SPIND" description="This page does not exist." noindex>
+  <LegalPage title="Page not found" backLabel="Back to the home page" backHref="/">
+    <p>This page does not exist, or it has moved.</p>
+    <p lang="de">Diese Seite gibt es nicht oder sie ist umgezogen. <a href="/de/">Zur Startseite</a></p>
+  </LegalPage>
+</Base>

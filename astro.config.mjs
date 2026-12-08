@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Hosted on Azure Static Web Apps (witty-beach-09a165710.6.azurestaticapps.net). SITE_URL is a GitHub repository variable read by
-// the deploy workflow; change it there when the final domain is known. Used for canonical URLs, Open Graph and the sitemap.
-const SITE = process.env.SITE_URL || 'https://witty-beach-09a165710.6.azurestaticapps.net';
+// Hosted on Azure Static Web Apps at www.spind.tech (spind.tech 301-redirects to www at Loopia). SITE_URL, a GitHub repository
+// variable read by the deploy workflow, overrides it. Used for canonical URLs, Open Graph and the sitemap.
+const SITE = process.env.SITE_URL || 'https://www.spind.tech';
 
 /**
  * Dev server only: saves the use case pictures rendered on /dev/stills (src/pages/dev/[tool].astro).
