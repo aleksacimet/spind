@@ -35,26 +35,25 @@ export const flags = {
 
 ## Contact form endpoint
 
-The form posts to the URL in `PUBLIC_FORM_ENDPOINT`. Copy `.env.example` to `.env` and fill it in, or set it as an environment variable in Cloudflare Pages.
+The form posts to the URL in `PUBLIC_FORM_ENDPOINT`. Copy `.env.example` to `.env` and fill it in, or set it as a repository variable in GitHub (Settings, Variables, Actions), where the Azure workflow picks it up.
 
 ```bash
 PUBLIC_FORM_ENDPOINT=https://formspree.io/f/your-form-id
 ```
 
 - Works with Formspree out of the box (the form sends `FormData` with `Accept: application/json`, and has a `_gotcha` spam trap).
-- A Cloudflare Pages Function also works: create `functions/api/contact.ts` and set `PUBLIC_FORM_ENDPOINT=/api/contact`.
+- An Azure Function (Static Web Apps managed API) also works: add it under `api/`, set `api_location` in the workflow and set `PUBLIC_FORM_ENDPOINT=/api/contact`.
 - If the variable is empty, submitting the form opens the visitor's email app with the request filled in, addressed to the contact person.
 
 The value is baked in at build time, so rebuild after changing it.
 
-## Deploy to Cloudflare Pages
+## Deploy to Azure Static Web Apps
 
-1. Push this folder to a Git repository and connect it in Cloudflare Pages (Workers and Pages, Create, Pages, Connect to Git).
-2. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`.
-3. Environment variables: `PUBLIC_FORM_ENDPOINT` (see above) and `SITE_URL` (the final domain, used for canonical links, Open Graph and the sitemap). Set `NODE_VERSION=20` or newer if the default is older.
-4. Add the custom domain under the project's Custom domains tab.
+The site is hosted on Azure Static Web Apps. Every push to `main` runs `.github/workflows/azure-static-web-apps-witty-beach-09a165710.yml`, which builds the site on Node 24 and uploads `dist`. Pull requests get a preview environment.
 
-`public/_headers` sets long caching for hashed assets and basic security headers.
+- Repository variables (Settings, Variables, Actions): `SITE_URL` (canonical links, Open Graph, sitemap) and `PUBLIC_FORM_ENDPOINT` (see above).
+- `public/staticwebapp.config.json` holds the redirects, caching and security headers, and the 404 page.
+- Custom domains are set on the Static Web App in the Azure portal.
 
 ### Analytics
 
@@ -104,7 +103,7 @@ public/
 ## Open items (TODO)
 
 - Final domain: set `SITE_URL` (placeholder is `https://example.com`).
-- Form endpoint: Formspree or a Cloudflare Pages Function.
+- Form endpoint: Formspree or an Azure Function.
 - Impressum and privacy text: pages exist with placeholders marked `TODO: legal text`.
 - Permission to show BVG and Wiener Stadtwerke (`showClients`).
 - Real photos: none yet, the site uses the locker drawing and CSS illustrations only.

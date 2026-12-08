@@ -10,7 +10,7 @@ import { ICON_VIEWBOX, miscIcons } from '../content/icons';
 const t = getContent(Astro.currentLocale);
 const f = t.partnerPage.form;
 const types = t.integrationsPage.partnerTypes.map((p) => p.title);
-// TODO: form endpoint not decided (Formspree or a Cloudflare Pages Function). Set PUBLIC_FORM_ENDPOINT in .env.
+// TODO: form endpoint not decided (Formspree or an Azure Function). Set PUBLIC_FORM_ENDPOINT in .env.
 const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT ?? '').trim();
 const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}`;
 ---
