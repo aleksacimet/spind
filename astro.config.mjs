@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Hosted on Cloudflare Pages (spind-8ty.pages.dev). SITE_URL is set in the Pages project's environment
-// variables; change it there when the final domain is known. Used for canonical URLs, Open Graph and the sitemap.
-const SITE = process.env.SITE_URL || 'https://spind-8ty.pages.dev';
+// Hosted on Azure Static Web Apps (witty-beach-09a165710.6.azurestaticapps.net). SITE_URL is a GitHub repository variable read by
+// the deploy workflow; change it there when the final domain is known. Used for canonical URLs, Open Graph and the sitemap.
+const SITE = process.env.SITE_URL || 'https://witty-beach-09a165710.6.azurestaticapps.net';
 
 /**
  * Dev server only: saves the use case pictures rendered on /dev/stills (src/pages/dev/[tool].astro).
