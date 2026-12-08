@@ -166,7 +166,7 @@ const en = {
   },
 
   problem: {
-    title: 'Device handovers don\u2019t fit how companies work today',
+    title: 'Device handovers don\u2019t fit how companies work todaya',
     intro: '',
     cards: [
       { icon: 'waste', title: 'Expert time lost', text: 'Skilled IT staff spend hours handing out devices instead of doing real IT work' },
