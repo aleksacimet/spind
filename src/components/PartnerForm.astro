@@ -10,7 +10,7 @@ import { ICON_VIEWBOX, miscIcons } from '../content/icons';
 const t = getContent(Astro.currentLocale);
 const f = t.partnerPage.form;
 const types = t.integrationsPage.partnerTypes.map((p) => p.title);
-// TODO: form endpoint not decided (Formspree or an Azure Function). Set PUBLIC_FORM_ENDPOINT in .env.
+// PUBLIC_FORM_ENDPOINT is /api/contact in production (Azure Function in api/); unset locally, so the email app opens.
 const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT ?? '').trim();
 const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}`;
 ---
@@ -85,6 +85,9 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}
     <label for="pf-message">{f.message} <span class="opt">({f.optional})</span></label>
     <textarea id="pf-message" name="message" rows="4" placeholder={f.placeholders.message}></textarea>
   </div>
+  <input type="hidden" name="_form" value="partner" />
+  <input type="hidden" name="_lang" value={Astro.currentLocale ?? 'en'} />
+  <!-- Spam trap, hidden from people. -->
   <div class="hp" aria-hidden="true">
     <label for="pf-gotcha">Leave empty</label>
     <input id="pf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />

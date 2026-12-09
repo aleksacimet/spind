@@ -1957,7 +1957,7 @@ const en = {
           heading: 'Contact form and email',
           body: [
             'If you contact us via the contact form, the partner form or by email, we process the data you provide (such as name, company, email address, website and your message) to handle your enquiry and any follow-up questions. The legal basis is Art. 6 (1) (b) GDPR where your enquiry relates to a contract or pre-contractual measures, and otherwise Art. 6 (1) (f) GDPR, based on our legitimate interest in responding to enquiries.',
-            'The forms on this website do not transmit your data to us or to any third party directly. When you submit a form, your own email program opens with a prepared message addressed to us, which you then send yourself. Your data therefore reaches us only as an email. Emails are processed in Microsoft 365, which we use for email and internal communication. Providing your data is voluntary, but without it we cannot answer your enquiry. We delete the data once your enquiry has been fully handled, unless statutory retention obligations require us to keep it longer.',
+            'When you submit a form on this website, your details are sent over an encrypted connection to a function of this website, which is also hosted on Microsoft Azure, and forwarded to us as an email through Microsoft Azure Communication Services. Microsoft acts as our processor; the website itself does not store your details. Emails are processed in Microsoft 365, which we use for email and internal communication. Providing your data is voluntary, but without it we cannot answer your enquiry. We delete the data once your enquiry has been fully handled, unless statutory retention obligations require us to keep it longer.',
           ]
         },
         {

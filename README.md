@@ -33,19 +33,15 @@ export const flags = {
 };
 ```
 
-## Contact form endpoint
+## Contact and partner forms
 
-The form posts to the URL in `PUBLIC_FORM_ENDPOINT`. Copy `.env.example` to `.env` and fill it in, or set it as a repository variable in GitHub (Settings, Variables, Actions), where the Azure workflow picks it up.
+Both forms post to `/api/contact`, an Azure Function in `api/` that runs as the Static Web App's managed API and emails each submission to the team through Azure Communication Services Email. The visitor's address is set as Reply-To, so answering the email answers them.
 
-```bash
-PUBLIC_FORM_ENDPOINT=https://formspree.io/f/your-form-id
-```
-
-- Works with Formspree out of the box (the form sends `FormData` with `Accept: application/json`, and has a `_gotcha` spam trap).
-- An Azure Function (Static Web Apps managed API) also works: add it under `api/`, set `api_location` in the workflow and set `PUBLIC_FORM_ENDPOINT=/api/contact`.
-- If the variable is empty, submitting the form opens the visitor's email app with the request filled in, addressed to the contact person.
-
-The value is baked in at build time, so rebuild after changing it.
+- Code: `api/src/functions/contact.js` (endpoint, rate limit, sending) and `api/src/lib/message.js` (checks and email text).
+- Azure settings it needs (Static Web App, Settings, Environment variables): `ACS_CONNECTION_STRING`, `MAIL_FROM` (verified sender address) and `MAIL_TO` (recipients, comma separated). Without them it answers 503 and the form shows its error message.
+- Spam: the hidden `_gotcha` field and at most 5 sends per IP per 10 minutes.
+- The workflow builds the site with `PUBLIC_FORM_ENDPOINT=/api/contact` unless the repository variable of that name is set. Locally it is empty, so the forms open the email app instead (the function does not run under `astro dev`).
+- Setup steps in Azure: `docs/form-email-setup.md`.
 
 ## Deploy to Azure Static Web Apps
 
@@ -103,7 +99,6 @@ public/
 ## Open items (TODO)
 
 - Final domain: set `SITE_URL` (placeholder is `https://example.com`).
-- Form endpoint: Formspree or an Azure Function.
 - Impressum and privacy text: pages exist with placeholders marked `TODO: legal text`.
 - Permission to show BVG and Wiener Stadtwerke (`showClients`).
 - Real photos: none yet, the site uses the locker drawing and CSS illustrations only.

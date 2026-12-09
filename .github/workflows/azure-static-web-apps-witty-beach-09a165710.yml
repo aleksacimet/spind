@@ -29,7 +29,8 @@ jobs:
         env:
           # Final site URL for canonical links, Open Graph and the sitemap. Set it as a repository variable (Settings, Variables, Actions).
           SITE_URL: ${{ vars.SITE_URL }}
-          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          # Where the contact and partner forms post. Defaults to the site's own function in api/ (see api/src/functions/contact.js).
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT || '/api/contact' }}
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
@@ -40,7 +41,7 @@ jobs:
           ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
           # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
           app_location: "dist" # Built by the npm steps above
-          api_location: ""
+          api_location: "api" # Form email function (Azure Functions, Node 22)
           output_location: ""
           skip_app_build: true
           ###### End of Repository/Build Configurations ######
