@@ -1,6 +1,6 @@
 /**
  * Partner application form (/partners): client-side validation, then POST to PUBLIC_FORM_ENDPOINT
- * (Formspree-compatible JSON response) or fall back to a mailto: link with the application filled in.
+ * (the Azure Function in api/, which answers with JSON) or fall back to a mailto: link with the application filled in.
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
