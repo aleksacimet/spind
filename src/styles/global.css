@@ -223,7 +223,7 @@ main > .section.glow-band, main > article > .section.glow-band {
   transform-origin: left;
   transition: transform var(--dur) var(--ease-out), background-color var(--dur-fast) var(--ease);
 }
-.btn--secondary:hover { color: var(--text-button-secondary-hover); border-color: var(--border-button-secondary-hover); box-shadow: 0 0 16px rgba(22, 26, 33, 0.12); }
+.btn--secondary:hover { color: var(--text-button-secondary-hover); border-color: var(--border-button-secondary-hover); }
 .btn--secondary:hover::before { transform: scaleX(1); }
 .btn--secondary:active::before { background: var(--surface-button-secondary-pressed); }
 /* Secondary on dark surfaces: white outline, fills white on hover. */
