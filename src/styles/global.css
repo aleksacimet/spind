@@ -202,13 +202,13 @@ main > .section.glow-band, main > article > .section.glow-band {
   --on-signal: var(--text-cta-default);
 }
 .btn--cta { color: var(--on-signal); background-color: var(--signal); }
-.btn--cta:hover { background-color: var(--signal-hover); box-shadow: 0 0 16px color-mix(in srgb, var(--signal) 35%, transparent); }
+.btn--cta:hover { background-color: var(--signal-hover); }
 .btn--cta:active { background-color: var(--signal-pressed); }
 /* The blue focus ring stands 2px off the button, so it also shows around the blue CTA. */
 .btn--cta:focus-visible { outline-offset: 2px; }
 
 .btn--primary { color: var(--text-button-primary-default); background-color: var(--surface-button-primary-default); }
-.btn--primary:hover { background-color: var(--surface-button-primary-hover); box-shadow: 0 0 16px color-mix(in srgb, var(--surface-button-primary-default) 30%, transparent); }
+.btn--primary:hover { background-color: var(--surface-button-primary-hover); }
 .btn--primary:active { background-color: var(--surface-button-primary-pressed); }
 
 /* Secondary: the dark fill slides in like a drawer. */
