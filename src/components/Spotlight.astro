@@ -3,7 +3,8 @@
  * Spotlight carousel (after Rippling's customer quote card): one card at a time. Left: a small label, a big
  * statement, a line with a round icon and a short text, two values side by side with a hairline between them, an
  * underlined link. Right: a photo (PhotoSlot: a placeholder describing the shot until the file exists).
- * With more than one card: dots and two square arrows under it; cards fade into each other, nothing slides.
+ * With more than one card: dots and two square arrows under it; cards fade into each other and the new card's photo
+ * opens from the left like the site's drawers (a clip: nothing slides).
  * Used on Platform for "Everyone sees only their own work" (one card per role: what it sees, what it opens).
  * Only the link, dots and arrows are clickable.
  */
@@ -63,7 +64,7 @@ const many = slides.length > 1;
 </div>
 
 <script>
-  // Arrows and dots show one card at a time (fade, nothing slides).
+  // Arrows and dots show one card at a time: the new photo opens like a drawer over the old one, the text follows line by line.
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
     const slides = [...c.querySelectorAll<HTMLElement>('[data-slide]')];
     const dots = [...c.querySelectorAll<HTMLButtonElement>('[data-dot]')];
@@ -87,9 +88,21 @@ const many = slides.length > 1;
 <style>
   .sp { grid-auto-rows: auto; }
   .sp-stage { grid-column: 1 / -1; grid-row: auto; min-height: 0; padding: 0; display: grid; }
-  /* Cards stack in one cell (the tallest sets the height) and fade. */
-  .sp-card { grid-area: 1 / 1; display: grid; grid-template-rows: auto 240px; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s linear 400ms; }
-  .sp-card.is-on { opacity: 1; visibility: visible; transition: opacity 400ms var(--ease), visibility 0s; }
+  /* Cards stack in one cell (the tallest sets the height). The card that leaves stays under the new one until its photo is covered; its text goes at once, so two texts never overlap. */
+  .sp-card { grid-area: 1 / 1; display: grid; grid-template-rows: auto 240px; visibility: hidden; transition: visibility 0s linear 700ms; }
+  .sp-card > .sp-body { opacity: 0; transition: opacity 140ms var(--ease); }
+  .sp-card.is-on { z-index: 1; visibility: visible; transition: none; }
+  .sp-card.is-on > .sp-body { opacity: 1; transition: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-card.is-on > .sp-body > * { animation: sp-in 460ms var(--ease-out) backwards; }
+    .sp-card.is-on > .sp-body > :nth-child(1) { animation-delay: 120ms; }
+    .sp-card.is-on > .sp-body > :nth-child(2) { animation-delay: 180ms; }
+    .sp-card.is-on > .sp-body > :nth-child(3) { animation-delay: 240ms; }
+    .sp-card.is-on > .sp-body > :nth-child(n + 4) { animation-delay: 300ms; }
+    .sp-card.is-on :global(.sp-photo) { animation: sp-open 700ms var(--ease-out); }
+  }
+  @keyframes sp-in { from { opacity: 0; translate: 0 10px; } }
+  @keyframes sp-open { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   .sp-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-general-object-lg); padding: var(--card-pad-block) var(--card-inset); }
   .sp-label { font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-neutral-body) !important; }
   .sp-statement { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; color: var(--text-neutral-headings) !important; max-width: 32ch; }

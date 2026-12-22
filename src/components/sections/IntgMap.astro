@@ -4,8 +4,10 @@
  * Top lane: your systems (software) exchange data with our application. Bottom lane: your partners (people) work at
  * the SPIND lockers with a badge, a code or a login. Between the two: our application runs the lockers at every site.
  * Chips run the full width of their card; the chip lists and the locker sites stretch to fill the card's height.
- * Dashed connection lines with a slow flow (ambient, not on hover), no labels: the only overlines are Systems,
- * Services and SPIND lockers.
+ * Connections: thin blue lines with small blue squares travelling along them in the direction things flow (ambient,
+ * only while the diagram is on screen, not on hover): data both ways between your systems and our application (two
+ * lines), commands from our application down to the lockers, partners towards the lockers. No labels: the only
+ * overlines are Systems, Services and SPIND lockers. Still frame (no JS, reduced motion): the squares rest on the lines.
  * Desktop: 3 columns (lane, connection, target) × 2 rows. Below 960px: one column, top to bottom.
  */
 import Section from '../Section.astro';
@@ -19,7 +21,7 @@ const all = [...P.systems, ...P.services];
 const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
 ---
 <Section id="map" title={P.mapTitle}>
-  <div class="map" data-reveal>
+  <div class="map" data-reveal data-stage>
     {P.mapLanes.map((l) => (
       <div class:list={['lane', `lane--${l.key}`]}>
         <p class="overline lane-label">{l.label}</p>
@@ -35,7 +37,7 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
       </div>
     ))}
 
-    <div class="link link--data" aria-hidden="true"><span class="link-line"></span></div>
+    <div class="link link--data" aria-hidden="true"><span class="link-line"></span><span class="link-line link-line--back"></span></div>
     <div class="link link--access" aria-hidden="true"><span class="link-line"></span></div>
 
     <div class="hub glow-band on-accent" data-hero>
@@ -102,14 +104,22 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
   .lk-ln { stroke: var(--border-neutral-default); stroke-width: var(--stroke); vector-effect: non-scaling-stroke; }
   .lockers-text { margin-top: auto; padding-top: var(--spacing-padding-container-xs); box-shadow: inset 0 var(--hair) 0 var(--border-neutral-default); color: var(--text-neutral-subtle); }
 
-  /* Connections: a 3px dashed line in the action blue with its label. Vertical in one column, horizontal on desktop. */
-  .link { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-gap-text-md); padding: var(--spacing-padding-container-xs) 0; }
-  .link-line { width: 3px; height: 48px; background: repeating-linear-gradient(180deg, var(--border-action-default) 0 10px, transparent 10px 18px); background-size: 3px 18px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .link-line { animation: flow-y 1.2s linear infinite; }
-  }
-  @keyframes flow-y { to { background-position: 0 18px; } }
-  @keyframes flow-x { to { background-position: 18px 0; } }
+  /* Connections: a thin light blue line; two blue squares travel along it, half a round apart, easing out of one box
+     and into the next. Vertical in one column, horizontal on desktop (data and access). --go: the square's way. */
+  .link { display: flex; align-items: center; justify-content: center; gap: 10px; padding: var(--spacing-padding-container-xs) 0; }
+  .link-line { --t: 2600ms; position: relative; flex: none; width: 2px; height: 48px; background: var(--primary-200); }
+  .link-line::before, .link-line::after { content: ''; position: absolute; left: -3px; top: calc(50% - 4px); width: 8px; height: 8px; background: var(--surface-action-default); }
+  .link-line::after { display: none; }
+  .is-run .link-line::before, .is-run .link-line::after { display: block; animation: link-down var(--t) var(--ease-move) infinite; }
+  .is-run .link-line::after { animation-delay: calc(var(--t) / -2); }
+  /* One column: systems sit above our application (data runs down, answers back up), partners below the lockers (up). */
+  .is-run .link-line--back::before, .is-run .link-line--back::after,
+  .is-run .link--access .link-line::before, .is-run .link--access .link-line::after { animation-name: link-up; }
+  .link--access .link-line { --t: 3200ms; }
+  @keyframes link-down { 0% { top: 0; opacity: 0; } 14%, 86% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
+  @keyframes link-up { 0% { top: calc(100% - 8px); opacity: 0; } 14%, 86% { opacity: 1; } 100% { top: 0; opacity: 0; } }
+  @keyframes link-right { 0% { left: 0; opacity: 0; } 14%, 86% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+  @keyframes link-left { 0% { left: calc(100% - 8px); opacity: 0; } 14%, 86% { opacity: 1; } 100% { left: 0; opacity: 0; } }
 
   /* Lanes and lockers each draw their own hairline frame on the page background. */
   .lane, .lockers { box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
@@ -124,14 +134,15 @@ const short = (k: string) => all.find((x) => x.key === k)?.short ?? k;
         'par  acc  lock';
       padding: 0 0 var(--card-pad-block);
     }
-    .link--data, .link--access { flex-direction: column; justify-content: center; padding: 0 var(--spacing-padding-container-xs); }
-    .link--data .link-line, .link--access .link-line { width: 100%; height: 3px; background: repeating-linear-gradient(90deg, var(--border-action-default) 0 10px, transparent 10px 18px); background-size: 18px 3px; }
-    .link--run { flex-direction: row; justify-content: center; padding: 0; }
+    .link--data, .link--access { flex-direction: column; padding: 0 var(--spacing-padding-container-xs); }
+    .link--data .link-line, .link--access .link-line { width: 100%; height: 2px; }
+    .link--data .link-line::before, .link--data .link-line::after,
+    .link--access .link-line::before, .link--access .link-line::after { left: calc(50% - 4px); top: -3px; }
+    .is-run .link--data .link-line::before, .is-run .link--data .link-line::after,
+    .is-run .link--access .link-line::before, .is-run .link--access .link-line::after { animation-name: link-right; }
+    .is-run .link--data .link-line--back::before, .is-run .link--data .link-line--back::after { animation-name: link-left; }
+    .link--run { padding: 0; }
     .link--run .link-line { height: 100%; min-height: 72px; }
     .hub { min-height: 0; }
-  }
-  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-    .link--data .link-line, .link--access .link-line { animation: flow-x 1.2s linear infinite; }
-    .link--access .link-line { animation-duration: 1.6s; }
   }
 </style>

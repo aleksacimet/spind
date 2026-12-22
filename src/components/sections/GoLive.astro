@@ -7,12 +7,13 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
 ---
 <!-- Go live as a timeline: one thin track with a point where each phase starts and a Signal blue point where SPIND
      goes live; every phase shows its weeks, name and text (desktop: four equal columns; phones: a vertical list).
-     When it comes into view a blue line runs along the track and lights each point as it passes. Desktop with a
-     mouse: hovering a phase turns its stretch into a thick blue line with a bigger dot and its name blue. -->
+     When it comes into view a blue line runs along the track; each point pops and lights as the line passes, the go
+     live square lands last and then keeps sending out a slow square ripple while the timeline is on screen (it is
+     live). Desktop with a mouse: hovering a phase turns its stretch into a thick blue line with a bigger dot and its name blue. -->
 <Section id="go-live" title={g.title} intro={g.intro}>
   <div class="tl" style={`--weeks:${weeks}; --phases:${g.phases.length}`} data-reveal>
     <div class="tl-body">
-      <div class="tl-track" aria-hidden="true"><span class="tl-run"></span><span class="tl-end"></span></div>
+      <div class="tl-track" aria-hidden="true" data-stage><span class="tl-run"></span><span class="tl-end"></span></div>
       <ol class="tl-phases" role="list">
         {g.phases.map((ph, i) => (
           <li class="tl-phase" tabindex="0" data-k={i} style={`--from:${ph.from}; --len:${ph.to - ph.from + 1}; --k:${i}`}>
@@ -38,6 +39,7 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
   .tl-track { position: absolute; background: var(--surface-neutral-track); }
   .tl-run { position: absolute; background: var(--primary-200); }
   .tl-end { position: absolute; width: var(--pt); height: var(--pt); background: var(--signal); }
+  .tl-end::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1px var(--signal); opacity: 0; pointer-events: none; }
 
   .tl-phases { position: relative; display: grid; gap: var(--spacing-gap-general-group-md); }
   .tl-phase { position: relative; display: grid; row-gap: var(--spacing-gap-text-sm); align-content: start; }
@@ -80,16 +82,21 @@ const weeks = Math.max(...g.phases.map((p) => p.to));
   /* Comes into view: the run travels from week 1 to week 12 and lights every point and week number it passes. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .tl .tl-run { transform: scaleY(0); transition: transform calc(var(--weeks) * var(--step)) linear var(--start); }
-    :global(.js) .tl .tl-end { transform: scale(0); transition: transform var(--dur) var(--ease-out) calc(var(--start) + var(--weeks) * var(--step)); }
+    :global(.js) .tl .tl-end { transform: scale(0); transition: transform 420ms var(--ease-pop) calc(var(--start) + var(--weeks) * var(--step)); }
     /* Each point lights when the run passes its column (phases are equal columns, so the delay follows the phase index). */
     :global(.js) .tl .tl-pt { transition: background-color var(--dur-fast) var(--ease) calc(var(--start) + var(--k) / var(--phases) * var(--weeks) * var(--step)), box-shadow var(--dur-fast) var(--ease) calc(var(--start) + var(--k) / var(--phases) * var(--weeks) * var(--step)); }
     :global(.js) .tl.is-visible .tl-run { transform: none; }
+    /* As the run passes a point it pops; once everything has landed the go live square ripples, slowly, for good. */
+    :global(.js) .tl.is-visible:not(.is-settled) .tl-pt { animation: tl-pop 460ms var(--ease-pop) both; animation-delay: calc(var(--start) + var(--k) / var(--phases) * var(--weeks) * var(--step)); }
+    .tl.is-settled .tl-end::after { animation: tl-live 2800ms var(--ease-out) infinite; }
     /* Once the run has reached the end, the staggered delays are dropped: a week number or point that stops being
        hovered goes back at once, with no delayed fade. */
     :global(.js) .tl.is-settled .tl-pt { transition: transform var(--dur-fast) var(--ease); }
     :global(.js) .tl.is-visible .tl-end { transform: none; }
     @media (min-width: 960px) { :global(.js) .tl .tl-run { transform: scaleX(0); } :global(.js) .tl.is-visible .tl-run { transform: none; } }
   }
+  @keyframes tl-pop { 45% { transform: scale(1.6); } }
+  @keyframes tl-live { 0% { scale: 1; opacity: 0.9; } 45%, 100% { scale: 3; opacity: 0; } }
   /* Reached (always on without motion): points filled light blue, week numbers in ink. */
   .tl-pt { background: var(--primary-300); box-shadow: inset 0 0 0 var(--line) var(--primary-300); }
   @media (prefers-reduced-motion: no-preference) {

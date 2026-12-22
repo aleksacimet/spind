@@ -6,10 +6,12 @@
  * - hero: random drawers open and close
  * - how it works: tabs (click) drive the locker screen
  * - modules highlight, counters, LISSA mock tabs
+ * - card showcases: CSS loops that run only while their stage is on screen (showcase.ts)
  */
 import { initContactForm } from './form';
 import { initPartnerForm } from './partner-form';
 import { initCalc } from './calc';
+import { initStages } from './showcase';
 
 declare global { interface Window { __gridFit?: () => void } }
 
@@ -379,6 +381,9 @@ document.querySelectorAll<HTMLElement>('[data-mock]').forEach((mock) => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { mock.classList.add('inter'); io.disconnect(); } }, { rootMargin: '800px 0px' });
   io.observe(mock);
 });
+
+/* ---------- Showcase loops: card visuals animate only while on screen (showcase.ts) ---------- */
+initStages();
 
 /* ---------- Contact form ---------- */
 initContactForm();

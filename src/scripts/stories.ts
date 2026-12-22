@@ -1,24 +1,8 @@
 /**
- * Story loops: small animated snapshots inside cards (home "The problem", Integrations partner levels).
- *
- * A story's server markup is its last frame, so without JS or with reduced motion nothing here runs and every card
- * shows the whole point. With motion allowed, each snapshot is set to its first frame, starts once its card is half on
- * screen (cards that come into view together start one after another, so the eye travels across them), stops when the
- * card leaves the screen or the tab is hidden, and comes back with a short fade to the first frame.
- *
- * Stories only switch classes and text; the motion itself is CSS transitions in each component. Shared helper classes
- * (.no-anim, .st-fade, .roll) live in global.css.
+ * Small helpers for the card showcases (the loops themselves are CSS, see scripts/showcase.ts and global.css):
+ * instant (change something with transitions off), replay (restart a CSS animation), the odometer for clocks and
+ * counters (.odo) and the line swap (.swap-line). Their base styles live in global.css.
  */
-
-export type At = (ms: number, fn: () => void) => void;
-export interface Story {
-  /** Jump to the first frame, no transitions. */
-  first(): void;
-  /** Schedule one round. fresh: the snapshot already shows the first frame. Returns the round's length in ms. */
-  loop(at: At, fresh: boolean): number;
-}
-
-const FADE = 320; // between rounds: fade out, jump to the first frame, fade in
 
 /** Run fn with every transition in root switched off, so the change lands at once. */
 export function instant(root: HTMLElement, fn: () => void) {
@@ -28,14 +12,6 @@ export function instant(root: HTMLElement, fn: () => void) {
   root.classList.remove('no-anim');
 }
 
-/** Fade the parts marked .st-fade out, jump to the first frame, fade back in. Returns when the next step can start. */
-export function fadeToFirst(root: HTMLElement, at: At, story: Story): number {
-  at(0, () => root.classList.add('is-fading'));
-  at(FADE, () => instant(root, () => story.first()));
-  at(FADE + 60, () => root.classList.remove('is-fading'));
-  return FADE + 400;
-}
-
 /** Restart a CSS animation that a class starts (remove, reflow, add). */
 export function replay(el: Element, cls: string) {
   el.classList.remove(cls);
@@ -43,96 +19,55 @@ export function replay(el: Element, cls: string) {
   el.classList.add(cls);
 }
 
-/* ---------- Rolling characters (.roll): each changed character slides up and out, the new one comes in ---------- */
-const chars = (text: string) => [...text].map((c) => `<span class="ch"><span>${c === ' ' ? '&nbsp;' : c}</span></span>`).join('');
+/* ---------- Odometer (.odo): digits spin upward through the numbers in between to the next value ---------- */
+const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+const cell = (c: string) => `<span class="od"><span><i>${c === ' ' ? '&nbsp;' : c}</i></span></span>`;
 /** Set the text at once. */
-export function setRoll(el: HTMLElement, text: string) {
-  el.innerHTML = chars(text);
+export function setOdo(el: HTMLElement, text: string) {
+  el.classList.add('odo');
+  el.innerHTML = [...text].map(cell).join('');
   el.dataset.text = text;
 }
-/** Roll to new text. */
-export function roll(el: HTMLElement, text: string, ms = 260) {
-  if (!el.querySelector('.ch')) setRoll(el, el.textContent ?? '');
+/** Spin to new text of the same length: each changed digit runs up through the numbers, one after another (gap). */
+export function spinTo(el: HTMLElement, text: string, ms = 900, gap = 70) {
+  const prev = el.dataset.text ?? el.textContent ?? '';
+  if (!el.querySelector('.od') || prev.length !== text.length) { setOdo(el, text); return; }
   const slots = [...el.children] as HTMLElement[];
-  if (slots.length !== text.length) { setRoll(el, text); return; }
-  el.style.setProperty('--roll', `${ms}ms`);
-  const prev = el.dataset.text ?? '';
   [...text].forEach((c, i) => {
-    if (prev[i] === c) return;
-    const slot = slots[i];
-    const cur = slot.lastElementChild as HTMLElement;
-    const next = document.createElement('span');
-    next.className = 'in';
-    next.innerHTML = c === ' ' ? '&nbsp;' : c;
-    cur.className = 'out';
-    slot.append(next);
-    window.setTimeout(() => cur.remove(), ms);
+    const from = prev[i];
+    if (from === c) return;
+    const strip = slots[i].firstElementChild as HTMLElement;
+    const seq = [from];
+    if (/\d/.test(from) && /\d/.test(c)) {
+      let d = Number(from);
+      do { d = (d + 1) % 10; seq.push(String(d)); } while (String(d) !== c);
+    } else seq.push(c);
+    strip.getAnimations().forEach((a) => a.cancel());
+    strip.innerHTML = seq.map((x) => `<i>${x}</i>`).join('');
+    const n = seq.length - 1;
+    const anim = strip.animate(
+      [{ transform: 'translateY(0)' }, { transform: `translateY(${(-100 * n) / (n + 1)}%)` }],
+      { duration: ms, delay: i * gap, easing: EASE_OUT, fill: 'both' },
+    );
+    anim.onfinish = () => { strip.innerHTML = `<i>${c}</i>`; anim.cancel(); };
   });
   el.dataset.text = text;
 }
 
-/**
- * Play every root that has a story. cardOf: the element whose visibility starts and stops it (usually the card).
- */
-export function playStories(roots: HTMLElement[], make: (root: HTMLElement) => Story | null, cardOf: (root: HTMLElement) => HTMLElement) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const players = roots.flatMap((root) => {
-    const story = make(root);
-    if (!story) return [];
-    instant(root, () => story.first());
-    let timers: number[] = [];
-    let running = false;
-    let fresh = true;
-    const at: At = (ms, fn) => { timers.push(window.setTimeout(fn, ms)); };
-    const round = () => {
-      timers = [];
-      const len = story.loop(at, fresh);
-      fresh = false;
-      at(len, round);
-    };
-    return [{
-      card: cardOf(root),
-      onScreen: false,
-      start(delay: number) {
-        if (running) return;
-        running = true;
-        at(delay, round);
-      },
-      stop() {
-        if (!running) return;
-        timers.forEach((id) => window.clearTimeout(id));
-        timers = [];
-        running = false;
-        fresh = false; // when it comes back: fade to the first frame
-      },
-    }];
-  });
-  if (!players.length) return;
-
-  const io = new IntersectionObserver((entries) => {
-    let n = 0;
-    entries
-      .map((e) => ({ e, i: players.findIndex((p) => p.card === e.target) }))
-      .filter(({ i }) => i >= 0)
-      .sort((a, b) => a.i - b.i)
-      .forEach(({ e, i }) => {
-        const p = players[i];
-        if (e.intersectionRatio >= 0.5) {
-          p.onScreen = true;
-          if (!document.hidden) p.start(350 + n++ * 550);
-        } else if (!e.isIntersecting) {
-          p.onScreen = false;
-          p.stop();
-        }
-      });
-  }, { threshold: [0, 0.5] });
-  players.forEach((p) => io.observe(p.card));
-
-  document.addEventListener('visibilitychange', () => {
-    let n = 0;
-    players.forEach((p) => {
-      if (document.hidden) p.stop();
-      else if (p.onScreen) p.start(350 + n++ * 550);
-    });
-  });
+/* ---------- One line replaced by the next (.swap-line): the old one leaves upward, the new one comes in from below ---------- */
+export function swapLine(el: HTMLElement, text: string, ms = 520) {
+  const cur = el.lastElementChild as HTMLElement | null;
+  if (!cur || !el.classList.contains('swap-line')) {
+    el.classList.add('swap-line');
+    el.innerHTML = '<span></span>';
+    (el.firstElementChild as HTMLElement).textContent = text;
+    return;
+  }
+  if (cur.textContent === text) return;
+  const next = document.createElement('span');
+  next.textContent = text;
+  el.append(next);
+  const o: KeyframeAnimationOptions = { duration: ms, easing: EASE_OUT, fill: 'both' };
+  cur.animate([{ transform: 'none' }, { transform: 'translateY(-110%)' }], o).onfinish = () => cur.remove();
+  next.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], o);
 }

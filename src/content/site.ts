@@ -192,9 +192,9 @@ const en = {
           { title: 'Loan device', min: '35 min', icon: 'validity' },
         ],
       },
-      hybrid: { office: 'Office', home: 'Home', employee: 'Employee', it: 'IT' },
+      hybrid: { office: 'Office', home: 'Home', employee: 'Employee', it: 'IT', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] },
       sites: { it: 'IT' },
-      offhours: { day: 'Saturday', time: '06:12', closed: 'Service desk closed' },
+      offhours: { day: 'Saturday', time: '06:12', closed: 'Service desk closed', moments: [{ day: 'Saturday', time: '06:12' }, { day: 'Sunday', time: '14:05' }, { day: 'Tuesday', time: '22:47' }, { day: 'Thursday', time: '05:38' }] },
     },
   },
 

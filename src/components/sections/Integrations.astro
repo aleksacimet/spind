@@ -15,10 +15,15 @@ const side = (key: string, left: boolean, y: number) => {
   const x = left ? 40 : 360, from = left ? 60 : 340, to = left ? 176 : 224, c1 = left ? 120 : 280, c2 = left ? 140 : 260;
   return { key, x, y, line: `M${from} ${y}C${c1} ${y} ${c2} 100 ${to} 100` };
 };
+// The order in which the systems send their signal: it jumps from side to side instead of running down one column.
+const order = [0, 4, 2, 3, 1, 5];
 const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('lissa', true, 170), side('servicedesk', false, 30), side('teams', false, 100), side('service', false, 170)];
 ---
 <!-- Integrations (Cora shows this as its own slide, so do we): a dark card about connecting SPIND to your systems, with a
-     visual of six systems joined to the SPIND logomark, signals flowing in; the integration tiles beside it. -->
+     visual of six systems joined to the SPIND logomark; the integration tiles beside it.
+     Motion (global.css "Showcase loops"): one system after another lights up and sends a yellow signal along its line
+     into SPIND; where it arrives, a yellow square ripples out from the logomark. Runs only while the card is on screen;
+     the still frame is the plain network. -->
 <Section id="integrations" title={n.title} intro={n.intro} class="section--strong-intro">
   <div class="intg">
     <div class="hub glow-band on-accent" data-reveal="drawer" data-hero>
@@ -27,11 +32,12 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
         <h3>{n.hubTitle}</h3>
       </div>
       {/* Connecting visual: the SPIND logomark in the middle, six systems around it, signals flowing along the lines into SPIND. */}
-      <svg class="hub-net" viewBox="0 0 400 200" aria-hidden="true">
+      <svg class="hub-net" viewBox="0 0 400 200" aria-hidden="true" data-stage>
         {hubNodes.map((nd) => <path class="net-line" d={nd.line} />)}
-        {hubNodes.map((nd, k) => <path class="net-flow" d={nd.line} style={`--k:${k}`} />)}
-        {hubNodes.map((nd) => (
-          <g class="net-node">
+        {hubNodes.map((nd, k) => <path class="net-flow" d={nd.line} pathLength="100" style={`--k:${order[k]}`} />)}
+        <rect class="net-ring" x="176" y="74" width="47" height="52" />
+        {hubNodes.map((nd, k) => (
+          <g class="net-node" style={`--k:${order[k]}`}>
             <rect x={nd.x - 20} y={nd.y - 20} width="40" height="40" />
             <svg x={nd.x - 11} y={nd.y - 11} width="22" height="22" viewBox={ICON_VIEWBOX}><path d={integrationIcons[nd.key]} /></svg>
           </g>
@@ -81,7 +87,9 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
      Auto margins on all sides keep it centred in the free space of the card, between the title and the button. */
   .hub-net { display: block; width: 100%; height: auto; max-width: 440px; margin: auto; overflow: visible; }
   .net-line { fill: none; stroke: color-mix(in srgb, var(--neutral-white) 18%, transparent); stroke-width: 1; }
-  .net-flow { fill: none; stroke: var(--surface-cta-default); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 6 154; stroke-dashoffset: 0; opacity: 0; }
+  /* The signal: a short yellow dash on its line (pathLength 100, so every line runs at the same pace). */
+  .net-flow { fill: none; stroke: var(--surface-cta-default); stroke-width: 2; stroke-linecap: square; stroke-dasharray: 12 200; stroke-dashoffset: 12; opacity: 0; }
+  .net-ring { fill: none; stroke: var(--surface-cta-default); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
   .net-node rect { fill: color-mix(in srgb, var(--neutral-white) 6%, transparent); stroke: color-mix(in srgb, var(--neutral-white) 22%, transparent); stroke-width: 1; }
   .net-node path { fill: var(--neutral-white); stroke: none; }
   .intg-item :global(.lissa-mark) { width: 40px; height: 40px; }
@@ -97,12 +105,28 @@ const hubNodes = [side('signin', true, 30), side('endpoint', true, 100), side('l
   /* Top row (same as IntegrationTile): icon on the left, status pill on the right, centred on the icon. */
   .intg-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-text-lg); }
 
-  @media (prefers-reduced-motion: no-preference) {
-    /* A short yellow signal runs along each line into SPIND, one after another. */
-    /* A short yellow signal runs along each line into SPIND, one after another, without pause. */
-    .net-flow { animation: net-flow 3.6s linear infinite; animation-delay: calc(var(--k) * 600ms); }
+  /* One round: six beats of 900ms, one system per beat (--k: its beat). The system's tile lights up, its signal runs
+     into SPIND, and as it lands the ring opens around the logomark (the ring simply repeats every beat). */
+  .hub-net { --beat: 900ms; --turn: calc(var(--beat) * 6); }
+  .hub-net.is-run .net-flow, .hub-net.is-run .net-node rect { animation: var(--turn) infinite; animation-delay: calc(var(--k) * var(--beat) - var(--turn)); }
+  .hub-net.is-run .net-flow { animation-name: net-flow; }
+  .hub-net.is-run .net-node rect { animation-name: net-send; }
+  .hub-net.is-run .net-ring { animation: net-ring var(--beat) var(--ease-out) infinite; animation-delay: calc(var(--beat) * 0.72 - var(--beat)); }
+  @keyframes net-flow {
+    0% { stroke-dashoffset: 12; opacity: 0; }
+    1.5% { stroke-dashoffset: 12; opacity: 1; animation-timing-function: var(--ease-move); }
+    12% { stroke-dashoffset: -100; opacity: 1; }
+    13%, 100% { stroke-dashoffset: -100; opacity: 0; }
   }
-  @keyframes net-flow { 0% { stroke-dashoffset: 0; opacity: 0; } 10% { opacity: 1; } 45% { opacity: 1; } 55%, 100% { stroke-dashoffset: -150; opacity: 0; } }
+  @keyframes net-send {
+    0% { fill: color-mix(in srgb, var(--neutral-white) 6%, transparent); stroke: color-mix(in srgb, var(--neutral-white) 22%, transparent); }
+    1.5% { fill: color-mix(in srgb, var(--surface-cta-default) 22%, transparent); stroke: var(--surface-cta-default); }
+    14%, 100% { fill: color-mix(in srgb, var(--neutral-white) 6%, transparent); stroke: color-mix(in srgb, var(--neutral-white) 22%, transparent); }
+  }
+  @keyframes net-ring {
+    0% { scale: 1; opacity: 0.9; }
+    70%, 100% { scale: 1.55; opacity: 0; }
+  }
 
   /* LISSA card is a link: whole card clickable, "Read full" (underlined) fades in on hover; its space is kept so nothing moves. */
   .intg-cell { display: grid; }

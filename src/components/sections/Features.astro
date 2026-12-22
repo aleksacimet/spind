@@ -4,7 +4,12 @@
  * left, one open at a time; the open one shows its line and, on the right, a small view of our application for it
  * (sample data, built in HTML in the look of LISSA Asset's Smart Locker screens, on the grey stage). The items open
  * one after another every 3 s (a blue line runs along the open item as the timer); click (or Enter/Space) opens one
- * and keeps it, keyboard focus pauses. Closed items: grey fill, black icon, regular weight. The views fade.
+ * and keeps it, keyboard focus pauses. Closed items: grey fill, black icon, regular weight.
+ * The views fade into each other, and each one plays its point once as it opens (CSS, "View choreography" below):
+ * live status: the drawers fill in as a wave, then one more is taken and the free count rolls down; capacity: the bars
+ * grow; requests: a new request lands on top and the list moves down; code expiry: the dialog opens, the code is typed
+ * digit by digit, the validity is picked; activity log: the entries are logged one by one; maps: the sites come in and
+ * the ring lands on the match. Every one ends on the plain markup, which is also the reduced-motion and no-JS picture.
  * Phones and tablets: the view sits above the list. Times in the body text style.
  */
 import Section from '../Section.astro';
@@ -16,7 +21,9 @@ const V = t.platform.snaps;
 const pill: Record<number, string> = { 0: 'pend', 1: 'done', 2: 'done', 3: 'exp', 4: 'canc' };
 // Drawer map for "Live status": Otto (3 × 3 + 1 wide) and Lotte (3 × 8); 0 free, 1 in use, 2 reserved.
 const otto = [1, 0, 1, 1, 2, 0, 1, 0, 0];
-const lotte = [1, 1, 0, 1, 0, 0, 1, 1, 2, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 2, 1, 0];
+const lotte = [1, 1, 0, 1, 1, 0, 1, 1, 2, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 2, 1, 0];
+/** The drawer in Lotte that is taken while the view plays (in use in the markup; the free count rolls down by one). */
+const taken = 4;
 const free = [...otto, ...lotte].filter((d) => d === 0).length;
 // LISSA Asset mock icons: Google Material Symbols, like every icon on the site (content/icons.ts).
 const rail = [lissaIcons.dashboard, lissaIcons.branches, lissaIcons.employees, lissaIcons.devices, lissaIcons.breakFix, lissaIcons.archive, lissaIcons.locker];
@@ -49,10 +56,10 @@ const reqTab = ['requests', 'log'];
                       <span><b class="lx-name">Otto</b><span class="lx-sub"><svg viewBox={ICON_VIEWBOX} class="lx-pin"><path d={pinIc} /></svg>{V.status.title}</span></span>
                     </div>
                     <div class="lx-panel">
-                      <p class="lx-row"><span class="lx-ptitle">Available Slots</span><span class="lx-count">{free}<small>available</small></span></p>
+                      <p class="lx-row"><span class="lx-ptitle">Available Slots</span><span class="lx-count"><span class="lx-num"><span class="lx-num-strip"><i>{free + 1}</i><i>{free}</i></span></span><small>available</small></span></p>
                       <div class="st-map">
-                        <div class="st-grid st-grid--3">{otto.map((d) => <span class={`st-d st-d--${d}`}></span>)}</div>
-                        <div class="st-grid st-grid--6">{lotte.map((d) => <span class={`st-d st-d--${d}`}></span>)}</div>
+                        <div class="st-grid st-grid--3">{otto.map((d, k) => <span class={`st-d st-d--${d}`} style={`--i:${(k % 3) + Math.floor(k / 3)}`}></span>)}</div>
+                        <div class="st-grid st-grid--6">{lotte.map((d, k) => <span class:list={['st-d', `st-d--${d}`, { 'st-d--flip': k === taken }]} style={`--i:${3 + (k % 6) + Math.floor(k / 6)}`}></span>)}</div>
                       </div>
                       <p class="st-legend">{V.status.legend.map((l, k) => <span><i class={`st-d st-d--${k}`}></i>{l}</span>)}</p>
                     </div>
@@ -61,8 +68,8 @@ const reqTab = ['requests', 'log'];
                 )}
                 {f.key === 'capacity' && (
                   <div class="lx-stack">
-                    {V.capacity.rows.map(([n, used, all]) => (
-                      <div class="lx-card lx-card--sm">
+                    {V.capacity.rows.map(([n, used, all], k) => (
+                      <div class="lx-card lx-card--sm" style={`--k:${k}`}>
                         <p class="lx-row"><b class="lx-name">{n}</b><span class="lx-count lx-count--sm">{all - used}<small>available</small></span></p>
                         <p class="lx-row"><span class="lx-ptitle">Capacity Utilization</span><span class="lx-psub tabular">{used} / {all}</span></p>
                         <span class="lx-bar"><span style={`width:${(used / all) * 100}%`}></span></span>
@@ -71,10 +78,10 @@ const reqTab = ['requests', 'log'];
                   </div>
                 )}
                 {f.key === 'requests' && (
-                  <div class="lx-table">
+                  <div class="lx-table lx-table--req">
                     <p class="lx-th"><span>Action type</span><span>Status</span></p>
                     {V.requests.rows.map(([what, st], k) => (
-                      <p class="lx-tr"><span class="lx-act"><span class="lx-ib lx-ib--sm"><svg viewBox={ICON_VIEWBOX}><path d={actIc[k % actIc.length]} /></svg></span>{what}</span><span class={`lx-st lx-st--${pill[k]}`}>{st}</span></p>
+                      <p class:list={['lx-tr', { 'lx-tr--new': k === 0 }]}><span class="lx-act"><span class="lx-ib lx-ib--sm"><svg viewBox={ICON_VIEWBOX}><path d={actIc[k % actIc.length]} /></svg></span>{what}</span><span class={`lx-st lx-st--${pill[k]}`}>{st}</span></p>
                     ))}
                   </div>
                 )}
@@ -83,7 +90,7 @@ const reqTab = ['requests', 'log'];
                     <div class="lx-modal">
                       <p class="lx-mtitle">+ Fill – Otto <span class="lx-x">×</span></p>
                       <p class="lx-label">{V.expiry.title}</p>
-                      <p class="ex-code tabular">{V.expiry.code.split('').map((c) => <span>{c}</span>)}</p>
+                      <p class="ex-code tabular">{V.expiry.code.split('').map((c, k) => <span style={`--i:${k}`}>{c}</span>)}</p>
                       <p class="lx-label">{V.expiry.validFor}</p>
                       <p class="ex-opts">{V.expiry.options.map((o, k) => <span class:list={{ 'is-on': k === V.expiry.picked }}>{o}</span>)}</p>
                       <p class="lx-psub">{V.expiry.until}</p>
@@ -95,7 +102,7 @@ const reqTab = ['requests', 'log'];
                   <div class="lx-table">
                     <p class="lx-th"><span><i class="lg-dot"></i>{V.log.title}</span><span></span></p>
                     {V.log.rows.map(([time, ev, det], k) => (
-                      <p class:list={['lx-tr lx-tr--log', { 'is-new': k === V.log.rows.length - 1 }]}><span class="lg-t tabular">{time}</span><span class="lg-e">{ev}<small>{det}</small></span></p>
+                      <p class:list={['lx-tr lx-tr--log', { 'is-new': k === V.log.rows.length - 1 }]} style={`--k:${k}`}><span class="lg-t tabular">{time}</span><span class="lg-e">{ev}<small>{det}</small></span></p>
                     ))}
                   </div>
                 )}
@@ -103,7 +110,7 @@ const reqTab = ['requests', 'log'];
                   <div class="lx-stack">
                     <p class="lx-search"><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.search} /></svg>{V.maps.search}</p>
                     {V.maps.pins.map((pn, k) => (
-                      <div class:list={['lx-card lx-card--sm lx-site', { 'is-on': k === 1 }]}>
+                      <div class:list={['lx-card lx-card--sm lx-site', { 'is-on': k === 1 }]} style={`--k:${k}`}>
                         <span class="lx-ib"><svg viewBox={ICON_VIEWBOX}><path d={lockerIc} /></svg></span>
                         <span class="lx-site-t"><b class="lx-name">{pn}</b><span class="lx-sub"><svg viewBox={ICON_VIEWBOX} class="lx-pin"><path d={pinIc} /></svg>SN: 20220001{(k + 1) * 7}</span></span>
                         <span class="lx-count lx-count--sm">{[12, 4, 33][k]}<small>available</small></span>
@@ -164,7 +171,7 @@ const reqTab = ['requests', 'log'];
     fx.addEventListener('focusout', (e) => { if (!fx.contains(e.relatedTarget as Node)) pause(false); });
     // Runs only while on screen.
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { if (fx.dataset.stopped === undefined) fx.dataset.auto = ''; }
+      if (e.isIntersecting) { fx.dataset.seen = ''; if (fx.dataset.stopped === undefined) fx.dataset.auto = ''; }
       else if (fx.dataset.auto !== undefined) pause(true);
       if (e.isIntersecting && !fx.contains(document.activeElement)) pause(false);
     }, { threshold: 0.35 }).observe(fx);
@@ -217,9 +224,13 @@ const reqTab = ['requests', 'log'];
   .lx-psub { font-size: 10px; color: var(--mut); }
   .lx-count { display: grid; justify-items: end; font-weight: 500; font-size: 20px; line-height: 22px; color: var(--ok); }
   .lx-count small { font-size: 8px; line-height: 10px; font-weight: 400; color: var(--mut); }
+  /* The free count: the number before and the number now in one strip; the view rolls from one to the other. */
+  .lx-num { display: block; height: 22px; overflow: hidden; }
+  .lx-num-strip { display: grid; translate: 0 -22px; }
+  .lx-num-strip i { display: block; height: 22px; font-style: normal; }
   .lx-count--sm { font-size: 16px; line-height: 18px; }
   .lx-bar { position: relative; display: block; height: 4px; margin-top: 2px; background: #D7D7FD; }
-  .lx-bar span { position: absolute; inset: 0 auto 0 0; background: var(--ind); }
+  .lx-bar span { position: absolute; inset: 0 auto 0 0; background: var(--ind); transform-origin: left; }
   .lx-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .lx-acts span { display: grid; place-items: center; height: 24px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); font-size: 10px; color: var(--ind); }
   .lx-acts span + span { color: #B4B8C0; }
@@ -275,6 +286,43 @@ const reqTab = ['requests', 'log'];
   .lx-site { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
   .lx-site.is-on { box-shadow: 0 0 0 1.5px var(--ind), 0 1px 3px rgb(0 0 0 / 0.12); }
   .lx-site-t { display: grid; gap: 2px; min-width: 0; }
+
+  /* ---------- View choreography ----------
+     Each view plays its point once when it opens (.is-on), from the moment the section has been on screen
+     (data-seen, set by the script). Only "from" states are animated, so every view ends on its plain markup. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Live status: the drawers fill in as a wave; then one more is taken and the free count rolls down. */
+    .fx[data-seen] .fx-view.is-on .st-map .st-d { animation: fx-pop 380ms var(--ease-pop) both; animation-delay: calc(150ms + var(--i, 0) * 26ms); }
+    .fx[data-seen] .fx-view.is-on .st-map .st-d--flip { animation: fx-pop 380ms var(--ease-pop) both, fx-take 560ms var(--ease-pop) both; animation-delay: calc(150ms + var(--i, 0) * 26ms), 1350ms; }
+    .fx[data-seen] .fx-view.is-on .lx-num-strip { animation: fx-count 560ms var(--ease-out) 1350ms both; }
+    /* Capacity: the lockers come in one after another, their bars grow to their level. */
+    .fx[data-seen] .fx-view.is-on .lx-stack > .lx-card { animation: fx-rise 460ms var(--ease-out) both; animation-delay: calc(80ms + var(--k, 0) * 110ms); }
+    .fx[data-seen] .fx-view.is-on .lx-bar span { animation: fx-grow 1000ms var(--ease-out) both; animation-delay: calc(320ms + var(--k, 0) * 140ms); }
+    /* Requests: the list as it was, then a new request lands on top and the others move down one place. */
+    .fx[data-seen] .fx-view.is-on .lx-table--req .lx-tr { animation: fx-down 560ms var(--ease-out) 750ms both; }
+    .fx[data-seen] .fx-view.is-on .lx-table--req .lx-tr--new { animation-name: fx-land; animation-duration: 900ms; }
+    /* Code expiry: the dialog opens, the code is typed digit by digit, then the validity is picked. */
+    .fx[data-seen] .fx-view.is-on .lx-modal { animation: fx-open 420ms var(--ease-pop) both; }
+    .fx[data-seen] .fx-view.is-on .ex-code span { animation: fx-pop 320ms var(--ease-pop) both; animation-delay: calc(480ms + var(--i, 0) * 140ms); }
+    .fx[data-seen] .fx-view.is-on .ex-opts .is-on { animation: fx-pick 460ms var(--ease-pop) 1200ms both; }
+    .fx[data-seen] .fx-view.is-on .lx-modal .lx-psub { animation: fx-fade 320ms var(--ease) 1450ms both; }
+    /* Activity log: the entries are logged one by one, the newest last. */
+    .fx[data-seen] .fx-view.is-on .lx-tr--log { animation: fx-rise 460ms var(--ease-out) both; animation-delay: calc(150ms + var(--k, 0) * 280ms); }
+    /* Maps: the sites come in, then the ring closes in on the match. */
+    .fx[data-seen] .fx-view.is-on .lx-site { animation: fx-rise 460ms var(--ease-out) both; animation-delay: calc(120ms + var(--k, 0) * 110ms); }
+    .fx[data-seen] .fx-view.is-on .lx-site.is-on { animation: fx-rise 460ms var(--ease-out) both, fx-ring 520ms var(--ease-out) both; animation-delay: calc(120ms + var(--k, 0) * 110ms), 1000ms; }
+  }
+  @keyframes fx-pop { from { opacity: 0; scale: 0.4; } }
+  @keyframes fx-rise { from { opacity: 0; translate: 0 10px; } }
+  @keyframes fx-fade { from { opacity: 0; } }
+  @keyframes fx-grow { from { scale: 0 1; } }
+  @keyframes fx-open { from { opacity: 0; scale: 0.94; } }
+  @keyframes fx-count { from { translate: 0 0; } }
+  @keyframes fx-take { from { background: #FFFFFF; box-shadow: inset 0 0 0 1px #D9DCE1; } 45% { transform: scale(1.3); } }
+  @keyframes fx-down { from { translate: 0 -42px; } }
+  @keyframes fx-land { from { opacity: 0; translate: 0 -24px; background: var(--ind-50); } 60% { opacity: 1; translate: 0 0; background: var(--ind-50); } }
+  @keyframes fx-pick { from { color: var(--ink); background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); } 50% { transform: scale(1.08); } }
+  @keyframes fx-ring { from { box-shadow: 0 0 0 9px transparent, 0 1px 3px rgb(0 0 0 / 0.12); } }
 
   /* The list: one row per feature; the open one shows its line. Only the row buttons are clickable: text colour on hover. */
   .fx-list { padding: 0; display: flex; flex-direction: column; background: var(--surface-neutral-default); }

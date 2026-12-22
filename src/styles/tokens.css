@@ -245,6 +245,10 @@
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Showcase loops (card visuals): --ease-move from A to B inside a loop, --ease-pop a small overshoot when
+     something clicks into place (a drawer opens, a badge lands, a status flips). */
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
   --dur-fast: 120ms; /* hovers: quick */
   --dur: 180ms;
   --dur-slow: 700ms;

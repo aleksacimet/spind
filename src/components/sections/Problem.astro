@@ -1,13 +1,19 @@
 ---
 /**
  * Home "The problem": four cards, two per row from 640px (Rippling-style feature cards). Each card opens with a grey
- * stage holding a simple showcase of the problem (one element, one motion), then the title and one line. The
- * showcases use the whole stage and may run past its edges (the stage clips them). They move only while on screen
- * (scripts/problem-anim.ts adds .is-live); without JS or with reduced motion they stand still and still read.
- *  waste:    handover tickets (icon, name, minutes) scroll up without end.
- *  hybrid:   Office and Home; the employee and IT keep swapping places, so they are never in the office together.
- *  sites:    a road map with named towns running off the stage, IT at headquarters; towns light up red with a ripple.
- *  offhours: a big clock, Saturday 06:12 and rolling on, with "Service desk closed".
+ * stage holding a simple showcase of the problem (one idea, one mover), then the title and one line. The showcases
+ * use the whole stage and may run past its edges (the stage clips them).
+ * Motion (global.css "Showcase loops", scripts/showcase.ts): the markup and base CSS are each card's still frame; the
+ * loops are CSS animations that only run while the stage is on screen. Only the clock also ticks in JS
+ * (scripts/problem-anim.ts). Without JS or with reduced motion every card stands still and still reads.
+ *  waste:    a queue of handover tickets (icon, name, minutes). One ticket at a time is in focus: a blue line fills
+ *            along its bottom edge (IT's time going into it), then the queue steps up and the next one is worked on.
+ *  hybrid:   Office and Home with the weekday between them. Day by day the employee (hopping over the top) and IT
+ *            (hopping under the bottom) change places: Mon to Fri they are never in the office on the same day.
+ *  sites:    a road map with named towns running off the stage. Towns call for help (red, a ripple); the one IT
+ *            square drives out along the road to one town at a time and back, while the next towns already wait.
+ *  offhours: a big clock that spins on to the next awkward moment (Saturday 06:12, Sunday 14:05, Tuesday 22:47,
+ *            Thursday 05:38); every time the "Service desk closed" sign shakes its head.
  * A picture at public/images/problem/<key>.jpg (waste, hybrid, sites, offhours) replaces a showcase once it exists.
  * Information cards, not links: no hover state. Typical examples, not customer data.
  */
@@ -22,6 +28,9 @@ const icon: Record<string, string> = {
   swap: handoverIcons.swap, onboarding: solutionIcons.onboarding, pickup: handoverIcons.pickup,
   return: handoverIcons.return, validity: handoverIcons.validity,
 };
+// Queue: two copies of the tickets (the loop moves up by exactly one copy). --f: the beat in which a ticket is in
+// focus (the third ticket at the start, then one further down every beat).
+const tickets = [...v.waste.tickets, ...v.waste.tickets].map((tk, i) => ({ ...tk, f: (i + 3) % 5, now: i === 2 }));
 // Many sites: a small road map larger than the stage (the edges run out of view): IT at headquarters in the middle,
 // named towns around it joined by roads, a river across. Positions in % of the map.
 const IT = { x: 54, y: 46 };
@@ -37,21 +46,28 @@ const roads = [
   [sites[0], sites[1]], [sites[1], sites[2]], [sites[7], sites[8]], [sites[6], sites[8]], [sites[4], sites[9]],
 ].map(([a, b]) => `M${a.x} ${a.y}L${b.x} ${b.y}`).join('');
 const river = 'M-2 22C14 26 24 18 36 22S52 34 62 30 82 20 102 26';
-const waiting = new Set([1, 6, 9]); // still frame: a few sites with a request
+// IT's round, 12 s: one town per 3 s turn (out along the road, a moment there, back). Each town calls 6 s before its
+// turn, so two or three are always waiting. --o shifts a town's 12 s loop so its call lands at the right moment.
+const tour = [0, 6, 4, 7]; // Linz, Graz, Tulln, Steyr
+const callAt = ['-6s', '-3s', '-12s', '-9s'];
+const stuck = [1, 5]; // Wels and Eisenstadt wait the whole time: IT never gets there
+const tourVars = tour.map((k, n) => `--x${n}:${sites[k].x - IT.x};--y${n}:${sites[k].y - IT.y}`).join(';');
+// Still frame: the two towns that wait at the start of the round, and the two that always wait.
+const waiting = new Set([tour[0], tour[1], ...stuck]);
 const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
 ---
 <Section id="problem" title={p.title} intro={p.intro} class="section--problem">
   <ul class="pb" role="list">
     {p.cards.map((c, i) => (
       <li class="pb-card" data-reveal="drawer" style={`--d:${(i % 2) * 90}ms`}>
-        <div class:list={['pb-vis', `pb-vis--${c.icon}`]} aria-hidden="true">
+        <div class:list={['pb-vis', `pb-vis--${c.icon}`]} aria-hidden="true" data-stage={c.icon === 'offhours' ? 'js' : ''}>
           {photo(c.icon) && <img class="pb-photo" src={`/images/problem/${c.icon}.jpg`} alt="" loading="lazy" />}
 
           {!photo(c.icon) && c.icon === 'waste' && (
             <div class="w-stream" data-show="stream">
               <ul class="w-col" role="list">
-                {[...v.waste.tickets, ...v.waste.tickets].map((tk) => (
-                  <li class="w-tk">
+                {tickets.map((tk) => (
+                  <li class:list={['w-tk', { 'is-now': tk.now }]} style={`--f:${tk.f}`}>
                     <span class="w-ic"><svg viewBox={ICON_VIEWBOX}><path d={icon[tk.icon]} /></svg></span>
                     <span class="w-t">{tk.title}</span>
                     <span class="w-m">{tk.min}</span>
@@ -64,33 +80,38 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
           {!photo(c.icon) && c.icon === 'hybrid' && (
             <div class="h-scene" data-show="swap">
               <span class="h-place"><svg viewBox={ICON_VIEWBOX}><path d={whoIcons.company} /></svg><span>{v.hybrid.office}</span></span>
+              <span class="h-day"><span class="h-days">{[...v.hybrid.days, v.hybrid.days[0]].map((d) => <span>{d}</span>)}</span></span>
               <span class="h-place"><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.home} /></svg><span>{v.hybrid.home}</span></span>
-              <span class="h-tok h-tok--emp" title={v.hybrid.employee}><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.person} /></svg></span>
-              <span class="h-tok h-tok--it">{v.hybrid.it}</span>
+              <span class="h-tok h-tok--emp" title={v.hybrid.employee}><span class="h-hop"><svg viewBox={ICON_VIEWBOX}><path d={miscIcons.person} /></svg></span></span>
+              <span class="h-tok h-tok--it"><span class="h-hop">{v.hybrid.it}</span></span>
             </div>
           )}
 
           {!photo(c.icon) && c.icon === 'sites' && (
-            <div class="m-map" data-show="sites">
+            <div class="m-map" data-show="sites" style={tourVars}>
               <svg class="m-roads" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path class="m-river" d={river} />
                 <path class="m-road" d={roads} />
               </svg>
               {sites.map((pt, k) => (
                 <span class="m-place" style={`--x:${pt.x};--y:${pt.y}`}>
-                  <span class:list={['m-s', { 'is-req': waiting.has(k) }]} data-site></span>
+                  <span
+                    class:list={['m-s', { 'is-req': waiting.has(k), 'is-call': tour.includes(k), 'is-stuck': stuck.includes(k) }]}
+                    style={tour.includes(k) ? `--o:${callAt[tour.indexOf(k)]}` : stuck.includes(k) ? `--o:${stuck.indexOf(k) * -1700}ms` : undefined}
+                  ></span>
                   <span class="m-name">{pt.name}</span>
                 </span>
               ))}
+              <span class="m-hq" style={`--x:${IT.x};--y:${IT.y}`}></span>
               <span class="m-it" style={`--x:${IT.x};--y:${IT.y}`}>{v.sites.it}</span>
             </div>
           )}
 
           {!photo(c.icon) && c.icon === 'offhours' && (
-            <div class="o-clock" data-show="clock">
-              <p class="o-day">{v.offhours.day}</p>
-              <p class="o-time"><span class="roll" data-clock>{v.offhours.time}</span></p>
-              <p class="o-closed"><span class="o-dot"></span>{v.offhours.closed}</p>
+            <div class="o-clock" data-show="clock" data-moments={JSON.stringify(v.offhours.moments)}>
+              <p class="o-day"><span data-day>{v.offhours.day}</span></p>
+              <p class="o-time"><span data-clock>{v.offhours.time}</span></p>
+              <p class="o-closed" data-closed><span class="o-dot"></span>{v.offhours.closed}</p>
             </div>
           )}
         </div>
@@ -121,68 +142,231 @@ const photo = (key: string) => photoIf(`/images/problem/${key}.jpg`);
   .pb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pb-vis svg { fill: currentColor; }
 
-  /* ---------- Talent waste: handover tickets scroll up without end ---------- */
-  .w-stream { position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 16px; }
-  /* Two copies of the list; moving up by exactly one copy loops without a seam. */
-  .w-col { width: min(340px, 90%); height: max-content; animation: w-up 16s linear infinite paused; }
-  .is-live .w-col { animation-play-state: running; }
-  @keyframes w-up { to { transform: translateY(-50%); } }
-  .w-tk { display: flex; align-items: center; gap: 12px; height: 52px; margin-bottom: 10px; padding: 0 14px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 6px 18px rgb(16 24 40 / 0.06); }
+  /* ---------- Expert time lost: a queue of handovers, worked off one at a time ----------
+     Still frame: the third ticket is in focus (full white, blue icon tile, the blue line part filled), its neighbours
+     stand back. Loop, one beat per ticket: the blue line fills along the ticket in focus (IT's time going into it),
+     then the queue steps up one place and the next ticket comes into focus. Five beats move the queue up by exactly
+     one copy of the list, so the loop has no seam. */
+  .w-stream { --pitch: 62px; --beat: 1500ms; --turn: calc(var(--beat) * 5); position: absolute; inset: 0; }
+  .w-col { position: absolute; inset-inline: 0; top: 50%; width: min(340px, 90%); margin: calc(-26px - var(--pitch) * 2) auto 0; }
+  .w-tk { position: relative; display: flex; align-items: center; gap: 12px; height: 52px; margin-bottom: 10px; padding: 0 14px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default), 0 6px 18px rgb(16 24 40 / 0.06); opacity: 0.45; scale: 0.94; }
+  .w-tk::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--surface-action-default); transform-origin: left; scale: 0 1; }
   .w-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--icon-action-default); background: var(--surface-action-washed); }
   .w-ic svg { width: 20px; height: 20px; }
   /* Names may take two lines (the 52px ticket holds them), never an ellipsis. */
   .w-t { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 18px; color: var(--text-neutral-headings); }
   .w-m { flex: none; font-size: 13px; line-height: 18px; color: var(--text-neutral-subtle); font-variant-numeric: tabular-nums; }
+  .w-tk.is-now { opacity: 1; scale: 1; }
+  .w-tk.is-now::after { scale: 0.62 1; }
+  .w-tk.is-now .w-ic { color: var(--neutral-white); background: var(--surface-action-default); }
+  .w-tk.is-now .w-m { color: var(--text-neutral-headings); }
+  .is-run .w-col { animation: w-step var(--turn) infinite; }
+  .is-run .w-tk, .is-run .w-tk::after, .is-run .w-ic, .is-run .w-m { animation: var(--turn) infinite; animation-delay: calc(var(--f) * var(--beat) - var(--turn)); }
+  .is-run .w-tk { animation-name: w-focus; }
+  .is-run .w-tk::after { animation-name: w-work; }
+  .is-run .w-ic { animation-name: w-ic; }
+  .is-run .w-m { animation-name: w-min; }
+  @keyframes w-step {
+    0%, 13% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    20%, 33% { translate: 0 calc(var(--pitch) * -1); animation-timing-function: var(--ease-move); }
+    40%, 53% { translate: 0 calc(var(--pitch) * -2); animation-timing-function: var(--ease-move); }
+    60%, 73% { translate: 0 calc(var(--pitch) * -3); animation-timing-function: var(--ease-move); }
+    80%, 93% { translate: 0 calc(var(--pitch) * -4); animation-timing-function: var(--ease-move); }
+    100% { translate: 0 calc(var(--pitch) * -5); }
+  }
+  /* A ticket's own loop starts with its beat in focus (0 to 13%: worked on; 13 to 20%: the queue steps, it leaves). */
+  @keyframes w-focus {
+    0%, 13% { opacity: 1; scale: 1; animation-timing-function: var(--ease-move); }
+    20%, 93% { opacity: 0.45; scale: 0.94; animation-timing-function: var(--ease-pop); }
+    100% { opacity: 1; scale: 1; }
+  }
+  @keyframes w-work {
+    0% { scale: 0 1; opacity: 1; animation-timing-function: linear; }
+    13% { scale: 1 1; opacity: 1; }
+    17%, 100% { scale: 1 1; opacity: 0; }
+  }
+  @keyframes w-ic {
+    0%, 13% { color: var(--neutral-white); background: var(--surface-action-default); }
+    20%, 93% { color: var(--icon-action-default); background: var(--surface-action-washed); }
+    100% { color: var(--neutral-white); background: var(--surface-action-default); }
+  }
+  @keyframes w-min {
+    0%, 13% { color: var(--text-neutral-headings); }
+    20%, 93% { color: var(--text-neutral-subtle); }
+    100% { color: var(--text-neutral-headings); }
+  }
 
-  /* ---------- Hybrid work: Office and Home, the employee and IT keep swapping ---------- */
-  .h-scene { --tile: 100px; --gap: 40px; --d: calc(var(--tile) + var(--gap)); position: relative; display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap); }
+  /* ---------- Hybrid work: Office and Home, the weekday between them ----------
+     Still frame: Monday, the employee at the office, IT at home. Loop, one beat per weekday: the day rolls on and the
+     two change places with a small hop, the employee over the top, IT under the bottom, so they pass without meeting.
+     Mon: employee in, IT home. Tue: swapped. Wed: both home. Thu: employee in. Fri: IT in. Never together. */
+  .h-scene { --tile: 100px; --gap: 44px; --d: calc(var(--tile) + var(--gap)); --hop: 18px; --beat: 1700ms; --turn: calc(var(--beat) * 5); position: relative; display: grid; grid-template-columns: var(--tile) var(--gap) var(--tile); align-items: center; }
   .h-place { display: grid; place-items: center; align-content: center; gap: 6px; height: var(--tile); color: var(--icon-neutral-subtle); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
   .h-place svg { width: 40px; height: 40px; }
   .h-place span { font-size: 13px; line-height: 16px; color: var(--text-neutral-subtle); }
+  .h-day { height: 16px; overflow: hidden; font-family: var(--font-overline); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; color: var(--text-neutral-subtle); }
+  .h-days, .h-days span { display: block; }
   /* Two lanes so they pass without touching: the employee on the top edge, IT on the bottom edge. */
-  .h-tok { position: absolute; display: grid; place-items: center; width: 36px; height: 36px; left: calc(var(--tile) / 2 - 18px); color: var(--neutral-white); }
-  .h-tok svg { width: 22px; height: 22px; }
-  .h-tok--emp { top: -18px; background: var(--neutral-900); animation: h-there 5s cubic-bezier(0.65, 0, 0.35, 1) infinite paused; }
-  .h-tok--it { top: calc(var(--tile) - 18px); left: calc(var(--d) + var(--tile) / 2 - 18px); font-family: var(--font-display); font-weight: 700; font-size: 13px; background: var(--surface-action-default); animation: h-back 5s cubic-bezier(0.65, 0, 0.35, 1) infinite paused; }
-  .is-live .h-tok { animation-play-state: running; }
-  @keyframes h-there { 0%, 38% { translate: 0 0; } 50%, 88% { translate: var(--d) 0; } 100% { translate: 0 0; } }
-  @keyframes h-back { 0%, 38% { translate: 0 0; } 50%, 88% { translate: calc(var(--d) * -1) 0; } 100% { translate: 0 0; } }
+  .h-tok { position: absolute; width: 36px; height: 36px; left: calc(var(--tile) / 2 - 18px); }
+  .h-hop { display: grid; place-items: center; width: 100%; height: 100%; color: var(--neutral-white); }
+  .h-hop svg { width: 22px; height: 22px; }
+  .h-tok--emp { top: -18px; }
+  .h-tok--emp .h-hop { background: var(--neutral-900); }
+  .h-tok--it { top: calc(100% - 18px); left: calc(var(--d) + var(--tile) / 2 - 18px); }
+  .h-tok--it .h-hop { font-family: var(--font-display); font-weight: 700; font-size: 13px; background: var(--surface-action-default); }
+  .is-run :is(.h-days, .h-tok, .h-hop) { animation: var(--turn) infinite; }
+  .is-run .h-days { animation-name: h-days; }
+  .is-run .h-tok--emp { animation-name: h-emp; }
+  .is-run .h-tok--it { animation-name: h-it; }
+  .is-run .h-tok--emp .h-hop { animation-name: h-emp-hop; }
+  .is-run .h-tok--it .h-hop { animation-name: h-it-hop; }
+  /* The move into the next day takes the last 9% of each 20% beat. */
+  @keyframes h-days {
+    0%, 11% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    20%, 31% { translate: 0 -16px; animation-timing-function: var(--ease-move); }
+    40%, 51% { translate: 0 -32px; animation-timing-function: var(--ease-move); }
+    60%, 71% { translate: 0 -48px; animation-timing-function: var(--ease-move); }
+    80%, 91% { translate: 0 -64px; animation-timing-function: var(--ease-move); }
+    100% { translate: 0 -80px; }
+  }
+  @keyframes h-emp {
+    0%, 11% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    20%, 51% { translate: var(--d) 0; animation-timing-function: var(--ease-move); }
+    60%, 71% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    80%, 91% { translate: var(--d) 0; animation-timing-function: var(--ease-move); }
+    100% { translate: 0 0; }
+  }
+  @keyframes h-it {
+    0%, 11% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    20%, 31% { translate: calc(var(--d) * -1) 0; animation-timing-function: var(--ease-move); }
+    40%, 71% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    80%, 91% { translate: calc(var(--d) * -1) 0; animation-timing-function: var(--ease-move); }
+    100% { translate: 0 0; }
+  }
+  /* The hop: up and across, then down with a small rebound where it lands. */
+  @keyframes h-emp-hop {
+    0% { translate: 0 0; animation-timing-function: ease-out; }
+    1.4% { translate: 0 -4px; animation-timing-function: ease-in; }
+    2.8%, 11% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    15.5% { translate: 0 calc(var(--hop) * -1); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    20% { translate: 0 0; animation-timing-function: ease-out; }
+    21.4% { translate: 0 -4px; animation-timing-function: ease-in; }
+    22.8%, 51% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    55.5% { translate: 0 calc(var(--hop) * -1); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    60% { translate: 0 0; animation-timing-function: ease-out; }
+    61.4% { translate: 0 -4px; animation-timing-function: ease-in; }
+    62.8%, 71% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    75.5% { translate: 0 calc(var(--hop) * -1); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    80% { translate: 0 0; animation-timing-function: ease-out; }
+    81.4% { translate: 0 -4px; animation-timing-function: ease-in; }
+    82.8%, 91% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    95.5% { translate: 0 calc(var(--hop) * -1); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    100% { translate: 0 0; }
+  }
+  @keyframes h-it-hop {
+    0% { translate: 0 0; animation-timing-function: ease-out; }
+    1.4% { translate: 0 4px; animation-timing-function: ease-in; }
+    2.8%, 11% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    15.5% { translate: 0 var(--hop); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    20% { translate: 0 0; animation-timing-function: ease-out; }
+    21.4% { translate: 0 4px; animation-timing-function: ease-in; }
+    22.8%, 31% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    35.5% { translate: 0 var(--hop); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    40% { translate: 0 0; animation-timing-function: ease-out; }
+    41.4% { translate: 0 4px; animation-timing-function: ease-in; }
+    42.8%, 71% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    75.5% { translate: 0 var(--hop); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    80% { translate: 0 0; animation-timing-function: ease-out; }
+    81.4% { translate: 0 4px; animation-timing-function: ease-in; }
+    82.8%, 91% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    95.5% { translate: 0 var(--hop); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+    100% { translate: 0 0; }
+  }
 
-  /* ---------- Many sites: one IT, requests everywhere ---------- */
-  .m-map { position: absolute; inset: -14% -18%; }
+  /* ---------- Many sites: one IT, requests everywhere ----------
+     Still frame: IT at headquarters, four towns waiting (red). Loop, 12 s: a town calls (turns red with a ripple);
+     IT drives out along the road to one town per 3 s turn, the town turns white again with a blue edge, IT drives
+     back. Every town calls 6 s before its turn and two never get a visit, so most of the map is always waiting.
+     The map is a size container: IT's way to a town is the town's offset in % of the map (cqw / cqh). */
+  .m-map { --turn: 12s; position: absolute; inset: -14% -18%; container-type: size; }
   /* The map underneath: a river and roads (thin grey lines), lines stay crisp at any stage size. */
   .m-roads { position: absolute; inset: 0; width: 100%; height: 100%; fill: none !important; }
   .m-roads path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   .m-river { stroke: var(--primary-100); stroke-width: 10px; }
   .m-road { stroke: var(--neutral-300); stroke-width: 1px; }
-  .m-place, .m-it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+  .m-place, .m-hq, .m-it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
   .m-place { width: 0; height: 0; }
-  .m-name { position: absolute; left: 12px; top: -8px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--text-neutral-subtle); text-shadow: 0 0 3px var(--surface-neutral-showcase), 0 0 3px var(--surface-neutral-showcase); }
-  .m-s { position: absolute; width: 14px; height: 14px; left: -7px; top: -7px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
-  .m-s.is-req, .m-s.is-ping { background: var(--error-500); box-shadow: none; }
-  .m-s::before, .m-s::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 1.5px var(--error-500); opacity: 0; pointer-events: none; }
-  .m-s.is-ping::before { animation: m-ping 1400ms var(--ease-out); }
-  .m-s.is-ping::after { animation: m-ping 1400ms var(--ease-out) 250ms; }
-  @keyframes m-ping { 0% { inset: 0; opacity: 0.8; } 100% { inset: -16px; opacity: 0; } }
-  .m-it { display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--neutral-white); background: var(--surface-action-default); }
+  .m-name { position: absolute; left: 18px; top: -8px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--text-neutral-subtle); text-shadow: 0 0 3px var(--surface-neutral-showcase), 0 0 3px var(--surface-neutral-showcase); }
+  .m-s { position: absolute; width: 14px; height: 14px; left: -7px; top: -7px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); }
+  .m-s.is-req { background: var(--error-500); box-shadow: inset 0 0 0 var(--hair) var(--error-500); }
+  .m-s::before, .m-s::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .m-s::before { box-shadow: 0 0 0 1.5px var(--error-500); }
+  .m-s::after { box-shadow: 0 0 0 1.5px var(--surface-action-default); }
+  /* Headquarters: IT's empty desk (a white square) with the blue IT square on it; the square is what travels. */
+  .m-hq { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); }
+  .m-it { display: grid; place-items: center; width: 30px; height: 30px; margin: -15px 0 0 -15px; font-family: var(--font-display); font-weight: 700; font-size: 12px; color: var(--neutral-white); background: var(--surface-action-default); }
+  .is-run .m-it { animation: m-tour var(--turn) infinite; }
+  .is-run .m-s.is-call, .is-run .m-s.is-call::before, .is-run .m-s.is-call::after { animation: var(--turn) infinite; animation-delay: var(--o); }
+  .is-run .m-s.is-call { animation-name: m-call; }
+  .is-run .m-s.is-call::before { animation-name: m-ring-call; }
+  .is-run .m-s.is-call::after { animation-name: m-ring-fixed; }
+  .is-run .m-s.is-stuck::before { animation: m-ring-wait 3400ms var(--ease-out) infinite; animation-delay: var(--o); }
+  @keyframes m-tour {
+    0% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    9%, 14% { translate: calc(var(--x0) * 1cqw) calc(var(--y0) * 1cqh); animation-timing-function: var(--ease-move); }
+    23%, 25% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    34%, 39% { translate: calc(var(--x1) * 1cqw) calc(var(--y1) * 1cqh); animation-timing-function: var(--ease-move); }
+    48%, 50% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    59%, 64% { translate: calc(var(--x2) * 1cqw) calc(var(--y2) * 1cqh); animation-timing-function: var(--ease-move); }
+    73%, 75% { translate: 0 0; animation-timing-function: var(--ease-move); }
+    84%, 89% { translate: calc(var(--x3) * 1cqw) calc(var(--y3) * 1cqh); animation-timing-function: var(--ease-move); }
+    98%, 100% { translate: 0 0; }
+  }
+  /* A town's loop starts with its call. IT reaches it at 59% (it then sits on top of the town) and leaves at 64%. */
+  @keyframes m-call {
+    0% { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); scale: 1; animation-timing-function: var(--ease-pop); }
+    2% { background: var(--error-500); box-shadow: inset 0 0 0 var(--hair) var(--error-500); scale: 1.5; animation-timing-function: var(--ease-out); }
+    5%, 59% { background: var(--error-500); box-shadow: inset 0 0 0 var(--hair) var(--error-500); scale: 1; }
+    60%, 76% { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 2px var(--surface-action-default); scale: 1; }
+    86%, 100% { background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--neutral-400); scale: 1; }
+  }
+  @keyframes m-ring-call {
+    0% { inset: 0; opacity: 0.9; animation-timing-function: var(--ease-out); }
+    13%, 100% { inset: -18px; opacity: 0; }
+  }
+  @keyframes m-ring-fixed {
+    0%, 64% { inset: 0; opacity: 0; }
+    64.1% { inset: 0; opacity: 0.9; animation-timing-function: var(--ease-out); }
+    76%, 100% { inset: -16px; opacity: 0; }
+  }
+  @keyframes m-ring-wait {
+    0% { inset: 0; opacity: 0.8; }
+    45%, 100% { inset: -16px; opacity: 0; }
+  }
 
-  /* ---------- Off-hours: Saturday morning, the desk is closed ---------- */
+  /* ---------- Off-hours: whenever it happens, the desk is closed ----------
+     Still frame: Saturday 06:12, closed. Loop (problem-anim.ts): the day rolls and the clock's digits spin on to the
+     next moment outside office hours; when they land, the closed sign shakes its head. */
   .o-clock { display: grid; justify-items: center; gap: 6px; }
-  .o-day { font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
+  .o-day { height: 16px; font-family: var(--font-overline); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-neutral-subtle); }
   .o-time { font-family: var(--font-body); font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.02em; color: var(--text-neutral-headings); font-variant-numeric: tabular-nums; }
   .o-closed { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; font-size: 14px; line-height: 20px; color: var(--text-neutral-body); background: var(--surface-neutral-default); box-shadow: inset 0 0 0 var(--hair) var(--border-neutral-default); }
   .o-dot { width: 8px; height: 8px; background: var(--error-500); }
+  .o-closed.is-nope { animation: o-nope 460ms var(--ease) both; }
+  .o-closed.is-nope .o-dot { animation: o-dot 460ms var(--ease-pop) both; }
+  @keyframes o-nope { 0%, 100% { translate: 0 0; } 18% { translate: -5px 0; } 38% { translate: 4px 0; } 58% { translate: -3px 0; } 78% { translate: 2px 0; } }
+  @keyframes o-dot { 0%, 100% { scale: 1; } 35% { scale: 1.75; } }
 
   @media (max-width: 479px) {
     .w-tk { gap: 10px; padding: 0 12px; }
     .w-t { font-size: 14px; }
   }
   @media (max-width: 359px) {
-    .h-scene { --tile: 88px; --gap: 28px; }
+    .h-scene { --tile: 88px; --gap: 36px; }
     .h-place svg { width: 34px; height: 34px; }
   }
   @media (min-width: 480px) {
-    .h-scene { --tile: 112px; --gap: 64px; }
+    .h-scene { --tile: 112px; --gap: 64px; --hop: 22px; }
   }
   @media (min-width: 640px) {
     .pb { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,54 +1,38 @@
 /**
- * Home "The problem": the simple showcases (sections/Problem.astro) move only while their stage is on screen.
- * The stream and the office/home swap are CSS animations that run while the stage has .is-live; the sites and the
- * clock also tick here (a site lights up with a request, the clock rolls a minute on). Reduced motion: nothing runs,
- * every showcase stays a still picture.
+ * Home "The problem": the off-hours clock (sections/Problem.astro). The other three showcases are CSS loops
+ * (scripts/showcase.ts). While its stage is on screen the clock moves on to the next moment outside office hours:
+ * the day rolls, the digits spin up to the new time and, once they have landed, the "closed" sign shakes its head.
+ * Reduced motion: nothing runs, the clock stays a still picture.
  */
-import { roll } from './stories';
+import { liveStages } from './showcase';
+import { replay, setOdo, spinTo, swapLine } from './stories';
 
-type Ticker = { every: number; tick: () => void };
-const pad = (n: number) => String(n).padStart(2, '0');
-
-const TICKERS: Record<string, (root: HTMLElement) => Ticker | null> = {
-  sites(root) {
-    const sites = [...root.querySelectorAll<HTMLElement>('[data-site]')];
-    return {
-      every: 700,
-      tick() {
-        const free = sites.filter((s) => !s.classList.contains('is-ping') && !s.classList.contains('is-req'));
-        const s = free[Math.floor(Math.random() * free.length)];
-        if (!s) return;
-        s.classList.add('is-ping');
-        window.setTimeout(() => s.classList.remove('is-ping'), 2200);
-      },
-    };
-  },
-  clock(root) {
-    const el = root.querySelector<HTMLElement>('[data-clock]');
-    if (!el) return null;
-    const [h, m0] = (el.textContent ?? '06:12').split(':').map(Number);
-    let m = m0;
-    return {
-      every: 1200,
-      tick() {
-        m = m >= m0 + 17 ? m0 : m + 1; // 06:12 … 06:29, then again
-        roll(el, `${pad(h)}:${pad(m)}`);
-      },
-    };
-  },
-};
+type Moment = { day: string; time: string };
 
 export function initProblemShowcases() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll<HTMLElement>('[data-show]').forEach((root) => {
-    const stage = root.closest<HTMLElement>('.pb-vis') ?? root;
-    const ticker = TICKERS[root.dataset.show ?? '']?.(root) ?? null;
-    let id = 0;
-    const live = (on: boolean) => {
-      stage.classList.toggle('is-live', on);
-      window.clearInterval(id);
-      if (on && ticker) id = window.setInterval(() => { if (!document.hidden) ticker.tick(); }, ticker.every);
+  document.querySelectorAll<HTMLElement>('[data-show="clock"]').forEach((root) => {
+    const stage = root.closest<HTMLElement>('[data-stage]');
+    const day = root.querySelector<HTMLElement>('[data-day]');
+    const time = root.querySelector<HTMLElement>('[data-clock]');
+    const sign = root.querySelector<HTMLElement>('[data-closed]');
+    let moments: Moment[] = [];
+    try { moments = JSON.parse(root.dataset.moments ?? '[]'); } catch { /* keep the still frame */ }
+    if (!stage || !day || !time || moments.length < 2) return;
+    let i = 0;
+    let timers: number[] = [];
+    const next = () => {
+      if (document.hidden) return;
+      i = (i + 1) % moments.length;
+      swapLine(day, moments[i].day);
+      spinTo(time, moments[i].time);
+      if (sign) timers.push(window.setTimeout(() => replay(sign, 'is-nope'), 1200));
     };
-    new IntersectionObserver(([e]) => live(e.isIntersecting), { threshold: 0.25 }).observe(stage);
+    liveStages([stage], (_, on) => {
+      timers.forEach((id) => { window.clearTimeout(id); window.clearInterval(id); });
+      timers = [];
+      if (!on) return;
+      if (!time.classList.contains('odo')) { setOdo(time, moments[0].time); swapLine(day, moments[0].day); }
+      timers.push(window.setTimeout(next, 1000), window.setInterval(next, 3000));
+    });
   });
 }

@@ -384,21 +384,24 @@ main > .section.glow-band, main > article > .section.glow-band {
   .js [data-split].is-visible .line > span { transform: none; }
 }
 
-/*
- * Story loops (scripts/stories.ts): small animated snapshots in cards. Between rounds the parts marked .st-fade fade
- * out, jump back to the first frame (.no-anim switches every transition off for that moment) and fade in.
- * .roll: rolling characters (clocks, counters); each changed character slides up out of its slot, the new one comes in.
- */
-.st-fade { transition: opacity 300ms var(--ease); }
-.is-fading .st-fade, .st-fade.is-fading { opacity: 0; }
+/* .no-anim (stories.ts instant): every transition and animation off for one change, so it lands at once. */
 .no-anim, .no-anim * { transition: none !important; animation: none !important; }
-.roll { display: inline-flex; vertical-align: top; font-variant-numeric: tabular-nums; }
-.roll .ch { position: relative; display: inline-block; overflow: hidden; }
-.roll .ch > span { display: block; }
-.roll .ch > .in { animation: roll-in var(--roll, 260ms) var(--ease-out) both; }
-.roll .ch > .out { position: absolute; inset: 0 auto auto 0; animation: roll-out var(--roll, 260ms) var(--ease-out) both; }
-@keyframes roll-in { from { transform: translateY(100%); } }
-@keyframes roll-out { to { transform: translateY(-100%); } }
+
+/*
+ * Showcase loops (scripts/showcase.ts): card visuals whose motion is CSS animation. The markup and base CSS are the
+ * still frame (no JS, reduced motion). The first time a [data-stage] comes on screen it gets .is-run, which attaches
+ * its animations; they only run while it has .is-live (on screen), so every part of a loop stays in step.
+ * One language for all of them: stepped beats (move, then rest), --ease-move from A to B, --ease-pop when something
+ * clicks into place, Signal blue for what is happening now.
+ */
+[data-stage]:not(.is-live) *, [data-stage]:not(.is-live) *::before, [data-stage]:not(.is-live) *::after { animation-play-state: paused !important; }
+/* .odo: a clock or counter whose digits spin up to the next value (stories.ts spinTo). .swap-line: one line replaced by the next. */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo .od { display: inline-block; height: 1em; line-height: 1; overflow: hidden; }
+.odo .od > span { display: block; }
+.odo .od i { display: block; height: 1em; font-style: normal; }
+.swap-line { display: inline-grid; overflow: hidden; }
+.swap-line > span { grid-area: 1 / 1; justify-self: center; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

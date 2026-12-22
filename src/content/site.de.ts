@@ -139,9 +139,9 @@ export const de: SiteContent = {
           { title: 'Leihgerät', min: '35 Min.', icon: 'validity' },
         ],
       },
-      hybrid: { office: 'Büro', home: 'Zuhause', employee: 'Mitarbeitende', it: 'IT' },
+      hybrid: { office: 'Büro', home: 'Zuhause', employee: 'Mitarbeitende', it: 'IT', days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'] },
       sites: { it: 'IT' },
-      offhours: { day: 'Samstag', time: '06:12', closed: 'Service Desk geschlossen' },
+      offhours: { day: 'Samstag', time: '06:12', closed: 'Service Desk geschlossen', moments: [{ day: 'Samstag', time: '06:12' }, { day: 'Sonntag', time: '14:05' }, { day: 'Dienstag', time: '22:47' }, { day: 'Donnerstag', time: '05:38' }] },
     },
   },
 
