@@ -26,6 +26,10 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(f.subject)}
   data-msg-email={f.errors.email}
   data-msg-types={f.errors.types}
   data-msg-summary={f.errors.summary}
+  data-msg-disposable={f.errors.disposable}
+  data-msg-domain={f.errors.domain}
+  data-msg-email-help={f.errors.emailHelp.replace('{email}', contact.email)}
+  data-msg-retry={f.errors.retry}
   data-msg-sending={f.sending}
   data-msg-success={f.success}
   data-msg-failure={f.failure}

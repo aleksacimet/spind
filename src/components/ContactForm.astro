@@ -23,6 +23,10 @@ const action = endpoint || mailto;
   data-msg-email={f.errors.email}
   data-msg-sites={f.errors.sites}
   data-msg-summary={f.errors.summary}
+  data-msg-disposable={f.errors.disposable}
+  data-msg-domain={f.errors.domain}
+  data-msg-email-help={f.errors.emailHelp.replace('{email}', contact.email)}
+  data-msg-retry={f.errors.retry}
   data-msg-sending={f.sending}
   data-msg-success={f.success}
   data-msg-failure={f.failure}
@@ -94,7 +98,7 @@ const action = endpoint || mailto;
   /* Form on the grid: fields are 2u tall, labels and errors 1u. */
   .form { background: color-mix(in srgb, var(--surface-neutral-dark) 88%, transparent); outline: var(--hair) solid var(--border-neutral-ondark); outline-offset: calc(var(--hair) * -1); backdrop-filter: blur(6px); padding: var(--u); display: grid; }
   .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--u); }
-  .field { display: grid; grid-template-rows: var(--u) calc(var(--u) * 2) var(--u); align-content: start; }
+  .field { display: grid; grid-template-rows: var(--u) calc(var(--u) * 2) minmax(var(--u), auto); align-content: start; }
   .field--area { grid-template-rows: var(--u) auto; }
   label { font-family: var(--font-body); font-weight: 500; font-size: 15px; line-height: var(--u); color: var(--text-neutral-onsurface); }
   .opt { color: var(--text-neutral-placeholder-ondark); font-weight: 400; }
@@ -120,7 +124,7 @@ const action = endpoint || mailto;
   input:hover, textarea:hover { border-color: var(--border-neutral-strong); }
   input:focus-visible, textarea:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: -2px; border-color: var(--border-focus); background: var(--surface-neutral-input-ondark); }
   input[aria-invalid='true'] { border-color: var(--border-status-error); }
-  .err { font-size: 13px; color: var(--border-status-error); font-weight: 500; line-height: var(--u); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .err { font-size: 13px; color: var(--border-status-error); font-weight: 500; line-height: var(--u); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--u); margin-top: var(--u); min-height: calc(var(--u) * 2); }
   .status { font-weight: 500; font-size: 15px; line-height: var(--lh-body); }
@@ -152,7 +156,6 @@ const action = endpoint || mailto;
   }
   @media (max-width: 640px) {
     .row.two { grid-template-columns: 1fr; }
-    .err { white-space: normal; }
     .actions .btn { width: 100%; }
   }
 </style>

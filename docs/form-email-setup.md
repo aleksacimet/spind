@@ -47,7 +47,18 @@ If a form shows its error message:
 
 - **503**: a setting from step 4 is missing.
 - **502**: Azure refused the email. Check the domain is connected (step 3.2) and `MAIL_FROM` matches it exactly. The function logs the reason without visitor data: Static Web App, **APIs**, or Application Insights if it's connected.
-- **429**: more than 5 sends from one IP in 10 minutes. This is on purpose.
+- **429**: more than 5 sends, or 20 attempts, from one IP in 10 minutes. This is on purpose.
+- **400**: a check failed, see below.
+
+## Spam checks
+
+They need no extra Azure setting. Both forms go through them, in `api/src/lib/`:
+
+- **Disposable addresses** (`email-check.js`): 10-minute email domains are rejected. The list, `disposable-domains.txt`, is open source (CC0) and refreshed on every deploy by `scripts/update-disposable-domains.mjs`; if that fails, the committed copy is used.
+- **Email domain** (`email-check.js`): the domain must have a mail server in DNS. If DNS itself doesn't answer, the form is let through.
+- **Form token** (`token.js`): the page gets a signed token when it loads and sends it back with the form. Forms without one, sent within 4 seconds, or reusing one are rejected. The signing key is derived from `ACS_CONNECTION_STRING`. The forms therefore need JavaScript.
+
+Free providers such as Gmail or GMX are allowed. Tests: `cd api && node --test test/*.test.js`.
 
 ## Costs
 

@@ -2,6 +2,8 @@
  * Contact form: client-side validation, then POST to PUBLIC_FORM_ENDPOINT
  * (the Azure Function in api/, which answers with JSON) or fall back to a mailto: link.
  */
+import { formSender } from './form-send';
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function initContactForm() {
@@ -11,6 +13,7 @@ export function initContactForm() {
   const status = form.querySelector<HTMLElement>('[data-form-status]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const submitHTML = submit.innerHTML;
+  const send = formSender(msg.endpoint?.trim());
 
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
 
@@ -80,8 +83,18 @@ export function initContactForm() {
     submit.textContent = msg.msgSending!;
     setStatus('');
     try {
-      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      const result = await send(data);
+      if (result === 'disposable' || result === 'domain') {
+        const email = field('email');
+        setError(email, result === 'disposable' ? msg.msgDisposable! : msg.msgDomain!);
+        setStatus(msg.msgEmailHelp!, 'error');
+        email.focus();
+        return;
+      }
+      if (result === 'retry') {
+        setStatus(msg.msgRetry!, 'error');
+        return;
+      }
       form.reset();
       setStatus(msg.msgSuccess!, 'ok');
       document.dispatchEvent(new CustomEvent('spind:sent'));
