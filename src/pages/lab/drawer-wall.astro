@@ -1,0 +1,15 @@
+---
+/**
+ * Preview page, not linked from anywhere and kept out of search engines and the sitemap (astro.config.mjs):
+ * the drawer wall hero (WallHero) with the home page's first section under it, to judge it in place.
+ */
+import Base from '../../layouts/Base.astro';
+import WallHero from '../../components/WallHero.astro';
+import Problem from '../../components/sections/Problem.astro';
+
+const locale = Astro.currentLocale ?? 'en';
+---
+<Base locale={locale} title="Drawer wall hero (preview) | SPIND" noindex>
+  <WallHero />
+  <Problem locale={locale} />
+</Base>

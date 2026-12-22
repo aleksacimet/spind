@@ -69,7 +69,7 @@ export default defineConfig({
     // Scripts: modulepreload in <head>, three.js included on pages with a 3D scene (src/integrations/preload-modules.mjs).
     preloadModules(),
     sitemap({
-      filter: (page) => !page.includes('/og'),
+      filter: (page) => !page.includes('/og') && !page.includes('/lab/'), // /lab/: unlinked preview pages
       i18n: { defaultLocale: 'en', locales: { en: 'en-GB', de: 'de-DE' } },
     }),
   ],
