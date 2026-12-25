@@ -41,6 +41,12 @@ export function partnerPhoto(key: string): string | undefined {
   return photoIf(`/images/partners/${key}.jpg`, `integrations-partners-${partnerSetNames[key] ?? key}`);
 }
 
+/**
+ * Partner key -> object-position for photos whose person stands near the edge: from 960px the slot is portrait and
+ * would cut them off. Others stay centred. Check these when a photo is replaced.
+ */
+export const partnerPhotoFocus: Record<string, string> = { partner: '100% 50%', logistics: '10% 50%', repair: '10% 50%' };
+
 const SET_EXT = /\.(jpe?g|png|webp)$/i;
 /**
  * The photo set being tried out (flags.ts, PHOTO_SET): public path of public/images/<set>/<name>.<jpg|jpeg|png|webp>,

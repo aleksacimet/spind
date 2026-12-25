@@ -10,7 +10,7 @@
  */
 import Section from '../Section.astro';
 import { getContent } from '../../content/site';
-import { partnerPhoto } from '../../content/brand';
+import { partnerPhoto, partnerPhotoFocus } from '../../content/brand';
 import { responsive } from '../../integrations/images.mjs';
 import { ICON_VIEWBOX, miscIcons } from '../../content/icons';
 const P = getContent(Astro.currentLocale).integrationsPage;
@@ -27,7 +27,7 @@ const items = await Promise.all(P.services.map(async (s) => {
       {items.map((s, i) => (
         <figure class:list={['pr-shot', { 'is-on': i === 0 }]} data-slide>
           {s.img
-            ? <img {...s.img} alt={s.photo} loading="lazy" />
+            ? <img {...s.img} alt={s.photo} loading="lazy" style={partnerPhotoFocus[s.key] && `object-position: ${partnerPhotoFocus[s.key]}`} />
             : (
               <div class="pr-ph" role="img" aria-label={s.photo}>
                 <svg viewBox={ICON_VIEWBOX} width="32" height="32" aria-hidden="true"><path d={miscIcons.camera} /></svg>
